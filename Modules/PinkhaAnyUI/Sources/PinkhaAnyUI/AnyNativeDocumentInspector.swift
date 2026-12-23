@@ -7,6 +7,8 @@ import PinkhaAnyEngine
 import PinkhaAnyIntegration
 import PinkhaKit
 import Loc
+import DesignKit
+import Assets
 
 struct AnyNativeDocumentInspector: View {
     enum Action {
@@ -98,29 +100,27 @@ struct AnyNativeDocumentInspector: View {
                     }
                 }
                 .pickerStyle(.menu)
+                .tint(Color.Text.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: close) {
-                    Image(systemName: "xmark").frame(width: 44, height: 44)
+                    AnyNativeBarIcon(.X24.close).frame(width: 44, height: 44).fixTappableArea()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                 .accessibilityIdentifier("any-native-document-inspector.close")
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 16)
+            .frame(height: 48)
             if facet == .search {
-                TextField(facet.title, text: $query)
-                    .textFieldStyle(.roundedBorder)
-                    .submitLabel(.search)
-                    .padding(.horizontal)
-                    .padding(.bottom, 8)
-                    .accessibilityIdentifier("any-native-document-inspector.query")
+                searchBar
             }
 
-            List {
+            AnyNativePlainList {
                 if showsLibrary {
-                    Button(AnyNativeDocumentCopy.text("Open library"), systemImage: "books.vertical") {
-                        select(.library)
+                    Button { select(.library) } label: {
+                        AnyNativeRow(AnyNativeDocumentCopy.text("Open library"), icon: .CustomIcons.library)
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("any-native-document-inspector.library")
                 }
                 if facet == .sources, let sourceScope {
@@ -134,41 +134,36 @@ struct AnyNativeDocumentInspector: View {
                     AnyNativeInspectorBacklinks(document: presentation, isCurrent: isCurrent) { select(.backlink($0)) }
                         .id(backlinksProjectionIdentity)
                 } else if resolvedRequest != request {
-                    ProgressView()
+                    AnyNativeLoading()
                 } else if visibleBlocks.isEmpty {
                     if facet != .search || !request.term.isEmpty {
-                        Text(facet.emptyTitle).foregroundStyle(.secondary)
+                        AnyNativeEmptyState(facet.emptyTitle)
                     }
                 } else {
                     ForEach(visibleBlocks) { block in
                         Button { select(.reveal(block)) } label: {
-                            Text(block.title.isEmpty ? facet.title : block.title)
-                                .lineLimit(3)
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                .contentShape(Rectangle())
+                            AnyNativeRow(block.title.isEmpty ? facet.title : block.title)
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("any-native-document-inspector.block." + block.id)
                     }
                 }
                 if showDocumentTools {
-                    Section {
-                        Button(AnyNativeDocumentCopy.text("Attachments"), systemImage: "paperclip") {
-                            select(.files)
-                        }.accessibilityIdentifier("any-native-document-inspector.files")
-                        Button(AnyNativeDocumentCopy.text("Find a Torah source"), systemImage: "books.vertical") {
-                            select(.sources)
-                        }.accessibilityIdentifier("any-native-document-inspector.sources")
-                        Button(AnyNativeDocumentCopy.text("Related documents and linked sources"),
-                               systemImage: "link") {
-                            select(.related)
-                        }.accessibilityIdentifier("any-native-document-inspector.related")
+                    AnyNativeSection {
+                        Button { select(.files) } label: {
+                            AnyNativeRow(AnyNativeDocumentCopy.text("Attachments"), icon: .X24.attachment)
+                        }.buttonStyle(.plain).accessibilityIdentifier("any-native-document-inspector.files")
+                        Button { select(.sources) } label: {
+                            AnyNativeRow(AnyNativeDocumentCopy.text("Find a Torah source"), icon: .CustomIcons.library)
+                        }.buttonStyle(.plain).accessibilityIdentifier("any-native-document-inspector.sources")
+                        Button { select(.related) } label: {
+                            AnyNativeRow(AnyNativeDocumentCopy.text("Related documents and linked sources"), icon: .X24.linkToExistingObject)
+                        }.buttonStyle(.plain).accessibilityIdentifier("any-native-document-inspector.related")
                     }
                 }
             }
-            .listStyle(.plain)
         }
-        .background(Color(uiColor: .systemBackground))
+        .background(Color.Background.primary)
         .task(id: request) { await projectBlocks(request) }
         .onChange(of: sourceScope) { _, scope in
             if scope == nil && facet == .sources { facet = .outline }
@@ -177,6 +172,27 @@ struct AnyNativeDocumentInspector: View {
             if !allowed && facet == .backlinks { facet = .outline }
         }
         .accessibilityIdentifier("any-native-document-inspector")
+    }
+
+    /// SearchBar.swift metrics; the original is owned by the app target.
+    private var searchBar: some View {
+        AnytypeTextField(placeholder: facet.title, font: .uxBodyRegular, text: $query)
+            .foregroundStyle(Color.Text.primary)
+            .accessibilityLabel(facet.title)
+            .submitLabel(.search)
+            .accessibilityIdentifier("any-native-document-inspector.query")
+            .padding(8)
+            .padding(.horizontal, 25)
+            .background(Color.Background.highlightedMedium)
+            .clipShape(.rect(cornerRadius: 10))
+            .overlay(alignment: .leading) {
+                Image(asset: .X18.search)
+                    .foregroundStyle(Color.Control.secondary)
+                    .padding(.leading, 9)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
     }
 
     private func projectBlocks(_ request: ProjectionRequest) async {
@@ -238,25 +254,26 @@ private struct AnyStructuralInspectorSources: View {
 
     var body: some View {
         let current = request
-        Section {
+        AnyNativeSection {
             if let failure {
-                Text(failure).foregroundStyle(.secondary)
+                AnyNativeNote(failure)
             } else if let listing {
                 if !listing.canonicalConflicts.isEmpty {
-                    Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+                    AnyNativeNote(AnyUIErrorText.incompleteIndex)
                 } else if listing.entries.isEmpty {
-                    Text(Loc.Pinkha.Torah.noDocumentLinks).foregroundStyle(.secondary)
+                    AnyNativeEmptyState(Loc.Pinkha.Torah.noDocumentLinks)
                 } else {
                     ForEach(listing.entries.indices, id: \.self) { index in
                         row(listing.entries[index])
                     }
                 }
             } else {
-                ProgressView()
+                AnyNativeLoading()
             }
-            Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
-                request = Request()
+            Button { request = Request() } label: {
+                AnyNativeRow(AnyNativeDocumentCopy.text("Refresh"), icon: .X24.replace)
             }
+            .buttonStyle(.plain)
             .accessibilityIdentifier("any-native-document-inspector.sources.refresh")
         }
         .task(id: current.id) {
@@ -304,22 +321,21 @@ private struct AnyStructuralInspectorSources: View {
             if record.blockId != nil {
                 blockButton(title, entry: entry)
             } else {
-                Text(title)
+                AnyNativeRow(title)
             }
         case .documentStructuralQuoteV1(let quote):
             if quote.effect.currentOutcome.status == .conflict ||
                 quote.effect.currentOutcome.status == .pending {
-                Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+                AnyNativeNote(AnyUIErrorText.incompleteIndex)
             } else if !quote.isCurrentlyReachable {
-                Text(AnyNativeDocumentCopy.text("This section is no longer available."))
-                    .foregroundStyle(.secondary)
+                AnyNativeNote(AnyNativeDocumentCopy.text("This section is no longer available."))
             } else if case .pinkha(let payload) = quote.display {
                 let label = TorahAssociationDisplayFormatter.localized(hebrew: payload.labelHe,
                     english: payload.labelEn, fallback: payload.canonicalKey.isEmpty
                         ? payload.externalID : payload.canonicalKey, locale: locale)
                 blockButton(label, entry: entry)
             } else {
-                Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+                AnyNativeNote(AnyUIErrorText.incompleteIndex)
             }
         }
     }
@@ -328,10 +344,9 @@ private struct AnyStructuralInspectorSources: View {
         Button {
             request = Request(target: entry)
         } label: {
-            Label(title, systemImage: "arrow.turn.down.right")
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
+            AnyNativeRow(title) { AnyNativeDisclosureIndicator() }
         }
+        .buttonStyle(.plain)
     }
 
     private func verifiedBlock(for target: AnyTorahAssociationListingEntry,

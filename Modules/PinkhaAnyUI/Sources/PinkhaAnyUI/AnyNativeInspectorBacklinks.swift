@@ -1,6 +1,8 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import Foundation
 import SwiftUI
+import DesignKit
+import Assets
 import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyIntegration
@@ -166,27 +168,24 @@ struct AnyNativeInspectorBacklinks: View {
         Group {
             if let result {
                 if structuralEditor != nil {
-                    Text(AnyNativeDocumentCopy.text("Results from this device’s link index"))
-                        .foregroundStyle(.secondary)
+                    AnyNativeNote(AnyNativeDocumentCopy.text("Results from this device’s link index"))
                 }
                 if result.rows.isEmpty && !result.truncated {
-                    Text(AnyNativeDocumentCopy.text("No indexed backlinks in this Space"))
-                        .foregroundStyle(.secondary)
+                    AnyNativeEmptyState(AnyNativeDocumentCopy.text("No indexed backlinks in this Space"))
                 }
                 if result.truncated {
-                    Label(AnyNativeDocumentCopy.text("Showing a partial list of backlinks"),
-                          systemImage: "info.circle")
-                        .foregroundStyle(.secondary)
+                    AnyNativeNote(AnyNativeDocumentCopy.text("Showing a partial list of backlinks"))
                 }
                 section(.document, result: result, reader: reader)
                 section(.parts, result: result, reader: reader)
             } else if let failure {
-                Text(failure).foregroundStyle(.secondary)
-                Button(AnyNativeDocumentCopy.text("Try again")) {
-                    retryID = UUID()
+                AnyNativeEmptyState(failure, isError: true) {
+                    StandardButton(AnyNativeDocumentCopy.text("Try again"), style: .secondarySmall) {
+                        retryID = UUID()
+                    }
                 }
             } else {
-                ProgressView()
+                AnyNativeLoading()
             }
         }
         .task(id: retryID) {
@@ -208,7 +207,7 @@ struct AnyNativeInspectorBacklinks: View {
                          reader: AnyNativeInspectorBacklinkReader) -> some View {
         let rows = result.rows.filter { $0.scope == scope }
         if !rows.isEmpty {
-            Section(scope == .document ? AnyNativeDocumentCopy.text("Links to the document")
+            AnyNativeSection(scope == .document ? AnyNativeDocumentCopy.text("Links to the document")
                                        : AnyNativeDocumentCopy.text("Links to parts of the document")) {
                 ForEach(rows) { row in
                     AnyNativeInspectorBacklinkRow(row: row, reader: reader, open: open)
@@ -231,16 +230,16 @@ private struct AnyNativeInspectorBacklinkRow: View {
             if let title {
                 let label = title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : title
                 if row.sourceObjectID != reader.document.objectID || row.sourceBlockID != nil {
-                    Button(label) { open(row) }
+                    Button { open(row) } label: { AnyNativeRow(label, icon: .CustomIcons.document) }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("any-native-document-inspector.backlink." + row.sourceObjectID)
                 } else {
-                    Text(label)
+                    AnyNativeRow(label, icon: .CustomIcons.document)
                 }
             } else if unavailable {
-                Text(AnyNativeDocumentCopy.text("Linking document unavailable"))
-                    .foregroundStyle(.secondary)
+                AnyNativeNote(AnyNativeDocumentCopy.text("Linking document unavailable"))
             } else {
-                ProgressView()
+                AnyNativeLoading()
             }
         }
         .task(id: row) {

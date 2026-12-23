@@ -2,6 +2,7 @@
 import Foundation
 import PinkhaAnyEngine
 import PinkhaAnyUI
+import Assets
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -47,9 +48,9 @@ struct AnyNativeSharedAssets: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            AnyNativePlainList {
                 ForEach(assets, id: \.fileID) { asset in
-                    Button(asset.name, systemImage: "square.and.arrow.down") {
+                    Button {
                         perform {
                             let bytes = try await workspace.readManagedAsset(asset)
                             try Task.checkCancellation()
@@ -58,28 +59,39 @@ struct AnyNativeSharedAssets: View {
                             downloadName = asset.name
                             export = true
                         }
-                    }
+                    } label: { AnyNativeRow(asset.name, icon: .X24.attachment) }
+                        .buttonStyle(.plain)
                 }
                 if let cursor {
-                    Button(AnyUIErrorText.text("עוד קבצים", "More files")) {
-                        perform { try await load(after: cursor) }
+                    Button { perform { try await load(after: cursor) } } label: {
+                        AnyNativeRow(AnyUIErrorText.text("עוד קבצים", "More files"), titleColor: .Text.secondary)
                     }
+                    .buttonStyle(.plain)
                 }
                 if canAttach {
                     if selection != nil {
-                        Button(AnyUIErrorText.text("צירוף הקובץ שנבחר", "Attach selected file")) { consent = true }
-                        Button(AnyUIErrorText.text("ביטול הבחירה", "Discard selection")) { selection = nil }
+                        Button { consent = true } label: {
+                            AnyNativeRow(AnyUIErrorText.text("צירוף הקובץ שנבחר", "Attach selected file"), icon: .X24.attachment)
+                        }.buttonStyle(.plain)
+                        Button { selection = nil } label: {
+                            AnyNativeRow(AnyUIErrorText.text("ביטול הבחירה", "Discard selection"), icon: .X24.close)
+                        }.buttonStyle(.plain)
                     } else {
-                        Button(AnyUIErrorText.text("בחירת קובץ", "Select a file"), systemImage: "plus") { picker = true }
+                        Button { picker = true } label: {
+                            AnyNativeRow(AnyUIErrorText.text("בחירת קובץ", "Select a file"), icon: .X24.plus)
+                        }.buttonStyle(.plain)
                     }
                 }
-                if let failure { Text(failure) }
-                if task != nil { ProgressView() }
+                if let failure { AnyNativeNote(failure, color: .Pure.red) }
+                if task != nil { AnyNativeLoading() }
             }
             .disabled(task != nil)
-            .navigationTitle(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"))
+            .anyNativeScreenTitle(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"))
             .toolbar {
-                Button(AnyUIErrorText.text("סגירה", "Close")) { dismiss() }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: { AnyNativeBarIcon(.X24.close) }
+                        .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close"))
+                }
             }
         }
         .task(id: objectID) {

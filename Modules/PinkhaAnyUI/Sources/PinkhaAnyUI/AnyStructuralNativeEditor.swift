@@ -1,6 +1,8 @@
 #if canImport(UIKit)
 import Foundation
 import UIKit
+import DesignKit
+import Assets
 import PinkhaAnyEngine
 import PinkhaAnyHost
 
@@ -44,8 +46,9 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-        status.font = .preferredFont(forTextStyle: .footnote)
+        view.backgroundColor = .Background.primary
+        status.font = UIFontMetrics(forTextStyle: .caption1).scaledFont(for: AnytypeFont.caption1Regular.uiKitFont)
+        status.textColor = .Text.secondary
         status.adjustsFontForContentSizeCategory = true; status.numberOfLines = 0
         status.accessibilityIdentifier = "any-structural-status"
         table.dataSource = self; table.delegate = self; table.separatorStyle = .none
@@ -94,6 +97,8 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
 
     private func button(_ title: String, identifier: String, action: @escaping @MainActor () -> Void) -> UIButton {
         let value = UIButton(type: .system); value.setTitle(title, for: .normal)
+        value.titleLabel?.font = AnytypeFont.uxBodyRegular.uiKitFont
+        value.tintColor = .Text.primary
         value.accessibilityIdentifier = "any-structural-" + identifier
         value.addAction(UIAction { _ in action() }, for: .touchUpInside)
         return value
@@ -201,8 +206,13 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
             if let range = model.selection(block.id),
                (try? AnyInlineMarkdown(literal: text).sourceRange(for: range)) != nil { input.selectedRange = range }
         }
-        input.font = block.type == "code" ? UIFont.monospacedSystemFont(ofSize: UIFont.preferredFont(forTextStyle: .body).pointSize, weight: .regular)
-            : .preferredFont(forTextStyle: block.type == "heading" ? .headline : .body)
+        let face: (font: AnytypeFont, metrics: UIFont.TextStyle) = switch block.type {
+        case "code": (.codeBlock, .body)
+        case "heading": (.heading, .title2)
+        default: (.bodyRegular, .body)
+        }
+        input.font = UIFontMetrics(forTextStyle: face.metrics).scaledFont(for: face.font.uiKitFont)
+        input.textColor = .Text.primary
         input.textAlignment = .natural
         cell.note.isHidden = block.supportsPlainKeyboard
         cell.note.text = AnyHostCopy.text("Read-only")
@@ -291,7 +301,7 @@ private final class AnyStructuralBlockCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         selectionStyle = .none; input.isScrollEnabled = false; input.backgroundColor = .clear
         input.adjustsFontForContentSizeCategory = true; input.textContainerInset = .init(top: 8, left: 0, bottom: 8, right: 0)
-        note.font = .preferredFont(forTextStyle: .caption1); note.numberOfLines = 0; note.textColor = .secondaryLabel
+        note.font = UIFontMetrics(forTextStyle: .caption1).scaledFont(for: AnytypeFont.caption1Regular.uiKitFont); note.numberOfLines = 0; note.textColor = .Text.secondary
         let stack = UIStackView(arrangedSubviews: [input, note]); stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(stack)
         NSLayoutConstraint.activate([

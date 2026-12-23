@@ -52,6 +52,8 @@ let package = Package(
         .package(path: "../PinkhaTorahPresentation"),
         pro02InspectorDependency,
         .package(path: "../PinkhaAnyHanlin"),
+        .package(path: "../DesignKit"),
+        .package(path: "../Assets"),
     ] + (managedStructuralNativeAcceptance ? [
         .package(path: "../UnifiedDocumentsSDK"),
         .package(path: "../ProtobufMessages")
@@ -59,7 +61,9 @@ let package = Package(
     targets: [
         .target(name: "PinkhaAnyNative", dependencies: ["PinkhaManagedIdentity", "PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
             "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin")],
+            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin"),
+            .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS])),
+            .product(name: "Assets", package: "Assets", condition: .when(platforms: [.iOS]))],
             swiftSettings: [.interoperabilityMode(.Cxx)]),
         .testTarget(name: "PinkhaAnyNativeTests", dependencies: ["PinkhaManagedIdentity", "PinkhaAnyNative", "PinkhaAnyRuntime", "PinkhaAnyEngine",
             "PinkhaAnyHost", "PinkhaAnyIntegration", "PinkhaAnyUI",

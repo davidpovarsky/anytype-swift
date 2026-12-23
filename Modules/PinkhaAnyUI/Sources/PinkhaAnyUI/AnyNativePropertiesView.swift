@@ -1,6 +1,8 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import Foundation
 import SwiftUI
+import DesignKit
+import Assets
 import PinkhaKit
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
@@ -42,12 +44,12 @@ public struct AnyNativePropertiesView: View {
 
     public var body: some View {
         NavigationStack {
-            List {
-                if model.isLoading && model.snapshot == nil { ProgressView() }
+            AnyNativePlainList {
+                if model.isLoading && model.snapshot == nil { AnyNativeLoading() }
                 if let snapshot = model.snapshot {
-                    Section(AnyNativeDocumentCopy.text("Document type")) {
-                        Picker(AnyNativeDocumentCopy.text("Document type picker label"),
-                               selection: Binding(get: { snapshot.currentTypeID },
+                    AnyNativeSection {
+                        // The picker keeps its menu; only its row follows the original property row.
+                        Picker(selection: Binding(get: { snapshot.currentTypeID },
                                                   set: { id in Task { await model.setType(id) } })) {
                             if !snapshot.catalog.selectableDocumentTypes.contains(where: { $0.id == snapshot.currentTypeID }) {
                                 Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ??
@@ -57,24 +59,32 @@ public struct AnyNativePropertiesView: View {
                             ForEach(snapshot.catalog.selectableDocumentTypes) { type in
                                 Text(type.name).tag(type.id)
                             }
+                        } label: {
+                            AnytypeText(AnyNativeDocumentCopy.text("Document type"), style: .relation1Regular)
+                                .foregroundStyle(Color.Text.secondary)
                         }
+                        .pickerStyle(.menu)
+                        .tint(Color.Text.primary)
+                        .frame(minHeight: 48)
+                        .anyNativeDivider()
+                        .padding(.horizontal, 16)
                         .disabled(!model.canWrite)
                         .accessibilityIdentifier("any-native-property-type")
                         .accessibilityValue(Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ?? snapshot.currentTypeID))
                     }
                     if let source = snapshot.bookmarkSourceRow, let url = snapshot.bookmarkSourceURL {
-                        Section(AnyNativeDocumentCopy.text("Bookmark")) {
+                        AnyNativeSection(AnyNativeDocumentCopy.text("Bookmark")) {
                             Link(destination: url) {
-                                Label(AnyNativeDocumentCopy.text("Open website"),
-                                      systemImage: "arrow.up.right.square")
+                                AnyNativeRow(AnyNativeDocumentCopy.text("Open website"), icon: .X24.web)
                             }
+                            .buttonStyle(.plain)
                             .disabled(!presentation.isMounted || !canPresentPropertyChild || model.needsReview)
                             .accessibilityIdentifier("any-native-bookmark-open-source")
                             .accessibilityValue(Text(source.value?.string ?? ""))
                         }
                     }
                     if !model.visibleRows.isEmpty {
-                        Section(AnyNativeDocumentCopy.text("Document properties")) {
+                        AnyNativeSection(AnyNativeDocumentCopy.text("Document properties")) {
                             ForEach(model.visibleRows) { row in propertyRow(row, snapshot: snapshot) }
                         }
                     }
@@ -89,22 +99,22 @@ public struct AnyNativePropertiesView: View {
                     propertySection(.words, items: presentation.torah.documentPropertyProjection.words)
                 }
                 if let native = presentation.nativeProperties, !native.readiness.complete {
-                    Section { Text(AnyUIErrorText.incompleteIndex).font(.footnote).foregroundStyle(.secondary) }
+                    AnyNativeNote(AnyUIErrorText.incompleteIndex)
                 }
                 if model.needsReview {
-                    Section {
-                        Text(AnyNativeDocumentCopy.text("Current values need review"))
-                        Button(AnyNativeDocumentCopy.text("Review current values")) {
+                    AnyNativeSection {
+                        AnyNativeNote(AnyNativeDocumentCopy.text("Current values need review"), color: .Text.primary)
+                        StandardButton(AnyNativeDocumentCopy.text("Review current values"), style: .secondarySmall) {
                             Task { await model.load(reviewCurrent: true) }
-                        }.accessibilityIdentifier("any-native-property-review")
+                        }.padding(.horizontal, 16).accessibilityIdentifier("any-native-property-review")
                     }
                 }
                 if importedProperties.isLoading || importedProperties.snapshot != nil || importedProperties.failed {
                     importedPropertySection
                 }
-                if model.isSaving { ProgressView(AnyNativeDocumentCopy.text("Saving…")) }
+                if model.isSaving { AnyNativeLoading(AnyNativeDocumentCopy.text("Saving…")) }
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Properties"))
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Properties"))
             .accessibilityIdentifier("any-native-properties-list")
             .refreshable {
                 await model.load(reviewCurrent: true)
@@ -123,11 +133,12 @@ public struct AnyNativePropertiesView: View {
                         Button(AnyNativeDocumentCopy.text("Undo property change"),
                                systemImage: "arrow.uturn.backward") { Task { await model.undoLastChange() } }
                             .disabled(!model.canUndo)
-                    } label: { Image(systemName: "ellipsis.circle") }
+                    } label: { AnyNativeBarIcon(.X24.more) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Document actions"))
                         .accessibilityIdentifier("any-native-property-menu")
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { dismiss() } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Done")) }
                         .accessibilityIdentifier("any-native-property-close")
                 }
             }
@@ -152,22 +163,25 @@ public struct AnyNativePropertiesView: View {
                     presentation.ownedPresentationDidDismiss(.sourceDocuments, ownerID: ownerID)
                 }) {
                 NavigationStack {
-                    List(presentation.sourceDocuments) { item in
-                        Button {
-                            presentation.requestOpenObject(item.objectID, blockID: item.blockID)
-                        } label: {
-                            Label(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
-                                  systemImage: item.kind == .note ? "note.text" : "doc.text")
+                    AnyNativePlainList {
+                        ForEach(presentation.sourceDocuments) { item in
+                            Button {
+                                presentation.requestOpenObject(item.objectID, blockID: item.blockID)
+                            } label: {
+                                AnyNativeObjectRow(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
+                                                   icon: .CustomIcons.document)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("any-native-related-document-" + item.objectID)
                         }
-                        .accessibilityIdentifier("any-native-related-document-" + item.objectID)
                     }
                     .accessibilityIdentifier("any-native-related-documents-list")
-                    .navigationTitle(presentation.sourceDocumentsTitle ?? "")
-                    .toolbar { ToolbarItem(placement: .confirmationAction) {
-                        Button(AnyNativeDocumentCopy.text("Done")) { [propertiesID = presentation.propertiesPresentationID] in
+                    .anyNativeScreenTitle(presentation.sourceDocumentsTitle ?? "")
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) {
+                        Button { [propertiesID = presentation.propertiesPresentationID] in
                             guard propertiesID == presentation.propertiesPresentationID else { return }
                             presentation.sourceDocumentsTitle = nil
-                        }
+                        } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Done")) }
                     }}
                 }
             }
@@ -223,25 +237,24 @@ public struct AnyNativePropertiesView: View {
     }
 
     private var importedPropertySection: some View {
-        Section {
+        AnyNativeSection(AnyNativeImportedPropertyDisplay.text("Original imported values · Read only", locale: locale)) {
             if importedProperties.isLoading {
-                ProgressView()
+                AnyNativeLoading()
                     .accessibilityIdentifier("any-native-imported-properties-loading")
             } else if let snapshot = importedProperties.snapshot {
                 ForEach(snapshot.values) { value in
-                    LabeledContent(
+                    AnyNativeValueRow(
                         AnyNativeImportedPropertyDisplay.title(value.role, locale: locale),
                         value: AnyNativeImportedPropertyDisplay.value(value.originalValue, locale: locale))
+                        .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("any-native-imported-property-" + value.id)
                 }
             } else if importedProperties.failed {
-                Text(AnyNativeImportedPropertyDisplay.text("The original imported values could not be loaded.", locale: locale))
-                Button(AnyNativeImportedPropertyDisplay.text("Retry", locale: locale)) {
+                AnyNativeNote(AnyNativeImportedPropertyDisplay.text("The original imported values could not be loaded.", locale: locale))
+                StandardButton(AnyNativeImportedPropertyDisplay.text("Retry", locale: locale), style: .secondarySmall) {
                     Task { await importedProperties.load() }
-                }.accessibilityIdentifier("any-native-imported-properties-retry")
+                }.padding(.horizontal, 16).accessibilityIdentifier("any-native-imported-properties-retry")
             }
-        } header: {
-            Text(AnyNativeImportedPropertyDisplay.text("Original imported values · Read only", locale: locale))
         }
         .accessibilityIdentifier("any-native-imported-properties-section")
     }
@@ -272,9 +285,7 @@ public struct AnyNativePropertiesView: View {
     @ViewBuilder private func propertyRow(_ row: AnyNativePropertyRow,
                                           snapshot: AnyNativePropertySnapshot) -> some View {
         if row.isReadOnly {
-            LabeledContent(row.definition.name) {
-                Text(display(row)).foregroundStyle(.secondary).lineLimit(3)
-            }
+            AnyNativeValueRow(row.definition.name, value: display(row), isPlaceholder: row.value == nil)
         } else {
             Button {
                 do {
@@ -284,13 +295,9 @@ public struct AnyNativePropertiesView: View {
                         text: text)
                 } catch { model.message = AnyUIErrorText.describe(error) }
             } label: {
-                HStack(alignment: .top) {
-                    Text(row.definition.name).foregroundStyle(.primary)
-                    Spacer()
-                    Text(display(row)).foregroundStyle(.secondary).lineLimit(3).multilineTextAlignment(.trailing)
-                    Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.tertiary)
-                }
+                AnyNativeValueRow(row.definition.name, value: display(row), isPlaceholder: row.value == nil)
             }
+            .buttonStyle(.plain)
             .disabled(!model.canWrite || !canPresentPropertyChild)
             .accessibilityIdentifier(row.id.ownerID == "any" && row.id.propertyID == "name"
                 ? "any-native-property-name" : "any-native-property-" + row.id.visibilityKey)
@@ -309,16 +316,16 @@ public struct AnyNativePropertiesView: View {
 
     private var customization: some View {
         NavigationStack {
-            List {
-                Section(AnyNativeDocumentCopy.text("Sources")) {
+            AnyNativePlainList {
+                AnyNativeSection(AnyNativeDocumentCopy.text("Sources")) {
                     derivedToggle(.sources, title: TorahEditorSession.SearchScope.references.title)
                     derivedToggle(.topics, title: TorahEditorSession.SearchScope.topics.title)
                     derivedToggle(.words, title: TorahEditorSession.SearchScope.words.title)
                 }
                 if let snapshot = model.snapshot {
-                    Section(AnyNativeDocumentCopy.text("Visible properties")) {
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Visible properties")) {
                         ForEach(snapshot.rows) { row in
-                            Toggle(row.definition.name, isOn: Binding(get: { row.isVisible }, set: { visible in
+                            AnyNativeToggle(row.definition.name, isOn: Binding(get: { row.isVisible }, set: { visible in
                                 Task { await model.setVisibility(.init(property: row.id), visible: visible) }
                             })).disabled(!model.canWrite)
                                 .accessibilityIdentifier(row.id.ownerID == "any" && row.id.propertyID == "name"
@@ -327,54 +334,60 @@ public struct AnyNativePropertiesView: View {
                     }
                 }
                 if !model.attachableCollections.isEmpty {
-                    Section(AnyNativeDocumentCopy.text("Add property collection")) {
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Add property collection")) {
                         ForEach(model.attachableCollections) { collection in
-                            Button(collection.name, systemImage: "plus.circle") {
+                            Button {
                                 Task { await model.setCollection(collection.id, attached: true) }
-                            }.disabled(!model.canWrite)
+                            } label: { AnyNativeRow(collection.name, icon: .X24.plus) }
+                                .buttonStyle(.plain).disabled(!model.canWrite)
                         }
                     }
                 }
                 if !model.removableCollections.isEmpty {
-                    Section(AnyNativeDocumentCopy.text("Attached property collections")) {
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Attached property collections")) {
                         ForEach(model.removableCollections) { collection in
-                            HStack {
-                                Text(collection.name)
-                                Spacer()
+                            AnyNativeRow(collection.name) {
                                 Button(role: .destructive) {
                                     Task { await model.setCollection(collection.id, attached: false) }
-                                } label: { Image(systemName: "minus.circle") }
+                                } label: {
+                                    Image(asset: .X24.close)
+                                        .renderingMode(.template)
+                                        .foregroundStyle(Color.Control.secondary)
+                                        .frame(width: 44, height: 44)
+                                        .fixTappableArea()
+                                }
+                                    .buttonStyle(.plain)
                                     .accessibilityLabel(AnyNativeDocumentCopy.text("Detach \(collection.name)"))
                                     .disabled(!model.canWrite)
                             }
                         }
                     }
                 }
-                if model.isSaving { ProgressView() }
-                if let message = model.message { Text(message).font(.footnote).foregroundStyle(.secondary) }
+                if model.isSaving { AnyNativeLoading() }
+                if let message = model.message { AnyNativeNote(message) }
             }
             .accessibilityIdentifier("any-native-property-customization-list")
-            .navigationTitle(AnyNativeDocumentCopy.text("Choose properties"))
-            .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyNativeDocumentCopy.text("Done")) { showsCustomization = false }
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Choose properties"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) {
+                Button { showsCustomization = false } label: {
+                    AnyNativeBarText(AnyNativeDocumentCopy.text("Done"))
+                }
                     .accessibilityIdentifier("any-native-property-customization-close")
             }}
         }
     }
 
     private func derivedToggle(_ field: AnyNativePropertyVisibilityKey.DerivedField, title: String) -> some View {
-        Toggle(title, isOn: Binding(get: { model.derivedIsVisible(field) }, set: { visible in
+        AnyNativeToggle(title, isOn: Binding(get: { model.derivedIsVisible(field) }, set: { visible in
             Task { await model.setVisibility(.init(derived: field), visible: visible) }
         })).disabled(!model.canWrite)
     }
 
     @ViewBuilder private func propertySection(_ scope: TorahEditorSession.SearchScope,
                                               items: [TorahAssociationItem]) -> some View {
-        Section(scope.title) {
+        AnyNativeSection(scope.title) {
             ForEach(items) { item in
-                HStack {
-                    Text(TorahAssociationDisplayFormatter.label(for: item, locale: locale))
-                    Spacer()
+                AnyNativeRow(TorahAssociationDisplayFormatter.label(for: item, locale: locale)) {
                     Menu {
                         if presentation.torah.canOpenAssociation(item) {
                             Button(AnyNativeDocumentCopy.text("Open source")) {
@@ -405,7 +418,7 @@ public struct AnyNativePropertiesView: View {
                                 }
                             }
                         }.disabled(!presentation.canMutate)
-                    } label: { Image(systemName: "ellipsis.circle") }
+                    } label: { AnyNativeMoreIcon() }
                         .accessibilityIdentifier("any-native-derived-actions-\(item.id)")
                         .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
                             "Actions for \(TorahAssociationDisplayFormatter.label(for: item, locale: locale))")))
@@ -415,7 +428,8 @@ public struct AnyNativePropertiesView: View {
                 guard let propertiesID = reservePropertyChild() else { return }
                 presentation.torah.presentSearch(scope: .document, initialCategory: scope, host: .properties)
                 releasePropertyChildIfAbsent(in: propertiesID)
-            } label: { Label(AnyNativeDocumentCopy.text("Add"), systemImage: "plus") }
+            } label: { AnyNativeRow(AnyNativeDocumentCopy.text("Add"), icon: .X24.plus, titleColor: .Text.secondary) }
+                .buttonStyle(.plain)
                 .disabled(!presentation.canMutate || !canPresentPropertyChild)
         }
     }
@@ -435,67 +449,71 @@ private struct AnyNativePropertyValueEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section(selection.row.definition.name) {
+            ScrollView {
+                VStack(spacing: 0) {
                     switch selection.row.definition.kind {
                     case .boolean:
-                        Toggle(selection.row.definition.name,
+                        AnyNativeToggle(selection.row.definition.name,
                                isOn: Binding(get: { text == "true" }, set: { text = $0 ? "true" : "false" }))
                     case .array, .object:
-                        TextEditor(text: $text).font(.system(.body, design: .monospaced))
+                        TextEditor(text: $text)
+                            .font(AnytypeFontBuilder.font(anytypeFont: .codeBlock))
+                            .foregroundStyle(Color.Text.primary)
+                            .scrollContentBackground(.hidden)
                             .frame(minHeight: 220).focused($focused)
+                            .padding(.horizontal, 16)
                             .accessibilityIdentifier("any-native-property-value-input")
-                        Text(AnyNativeDocumentCopy.text("Structured data in JSON format"))
-                            .font(.caption).foregroundStyle(.secondary)
+                        AnyNativeNote(AnyNativeDocumentCopy.text("Structured data in JSON format"))
                     default:
-                        TextField(selection.row.definition.name, text: $text, axis: .vertical)
+                        AnyNativeTextFieldRow(selection.row.definition.name, text: $text, axis: .vertical)
                             .focused($focused)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled(selection.row.definition.kind != .string)
                             .accessibilityIdentifier("any-native-property-value-input")
                     }
-                }
-                if selection.row.definition.kind == .datetime {
-                    Section {
-                        Text(AnyNativeDocumentCopy.text("Use an ISO 8601 date and time, including its time zone."))
-                            .font(.footnote).foregroundStyle(.secondary)
-                        Button(AnyNativeDocumentCopy.text("Use current date and time")) {
+                    if selection.row.definition.kind == .datetime {
+                        AnyNativeNote(AnyNativeDocumentCopy.text("Use an ISO 8601 date and time, including its time zone."))
+                        Button {
                             text = ISO8601DateFormatter().string(from: Date())
-                        }
+                        } label: { AnyNativeRow(AnyNativeDocumentCopy.text("Use current date and time"), icon: .X24.date) }
+                            .buttonStyle(.plain)
                     }
-                }
-                if let message = model.message {
-                    Text(message).font(.footnote).foregroundStyle(.secondary)
-                }
-                if model.needsReview {
-                    Button(AnyNativeDocumentCopy.text("Review current values")) {
-                        Task { await model.load(reviewCurrent: true); dismiss() }
+                    if let message = model.message { AnyNativeNote(message) }
+                    if model.needsReview {
+                        Button {
+                            Task { await model.load(reviewCurrent: true); dismiss() }
+                        } label: { AnyNativeRow(AnyNativeDocumentCopy.text("Review current values"), icon: .X24.replace) }
+                            .buttonStyle(.plain)
                     }
-                }
-                if selection.row.value != nil {
-                    Button(AnyNativeDocumentCopy.text("Clear value"), role: .destructive) {
-                        Task {
-                            if await model.clearValue(snapshot: selection.snapshot, row: selection.row) { dismiss() }
-                        }
-                    }.disabled(!model.canWrite)
+                    if selection.row.value != nil {
+                        Button(role: .destructive) {
+                            Task {
+                                if await model.clearValue(snapshot: selection.snapshot, row: selection.row) { dismiss() }
+                            }
+                        } label: { AnyNativeRow(AnyNativeDocumentCopy.text("Clear value"), titleColor: .Pure.red) }
+                            .buttonStyle(.plain)
+                            .disabled(!model.canWrite)
+                    }
                 }
             }
-            .navigationTitle(selection.row.definition.name)
+            .background(Color.Background.primary)
+            .anyNativeScreenTitle(selection.row.definition.name)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyNativeDocumentCopy.text("Cancel")) { dismiss() }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel")) }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(AnyNativeDocumentCopy.text("Save")) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
                         Task {
                             if await model.setValue(snapshot: selection.snapshot, row: selection.row, text: text) { dismiss() }
                         }
-                    }.disabled(!model.canWrite || text.utf8.count > 131_072)
+                    } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Save")) }.disabled(!model.canWrite || text.utf8.count > 131_072)
                         .accessibilityIdentifier("any-native-property-save")
                 }
             }
             .task { focused = true }
         }
+        .presentationDragIndicator(.visible)
     }
 }
 #endif

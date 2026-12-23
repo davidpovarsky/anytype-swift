@@ -2,6 +2,8 @@
 import Foundation
 import Observation
 import SwiftUI
+import DesignKit
+import Assets
 import UIKit
 import QuickLook
 import UniformTypeIdentifiers
@@ -698,87 +700,57 @@ struct AnyNativeAttachmentsView: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            List {
-                if let error = model.error { Text(error).foregroundStyle(.red).textSelection(.enabled) }
+            AnyNativePlainList {
+                if let error = model.error { AnyNativeNote(error, color: .Pure.red).textSelection(.enabled) }
                 if let notice = model.storageNotice {
-                    Text(notice).font(.footnote).foregroundStyle(.secondary)
+                    AnyNativeNote(notice)
                         .accessibilityIdentifier("any-native-file-retry-notice")
                 }
-                if model.busy || (!model.hasLoaded && model.error == nil) { ProgressView() }
+                if model.busy || (!model.hasLoaded && model.error == nil) { AnyNativeLoading() }
                 if let notice = model.uploadNotice {
-                    Section {
-                        Text(notice).font(.footnote).foregroundStyle(.secondary)
+                    AnyNativeSection {
+                        AnyNativeNote(notice)
                             .accessibilityIdentifier("any-native-upload-notice")
                         if let pending = model.pendingAttachment {
-                            Text(pending.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : pending.name)
+                            AnyNativeRow(pending.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : pending.name,
+                                         icon: .X24.attachment)
                                 .accessibilityIdentifier("any-native-upload-pending-name")
                         }
                         if model.showsAttachmentCheck {
-                            Button(AnyNativeDocumentCopy.text("Check attachment request"),
-                                   systemImage: "arrow.clockwise") { model.checkPendingAttachment() }
+                            Button { model.checkPendingAttachment() } label: {
+                                AnyNativeRow(AnyNativeDocumentCopy.text("Check attachment request"), icon: .X24.replace)
+                            }
+                                .buttonStyle(.plain)
                                 .disabled(model.busy)
                                 .accessibilityIdentifier("any-native-upload-check")
                         }
                     }
                 }
                 if model.hasLoaded && !model.busy && model.files.isEmpty && model.error == nil {
-                    Text(AnyNativeDocumentCopy.text("This document has no attachments."))
+                    AnyNativeEmptyState(AnyNativeDocumentCopy.text("This document has no attachments."))
                         .accessibilityIdentifier("any-native-attachments-empty")
                 }
                 ForEach(model.files) { file in
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Button { model.open(file) } label: {
-                                VStack(alignment: .leading) {
-                                    Label(file.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : file.name, systemImage: "doc")
-                                    Text(ByteCountFormatter.string(fromByteCount: file.size, countStyle: .file)).font(.caption)
-                                    if !file.durable && model.storageStatuses[file.id] == nil {
-                                        Text(AnyNativeDocumentCopy.text("Network backup is not yet verified"))
-                                            .font(.caption).foregroundStyle(.secondary)
-                                    }
-                                }
-                            }.accessibilityIdentifier("any-native-attachment-" + file.id)
-                            Spacer()
-                            Button(PinkhaMiniAppsHostStrings.title, systemImage: "square.grid.2x2") {
-                                model.open(file, inMiniApps: true) { dismiss() }
-                            }.accessibilityIdentifier("any-native-attachment-miniapps-" + file.id)
-                        }
-                        if let status = model.storageStatuses[file.id] {
-                            Text(storageTitle(status.state)).font(.subheadline)
-                                .accessibilityIdentifier("any-native-file-storage-state-" + file.id)
-                            Text(status.cached
-                                 ? AnyNativeDocumentCopy.text("Available on this device")
-                                 : AnyNativeDocumentCopy.text("Not downloaded to this device"))
-                                .font(.caption).foregroundStyle(.secondary)
-                                .accessibilityIdentifier("any-native-file-local-availability-" + file.id)
-                        }
-                        Button(AnyNativeDocumentCopy.text("Check storage status"),
-                               systemImage: "icloud") { model.checkStorageStatus(file) }
-                            .accessibilityIdentifier("any-native-file-check-status-" + file.id)
-                        if let status = model.storageStatuses[file.id], status.state != .durable {
-                            Button(AnyNativeDocumentCopy.text("Retry storage"),
-                                   systemImage: "arrow.clockwise") { model.retryStorage(file) }
-                                .disabled(!model.canRetryStorage(file))
-                                .accessibilityIdentifier("any-native-file-retry-storage-" + file.id)
-                        }
-                    }.buttonStyle(.borderless)
-                        .disabled(model.busy)
+                    fileRow(file).disabled(model.busy)
                 }
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Attachments"))
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Attachments"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyNativeDocumentCopy.text("Close")) { dismiss() }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: { AnyNativeBarIcon(.X24.close) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(AnyNativeDocumentCopy.text("Add attachment"), systemImage: "plus") {
-                        model.chooseAttachment()
-                    }.disabled(!model.canAddAttachment).accessibilityIdentifier("any-native-upload-add")
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { model.chooseAttachment() } label: { AnyNativeBarIcon(.X24.plus) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Add attachment"))
+                        .disabled(!model.canAddAttachment).accessibilityIdentifier("any-native-upload-add")
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
                         Task { await model.load(); model.loadUploadRecovery() }
-                    }.disabled(model.busy)
+                    } label: { AnyNativeBarIcon(.X24.replace) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Refresh"))
+                        .disabled(model.busy)
                 }
             }
             .task { await model.load(); model.loadUploadRecovery() }
@@ -789,6 +761,86 @@ struct AnyNativeAttachmentsView: View {
                 }
             }
         }
+    }
+
+    /// The original file block's icon, name and size on the list row grid.
+    private func fileRow(_ file: AnyNativeAttachment) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 0) {
+                Button { model.open(file) } label: {
+                    HStack(spacing: 12) {
+                        Image(asset: fileIcon(file.name))
+                            .resizable().scaledToFit().frame(width: 24, height: 24)
+                            .accessibilityHidden(true)
+                        AnyNativeTextRow(file.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : file.name,
+                                         subtitle: fileSubtitle(file))
+                    }
+                }.accessibilityIdentifier("any-native-attachment-" + file.id)
+                Button { model.open(file, inMiniApps: true) { dismiss() } } label: {
+                    fileActionIcon(.X24.objects)
+                }
+                .accessibilityLabel(PinkhaMiniAppsHostStrings.title)
+                .accessibilityIdentifier("any-native-attachment-miniapps-" + file.id)
+                Button { model.checkStorageStatus(file) } label: { fileActionIcon(.X24.storage) }
+                    .accessibilityLabel(AnyNativeDocumentCopy.text("Check storage status"))
+                    .accessibilityIdentifier("any-native-file-check-status-" + file.id)
+            }
+            if let status = model.storageStatuses[file.id] {
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        AnytypeText(storageTitle(status.state), style: .caption1Medium)
+                            .foregroundStyle(Color.Text.primary)
+                            .accessibilityIdentifier("any-native-file-storage-state-" + file.id)
+                        AnytypeText(status.cached
+                                    ? AnyNativeDocumentCopy.text("Available on this device")
+                                    : AnyNativeDocumentCopy.text("Not downloaded to this device"),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("any-native-file-local-availability-" + file.id)
+                    }
+                    Spacer(minLength: 0)
+                    if status.state != .durable {
+                        StandardButton(AnyNativeDocumentCopy.text("Retry storage"), style: .secondaryXSmall) {
+                            model.retryStorage(file)
+                        }
+                        .disabled(!model.canRetryStorage(file))
+                        .accessibilityIdentifier("any-native-file-retry-storage-" + file.id)
+                    }
+                }
+                .padding(.leading, 36)
+                .padding(.bottom, 9)
+            }
+        }
+        .buttonStyle(.plain)
+        .anyNativeDivider()
+        .padding(.horizontal, 16)
+    }
+
+    private func fileActionIcon(_ asset: ImageAsset) -> some View {
+        Image(asset: asset)
+            .renderingMode(.template)
+            .foregroundStyle(Color.Control.secondary)
+            .frame(width: 44, height: 44)
+            .fixTappableArea()
+    }
+
+    private func fileSubtitle(_ file: AnyNativeAttachment) -> String {
+        let size = ByteCountFormatter.string(fromByteCount: file.size, countStyle: .file)
+        guard !file.durable, model.storageStatuses[file.id] == nil else { return size }
+        return size + " · " + AnyNativeDocumentCopy.text("Network backup is not yet verified")
+    }
+
+    private func fileIcon(_ name: String) -> ImageAsset {
+        guard let type = UTType(filenameExtension: (name as NSString).pathExtension) else { return .FileTypes.other }
+        if type.conforms(to: .pdf) { return .FileTypes.pdf }
+        if type.conforms(to: .image) { return .FileTypes.image }
+        if type.conforms(to: .audio) { return .FileTypes.audio }
+        if type.conforms(to: .movie) { return .FileTypes.video }
+        if type.conforms(to: .archive) { return .FileTypes.archive }
+        if type.conforms(to: .presentation) { return .FileTypes.presentation }
+        if type.conforms(to: .spreadsheet) { return .FileTypes.table }
+        if type.conforms(to: .text) { return .FileTypes.text }
+        return .FileTypes.other
     }
 
     private func storageTitle(_ state: AnyNativeFileStatus.State) -> String {

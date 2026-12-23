@@ -1,4 +1,5 @@
 import SwiftUI
+import Assets
 import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaManagedIdentity
@@ -36,7 +37,7 @@ public struct AnyNativeManagedIdentityConfiguration: Sendable {
     }
 }
 
-/// Insert these native Form sections inside the original account root. This
+/// Insert these rows inside the original account list. This
 /// view retains only explicit opt-in state. The original root owns all async
 /// actions, busy state, cancellation, account transitions and native shutdown.
 @MainActor
@@ -72,65 +73,61 @@ public struct AnyManagedIdentityEntryView: View {
 
     public var body: some View {
         Group {
-            Section {
-                Text(text("מסמכים במצב זה נשמרים באחסון מנוהל. שירות האחסון יכול לקרוא את התוכן.",
+            AnyNativeSection(text("מסמכים משותפים", "Shared documents")) {
+                AnyNativeNote(text("מסמכים במצב זה נשמרים באחסון מנוהל. שירות האחסון יכול לקרוא את התוכן.",
                           "Documents in this mode use managed storage. The storage service can read their content."))
-                Toggle(text("אני מסכים לשמירת תוכן באחסון מנוהל",
+                AnyNativeToggle(text("אני מסכים לשמירת תוכן באחסון מנוהל",
                             "I agree to managed content storage"), isOn: $acceptsManagedContent)
                     .accessibilityIdentifier("any-managed-content-consent")
-                Toggle(text("הפעלת שחזור זהות מוגן ללא שמירת מילות שחזור",
+                AnyNativeToggle(text("הפעלת שחזור זהות מוגן ללא שמירת מילות שחזור",
                             "Use protected identity recovery without managing a recovery phrase"),
                        isOn: $acceptsIdentityRecovery)
                     .accessibilityIdentifier("any-managed-identity-consent")
-                Button(text("יצירת חשבון מנוהל", "Create managed account"),
-                       systemImage: "person.badge.plus") {
+                Button {
                     if let consent { onCreate(consent) }
-                }
+                } label: { AnyNativeRow(text("יצירת חשבון מנוהל", "Create managed account"), icon: .X24.addMembers) }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("any-managed-account-create")
                 .disabled(!canAct || !pendingAccounts.isEmpty)
-            } header: {
-                Text(text("מסמכים משותפים", "Shared documents"))
-            } footer: {
-                Text(text("זהות החשבון נשמרת באופן מוגן ב־", "Your account identity is protected in ")
+                AnyNativeNote(text("זהות החשבון נשמרת באופן מוגן ב־", "Your account identity is protected in ")
                     + configuration.providerDisplayName + ".")
             }
 
             if !pendingAccounts.isEmpty {
-                Section(text("השלמת שחזור מוגן", "Finish protected recovery")) {
+                AnyNativeSection(text("השלמת שחזור מוגן", "Finish protected recovery")) {
                     ForEach(pendingAccounts) { account in
                         Button {
                             if let consent { onRetry(account.id, consent) }
                         } label: {
-                            Label(text("המשך לחשבון ", "Continue account ") + String(account.id.suffix(8)),
-                                  systemImage: "arrow.clockwise")
+                            AnyNativeRow(text("המשך לחשבון ", "Continue account ") + String(account.id.suffix(8)),
+                                         icon: .X24.replace)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("any-managed-account-retry")
                         .disabled(!canAct)
                     }
                 }
             }
 
-            Section {
-                Button(text("חיפוש חשבונות לשחזור", "Find recoverable accounts"),
-                       systemImage: "arrow.clockwise") {
+            AnyNativeSection(text("שחזור חשבון מנוהל", "Restore managed account")) {
+                Button {
                     if let consent { onRefresh(consent) }
-                }
+                } label: { AnyNativeRow(text("חיפוש חשבונות לשחזור", "Find recoverable accounts"), icon: .X24.search) }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("any-managed-accounts-refresh")
                 .disabled(!canAct)
                 ForEach(recoverableAccounts, id: \.recordID) { binding in
                     Button {
                         if let consent { onRestore(binding.accountID, consent) }
                     } label: {
-                        Label(text("פתיחת חשבון ", "Open account ") + String(binding.accountID.suffix(8)),
-                              systemImage: "person.crop.circle")
+                        AnyNativeRow(text("פתיחת חשבון ", "Open account ") + String(binding.accountID.suffix(8)),
+                                     icon: .X24.member) { AnyNativeDisclosureIndicator() }
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("any-managed-account-restore")
                     .disabled(!canAct)
                 }
-            } header: {
-                Text(text("שחזור חשבון מנוהל", "Restore managed account"))
-            } footer: {
-                Text(text("החשבונות מופיעים כאשר השחזור המוגן זמין במכשיר הזה. לפתיחה במכשיר נוסף, השחזור המוגן צריך להיות מסונכרן גם אליו.",
+                AnyNativeNote(text("החשבונות מופיעים כאשר השחזור המוגן זמין במכשיר הזה. לפתיחה במכשיר נוסף, השחזור המוגן צריך להיות מסונכרן גם אליו.",
                           "Accounts appear when protected recovery is available on this device. To open an account on another device, protected recovery must also be synchronized there."))
             }
         }

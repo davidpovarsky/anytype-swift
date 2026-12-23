@@ -10,6 +10,8 @@ import PinkhaTorahPresentation
 import TorahInspectorCore
 import TorahInspectorUI
 import Loc
+import DesignKit
+import Assets
 
 public struct AnyNativeDocumentView: View {
     @Bindable private var presentation: AnyDocumentPresentation
@@ -31,26 +33,27 @@ public struct AnyNativeDocumentView: View {
 
     public var body: some View {
         VStack(spacing: 0) {
-            if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { ProgressView().padding() }
+            if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { AnyNativeLoading() }
             if presentation.structuralDiscoveryBlocked && !presentation.structuralChecking && presentation.structuralEditor == nil {
-                Button(AnyNativeDocumentCopy.text("Check document")) { Task { await presentation.retryObservation() } }
+                StandardButton(AnyNativeDocumentCopy.text("Check document"), style: .secondarySmall) {
+                    Task { await presentation.retryObservation() }
+                }
+                    .padding(.vertical, 8)
                     .accessibilityIdentifier("any-structural-retry-discovery")
             }
             if presentation.blocksLegacyStructuralAccess && presentation.hasLegacyDraftsForReview {
-                Button(AnyNativeDocumentCopy.text("Review earlier local text")) {
+                StandardButton(AnyNativeDocumentCopy.text("Review earlier local text"), style: .secondarySmall) {
                     guard canPresentRetainedDraftReview else { return }
                     documentChildReserved = true; presentation.showsDraftReview = true
-                }.disabled(!canPresentRetainedDraftReview)
+                }.padding(.vertical, 8).disabled(!canPresentRetainedDraftReview)
                     .accessibilityIdentifier("any-structural-retained-legacy-drafts")
             }
             if presentation.read != nil || presentation.canMountStructuralSurface {
                 AnyNativeEditor(presentation: presentation, revision: presentation.contentRevision)
                     .overlay {
                         if presentation.orderedBlocks.isEmpty && !presentation.blocksLegacyStructuralAccess {
-                            ContentUnavailableView {
-                                Label(AnyNativeDocumentCopy.text("Empty document"), systemImage: "doc.text")
-                            } actions: {
-                                Button(AnyNativeDocumentCopy.text("Add paragraph")) {
+                            AnyNativeEmptyState(AnyNativeDocumentCopy.text("Empty document")) {
+                                StandardButton(AnyNativeDocumentCopy.text("Add paragraph"), style: .secondarySmall) {
                                     presentation.recordEditorDiagnostic(.emptyButtonTapped)
                                     Task { await presentation.addParagraph() }
                                 }.disabled(!presentation.canMutate)
@@ -64,8 +67,8 @@ public struct AnyNativeDocumentView: View {
                     .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))
             }
         }
-        .navigationTitle(presentation.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : presentation.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .background(Color.Background.primary)
+        .anyNativeScreenTitle(presentation.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : presentation.title)
         .onChange(of: ObjectIdentifier(presentation)) { _, _ in
             clearDocumentInspector()
             hanlin.invalidate()
@@ -78,14 +81,14 @@ public struct AnyNativeDocumentView: View {
                     presentation.torah.presentSearch(scope: .document)
                     releaseDocumentChildIfAbsent()
                 } label: {
-                    Image(systemName: "books.vertical")
+                    AnyNativeBarIcon(.CustomIcons.library)
                 }.accessibilityLabel(Loc.Pinkha.Torah.sources)
                     .accessibilityIdentifier("any-native-document-sources")
                     .disabled(!canPresentDocumentChild)
                 Button {
                     guard reserveDocumentChild() else { return }
                     presentation.showsProperties = true
-                } label: { Image(systemName: "slider.horizontal.3") }
+                } label: { AnyNativeBarIcon(.X24.properties) }
                     .accessibilityLabel(AnyNativeDocumentCopy.text("Properties"))
                     .accessibilityIdentifier("any-native-document-properties")
                     .disabled(!canPresentDocumentChild)
@@ -189,14 +192,14 @@ public struct AnyNativeDocumentView: View {
                     Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
                         Task { await presentation.retryObservation() }
                     }
-                } label: { Image(systemName: "ellipsis.circle") }
+                } label: { AnyNativeBarIcon(.X24.more) }
                     .accessibilityLabel(AnyNativeDocumentCopy.text("Document actions"))
                     .accessibilityIdentifier("any-native-document-options")
                     .accessibilityValue(Text(savedWritingStyleDescription))
                 Button {
                     guard canPresentDocumentChild else { return }
                     presentation.presentHanlin()
-                } label: { Image(systemName: "bubble.left.and.bubble.right") }
+                } label: { AnyNativeBarIcon(.X24.chat) }
                     .accessibilityLabel(PinkhaHanlinStrings.title)
                     .accessibilityIdentifier("any-native-hanlin")
                     .disabled(!presentation.isMounted || presentation.read == nil || presentation.hasPendingEdits || !canPresentDocumentChild)
@@ -523,81 +526,104 @@ public struct AnyNativeDocumentView: View {
 
     private var draftReview: some View {
         NavigationStack {
-            List {
-                Section {
-                    Text(presentation.blocksLegacyStructuralAccess
-                         ? AnyNativeDocumentCopy.text("Earlier local text is retained for copying. It cannot be automatically applied to the current document.")
-                         : AnyUIErrorText.recoveredDrafts)
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+            AnyNativePlainList {
+                AnyNativeNote(presentation.blocksLegacyStructuralAccess
+                     ? AnyNativeDocumentCopy.text("Earlier local text is retained for copying. It cannot be automatically applied to the current document.")
+                     : AnyUIErrorText.recoveredDrafts)
                 ForEach(presentation.recoveredDrafts, id: \.blockID) { draft in
-                    Section(AnyNativeDocumentCopy.text("Local edit")) {
-                        Text(draft.inlineMarkdown).textSelection(.enabled)
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Local edit")) {
+                        draftText(draft.inlineMarkdown)
                         if !presentation.blocksLegacyStructuralAccess,
                            let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),
                            presentation.read?.snapshot.depthFirstIDs.contains(draft.blockID) == true {
-                            Text(AnyNativeDocumentCopy.text("Currently saved text"))
-                                .font(.caption).foregroundStyle(.secondary)
-                            Text(current.text).textSelection(.enabled).foregroundStyle(.secondary)
+                            AnyNativeStackedRow(AnyNativeDocumentCopy.text("Currently saved text"), value: current.text)
                         } else {
-                            Text(AnyNativeDocumentCopy.text("This block is currently unavailable. Its local text is retained for copying."))
-                                .font(.footnote).foregroundStyle(.secondary)
+                            AnyNativeNote(AnyNativeDocumentCopy.text("This block is currently unavailable. Its local text is retained for copying."))
                         }
                     }
                 }
                 ForEach(presentation.recoveredUnmappedDrafts, id: \.blockID) { draft in
-                    Section(AnyNativeDocumentCopy.text("Typed text retained for review")) {
-                        Text(draft.display).textSelection(.enabled)
-                        Text(AnyUIErrorText.unmappedComposition).font(.footnote).foregroundStyle(.secondary)
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Typed text retained for review")) {
+                        draftText(draft.display)
+                        AnyNativeNote(AnyUIErrorText.unmappedComposition)
                     }
                 }
-                Button(AnyNativeDocumentCopy.text("Copy local text")) {
-                    UIPasteboard.general.string = presentation.localDraftTextForCopy
+                VStack(spacing: 8) {
+                    StandardButton(AnyNativeDocumentCopy.text("Review and resume saving"), style: .primaryLarge) {
+                        Task { await presentation.resumeRecoveredDrafts() }
+                    }.accessibilityIdentifier("any-native-resume-recovered-drafts")
+                        .disabled(presentation.blocksLegacyStructuralAccess || !presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)
+                    StandardButton(AnyNativeDocumentCopy.text("Copy local text"), style: .secondaryLarge) {
+                        UIPasteboard.general.string = presentation.localDraftTextForCopy
+                    }
                 }
-                Button(AnyNativeDocumentCopy.text("Review and resume saving")) {
-                    Task { await presentation.resumeRecoveredDrafts() }
-                }.accessibilityIdentifier("any-native-resume-recovered-drafts")
-                    .disabled(presentation.blocksLegacyStructuralAccess || !presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)
+                .padding(16)
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Recovered edits"))
-            .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyNativeDocumentCopy.text("Done")) { presentation.showsDraftReview = false }
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Recovered edits"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) {
+                Button { presentation.showsDraftReview = false } label: {
+                    AnyNativeBarText(AnyNativeDocumentCopy.text("Done"))
+                }
             }}
         }
+        .presentationDragIndicator(.visible)
+    }
+
+    private func draftText(_ text: String) -> some View {
+        AnytypeText(text, style: .bodyRegular)
+            .foregroundStyle(Color.Text.primary)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
     }
 
     @ViewBuilder private var writeStatus: some View {
         switch presentation.writeState {
         case .clean: EmptyView()
-        case .pending:
-            Label(AnyNativeDocumentCopy.text("Unsaved changes"), systemImage: "pencil")
-                .font(.caption).foregroundStyle(.secondary).padding(6)
-        case .saving: ProgressView(AnyNativeDocumentCopy.text("Saving…")).font(.caption).padding(6)
-        case .saved:
-            Label(AnyNativeDocumentCopy.text("Saved"), systemImage: "checkmark")
-                .font(.caption).foregroundStyle(.secondary).padding(6)
+        case .pending: writeStatusText(AnyNativeDocumentCopy.text("Unsaved changes"))
+        case .saving: writeStatusText(AnyNativeDocumentCopy.text("Saving…"))
+        case .saved: writeStatusText(AnyNativeDocumentCopy.text("Saved"))
         case .conflict(let message), .uncertain(let message), .failed(let message):
             VStack(spacing: 8) {
-                Text(message).font(.caption)
-                HStack {
-                    if presentation.requiresDraftReview {
-                        Button(AnyNativeDocumentCopy.text("Review recovered edits")) {
-                            guard reserveDocumentChild() else { return }
-                            presentation.showsDraftReview = true
-                        }.accessibilityIdentifier("any-native-review-recovered-drafts")
-                            .disabled(!canPresentDocumentChild)
-                    } else {
-                        Button(AnyNativeDocumentCopy.text("Retry")) { Task { await presentation.flush() } }
-                    }
-                    Button(AnyNativeDocumentCopy.text("Copy local text")) {
-                        UIPasteboard.general.string = presentation.localDraftTextForCopy
-                    }
-                    Button(AnyNativeDocumentCopy.text("Discard local edits"), role: .destructive) {
-                        presentation.discardLocalDrafts()
-                        Task { await presentation.load() }
-                    }
-                }.font(.caption)
-            }.padding().background(.thinMaterial)
+                AnytypeText(message, style: .caption1Regular)
+                    .foregroundStyle(Color.Text.primary)
+                    .multilineTextAlignment(.center)
+                // The three localized titles do not fit one line on a phone.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { writeRecoveryActions }
+                    VStack(spacing: 8) { writeRecoveryActions }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(16)
+            .background(Color.Background.secondary)
+        }
+    }
+
+    private func writeStatusText(_ text: String) -> some View {
+        AnytypeText(text, style: .caption1Regular)
+            .foregroundStyle(Color.Text.secondary)
+            .padding(6)
+    }
+
+    @ViewBuilder private var writeRecoveryActions: some View {
+        if presentation.requiresDraftReview {
+            StandardButton(AnyNativeDocumentCopy.text("Review recovered edits"), style: .primarySmall) {
+                guard reserveDocumentChild() else { return }
+                presentation.showsDraftReview = true
+            }.accessibilityIdentifier("any-native-review-recovered-drafts")
+                .disabled(!canPresentDocumentChild)
+        } else {
+            StandardButton(AnyNativeDocumentCopy.text("Retry"), style: .primarySmall) {
+                Task { await presentation.flush() }
+            }
+        }
+        StandardButton(AnyNativeDocumentCopy.text("Copy local text"), style: .secondarySmall) {
+            UIPasteboard.general.string = presentation.localDraftTextForCopy
+        }
+        StandardButton(AnyNativeDocumentCopy.text("Discard local edits"), style: .warningSmall) {
+            presentation.discardLocalDrafts()
+            Task { await presentation.load() }
         }
     }
 }
@@ -696,43 +722,46 @@ public struct AnyNativeSourceSearchView: View {
         @Bindable var presenter = presenter
         let refreshRequest = presenter.makeAssociationRefreshRequest()
         let searchRequest = presenter.makeSearchRequest(debounce: .milliseconds(300))
-            List {
+            AnyNativePlainList {
                 if !presenter.fixedScope, presenter.availableSearchScopes.count > 1 {
                     Picker(Loc.Pinkha.Torah.sources, selection: $presenter.searchScope) {
                         ForEach(presenter.availableSearchScopes) { scope in Text(scope.title).tag(scope) }
                     }.pickerStyle(.segmented)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
                 }
                 if !presenter.isSelectionOnly, let label = persistenceLabel {
-                    Section {
-                        HStack {
-                            if presenter.persistenceState == .waiting || presenter.persistenceState == .saving {
-                                ProgressView().accessibilityHidden(true)
-                            }
-                            Text(label).font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        if presenter.persistenceState == .waiting || presenter.persistenceState == .saving {
+                            AnyNativeRowProgress().accessibilityHidden(true)
                         }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("any-native-source-persistence-status")
+                        AnytypeText(label, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                        Spacer(minLength: 0)
                     }
+                    .padding(.horizontal, 16)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("any-native-source-persistence-status")
                 }
                 if !presenter.visibleAssociations.isEmpty {
-                    Section(AnyNativeDocumentCopy.text("Linked")) {
+                    AnyNativeSection(AnyNativeDocumentCopy.text("Linked")) {
                         ForEach(presenter.visibleAssociations) { item in
-                            HStack {
-                                Button(TorahAssociationDisplayFormatter.label(for: item, locale: locale)) {
-                                    presenter.openAssociation(item)
+                            HStack(spacing: 0) {
+                                Button { presenter.openAssociation(item) } label: {
+                                    AnyNativeTextRow(TorahAssociationDisplayFormatter.label(for: item, locale: locale))
                                 }.disabled(!presenter.canOpenAssociation(item))
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("any-native-linked-source-\(item.id)")
                                     .accessibilityValue(Text(verbatim: item.canonicalKey))
-                                Spacer()
                                 Button(role: .destructive) {
                                     let request = presenter.makeUnlinkRequest(item)
                                     Task { await request() }
                                 }
                                     label: {
-                                        Image(systemName: "minus.circle")
+                                        Image(asset: .X24.close)
+                                            .renderingMode(.template)
+                                            .foregroundStyle(Color.Control.secondary)
                                             .frame(width: 44, height: 44)
-                                            .contentShape(Rectangle())
+                                            .fixTappableArea()
                                     }
                                     .disabled(!presenter.canEditAssociations)
                                     .buttonStyle(.plain)
@@ -740,42 +769,46 @@ public struct AnyNativeSourceSearchView: View {
                                     .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
                                         "Unlink \(TorahAssociationDisplayFormatter.label(for: item, locale: locale))")))
                             }
+                            .anyNativeDivider()
+                            .padding(.horizontal, 16)
                         }
                     }
                 }
-                Section {
+                AnyNativeSection {
                     switch presenter.searchState {
                     case .idle: EmptyView()
-                    case .loading: ProgressView()
-                    case .empty: Text(AnyNativeDocumentCopy.text("No results"))
+                    case .loading: AnyNativeLoading()
+                    case .empty: AnyNativeEmptyState(AnyNativeDocumentCopy.text("No results"))
                     case .error(let message):
-                        Text(message).foregroundStyle(.red)
-                        Button(Loc.Pinkha.Home.retry) {
-                            let request = presenter.makeSearchRequest()
-                            Task { await request() }
+                        AnyNativeEmptyState(message, isError: true) {
+                            StandardButton(Loc.Pinkha.Home.retry, style: .secondarySmall) {
+                                let request = presenter.makeSearchRequest()
+                                Task { await request() }
+                            }
                         }
                     case .results(let results):
                         ForEach(results) { result in
-                            HStack(alignment: .top) {
+                            HStack(spacing: 0) {
                                 Button {
                                     let request = presenter.makeOpenReferenceRequest(result)
                                     Task { await request() }
                                 } label: {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(result.title(locale: locale))
-                                        if let subtitle = result.subtitle(locale: locale) {
-                                            Text(subtitle).font(.caption).foregroundStyle(.secondary)
-                                        }
-                                    }
+                                    AnyNativeTextRow(result.title(locale: locale),
+                                                     subtitle: result.subtitle(locale: locale))
                                 }.disabled(result.scope != .references || presenter.isSelectionOnly)
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("any-native-source-result-\(result.id)")
                                     .accessibilityValue(Text(verbatim: result.providerValue))
-                                Spacer()
                                 Button {
                                     let request = presenter.makeLinkRequest(result)
                                     Task { await request() }
-                                } label: { Image(systemName: presenter.isSelectionOnly ? "checkmark.circle" : "plus.circle") }
+                                } label: {
+                                    Image(asset: presenter.isSelectionOnly ? .X24.tick : .X24.plus)
+                                        .renderingMode(.template)
+                                        .foregroundStyle(presenter.canEditAssociations ? Color.Control.primary : Color.Control.tertiary)
+                                        .frame(width: 44, height: 44)
+                                        .fixTappableArea()
+                                }
                                     .disabled(!presenter.canEditAssociations)
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier(presenter.isSelectionOnly
@@ -785,17 +818,20 @@ public struct AnyNativeSourceSearchView: View {
                                         ? AnyNativeDocumentCopy.text("Select \(result.title(locale: locale))")
                                         : AnyNativeDocumentCopy.text("Link \(result.title(locale: locale))")))
                             }
+                            .anyNativeDivider()
+                            .padding(.horizontal, 16)
                         }
                     }
                 }
             }
-            .searchable(text: $presenter.searchQuery)
-            .navigationTitle(presenter.associationTargetAnchor != nil ? PinkhaSemanticAnchorUI.text(.sources) :
+            .searchable(text: $presenter.searchQuery, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: Loc.search)
+            .anyNativeScreenTitle(presenter.associationTargetAnchor != nil ? PinkhaSemanticAnchorUI.text(.sources) :
                 (presenter.fixedScope ? presenter.searchScope.title : Loc.Pinkha.Torah.sources))
             .toolbar {
                 if !isEmbedded {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { dismiss() } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Done")) }
                             .accessibilityIdentifier("any-native-source-search-done")
                     }
                 }

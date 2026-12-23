@@ -307,6 +307,9 @@ final class AnyNativeArchivePresentation {
 }
 
 #if canImport(UIKit)
+import DesignKit
+import Assets
+
 public struct AnyNativeArchiveTransferView: View {
     @State private var model: AnyNativeArchivePresentation
     private let document: AnyDocumentPresentation
@@ -324,37 +327,39 @@ public struct AnyNativeArchiveTransferView: View {
 
     public var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    Text(AnyHostCopy.text("Source links and provenance only"))
-                        .font(.footnote).foregroundStyle(.secondary)
+            AnyNativePlainList {
+                AnyNativeSection {
+                    AnyNativeNote(AnyHostCopy.text("Source links and provenance only"))
                     if let directory = exportsDirectory {
                         exportArchiveButton(in: directory)
                         importArchiveButton(in: directory)
                     }
                     if let exportedFileName {
-                        LabeledContent(AnyHostCopy.text("Exported archive"), value: exportedFileName)
+                        AnyNativeValueRow(AnyHostCopy.text("Exported archive"), value: exportedFileName)
+                            .accessibilityElement(children: .combine)
                             .accessibilityIdentifier("any-native-archive-exported-file")
                             .accessibilityValue(exportedFileName)
                     }
                     if let exportedFolderName {
-                        LabeledContent(AnyHostCopy.text("Saved in folder"), value: exportedFolderName)
+                        AnyNativeValueRow(AnyHostCopy.text("Saved in folder"), value: exportedFolderName)
+                            .accessibilityElement(children: .combine)
                             .accessibilityIdentifier("any-native-archive-exported-directory")
                             .accessibilityValue(exportedFolderName)
                     }
                 }
                 if let archive = model.archive {
-                    Section(AnyHostCopy.text("Review import")) {
-                        LabeledContent(AnyHostCopy.text("File"), value: model.fileName ?? "")
+                    AnyNativeSection(AnyHostCopy.text("Review import")) {
+                        AnyNativeValueRow(AnyHostCopy.text("File"), value: model.fileName ?? "")
+                            .accessibilityElement(children: .combine)
                             .accessibilityIdentifier("any-native-archive-file")
                             .accessibilityValue(model.fileName ?? "")
-                        LabeledContent(AnyHostCopy.text("Destination document"),
+                        AnyNativeValueRow(AnyHostCopy.text("Destination document"),
                                        value: model.targetTitle.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : model.targetTitle)
-                        LabeledContent(AnyHostCopy.text("Live associations"),
+                        AnyNativeValueRow(AnyHostCopy.text("Live associations"),
                                        value: String(archive.liveClaimCount))
                     }
                     if !archive.sourceBlockIDs.isEmpty {
-                        Section(AnyHostCopy.text("Map source blocks")) {
+                        AnyNativeSection(AnyHostCopy.text("Map source blocks")) {
                             ForEach(Array(archive.sourceBlockIDs.enumerated()), id: \.element) { offset, id in
                                 Picker(AnyHostCopy.text("Source block \(offset + 1) · \(String(id.prefix(12)))"),
                                        selection: Binding(get: { model.blockMappings[id] ?? "" },
@@ -364,13 +369,15 @@ public struct AnyNativeArchiveTransferView: View {
                                         Text(blockLabel(block)).tag(block.id)
                                             .accessibilityIdentifier("any-native-archive-target-block-" + block.id)
                                     }
-                                }.disabled(!model.canChangeMapping)
+                                }
+                                .modifier(AnyNativeArchivePickerRow())
+                                .disabled(!model.canChangeMapping)
                                     .accessibilityIdentifier("any-native-archive-block-map-" + id)
                             }
                         }
                     }
                     if !model.requiredObjectIDs.isEmpty {
-                        Section(AnyHostCopy.text("Map referenced Notes")) {
+                        AnyNativeSection(AnyHostCopy.text("Map referenced Notes")) {
                             ForEach(model.requiredObjectIDs, id: \.self) { id in
                                 Picker(AnyHostCopy.text("Source note · \(String(id.prefix(12)))"),
                                        selection: Binding(get: { model.objectMappings[id] ?? "" },
@@ -379,44 +386,47 @@ public struct AnyNativeArchiveTransferView: View {
                                     ForEach(model.noteCandidates, id: \.objectID) { note in
                                         Text(note.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : note.title).tag(note.objectID)
                                     }
-                                }.disabled(!model.canChangeMapping)
+                                }
+                                .modifier(AnyNativeArchivePickerRow())
+                                .disabled(!model.canChangeMapping)
                                     .accessibilityIdentifier("any-native-archive-note-map-" + id)
                             }
                         }
                     }
                     if let plan = model.plan {
-                        Section {
-                            Text(AnyHostCopy.text("Planned links: \(plan.operations.count)"))
+                        AnyNativeSection {
+                            AnyNativeNote(AnyHostCopy.text("Planned links: \(plan.operations.count)"), color: .Text.primary)
                             if let receipt = model.receipt {
-                                Text(receipt.status == .complete ?
+                                AnyNativeNote(receipt.status == .complete ?
                                      AnyHostCopy.text("All links verified") :
                                      AnyHostCopy.text("Import incomplete. Verified links kept."))
                                     .accessibilityIdentifier("any-native-archive-import-result")
                                     .accessibilityValue(receipt.status == .complete ? "complete" : "incomplete")
                                 if receipt.status == .incomplete {
-                                    Text(AnyHostCopy.text("Pending verification: \(receipt.pendingClaimIDs.count)"))
+                                    AnyNativeNote(AnyHostCopy.text("Pending verification: \(receipt.pendingClaimIDs.count)"))
                                 }
                             }
                             if model.receipt?.status != .complete {
-                                Button(model.hasDispatched ? AnyHostCopy.text("Retry import") :
-                                                             AnyHostCopy.text("Confirm import")) {
+                                StandardButton(model.hasDispatched ? AnyHostCopy.text("Retry import") :
+                                                                     AnyHostCopy.text("Confirm import"),
+                                               style: .primaryLarge) {
                                     Task { await model.execute() }
-                                }.disabled(!model.canImport).accessibilityIdentifier("any-native-archive-confirm")
+                                }.padding(16).disabled(!model.canImport).accessibilityIdentifier("any-native-archive-confirm")
                             }
                         }
                     } else {
-                        Button(AnyHostCopy.text("Review import plan")) {
+                        StandardButton(AnyHostCopy.text("Review import plan"), style: .primaryLarge) {
                             Task { await model.prepare() }
-                        }.disabled(!model.canImport || !model.mappingIsComplete)
+                        }.padding(16).disabled(!model.canImport || !model.mappingIsComplete)
                             .accessibilityIdentifier("any-native-archive-prepare")
                     }
                 }
-                if model.isBusy { ProgressView() }
-                if let message = model.message { Text(message).font(.footnote).foregroundStyle(.secondary) }
+                if model.isBusy { AnyNativeLoading() }
+                if let message = model.message { AnyNativeNote(message) }
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Transfer source associations"))
-            .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Transfer source associations"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) {
+                Button { dismiss() } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Done")) }
                     .accessibilityIdentifier("any-native-archive-close")
             }}
             .task {
@@ -431,8 +441,7 @@ public struct AnyNativeArchiveTransferView: View {
     // Each system dialog is initialized from the validated directory. Its
     // delegate URL, never a predicted path, is the export/import receipt.
     private func exportArchiveButton(in directory: URL) -> some View {
-        Button(AnyHostCopy.text("Export source associations"),
-               systemImage: "square.and.arrow.up") {
+        Button {
             guard exportSource == nil else { return }
             Task {
                 guard let file = await model.exportFile(), document.showsArchiveTransfer else { return }
@@ -441,7 +450,10 @@ public struct AnyNativeArchiveTransferView: View {
                         data: file.data, filename: "source-associations.json")
                 } catch { model.message = AnyUIErrorText.describe(error) }
             }
+        } label: {
+            AnyNativeRow(AnyHostCopy.text("Export source associations"), icon: .X32.shareLink)
         }
+        .buttonStyle(.plain)
         .disabled(model.isBusy)
         .accessibilityIdentifier("any-native-archive-export")
         .sheet(item: $exportSource) { source in
@@ -465,8 +477,10 @@ public struct AnyNativeArchiveTransferView: View {
     }
 
     private func importArchiveButton(in directory: URL) -> some View {
-        Button(AnyHostCopy.text("Choose archive to import"),
-               systemImage: "square.and.arrow.down") { showsImporter = true }
+        Button { showsImporter = true } label: {
+            AnyNativeRow(AnyHostCopy.text("Choose archive to import"), icon: .X32.download)
+        }
+            .buttonStyle(.plain)
             .disabled(!model.canChangeMapping)
             .accessibilityIdentifier("any-native-archive-import")
             .sheet(isPresented: $showsImporter) {
@@ -505,6 +519,20 @@ public struct AnyNativeArchiveTransferView: View {
             .replacingOccurrences(of: "\n", with: " ")
         let title = text.isEmpty ? AnyHostCopy.text("Empty block") : String(text.prefix(72))
         return AnyHostCopy.text("\(title) · \(String(block.id.prefix(8)))")
+    }
+}
+
+/// Menu picker on the property-row grid.
+private struct AnyNativeArchivePickerRow: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .pickerStyle(.menu)
+            .font(AnytypeFontBuilder.font(anytypeFont: .relation1Regular))
+            .foregroundStyle(Color.Text.secondary)
+            .tint(Color.Text.primary)
+            .frame(minHeight: 48)
+            .anyNativeDivider()
+            .padding(.horizontal, 16)
     }
 }
 #endif

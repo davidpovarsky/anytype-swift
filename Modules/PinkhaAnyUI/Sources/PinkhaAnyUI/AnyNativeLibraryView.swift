@@ -225,34 +225,33 @@ public struct AnyNativeLibraryView: View {
         @Bindable var model = model
         Group {
             if model.requiresSetup {
-                ContentUnavailableView {
-                    Label(AnyNativeDocumentCopy.text("Set up writing workspace"),
-                          systemImage: "books.vertical")
-                } description: {
-                    EmptyView()
-                } actions: {
-                    Button(AnyNativeDocumentCopy.text("Set up")) { Task { await model.installWorkspace() } }
-                        .disabled(model.isLoading)
-                        .accessibilityIdentifier("any-native-workspace-setup")
+                AnyNativeEmptyState(AnyNativeDocumentCopy.text("Set up writing workspace")) {
+                    StandardButton(AnyNativeDocumentCopy.text("Set up"), style: .secondarySmall) {
+                        Task { await model.installWorkspace() }
+                    }
+                    .disabled(model.isLoading)
+                    .accessibilityIdentifier("any-native-workspace-setup")
                 }
+                .frame(maxHeight: .infinity)
             } else if model.isLoading && model.hierarchy == nil {
-                ProgressView()
+                AnyNativeLoading().frame(maxHeight: .infinity)
             } else {
-                List {
+                AnyNativePlainList {
                     if !model.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        Section(AnyNativeDocumentCopy.text("Search results")) {
-                            if model.isSearching { ProgressView() }
+                        AnyNativeSection(AnyNativeDocumentCopy.text("Search results")) {
+                            if model.isSearching { AnyNativeLoading() }
                             ForEach(model.searchResults) { item in documentRow(item) }
                             if !model.isSearching && model.searchResults.isEmpty {
-                                Text(AnyNativeDocumentCopy.text("No results")).foregroundStyle(.secondary)
+                                AnyNativeEmptyState(AnyNativeDocumentCopy.text("No results"))
                             }
                         }
                     } else {
                         if parentID == nil {
-                            Section {
+                            AnyNativeSection {
                                 Button { model.openHome() } label: {
-                                    Label(AnyNativeDocumentCopy.text("Home"), systemImage: "house")
+                                    AnyNativeRow(AnyNativeDocumentCopy.text("Home"), icon: .CustomIcons.home)
                                 }
+                                .buttonStyle(.plain)
                                 .disabled(!lifetime.isActive || model.isWorkingWithHome)
                                 .accessibilityIdentifier("any-native-open-home")
                                 .contextMenu {
@@ -262,18 +261,15 @@ public struct AnyNativeLibraryView: View {
                                     .disabled(!lifetime.isActive || model.isWorkingWithHome)
                                     .accessibilityIdentifier("any-native-unset-home")
                                 }
-                                NavigationLink(value: AnyNativeLibraryDestination.allDocuments) {
-                                    Label(AnyNativeDocumentCopy.text("All documents"), systemImage: "doc.on.doc")
-                                }
-                                NavigationLink(value: AnyNativeLibraryDestination.notes) {
-                                    Label(AnyNativeDocumentCopy.text("Notes"), systemImage: "note.text")
-                                }
-                                NavigationLink(value: AnyNativeLibraryDestination.bin) {
-                                    Label(AnyNativeDocumentCopy.text("Bin"), systemImage: "trash")
-                                }.accessibilityIdentifier("any-native-open-bin")
+                                destinationRow(.allDocuments, title: AnyNativeDocumentCopy.text("All documents"),
+                                               icon: .X24.allObjects)
+                                destinationRow(.notes, title: AnyNativeDocumentCopy.text("Notes"),
+                                               icon: .CustomIcons.document)
+                                destinationRow(.bin, title: AnyNativeDocumentCopy.text("Bin"), icon: .X24.bin)
+                                    .accessibilityIdentifier("any-native-open-bin")
                             }
                         }
-                        Section {
+                        AnyNativeSection(parentID == nil ? AnyNativeDocumentCopy.text("Library") : nil) {
                             let items = model.hierarchyPresentation.children(of: parentID)
                             ForEach(items, id: \.objectID) { item in
                                 hierarchyRow(item)
@@ -293,53 +289,54 @@ public struct AnyNativeLibraryView: View {
                                                             beforeSiblingID: before) }
                                 } : nil)
                             ForEach(model.pendingCreations.filter { $0.plan.parentID == parentID }) { pending in
-                                HStack {
-                                    Label(pending.plan.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : pending.plan.title,
-                                          systemImage: pending.bookmark != nil ? "bookmark" : (pending.plan.kind == .folder ? "folder" : "doc"))
-                                        .foregroundStyle(.secondary)
-                                    Spacer()
-                                    if pending.error == nil { ProgressView() }
-                                    else { Button(AnyNativeDocumentCopy.text("Retry")) {
-                                        Task { await model.retryCreation(pending.id) }
-                                    }}
+                                AnyNativeRow(pending.plan.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : pending.plan.title,
+                                             icon: pending.bookmark != nil ? .X24.bookmark :
+                                                (pending.plan.kind == .folder ? .CustomIcons.folder : .CustomIcons.document),
+                                             titleColor: .Text.secondary) {
+                                    if pending.error == nil { AnyNativeRowProgress() }
+                                    else {
+                                        StandardButton(AnyNativeDocumentCopy.text("Retry"), style: .secondaryXSmall) {
+                                            Task { await model.retryCreation(pending.id) }
+                                        }
+                                    }
                                 }
-                                if let error = pending.error { Text(error).font(.caption).foregroundStyle(.secondary) }
+                                if let error = pending.error { AnyNativeNote(error) }
                             }
-                        } header: { Text(parentID == nil ? AnyNativeDocumentCopy.text("Library") : "") }
+                        }
                         if let issues = model.hierarchy?.issues, !issues.isEmpty {
-                            Section {
-                                Text(AnyNativeDocumentCopy.text("Some items have a folder placement that needs repair."))
-                                    .font(.footnote).foregroundStyle(.secondary)
-                            }
+                            AnyNativeNote(AnyNativeDocumentCopy.text("Some items have a folder placement that needs repair."))
                         }
                     }
                 }
-                .searchable(text: $model.searchQuery, prompt: AnyNativeDocumentCopy.text("Search documents"))
+                .searchable(text: $model.searchQuery, placement: .navigationBarDrawer(displayMode: .always),
+                            prompt: AnyNativeDocumentCopy.text("Search documents"))
                 .onChange(of: model.searchQuery) { _, _ in model.searchChanged() }
                 .refreshable { await model.refresh() }
                 .accessibilityIdentifier("any-native-library")
                 .accessibilityValue(Text(model.pendingMoves.isEmpty ? "ready" : "saving"))
             }
         }
-        .navigationTitle(parentID.flatMap { model.hierarchyPresentation.itemsByID[$0]?.title } ??
-                         AnyNativeDocumentCopy.text("Library"))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.Background.primary)
+        .anyNativeScreenTitle(parentID.flatMap { model.hierarchyPresentation.itemsByID[$0]?.title } ??
+                              AnyNativeDocumentCopy.text("Library"))
         .toolbar {
             if parentID == nil {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(AnyNativeDocumentCopy.text("Spaces")) {
+                    Button {
                         Task { lifetime.revoke(); await lifetime.drain(); await onRequestClose() }
-                    }.accessibilityIdentifier("any-native-close-workspace")
+                    } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Spaces")) }.accessibilityIdentifier("any-native-close-workspace")
                 }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if parentID == nil, let onOpenSettings {
-                    Button(action: onOpenSettings) { Image(systemName: "gearshape") }
+                    Button(action: onOpenSettings) { AnyNativeBarIcon(.X24.spaceSettings) }
                         .accessibilityLabel(Text(AnyNativeDocumentCopy.text("Settings")))
                         .accessibilityIdentifier("pinkha.native.settings")
                         .disabled(!lifetime.isActive)
                 }
                 if let onManageMembers {
-                    Button(action: onManageMembers) { Image(systemName: "person.2") }
+                    Button(action: onManageMembers) { AnyNativeBarIcon(.X24.member) }
                         .accessibilityLabel(Text(AnyNativeDocumentCopy.text("Members and invitations")))
                         .accessibilityIdentifier("any-native-members")
                         .disabled(!lifetime.isActive)
@@ -349,13 +346,22 @@ public struct AnyNativeLibraryView: View {
                     Button {
                         beginNaming(.init(item: nil, kind: .writingDocument,
                                           parentID: parentID, isNote: false))
-                    } label: { Image(systemName: "plus") }
+                    } label: { AnyNativeBarIcon(.X24.plus) }
                         .disabled(!model.canWrite || nameRequest != nil || pendingNameSubmission != nil)
                         .accessibilityLabel(Text(AnyNativeDocumentCopy.text("Create")))
                         .accessibilityIdentifier("any-native-create-menu")
                 }
             }
         }
+    }
+
+    private func destinationRow(_ destination: AnyNativeLibraryDestination, title: String,
+                                icon: ImageAsset) -> some View {
+        // A NavigationLink in a List adds the system chevron and selection style.
+        Button { path.append(destination) } label: {
+            AnyNativeRow(title, icon: icon) { AnyNativeDisclosureIndicator() }
+        }
+        .buttonStyle(.plain)
     }
 
     private func hierarchyRow(_ item: AnyHierarchyPresentationItem) -> some View {
@@ -370,30 +376,31 @@ public struct AnyNativeLibraryView: View {
                     beforeSiblingID: destination.kind == .folder ? nil : destination.objectID)
             }
         }) {
-            HStack(spacing: 8) {
+            HStack(spacing: 0) {
                 Button {
                     path.append(item.kind == .folder ? .folder(item.objectID) : .document(item.objectID, nil))
                 } label: {
-                    HStack {
-                        Label(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
-                              systemImage: item.kind == .folder ? "folder" : "doc.text")
-                            .foregroundStyle(.primary)
-                        Spacer()
-                        if item.isPending || model.pendingMoves.contains(item.objectID) { ProgressView() }
-                        if item.kind == .folder { Image(systemName: "chevron.forward").foregroundStyle(.secondary) }
+                    HStack(spacing: 12) {
+                        AnyNativeRowIcon(item.kind == .folder ? .CustomIcons.folder : .CustomIcons.document)
+                        AnytypeText(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
+                                    style: .previewTitle1Regular)
+                            .foregroundStyle(Color.Text.primary)
+                            .lineLimit(1)
+                        Spacer(minLength: 0)
+                        if item.isPending || model.pendingMoves.contains(item.objectID) { AnyNativeRowProgress() }
+                        if item.kind == .folder { AnyNativeDisclosureIndicator() }
                     }
-                    .contentShape(Rectangle())
+                    .frame(minHeight: 52)
+                    .fixTappableArea()
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("any-native-hierarchy-row-\(item.objectID)")
                 .contextMenu { hierarchyActions(item) }
 
                 Menu { hierarchyActions(item) } label: {
-                    Image(systemName: "ellipsis")
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
+                    AnyNativeMoreIcon()
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.plain)
                 .accessibilityLabel(AnyNativeDocumentCopy.text("Item actions"))
                 .accessibilityIdentifier("any-native-hierarchy-actions-\(item.objectID)")
 
@@ -405,6 +412,8 @@ public struct AnyNativeLibraryView: View {
                         .frame(width: 44, height: 44)
                 }
             }
+            .anyNativeDivider()
+            .padding(.horizontal, 16)
         }
     }
 
@@ -437,42 +446,42 @@ public struct AnyNativeLibraryView: View {
     }
 
     private func documents(notesOnly: Bool) -> some View {
-        List {
+        AnyNativePlainList {
             if !notesOnly && model.managedDocumentsAvailable && model.canWrite {
-                Section {
+                AnyNativeSection {
                     if model.pendingManagedDocument != nil {
-                        Button(AnyNativeDocumentCopy.text("Retry the same document creation")) {
-                            Task { await model.retryManagedDocument() }
-                        }.disabled(model.isCreatingManagedDocument)
+                        Button { Task { await model.retryManagedDocument() } } label: {
+                            AnyNativeRow(AnyNativeDocumentCopy.text("Retry the same document creation"),
+                                         icon: .X24.replace)
+                        }.buttonStyle(.plain).disabled(model.isCreatingManagedDocument)
                     } else {
-                        Button(AnyNativeDocumentCopy.text("New document without end-to-end encryption")) {
+                        Button {
                             beginNaming(.init(item: nil, kind: .writingDocument, parentID: nil, isNote: false, isManaged: true))
-                        }.disabled(model.isCreatingManagedDocument || nameRequest != nil || pendingNameSubmission != nil)
+                        } label: {
+                            AnyNativeRow(AnyNativeDocumentCopy.text("New document without end-to-end encryption"),
+                                         icon: .X24.plus)
+                        }.buttonStyle(.plain).disabled(model.isCreatingManagedDocument || nameRequest != nil || pendingNameSubmission != nil)
                             .accessibilityIdentifier("any-native-create-managed-document")
                     }
-                } footer: {
-                    Text(AnyNativeDocumentCopy.text("The server can read the document content. Access permissions remain in effect."))
+                    AnyNativeNote(AnyNativeDocumentCopy.text("The server can read the document content. Access permissions remain in effect."))
                 }
             }
             ForEach(model.allDocuments.filter { !notesOnly || $0.isNote }) { item in documentRow(item) }
         }
-            .navigationTitle(notesOnly ? AnyNativeDocumentCopy.text("Notes") :
-                                        AnyNativeDocumentCopy.text("All documents"))
+            .anyNativeScreenTitle(notesOnly ? AnyNativeDocumentCopy.text("Notes") :
+                                              AnyNativeDocumentCopy.text("All documents"))
             .task(id: model.isReady) { if !notesOnly { await model.checkManagedDocumentsAvailability() } }
             .refreshable { await model.refresh(); if !notesOnly { await model.checkManagedDocumentsAvailability() } }
     }
 
     private var bin: some View {
-        List {
-            if model.isLoadingBin && model.binItems.isEmpty { ProgressView() }
+        AnyNativePlainList {
+            if model.isLoadingBin && model.binItems.isEmpty { AnyNativeLoading() }
             if model.binReadFailed {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(AnyNativeDocumentCopy.text("Couldn't load the Bin."))
-                        .foregroundStyle(.secondary)
-                    Button(AnyNativeDocumentCopy.text("Retry")) {
+                AnyNativeEmptyState(AnyNativeDocumentCopy.text("Couldn't load the Bin."), isError: true) {
+                    StandardButton(AnyNativeDocumentCopy.text("Retry"), style: .secondarySmall) {
                         Task { await model.refreshBin() }
                     }
-                    .buttonStyle(.borderless)
                     .disabled(!lifetime.isActive || model.isLoadingBin)
                     .accessibilityIdentifier("any-native-bin-retry")
                 }
@@ -480,17 +489,14 @@ public struct AnyNativeLibraryView: View {
                 .accessibilityIdentifier("any-native-bin-read-failure")
             }
             ForEach(model.binItems) { item in
-                HStack {
-                    Label(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
-                          systemImage: item.isFolder ? "folder" : "doc.text")
-                    Spacer()
+                AnyNativeObjectRow(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
+                                   icon: item.isFolder ? .CustomIcons.folder : .CustomIcons.document) {
                     if model.pendingRestores.contains(item.id) {
-                        ProgressView()
+                        AnyNativeRowProgress()
                     } else {
-                        Button(AnyNativeDocumentCopy.text("Restore")) {
+                        StandardButton(AnyNativeDocumentCopy.text("Restore"), style: .secondaryXSmall) {
                             Task { await model.restoreFromBin(objectID: item.id) }
                         }
-                        .buttonStyle(.borderless)
                         .disabled(!lifetime.isActive || !model.canWrite)
                         .accessibilityIdentifier("any-native-bin-restore-" + item.id)
                     }
@@ -499,12 +505,11 @@ public struct AnyNativeLibraryView: View {
                 .accessibilityIdentifier("any-native-bin-item-" + item.id)
             }
             if !model.isLoadingBin && !model.binReadFailed && model.binItems.isEmpty {
-                Text(AnyNativeDocumentCopy.text("The Bin is empty"))
-                    .foregroundStyle(.secondary)
+                AnyNativeEmptyState(AnyNativeDocumentCopy.text("The Bin is empty"))
                     .accessibilityIdentifier("any-native-bin-empty")
             }
         }
-        .navigationTitle(AnyNativeDocumentCopy.text("Bin"))
+        .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Bin"))
         .accessibilityIdentifier("any-native-bin")
         .task(id: model.isReady) { if model.isReady { await model.refreshBin() } }
         .refreshable { await model.refreshBin() }
@@ -512,12 +517,10 @@ public struct AnyNativeLibraryView: View {
 
     private func documentRow(_ item: AnyLibraryDocument) -> some View {
         Button { path.append(.document(item.id, nil)) } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Label(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
-                      systemImage: item.isNote ? "note.text" : "doc.text").foregroundStyle(.primary)
-                if let snippet = item.snippet { Text(snippet).font(.caption).lineLimit(3).foregroundStyle(.secondary) }
-            }
+            AnyNativeObjectRow(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
+                               description: item.snippet, icon: .CustomIcons.document)
         }
+        .buttonStyle(.plain)
         .contextMenu {
             Button(AnyNativeDocumentCopy.text("Set as Home document"), systemImage: "house") {
                 model.setHome(documentID: item.id)
@@ -529,24 +532,27 @@ public struct AnyNativeLibraryView: View {
 
     private func movePicker(_ item: AnyHierarchyItem) -> some View {
         NavigationStack {
-            List {
-                Button(AnyNativeDocumentCopy.text("Library root")) {
+            AnyNativePlainList {
+                Button {
                     moveItem = nil
                     Task { await model.move(objectID: item.objectID, parentID: nil) }
-                }
+                } label: { AnyNativeRow(AnyNativeDocumentCopy.text("Library root"), icon: .CustomIcons.library) }
+                    .buttonStyle(.plain)
                 ForEach(model.hierarchy?.items.filter { $0.kind == .folder && $0.objectID != item.objectID } ?? [],
                         id: \.objectID) { folder in
                     Button {
                         moveItem = nil
                         Task { await model.move(objectID: item.objectID, parentID: folder.objectID) }
-                    } label: { Label(folder.title, systemImage: "folder") }
+                    } label: { AnyNativeRow(folder.title, icon: .CustomIcons.folder) }
+                        .buttonStyle(.plain)
                 }
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Move to folder"))
-            .toolbar { ToolbarItem(placement: .cancellationAction) {
-                Button(AnyNativeDocumentCopy.text("Cancel")) { moveItem = nil }
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Move to folder"))
+            .toolbar { ToolbarItem(placement: .topBarLeading) {
+                Button { moveItem = nil } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel")) }
             }}
         }
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -569,10 +575,12 @@ private struct AnyNativeDocumentEntry: View {
                         reveal(presentation)
                     }
             } else if let error {
-                ContentUnavailableView(AnyNativeDocumentCopy.text("Unable to open document"),
-                                       systemImage: "doc.badge.ellipsis", description: Text(error))
-            } else { ProgressView() }
+                AnyNativeEmptyState(AnyNativeDocumentCopy.text("Unable to open document"),
+                                    subtitle: error, isError: true)
+            } else { AnyNativeLoading() }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.Background.primary)
         .task(id: library.isReady ? objectID : "") {
             guard library.isReady else { return }
             error = nil
@@ -605,33 +613,39 @@ private struct AnyNativeCreationSheet: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            List {
-                Button(AnyNativeDocumentCopy.text("New document"), systemImage: "doc.badge.plus") {
+            AnyNativePlainList {
+                Button {
                     path.append(.document)
-                }.accessibilityIdentifier("any-native-new-document")
-                Button(AnyNativeDocumentCopy.text("New Note"), systemImage: "note.text.badge.plus") {
+                } label: { AnyNativeRow(AnyNativeDocumentCopy.text("New document"), icon: .CustomIcons.document) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("any-native-new-document")
+                Button {
                     path.append(.note)
-                }.accessibilityIdentifier("any-native-new-note")
-                Button(AnyNativeDocumentCopy.text("New folder"), systemImage: "folder.badge.plus") {
+                } label: { AnyNativeRow(AnyNativeDocumentCopy.text("New Note"), icon: .X24.edit) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("any-native-new-note")
+                Button {
                     path.append(.folder)
-                }.accessibilityIdentifier("any-native-new-folder")
-                Button(AnyNativeDocumentCopy.text("New bookmark"), systemImage: "bookmark") {
+                } label: { AnyNativeRow(AnyNativeDocumentCopy.text("New folder"), icon: .CustomIcons.folder) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("any-native-new-folder")
+                Button {
                     if let only = bookmarkTypes.first, bookmarkTypes.count == 1 {
                         path.append(.bookmarkURL(only.id))
                     } else { path.append(.bookmarkTypes) }
-                }
-                .disabled(bookmarkTypes.isEmpty)
-                .accessibilityIdentifier("any-native-new-bookmark")
+                } label: { AnyNativeRow(AnyNativeDocumentCopy.text("New bookmark"), icon: .X24.bookmark) }
+                    .buttonStyle(.plain)
+                    .disabled(bookmarkTypes.isEmpty)
+                    .accessibilityIdentifier("any-native-new-bookmark")
                 if bookmarkTypes.isEmpty {
-                    Text(AnyNativeDocumentCopy.text("Bookmark creation is unavailable in this Space."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                    AnyNativeNote(AnyNativeDocumentCopy.text("Bookmark creation is unavailable in this Space."))
                 }
             }
-            .navigationTitle(AnyNativeDocumentCopy.text("Create"))
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Create"))
             .toolbar {
                 if path.isEmpty {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(AnyNativeDocumentCopy.text("Cancel"), action: cancel)
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: cancel) { AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel")) }
                     }
                 }
             }
@@ -643,17 +657,23 @@ private struct AnyNativeCreationSheet: View {
                             commit(choice == .folder ? .folder : .writingDocument, choice == .note, title)
                         }, cancel: cancel)
                 case .bookmarkTypes:
-                    List(bookmarkTypes) { type in
-                        Button(type.name) { path.append(.bookmarkURL(type.id)) }
+                    AnyNativePlainList {
+                        ForEach(bookmarkTypes) { type in
+                            Button { path.append(.bookmarkURL(type.id)) } label: {
+                                AnyNativeRow(type.name, icon: .X24.bookmark)
+                            }
+                            .buttonStyle(.plain)
                             .accessibilityIdentifier("any-native-bookmark-type-" + type.id)
+                        }
                     }
-                    .navigationTitle(AnyNativeDocumentCopy.text("Bookmark type"))
+                    .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Bookmark type"))
                 case .bookmarkURL(let typeID):
                     AnyNativeBookmarkURLForm(commit: { value in bookmarkCommit(typeID, value) }, cancel: cancel)
                 }
             }
         }
         .presentationDetents([.medium])
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -691,10 +711,12 @@ private struct AnyNativeBookmarkURLForm: View {
             Spacer().frame(height: 12)
         }
         .background(Color.Background.secondary)
-        .navigationTitle(AnyNativeDocumentCopy.text("New bookmark"))
+        .anyNativeScreenTitle(AnyNativeDocumentCopy.text("New bookmark"))
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button(AnyNativeDocumentCopy.text("Cancel")) { focused = false; cancel() }
+            ToolbarItem(placement: .topBarLeading) {
+                Button { focused = false; cancel() } label: {
+                    AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel"))
+                }
             }
         }
         .alert(Loc.Set.Bookmark.Error.message, isPresented: $invalidURL) {
@@ -727,6 +749,7 @@ private struct AnyNativeNameSheet: View {
             AnyNativeNameForm(title: title, initialValue: initialValue, commit: commit, cancel: cancel)
         }
         .presentationDetents([.medium])
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -744,24 +767,26 @@ private struct AnyNativeNameForm: View {
     }
 
     var body: some View {
-        Form {
-            TextField(AnyNativeDocumentCopy.text("Title"), text: $value, axis: .vertical)
+        VStack(spacing: 0) {
+            AnyNativeTextFieldRow(AnyNativeDocumentCopy.text("Title"), text: $value, axis: .vertical)
                 .focused($focused)
                 .accessibilityIdentifier("any-native-name-input")
+            Spacer(minLength: 0)
         }
-        .navigationTitle(title)
+        .background(Color.Background.primary)
+        .anyNativeScreenTitle(title)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button(AnyNativeDocumentCopy.text("Cancel")) {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
                     focused = false
                     cancel()
-                }
+                } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel")) }
             }
-            ToolbarItem(placement: .confirmationAction) {
-                Button(AnyNativeDocumentCopy.text("Save")) {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
                     focused = false
                     commit(value)
-                }.disabled(value.utf8.count > 4096 || value.contains("\0"))
+                } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Save")) }.disabled(value.utf8.count > 4096 || value.contains("\0"))
                     .accessibilityIdentifier("any-native-name-confirm")
             }
         }

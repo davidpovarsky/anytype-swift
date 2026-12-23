@@ -1,4 +1,6 @@
 import SwiftUI
+import Assets
+import DesignKit
 import UIKit
 import Observation
 import PinkhaAnyRuntime
@@ -279,7 +281,8 @@ public struct AnyNativeRootView: View {
         Group {
             switch (model.engineChange.allowsForeground && ownsPresentation() ? model.page : .starting) {
             case .starting:
-                ProgressView(AnyUIErrorText.text("פותחים את המרחב שלך", "Opening your Space"))
+                AnyNativeLoading(AnyUIErrorText.text("פותחים את המרחב שלך", "Opening your Space"))
+                    .frame(maxHeight: .infinity)
             case .accounts:
                 accountView
             case .backup:
@@ -291,7 +294,8 @@ public struct AnyNativeRootView: View {
                     if let managed = model.managedWorkspace, managed.isCurrent {
                         workspaceContent(managed).id(managed.scope.generation)
                     } else {
-                        ProgressView(AnyUIErrorText.text("סוגרים את המרחב", "Closing your Space"))
+                        AnyNativeLoading(AnyUIErrorText.text("סוגרים את המרחב", "Closing your Space"))
+                            .frame(maxHeight: .infinity)
                     }
                 } else if let owner = model.workspace, let lifetime = model.presentationLifetime,
                    let library = model.libraryPresentation,
@@ -307,10 +311,11 @@ public struct AnyNativeRootView: View {
                         }
                         .id(lifetime.id)
                 } else {
-                    ProgressView()
+                    AnyNativeLoading().frame(maxHeight: .infinity)
                 }
             }
         }
+        .background(Color.Background.primary)
         .disabled(model.busy && model.page != .workspace)
         .alert(AnyUIErrorText.text("לא ניתן להשלים את הפעולה", "Unable to complete the operation"), isPresented: Binding(
             get: { model.errorMessage != nil },
@@ -382,13 +387,15 @@ public struct AnyNativeRootView: View {
         }
     }
 
+    /// Entry screen: logo bar and full-width buttons of PrimaryAuthView.swift.
     private var accountView: some View {
         NavigationStack {
-            Form {
+            AnyNativePlainList {
                 if !model.runtimeReady {
-                    Section {
-                        Button(AnyUIErrorText.text("הפעל מחדש את המנוע", "Restart the engine"), systemImage: "arrow.clockwise") { model.resume() }
+                    StandardButton(AnyUIErrorText.text("הפעל מחדש את המנוע", "Restart the engine"), style: .secondaryLarge) {
+                        model.resume()
                     }
+                    .padding(16)
                 }
                 if let configuration = model.managedIdentityConfiguration,
                    let scope = model.managedIdentityScope {
@@ -402,121 +409,190 @@ public struct AnyNativeRootView: View {
                         onRefresh: model.refreshManagedAccounts)
                 }
                 if model.hasUnavailableManagedRecovery {
-                    Section {
-                        Text(AnyUIErrorText.text(
-                            "החשבון ממתין לשחזור מנוהל. יש לפתוח אותו במארח שהוגדר לאותו ספק שחזור ולרשת המתאימה.",
-                            "This account is waiting for managed recovery. Open it in a host configured for the same recovery provider and network."))
-                            .accessibilityIdentifier("any-managed-provider-unavailable")
-                    }
+                    AnyNativeNote(AnyUIErrorText.text(
+                        "החשבון ממתין לשחזור מנוהל. יש לפתוח אותו במארח שהוגדר לאותו ספק שחזור ולרשת המתאימה.",
+                        "This account is waiting for managed recovery. Open it in a host configured for the same recovery provider and network."))
+                        .accessibilityIdentifier("any-managed-provider-unavailable")
                 }
                 if !model.openableSavedAccounts.isEmpty {
-                    Section(AnyUIErrorText.text("החשבונות במכשיר", "Accounts on this device")) {
+                    AnyNativeSection(AnyUIErrorText.text("החשבונות במכשיר", "Accounts on this device")) {
                         ForEach(model.openableSavedAccounts) { account in
                             Button {
                                 model.open(account)
                             } label: {
-                                Label(String(account.id.suffix(8)), systemImage: "person.crop.circle")
+                                AnyNativeRow(String(account.id.suffix(8)), icon: .X24.member) {
+                                    AnyNativeDisclosureIndicator()
+                                }
                             }
+                            .buttonStyle(.plain)
                             .accessibilityIdentifier("any-native-saved-account")
                             .disabled(!model.runtimeReady)
                         }
                     }
                 }
-                Section {
-                    Button(AnyUIErrorText.text("יצירת חשבון חדש", "Create a new account"), systemImage: "person.badge.plus") { model.createAccount() }
-                        .accessibilityIdentifier("any-native-account-create")
-                        .disabled(!model.runtimeReady)
-                }
-                Section {
-                    SecureField(AnyUIErrorText.text("ביטוי שחזור", "Recovery phrase"), text: $model.restorePhrase)
+                StandardButton(AnyUIErrorText.text("יצירת חשבון חדש", "Create a new account"),
+                               inProgress: model.busy, style: .primaryLarge) { model.createAccount() }
+                    .accessibilityIdentifier("any-native-account-create")
+                    .disabled(!model.runtimeReady)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 24)
+                AnyNativeSection(AnyUIErrorText.text("שחזור חשבון", "Restore account")) {
+                    SecureField(text: $model.restorePhrase) {
+                        Text(AnyUIErrorText.text("ביטוי שחזור", "Recovery phrase"))
+                            .foregroundStyle(Color.Text.tertiary)
+                    }
+                        .font(AnytypeFontBuilder.font(anytypeFont: .previewTitle1Regular))
+                        .foregroundStyle(Color.Text.primary)
                         .accessibilityIdentifier("any-native-account-restore-phrase")
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .privacySensitive()
-                    Picker(AnyUIErrorText.text("מקור החשבון", "Account source"), selection: $model.restoreIndex) {
+                        .padding(22)
+                        .background(Color.Shape.transparentSecondary)
+                        .clipShape(.rect(cornerRadius: 16, style: .continuous))
+                        .padding(.horizontal, 16)
+                    Picker(selection: $model.restoreIndex) {
                         Text("Any").tag(UInt32(1))
                         Text(AnyUIErrorText.text("חשבון Anytype קודם", "Previous Anytype account")).tag(UInt32(0))
+                    } label: {
+                        AnytypeText(AnyUIErrorText.text("מקור החשבון", "Account source"), style: .previewTitle1Regular)
+                            .foregroundStyle(Color.Text.primary)
                     }
-                    Button(AnyUIErrorText.text("שחזור", "Restore")) { model.restoreAccount() }
+                    .pickerStyle(.menu)
+                    .tint(Color.Text.secondary)
+                    .frame(minHeight: 52)
+                    .padding(.horizontal, 16)
+                    StandardButton(AnyUIErrorText.text("שחזור", "Restore"), style: .secondaryLarge) { model.restoreAccount() }
                         .accessibilityIdentifier("any-native-account-restore")
                         .disabled(!model.runtimeReady || model.restorePhrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                } header: {
-                    Text(AnyUIErrorText.text("שחזור חשבון", "Restore account"))
-                } footer: {
-                    Text(AnyUIErrorText.text("שחזור החשבון פותח את הזהות שלך. העברת מסמכים מהגרסה הקודמת נעשית בתהליך ייבוא נפרד.", "Restoring your account restores access to your identity. Documents from the previous version are transferred through a separate import process."))
-                }
-                if hostSettingsContent != nil {
-                    Section { hostSettingsRow }
+                        .padding(.horizontal, 16)
+                    AnyNativeNote(AnyUIErrorText.text("שחזור החשבון פותח את הזהות שלך. העברת מסמכים מהגרסה הקודמת נעשית בתהליך ייבוא נפרד.", "Restoring your account restores access to your identity. Documents from the previous version are transferred through a separate import process."))
+                        .padding(.bottom, 24)
                 }
             }
             .navigationTitle("Pinkha")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Image(asset: .logo)
+                        .foregroundStyle(Color.Control.primary)
+                        .accessibilityLabel("Pinkha")
+                }
+                hostSettingsItem
+            }
         }
     }
 
+    /// Phrase presentation of KeyPhraseView.swift.
     private var backupView: some View {
         NavigationStack {
-            Form {
-                Section {
-                    Text(AnyUIErrorText.text("שמור את ביטוי השחזור במקום פרטי. הוא מאפשר לשחזר את החשבון אם המכשיר אבד.", "Keep your recovery phrase in a private place. You can use it to restore your account if your device is lost."))
+            ScrollView {
+                VStack(spacing: 0) {
+                    AnytypeText(AnyUIErrorText.text("שמור את ביטוי השחזור במקום פרטי. הוא מאפשר לשחזר את החשבון אם המכשיר אבד.", "Keep your recovery phrase in a private place. You can use it to restore your account if your device is lost."),
+                                style: .uxCalloutRegular)
+                        .foregroundStyle(Color.Text.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 20)
+                    Spacer.fixedHeight(24)
                     if !model.recoveryText.isEmpty {
-                        Text(model.recoveryText)
-                            .font(.body.monospaced())
+                        AnytypeText(model.recoveryText, style: .previewTitle1Regular)
+                            .foregroundStyle(Color.Text.primary)
+                            .multilineTextAlignment(.center)
                             .textSelection(.enabled)
                             .environment(\.layoutDirection, .leftToRight)
                             .privacySensitive()
+                            .frame(maxWidth: .infinity)
+                            .padding(22)
+                            .background(Color.Shape.transparentSecondary)
+                            .clipShape(.rect(cornerRadius: 16, style: .continuous))
+                            .padding(.horizontal, 16)
                     } else {
-                        Button(AnyUIErrorText.text("הצגת ביטוי השחזור", "Show recovery phrase")) { model.showRecovery() }
-                            .accessibilityIdentifier("any-native-backup-show-phrase")
+                        StandardButton(AnyUIErrorText.text("הצגת ביטוי השחזור", "Show recovery phrase"), style: .secondaryLarge) {
+                            model.showRecovery()
+                        }
+                        .accessibilityIdentifier("any-native-backup-show-phrase")
+                        .padding(.horizontal, 16)
                     }
-                }
-                Section {
-                    Toggle(AnyUIErrorText.text("שמרתי את ביטוי השחזור במקום בטוח", "I have saved my recovery phrase in a safe place"), isOn: $model.backupAcknowledged)
+                    Spacer.fixedHeight(24)
+                    AnyNativeToggle(AnyUIErrorText.text("שמרתי את ביטוי השחזור במקום בטוח", "I have saved my recovery phrase in a safe place"), isOn: $model.backupAcknowledged)
                         .accessibilityIdentifier("any-native-backup-acknowledged")
-                    Button(AnyUIErrorText.text("המשך", "Continue")) { model.acknowledgeBackup() }
+                    Spacer.fixedHeight(24)
+                    StandardButton(AnyUIErrorText.text("המשך", "Continue"), style: .primaryLarge) { model.acknowledgeBackup() }
                         .accessibilityIdentifier("any-native-backup-continue")
                         .disabled(!model.backupAcknowledged || model.recoveryText.isEmpty)
+                        .padding(.horizontal, 16)
                 }
+                .padding(.vertical, 24)
             }
-            .navigationTitle(AnyUIErrorText.text("גיבוי החשבון", "Account backup"))
+            .background(Color.Background.primary)
+            .anyNativeScreenTitle(AnyUIErrorText.text("גיבוי החשבון", "Account backup"))
         }
     }
 
     private var spacesView: some View {
         NavigationStack {
-            List {
-                Section(AnyUIErrorText.text("המרחבים שלי", "My Spaces")) {
-                    ForEach(model.spaces.filter { $0.status == "active" }) { space in
-                        Button {
-                            model.openSpace(space)
-                        } label: {
-                            Label(space.name.isEmpty ? AnyUIErrorText.text("ללא שם", "Untitled") : space.name, systemImage: "books.vertical")
-                        }
+            AnyNativePlainList {
+                ForEach(model.spaces.filter { $0.status == "active" }) { space in
+                    Button {
+                        model.openSpace(space)
+                    } label: {
+                        spaceCard(space.name.isEmpty ? AnyUIErrorText.text("ללא שם", "Untitled") : space.name)
                     }
-                    if model.spaces.isEmpty {
-                        ContentUnavailableView(AnyUIErrorText.text("אין עדיין מרחבים", "No Spaces yet"), systemImage: "books.vertical",
-                            description: Text(AnyUIErrorText.text("צור מרחב חדש כדי להתחיל.", "Create a new Space to get started.")))
-                    }
+                    .buttonStyle(.plain)
                 }
-                Section(AnyUIErrorText.text("מרחב חדש", "New Space")) {
-                    TextField(AnyUIErrorText.text("שם המרחב", "Space name"), text: $model.newSpaceName)
+                if model.spaces.isEmpty {
+                    AnyNativeEmptyState(AnyUIErrorText.text("אין עדיין מרחבים", "No Spaces yet"),
+                        subtitle: AnyUIErrorText.text("צור מרחב חדש כדי להתחיל.", "Create a new Space to get started."))
+                }
+                AnyNativeSection(AnyUIErrorText.text("מרחב חדש", "New Space")) {
+                    AnyNativeTextFieldRow(AnyUIErrorText.text("שם המרחב", "Space name"), text: $model.newSpaceName)
                         .accessibilityIdentifier("any-native-space-name")
-                    Button(AnyUIErrorText.text("יצירת מרחב", "Create Space")) { model.createSpace() }
+                    StandardButton(AnyUIErrorText.text("יצירת מרחב", "Create Space"), style: .primaryLarge) { model.createSpace() }
                         .accessibilityIdentifier("any-native-space-create")
                         .disabled(model.newSpaceName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .padding(16)
                 }
-                Section {
-                    Button(AnyUIErrorText.text("הצטרפות למרחב", "Join a Space"), systemImage: "person.crop.circle.badge.plus") { model.showingJoin = true }
-                        .accessibilityIdentifier("any-native-space-join")
-                    Button(AnyUIErrorText.text("רענון מרחבים", "Refresh Spaces"), systemImage: "arrow.clockwise") { model.refreshSpaces() }
-                    Button(AnyUIErrorText.text("יציאה מהחשבון", "Sign out"), role: .destructive) { model.signOut() }
-                        .accessibilityIdentifier("any-native-account-sign-out")
+                Button { model.showingJoin = true } label: {
+                    AnyNativeRow(AnyUIErrorText.text("הצטרפות למרחב", "Join a Space"), icon: .X24.addMembers)
                 }
-                if hostSettingsContent != nil {
-                    Section { hostSettingsRow }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("any-native-space-join")
+                Button { model.refreshSpaces() } label: {
+                    AnyNativeRow(AnyUIErrorText.text("רענון מרחבים", "Refresh Spaces"), icon: .X24.replace)
                 }
+                    .buttonStyle(.plain)
+                Button(role: .destructive) { model.signOut() } label: {
+                    AnyNativeRow(AnyUIErrorText.text("יציאה מהחשבון", "Sign out"), titleColor: .Pure.red)
+                }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("any-native-account-sign-out")
             }
-            .navigationTitle(AnyUIErrorText.text("המרחבים שלי", "My Spaces"))
+            .anyNativeScreenTitle(AnyUIErrorText.text("המרחבים שלי", "My Spaces"))
+            .toolbar { hostSettingsItem }
         }
+    }
+
+    /// NewSpaceCardLabel.swift metrics with the letter icon of SpaceIconView.swift.
+    private func spaceCard(_ name: String) -> some View {
+        HStack(spacing: 12) {
+            AnytypeText(String(name.prefix(1)).uppercased(), style: .heading)
+                .foregroundStyle(Color.Light.grey)
+                .frame(width: 40, height: 40)
+                .background(Color.Pure.grey)
+                .clipShape(.rect(cornerRadius: 6, style: .continuous))
+                .accessibilityHidden(true)
+            AnytypeText(name, style: .bodySemibold)
+                .foregroundStyle(Color.Text.primary)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .frame(height: 72)
+        .background(Color.Shape.transparentTertiary)
+        .clipShape(.rect(cornerRadius: 20, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
+        .fixTappableArea()
     }
 
     private var hostSettingsAction: (@MainActor () -> Void)? {
@@ -524,11 +600,14 @@ public struct AnyNativeRootView: View {
         return { showsHostSettings = true }
     }
 
-    private var hostSettingsRow: some View {
-        Button { showsHostSettings = true } label: {
-            Label(AnyUIErrorText.text("הגדרות", "Settings"), systemImage: "gearshape")
+    @ToolbarContentBuilder private var hostSettingsItem: some ToolbarContent {
+        if hostSettingsContent != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showsHostSettings = true } label: { AnyNativeBarIcon(.X24.spaceSettings) }
+                    .accessibilityLabel(AnyUIErrorText.text("הגדרות", "Settings"))
+                    .accessibilityIdentifier("pinkha.native.settings")
+            }
         }
-        .accessibilityIdentifier("pinkha.native.settings")
     }
 }
 

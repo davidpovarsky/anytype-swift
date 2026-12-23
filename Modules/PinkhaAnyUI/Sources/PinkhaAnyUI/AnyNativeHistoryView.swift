@@ -1,6 +1,8 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import Foundation
 import SwiftUI
+import DesignKit
+import Assets
 import PinkhaAnyHost
 
 /// A document-owned read-only browser. The live editor is never replaced by a
@@ -13,57 +15,69 @@ struct AnyNativeHistoryView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            List {
+            AnyNativePlainList {
                 if presentation.isLoading && presentation.changes.isEmpty {
-                    ProgressView(AnyNativeDocumentCopy.text("Loading versions"))
+                    AnyNativeLoading(AnyNativeDocumentCopy.text("Loading versions"))
                 }
                 if let problem = presentation.problem {
                     historyProblem(problem)
                         .accessibilityIdentifier("any-native-history-problem")
                 }
                 if !presentation.isLoading && presentation.changes.isEmpty && presentation.problem == nil {
-                    ContentUnavailableView(AnyNativeDocumentCopy.text("No saved versions"),
-                                           systemImage: "clock.arrow.circlepath")
+                    AnyNativeEmptyState(AnyNativeDocumentCopy.text("No saved versions"))
                 }
                 ForEach(presentation.changes) { change in
-                    NavigationLink(value: change.version) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(historyDate(change.timestamp))
-                            Text(AnyNativeDocumentCopy.text("Author: \(change.author)"))
-                                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Button { path.append(change.version) } label: {
+                        // Row of VersionHistoryView.swift.
+                        VStack(alignment: .leading, spacing: 0) {
+                            AnytypeText(historyDate(change.timestamp), style: .uxTitle2Medium)
+                                .foregroundStyle(Color.Text.primary)
+                            AnytypeText(AnyNativeDocumentCopy.text("Author: \(change.author)"), style: .caption1Regular)
+                                .foregroundStyle(Color.Text.secondary)
+                                .lineLimit(1)
                             if change.truncated {
-                                Text(AnyNativeDocumentCopy.text("Earlier content is unavailable on this device"))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                AnytypeText(AnyNativeDocumentCopy.text("Earlier content is unavailable on this device"),
+                                            style: .caption1Regular)
+                                    .foregroundStyle(Color.Text.secondary)
                             }
                         }
-                    }.accessibilityIdentifier("any-native-history-version-" + change.version)
+                        .multilineTextAlignment(.leading)
+                        .padding(.vertical, 9)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .anyNativeDivider()
+                        .padding(.horizontal, 16)
+                        .fixTappableArea()
+                    }.buttonStyle(.plain).accessibilityIdentifier("any-native-history-version-" + change.version)
                 }
                 if presentation.hasMore {
-                    Button(AnyNativeDocumentCopy.text("Load more versions")) {
+                    StandardButton(AnyNativeDocumentCopy.text("Load more versions"), style: .secondarySmall) {
                         Task { await presentation.loadMore() }
-                    }.disabled(presentation.isLoading)
+                    }.padding(16).frame(maxWidth: .infinity).disabled(presentation.isLoading)
                         .accessibilityIdentifier("any-native-history-load-more")
                 }
             }
             .accessibilityIdentifier("any-native-history-list")
-            .navigationTitle(AnyNativeDocumentCopy.text("Version history"))
-            .navigationBarTitleDisplayMode(.inline)
+            .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Version history"))
             .navigationDestination(for: String.self) { version in
                 AnyNativeHistoryVersionView(presentation: presentation, version: version, closeHistory: closeHistory)
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyNativeDocumentCopy.text("Close"), action: closeHistory)
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: closeHistory) { AnyNativeBarIcon(.X24.close) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                         .accessibilityIdentifier("any-native-history-close")
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
                         path = []
                         Task { await presentation.refresh() }
-                    }.disabled(!presentation.isActive || presentation.isLoading)
+                    } label: { AnyNativeBarIcon(.X24.replace) }
+                        .accessibilityLabel(AnyNativeDocumentCopy.text("Refresh"))
+                        .disabled(!presentation.isActive || presentation.isLoading)
                 }
             }
         }
+        .presentationDragIndicator(.visible)
         .task { await presentation.refresh() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { presentation.revoke() }
@@ -89,49 +103,45 @@ private struct AnyNativeHistoryVersionView: View {
     let closeHistory: @MainActor () -> Void
 
     var body: some View {
-        List {
+        AnyNativePlainList {
             if presentation.isLoadingVersion && presentation.selectedVersion == version {
-                ProgressView(AnyNativeDocumentCopy.text("Loading version"))
+                AnyNativeLoading(AnyNativeDocumentCopy.text("Loading version"))
             } else if let problem = presentation.versionProblem {
                 historyProblem(problem).accessibilityIdentifier("any-native-history-version-problem")
             } else if let saved = presentation.selected, saved.version == version {
                 if let editor = saved.editor {
                     let byID = Dictionary(uniqueKeysWithValues: editor.blocks.map { ($0.id, $0) })
-                    Section(AnyNativeDocumentCopy.text("Saved text")) {
+                    AnyNativeSection {
                         if editor.blocks.isEmpty {
-                            Text(AnyNativeDocumentCopy.text("This version had no content blocks"))
+                            AnyNativeEmptyState(AnyNativeDocumentCopy.text("This version had no content blocks"))
                         }
                         ForEach(editor.depthFirstIDs, id: \.self) { id in
                             if let block = byID[id] { historyBlock(block) }
                         }
                     }
                     if !editor.unreachableIDs.isEmpty {
-                        Section(AnyNativeDocumentCopy.text("Other saved blocks")) {
-                            Text(AnyNativeDocumentCopy.text("These blocks have no reachable position in this version’s document structure."))
-                                .font(.footnote).foregroundStyle(.secondary)
+                        AnyNativeSection(AnyNativeDocumentCopy.text("Other saved blocks")) {
+                            AnyNativeNote(AnyNativeDocumentCopy.text("These blocks have no reachable position in this version’s document structure."))
                             ForEach(editor.unreachableIDs, id: \.self) { id in
                                 if let block = byID[id] { historyBlock(block) }
                             }
                         }
                     }
                 } else {
-                    Text(AnyNativeDocumentCopy.text("This version contains no document editor content"))
+                    AnyNativeEmptyState(AnyNativeDocumentCopy.text("This version contains no document editor content"))
                 }
                 let other = saved.datasets.filter { $0.name != "editor_blocks" }
                 if !other.isEmpty {
-                    Section {
-                        Text(AnyNativeDocumentCopy.text("This version also contains saved data that is not displayed as document content."))
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
+                    AnyNativeNote(AnyNativeDocumentCopy.text("This version also contains saved data that is not displayed as document content."))
                 }
             }
         }
         .accessibilityIdentifier("any-native-history-preview")
-        .navigationTitle(AnyNativeDocumentCopy.text("Saved version"))
-        .navigationBarTitleDisplayMode(.inline)
+        .anyNativeScreenTitle(AnyNativeDocumentCopy.text("Saved version"))
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button(AnyNativeDocumentCopy.text("Close"), action: closeHistory)
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: closeHistory) { AnyNativeBarIcon(.X24.close) }
+                    .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                     .accessibilityIdentifier("any-native-history-close")
             }
         }
@@ -145,18 +155,31 @@ private func historyBlock(_ block: AnyEditorBlock) -> some View {
     let textTypes: Set<String> = ["paragraph", "heading", "quote", "code", "list_item", "check_list_item"]
     VStack(alignment: .leading, spacing: 4) {
         if !textTypes.contains(block.type) {
-            Text(AnyNativeDocumentCopy.text("Block without a preview: \(block.type)"))
-                .font(.caption).foregroundStyle(.secondary)
+            AnytypeText(AnyNativeDocumentCopy.text("Block without a preview: \(block.type)"), style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
         }
         if !block.text.isEmpty {
-            Text(verbatim: block.text)
-                .font(block.type == "code" ? .system(.body, design: .monospaced) : .body)
+            AnytypeText(block.text, style: historyStyle(block))
+                .foregroundStyle(Color.Text.primary)
                 .textSelection(.enabled)
         } else if textTypes.contains(block.type) {
-            Text(AnyNativeDocumentCopy.text("Empty text block"))
-                .foregroundStyle(.secondary)
+            AnytypeText(AnyNativeDocumentCopy.text("Empty text block"), style: .bodyRegular)
+                .foregroundStyle(Color.Text.tertiary)
         }
-    }.accessibilityIdentifier("any-native-history-block-" + block.id)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.horizontal, 20)
+    .padding(.vertical, 4)
+    .accessibilityIdentifier("any-native-history-block-" + block.id)
+}
+
+/// The same faces as the live editor in AnyNativeTextTypography.
+private func historyStyle(_ block: AnyEditorBlock) -> AnytypeFont {
+    switch block.type {
+    case "heading": .heading
+    case "code": .codeBlock
+    default: .bodyRegular
+    }
 }
 
 private func historyDate(_ timestamp: Int64) -> String {
@@ -189,6 +212,6 @@ private func historyProblem(_ problem: AnyNativeHistoryProblem) -> some View {
     case .failed:
         text = AnyNativeDocumentCopy.text("Version history could not be loaded")
     }
-    return Label(text, systemImage: "exclamationmark.circle").foregroundStyle(.secondary)
+    return AnyNativeEmptyState(text, isError: true)
 }
 #endif

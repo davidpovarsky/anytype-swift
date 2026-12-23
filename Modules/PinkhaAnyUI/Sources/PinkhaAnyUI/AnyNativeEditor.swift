@@ -1,6 +1,8 @@
 #if canImport(UIKit)
 import Foundation
 import UIKit
+import DesignKit
+import Assets
 import SwiftUI
 import UniformTypeIdentifiers
 import NaturalLanguage
@@ -90,7 +92,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .Background.primary
         view.semanticContentAttribute = interfaceDirection == .rightToLeft ? .forceRightToLeft : .forceLeftToRight
         table.translatesAutoresizingMaskIntoConstraints = false
         table.separatorStyle = .none
@@ -319,7 +321,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
             AnyNativeDocumentCopy.text("This block cannot be edited here.")
         cell.marker.text = AnyNativeBlockMarkerPolicy.marker(for: block)
         let selected = presentation.selectedBlockIDs.contains(block.id)
-        cell.contentView.backgroundColor = selected ? UIColor.systemBlue.withAlphaComponent(0.045) : .clear
+        cell.contentView.backgroundColor = selected ? UIColor.Control.accent25 : .clear
         if cell.renderedSource?.utf8.elementsEqual(renderedSource.utf8) != true || cell.renderedNativeStyle != block.native["style"]
             || cell.renderedBlockType != block.type
             || cell.renderedContentSizeCategory != traitCollection.preferredContentSizeCategory {
@@ -434,7 +436,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
         }
         paragraph.lineSpacing = 3
         let base = AnyNativeTextTypography.font(for: block, compatibleWith: traitCollection)
-        return (base, [.font: base, .foregroundColor: UIColor.label, .paragraphStyle: paragraph])
+        return (base, [.font: base, .foregroundColor: UIColor.Text.primary, .paragraphStyle: paragraph])
     }
 
     private func attributed(_ projection: AnyInlineMarkdown, block: AnyEditorBlock) -> NSAttributedString {
@@ -802,7 +804,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
             self?.focus.cancel(); textView?.resignFirstResponder()
         }
         done.accessibilityIdentifier = "any-native-editor-done"
-        let anchor = UIBarButtonItem(image: UIImage(systemName: "link"), primaryAction: UIAction { [weak self, weak textView] _ in
+        let anchor = UIBarButtonItem(image: UIImage(asset: .X32.linkTo), primaryAction: UIAction { [weak self, weak textView] _ in
             guard let self, let textView,
                   let block = semanticAnchorTarget(textView, range: textView.selectedRange) else { return }
             let range = textView.selectedRange
@@ -815,15 +817,22 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
         })
         anchor.accessibilityLabel = PinkhaSemanticAnchorUI.text(.copyLink)
         anchor.accessibilityIdentifier = "pinkha.semanticAnchor.capture"
+        // The title stays as the accessibility label; the icon is the original markup icon.
+        func icon(_ asset: ImageAsset, _ item: UIBarButtonItem) -> UIBarButtonItem {
+            item.accessibilityLabel = item.title
+            item.image = UIImage(asset: asset)
+            return item
+        }
+        toolbar.tintColor = .Control.primary
         toolbar.items = [
-            item("B") { [weak self, weak textView] in self?.format(.bold, textView: textView) },
-            item("I") { [weak self, weak textView] in self?.format(.italic, textView: textView) },
-            item("S") { [weak self, weak textView] in self?.format(.strike, textView: textView) },
-            item("</>") { [weak self, weak textView] in self?.format(.code, textView: textView) },
+            icon(.TextStyles.bold, item("B") { [weak self, weak textView] in self?.format(.bold, textView: textView) }),
+            icon(.TextStyles.italic, item("I") { [weak self, weak textView] in self?.format(.italic, textView: textView) }),
+            icon(.TextStyles.strikethrough, item("S") { [weak self, weak textView] in self?.format(.strike, textView: textView) }),
+            icon(.TextStyles.code, item("</>") { [weak self, weak textView] in self?.format(.code, textView: textView) }),
             anchor,
             .flexibleSpace(),
-            item("↶") { [weak textView] in textView?.editHistory.undo() },
-            item("↷") { [weak textView] in textView?.editHistory.redo() },
+            icon(.X32.Undo.undo, item("↶") { [weak textView] in textView?.editHistory.undo() }),
+            icon(.X32.Undo.redo, item("↷") { [weak textView] in textView?.editHistory.redo() }),
             done
         ]
         toolbar.sizeToFit()
@@ -1172,18 +1181,20 @@ private final class AnyNativeBlockCell: UITableViewCell {
         textView.textContainerInset = UIEdgeInsets(top: 7, left: 0, bottom: 7, right: 0)
         textView.adjustsFontForContentSizeCategory = true
         textView.autocorrectionType = .default
-        marker.font = .preferredFont(forTextStyle: .body)
+        marker.font = Self.scaled(.bodyRegular, .body)
         marker.adjustsFontForContentSizeCategory = true
-        marker.textColor = .secondaryLabel
+        marker.textColor = .Text.primary
         marker.setContentHuggingPriority(.required, for: .horizontal)
-        sourceButton.titleLabel?.font = .preferredFont(forTextStyle: .caption1)
+        sourceButton.titleLabel?.font = Self.scaled(.caption1Regular, .caption1)
+        sourceButton.tintColor = .Text.secondary
         sourceButton.titleLabel?.adjustsFontForContentSizeCategory = true
         sourceButton.contentHorizontalAlignment = .leading
         sourceButton.addAction(UIAction { [weak self] _ in self?.sourceAction?() }, for: .touchUpInside)
-        stateLabel.font = .preferredFont(forTextStyle: .caption2)
+        stateLabel.font = Self.scaled(.caption1Regular, .caption1)
         stateLabel.adjustsFontForContentSizeCategory = true
-        stateLabel.textColor = .secondaryLabel; stateLabel.numberOfLines = 0
-        blockMenuButton.setImage(UIImage(systemName: "ellipsis"), for: .normal)
+        stateLabel.textColor = .Text.secondary; stateLabel.numberOfLines = 0
+        blockMenuButton.setImage(UIImage(asset: .X24.more), for: .normal)
+        blockMenuButton.tintColor = .Control.secondary
         blockMenuButton.accessibilityLabel = AnyNativeDocumentCopy.text("Block actions")
         blockMenuButton.showsMenuAsPrimaryAction = true
         blockMenuButton.setContentHuggingPriority(.required, for: .horizontal)
@@ -1203,6 +1214,10 @@ private final class AnyNativeBlockCell: UITableViewCell {
     }
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
+    /// Original faces, still following Dynamic Type like the editable text beside them.
+    private static func scaled(_ font: AnytypeFont, _ style: UIFont.TextStyle) -> UIFont {
+        UIFontMetrics(forTextStyle: style).scaledFont(for: font.uiKitFont)
+    }
     override func prepareForReuse() {
         super.prepareForReuse()
         textView.editHistory.removeAllActions()

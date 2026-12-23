@@ -1,6 +1,7 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import SwiftUI
 import UIKit
+import Assets
 import PinkhaAnyHost
 
 /// The local token retains the original session identity. A drag from a retired
@@ -25,9 +26,9 @@ struct AnyNativeHierarchyDragHandle: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     func makeUIView(context: Context) -> UIImageView {
-        let view = UIImageView(image: UIImage(systemName: "line.3.horizontal"))
+        let view = UIImageView(image: UIImage(asset: .X32.dragDrop))
         view.contentMode = .center
-        view.tintColor = .secondaryLabel
+        view.tintColor = .Control.secondary
         view.isUserInteractionEnabled = true
         view.isAccessibilityElement = true
         view.accessibilityTraits = .button

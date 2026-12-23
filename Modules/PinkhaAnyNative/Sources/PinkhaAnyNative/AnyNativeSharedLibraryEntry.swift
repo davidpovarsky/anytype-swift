@@ -1,6 +1,8 @@
 #if canImport(UIKit)
 import Foundation
 import SwiftUI
+import Assets
+import DesignKit
 import PinkhaAnyHost
 import PinkhaAnyUI
 
@@ -18,8 +20,12 @@ struct AnyNativeSharedLibraryEntry: View {
         Button {
             visible = true
         } label: {
-            Label(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"), systemImage: "doc.on.doc")
+            AnyNativeRow(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"), icon: .X24.addMembers) {
+                AnyNativeDisclosureIndicator()
+            }
         }
+        .buttonStyle(.plain)
+        .background(Color.Background.primary)
         .disabled(!library.isReady)
         .accessibilityIdentifier("any-managed-library")
         .sheet(isPresented: $visible, onDismiss: {
@@ -54,46 +60,51 @@ private struct SharedDocuments: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            AnyNativePlainList {
+                AnyNativeSection {
                     ForEach(documents) { document in
-                        Button(document.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : document.title) {
-                            Task { await open(document.id) }
+                        Button { Task { await open(document.id) } } label: {
+                            AnyNativeObjectRow(document.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : document.title,
+                                               icon: .CustomIcons.document)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("any-managed-document-row")
                     }
                     if cursor != nil {
-                        Button(AnyUIErrorText.text("עוד מסמכים", "More documents")) {
-                            Task { await load(next: true) }
+                        Button { Task { await load(next: true) } } label: {
+                            AnyNativeRow(AnyUIErrorText.text("עוד מסמכים", "More documents"), titleColor: .Text.secondary)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
-                Section(AnyUIErrorText.text("יצירת מסמך משותף", "Create a shared document")) {
-                    TextField(AnyUIErrorText.text("כותרת", "Title"), text: $title)
+                AnyNativeSection(AnyUIErrorText.text("יצירת מסמך משותף", "Create a shared document")) {
+                    AnyNativeTextFieldRow(AnyUIErrorText.text("כותרת", "Title"), text: $title)
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-title")
-                    TextField(AnyUIErrorText.text("פסקה ראשונה", "First paragraph"), text: $paragraph, axis: .vertical)
+                    AnyNativeTextFieldRow(AnyUIErrorText.text("פסקה ראשונה", "First paragraph"), text: $paragraph, axis: .vertical)
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-paragraph")
-                    Toggle(AnyUIErrorText.text("אני מסכים לכך שהשרת יוכל לקרוא את תוכן המסמך",
+                    AnyNativeToggle(AnyUIErrorText.text("אני מסכים לכך שהשרת יוכל לקרוא את תוכן המסמך",
                                                "I agree that the server can read this document"), isOn: $confirmsStorage)
                         .accessibilityIdentifier("any-managed-plaintext-consent")
-                    Button(pending == nil ? AnyUIErrorText.text("יצירה", "Create") : AnyUIErrorText.text("ניסיון חוזר", "Retry")) {
+                    StandardButton(pending == nil ? AnyUIErrorText.text("יצירה", "Create") : AnyUIErrorText.text("ניסיון חוזר", "Retry"),
+                                   style: .primaryLarge) {
                         Task { await create() }
                     }
+                    .padding(16)
                     .disabled(!confirmsStorage || title.isEmpty || title.utf8.count > 512 || paragraph.utf8.count > 65_536)
                     .accessibilityIdentifier("any-managed-create")
                 }
-                if let failure { Text(failure).accessibilityIdentifier("any-managed-error") }
+                if let failure { AnyNativeNote(failure, color: .Pure.red).accessibilityIdentifier("any-managed-error") }
             }
             .disabled(busy)
-            .navigationTitle(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"))
+            .anyNativeScreenTitle(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyUIErrorText.text("סגירה", "Close")) { dismiss() }.disabled(busy)
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: { AnyNativeBarIcon(.X24.close) }
+                        .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close")).disabled(busy)
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(AnyUIErrorText.text("רענון", "Refresh"), systemImage: "arrow.clockwise") {
-                        Task { await load(next: false) }
-                    }.disabled(busy)
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { Task { await load(next: false) } } label: { AnyNativeBarIcon(.X24.replace) }
+                        .accessibilityLabel(AnyUIErrorText.text("רענון", "Refresh")).disabled(busy)
                 }
             }
             .navigationDestination(isPresented: $showingEditor) {
