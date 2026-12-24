@@ -23,6 +23,8 @@ enum PinkhaNativeHeadingChapter {
     struct Move: Equatable, Sendable {
         let headingTitle: String
         let neighborTitle: String
+        /// A lower chapter placed after a higher one becomes the last part of it.
+        let endsInsideNeighbor: Bool
         /// The whole chapter that the learner chose, for the panel's text.
         let chapterCount: Int
         let blockIDs: [String]
@@ -196,6 +198,7 @@ enum PinkhaNativeHeadingChapter {
     private static func result(_ source: Section, moving: Section, neighbor: BlockInformation,
                                target: String, position: BlockPosition) -> Move {
         Move(headingTitle: title(source.heading), neighborTitle: title(neighbor),
+             endsInsideNeighbor: (boundaryLevel(neighbor) ?? source.level) < source.level,
              chapterCount: source.range.count, blockIDs: moving.blocks.map(\.id),
              targetID: target, position: position)
     }

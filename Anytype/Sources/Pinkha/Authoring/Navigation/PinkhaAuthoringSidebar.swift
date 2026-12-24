@@ -2607,7 +2607,9 @@ struct PinkhaAuthoringSidebarView: View {
         case .up, .before: true
         case .down, .after: false
         }
-        return PinkhaInspectorRow(title: isBefore ? text("Before “\(neighbor)”") : text("After “\(neighbor)”"),
+        let title = isBefore ? text("Before “\(neighbor)”")
+            : option.move.endsInsideNeighbor ? text("At the end of “\(neighbor)”") : text("After “\(neighbor)”")
+        return PinkhaInspectorRow(title: title,
                                   icon: isBefore ? .X24.Arrow.up : .X24.Arrow.down)
             .accessibilityIdentifier("pinkha.authoring.chapter.move.\(isBefore ? "before" : "after")")
     }

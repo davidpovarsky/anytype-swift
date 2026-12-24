@@ -33,6 +33,10 @@ struct PinkhaNativeHeadingChapterTests {
         #expect(try after(.after("ג"), "ב", page) == ["H1:א", "a", "H2:ג", "c", "H2:ב", "b", "H1:ד", "d"])
         #expect(try after(.after("א"), "ב", page) == ["H1:א", "a", "H2:ג", "c", "H2:ב", "b", "H1:ד", "d"])
         #expect(try after(.before("א"), "ג", page) == ["H2:ג", "c", "H1:א", "a", "H2:ב", "b", "H1:ד", "d"])
+        // A lower chapter after a higher one becomes its last part, and the panel must say so.
+        let traversal = try traversal(page)
+        #expect(try PinkhaNativeHeadingChapter.move(.after("ד"), of: "ב", in: traversal)?.endsInsideNeighbor == true)
+        #expect(try PinkhaNativeHeadingChapter.move(.after("ג"), of: "ב", in: traversal)?.endsInsideNeighbor == false)
         // Already there.
         #expect(try after(.before("ג"), "ב", page) == nil)
         #expect(try after(.after("ב"), "ג", page) == nil)
