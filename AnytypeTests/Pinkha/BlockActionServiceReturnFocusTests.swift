@@ -131,6 +131,31 @@ struct BlockActionServiceReturnFocusTests {
         #expect(fixture.insertions.consume(in: [fixture.destinationID]) == [fixture.destinationID])
     }
 
+    @Test("Backspace in a row moves the caret to the end of the row above without waiting for a redraw",
+          arguments: ["", "merged text"])
+    func backspaceMovesCaretToPreviousRow(removedText: String) async throws {
+        let fixture = try ReturnSplitFixture()
+        defer { fixture.close() }
+        fixture.models.items = [
+            .block(MergeRowModel(id: fixture.sourceID, text: fixture.sourceText)),
+            .block(MergeRowModel(id: fixture.destinationID, text: removedText))
+        ]
+        let previous = fixture.row(id: fixture.sourceID, text: fixture.sourceText)
+        fixture.attach(previous, y: 80)
+        let removed = fixture.row(id: fixture.destinationID, text: removedText)
+        fixture.attach(removed, y: 240)
+        removed.takeFocus(at: .beginning)
+        try #require(removed.textView.textView.isFirstResponder)
+
+        try await fixture.merge()
+        await finishMainQueueTurn()
+
+        #expect(fixture.textService.calls == ["merge"])
+        #expect(fixture.textService.mergedBlocks == [fixture.sourceID, fixture.destinationID])
+        #expect(previous.textView.textView.isFirstResponder, "The keyboard closes when the removed row still owns it")
+        #expect(previous.textView.textView.selectedRange == NSRange(location: fixture.sourceText.utf16.count, length: 0))
+    }
+
     private func finishMainQueueTurn() async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             DispatchQueue.main.async { continuation.resume() }
@@ -164,7 +189,7 @@ private final class ReturnSplitFixture {
     let window: UIWindow
     let controller: UIViewController
     private weak var previousKeyWindow: UIWindow?
-    private let models: EditorMainItemModelsHolder
+    let models: EditorMainItemModelsHolder
     private let actionService: BlockActionService
     private var closed = false
 
@@ -212,6 +237,10 @@ private final class ReturnSplitFixture {
             range: NSRange(location: sourceText.utf16.count, length: 0),
             newBlockContentType: .text
         )
+    }
+
+    func merge() async throws {
+        try await actionService.merge(secondBlockId: destinationID)
     }
 
     func expectSplitArguments() {
@@ -274,6 +303,7 @@ private final class ReturnSplitTextService: TextServiceProtocol {
     private(set) var setContext: String?
     private(set) var setBlock: String?
     private(set) var writtenText: String?
+    private(set) var mergedBlocks = [String]()
     private(set) var splitContext: String?
     private(set) var splitBlock: String?
     private(set) var splitRange: NSRange?
@@ -306,7 +336,8 @@ private final class ReturnSplitTextService: TextServiceProtocol {
     }
 
     func merge(contextId: String, firstBlockId: String, secondBlockId: String) async throws {
-        throw UnexpectedReturnRPC.called("merge")
+        calls.append("merge")
+        mergedBlocks = [firstBlockId, secondBlockId]
     }
 
     func setStyle(contextId: String, blockId: String, style: BlockText.Style) async throws {
@@ -320,6 +351,21 @@ private final class ReturnSplitTextService: TextServiceProtocol {
     func setTextIcon(contextId: String, blockId: String, imageObjectId: String, emojiUnicode: String) async throws {
         throw UnexpectedReturnRPC.called("setTextIcon")
     }
+}
+
+private struct MergeRowModel: BlockViewModelProtocol {
+    let info: BlockInformation
+    let className = "MergeRowModel"
+
+    init(id: String, text: String) {
+        info = .empty(id: id, content: .text(.plain(text, contentType: .text)))
+    }
+
+    func makeContentConfiguration(maxWidth: CGFloat) -> any UIContentConfiguration {
+        UIListContentConfiguration.cell()
+    }
+
+    func didSelectRowInTableView(editorEditingState: EditorEditingState) {}
 }
 
 private enum UnexpectedReturnRPC: Error {

@@ -165,11 +165,10 @@ final class BlockActionService: BlockActionServiceProtocol {
         }
 
         if let textContent = previousBlock.info.textContent {
-            cursorManager.focus(
-                at: previousBlock.blockId,
-                position: .at(NSRange(location: Int(textContent.text.utf16.count), length: 0))
-            )
+            // One request, published once: a separate focus(at:) before this assignment is superseded
+            // by it, and then nothing moves the caret when merging an empty row changes no text.
             cursorManager.blockFocus = BlockFocus(id: previousBlock.blockId, position: .at(NSRange(location: textContent.text.utf16.count, length: 0)))
+            cursorManager.applyCurrentFocus(shouldInvalidateFocus: false)
         }
         try await textServiceHandler.merge(contextId: documentId, firstBlockId: previousBlock.blockId, secondBlockId: secondBlockId)
     }

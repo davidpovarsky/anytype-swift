@@ -844,11 +844,18 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             enqueueTextChange(textView: textView, allowDeferral: false)
         }
         let held = typeAhead?.begin(in: textView)
-        let movesFocus = keyboardActionMovesFocus(capturedAction)
+        let enterMovesFocus = keyboardActionMovesFocus(capturedAction)
+        // Backspace may also remove the empty row above and leave the caret here, which is known
+        // only afterwards; waiting for a move that never comes would delay the held letters.
+        let movesFocus = { @MainActor [cursorManager] in
+            guard case .delete = capturedAction else { return enterMovesFocus }
+            guard let request = cursorManager.blockFocus?.requestId else { return false }
+            return request == cursorManager.focusRequestId
+        }
         Task { @MainActor [weak self, weak row, weak textView, typeAhead] in
             var completed = false
             defer {
-                if let held { typeAhead?.finish(held, movesFocus: completed && movesFocus) }
+                if let held { typeAhead?.finish(held, movesFocus: completed && movesFocus()) }
             }
             guard let self, let row, let textView else { return }
             @MainActor func ownsInput() -> Bool {
@@ -907,7 +914,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         case .enterForEmpty:
             return !text.contentType.isList && info.childrenIds.isEmpty
         case .delete:
-            return !text.contentType.isList && text.contentType != .quote && text.contentType != .callout
+            return false
         }
     }
 
