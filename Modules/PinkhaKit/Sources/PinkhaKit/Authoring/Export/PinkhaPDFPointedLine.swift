@@ -27,21 +27,23 @@ final class PinkhaPDFPointedLine {
         /// Plain letter to write instead of the painted one, nil when it is already plain.
         var plain: CGGlyph?
         /// Every point typed after this letter, in typing order.
-        var typed: [Point] = []
+        var typed: [CGGlyph] = []
         var isPoint: Bool { PinkhaPDFPointedLine.isPoint(character) }
     }
-    private struct Point { let glyph: CGGlyph; let offset: Int }
+    private struct Underline { let from: CGPoint; let to: CGPoint; let width: CGFloat; let color: CGColor }
+    private final class Strokes { var width: CGFloat = 1; var from = CGPoint.zero; var lines: [(CGPoint, CGPoint, CGFloat)] = [] }
     private struct OutlineKey: Hashable { let font: CTFont; let glyph: CGGlyph }
 
     private static let all = CFRange(location: 0, length: 0)
     private var outlines: [OutlineKey: CGPath] = [:]
 
     func draw(_ line: CTLine, text: String, in context: CGContext) {
-        guard let runs = Self.runs(line, text: text as NSString) else {
+        let origin = context.textPosition
+        guard let runs = Self.runs(line, text: text as NSString),
+              let underlines = Self.underlines(line, runs: runs, at: origin, scale: context.ctm) else {
             CTLineDraw(line, context)
             return
         }
-        let origin = context.textPosition
         context.saveGState()
         var points: [Glyph] = []
         for run in runs {
@@ -65,23 +67,22 @@ final class PinkhaPDFPointedLine {
                 }
             }
         }
+        for underline in underlines {
+            context.setStrokeColor(underline.color)
+            context.setLineWidth(underline.width)
+            context.strokeLineSegments(between: [underline.from, underline.to])
+        }
         context.restoreGState()
     }
 
     private func attach(_ points: inout [Glyph], to letter: Glyph, origin: CGPoint, in context: CGContext) {
         for point in points { outline(point, origin: origin, in: context) }
-        // The font may join some typed points to the letter. The rest are matched
-        // by glyph: beside a joined point CoreText reports the wrong text index.
-        var typed = letter.typed
-        var written: [(Glyph, Point)] = []
-        for point in points {
-            let match = typed.firstIndex { $0.glyph == point.glyph } ?? typed.firstIndex { $0.offset == point.offset }
-            written.append((point, Point(glyph: point.glyph, offset: match.map { typed.remove(at: $0).offset } ?? point.offset)))
-        }
-        if letter.plain != nil { written += typed.map { (letter, $0) } }
+        // The typed points are written, not the painted ones: the font may join
+        // some to the letter, and CoreText then reports a wrong index for the rest.
         // Last typed first, because the line is written from left to right.
-        for (source, point) in written.sorted(by: { $0.1.offset > $1.1.offset }) {
-            hidden(point.glyph, of: source, at: letter.position, origin: origin, in: context)
+        let written = letter.typed.isEmpty ? points.map { ($0, $0.glyph) } : letter.typed.reversed().map { (letter, $0) }
+        for (source, point) in written {
+            hidden(point, of: source, at: letter.position, origin: origin, in: context)
         }
         points.removeAll(keepingCapacity: true)
     }
@@ -93,10 +94,9 @@ final class PinkhaPDFPointedLine {
         var result: [[Glyph]] = []
         for run in CTLineGetGlyphRuns(line) as! [CTRun] {
             let attributes = CTRunGetAttributes(run) as NSDictionary
-            // Only CTLineDraw paints underlines, and a slanted fallback run
-            // carries a matrix that separate outlines would not follow.
-            guard ((attributes[NSAttributedString.Key.underlineStyle] as? NSNumber)?.intValue ?? 0) == 0,
-                  CTRunGetTextMatrix(run).isIdentity,
+            // A slanted fallback run carries a matrix that separate outlines
+            // would not follow.
+            guard CTRunGetTextMatrix(run).isIdentity,
                   let fontValue = attributes[kCTFontAttributeName as String] else { return nil }
             let font = fontValue as! CTFont
             let color = attributes[kCTForegroundColorAttributeName as String].map { $0 as! CGColor }
@@ -130,6 +130,58 @@ final class PinkhaPDFPointedLine {
         return result.map { $0.map { withPlainText($0, text: text) } }
     }
 
+    /// Only CTLineDraw paints underlines, and it leaves gaps around the points.
+    /// It draws the line once on a scratch page, and its strokes are read back.
+    private static func underlines(_ line: CTLine, runs: [[Glyph]], at origin: CGPoint, scale: CGAffineTransform) -> [Underline]? {
+        let glyphs = runs.flatMap { $0 }.filter { !$0.isPoint }.sorted { $0.position.x < $1.position.x }
+        guard glyphs.contains(where: {
+            (((CTRunGetAttributes($0.run) as NSDictionary)[kCTUnderlineStyleAttributeName as String] as? NSNumber)?.intValue ?? 0) != 0
+        }) else { return [] }
+        let data = NSMutableData()
+        var box = CGRect(x: 0, y: 0, width: 2_000, height: 2_000)
+        guard let consumer = CGDataConsumer(data: data as CFMutableData),
+              let scratch = CGContext(consumer: consumer, mediaBox: &box, nil) else { return nil }
+        scratch.beginPDFPage(nil)
+        // CoreText aligns the stroke to the page, so the scale has to match.
+        scratch.concatenate(scale)
+        scratch.textPosition = origin
+        CTLineDraw(line, scratch)
+        scratch.endPDFPage()
+        scratch.closePDF()
+        guard let provider = CGDataProvider(data: data as CFData), let page = CGPDFDocument(provider)?.page(at: 1),
+              let table = CGPDFOperatorTableCreate() else { return nil }
+        CGPDFOperatorTableSetCallback(table, "w") { scanner, info in
+            var width: CGFloat = 0
+            if CGPDFScannerPopNumber(scanner, &width) { PinkhaPDFPointedLine.strokes(info).width = width }
+        }
+        CGPDFOperatorTableSetCallback(table, "m") { scanner, info in
+            PinkhaPDFPointedLine.strokes(info).from = PinkhaPDFPointedLine.point(scanner)
+        }
+        CGPDFOperatorTableSetCallback(table, "l") { scanner, info in
+            let strokes = PinkhaPDFPointedLine.strokes(info)
+            strokes.lines.append((strokes.from, PinkhaPDFPointedLine.point(scanner), strokes.width))
+        }
+        let strokes = Strokes()
+        let content = CGPDFContentStreamCreateWithPage(page)
+        let scanner = CGPDFScannerCreate(content, table, Unmanaged.passUnretained(strokes).toOpaque())
+        guard withExtendedLifetime(strokes, { CGPDFScannerScan(scanner) }), !strokes.lines.isEmpty else { return nil }
+        return strokes.lines.map { from, to, width in
+            let color = glyphs.last { origin.x + $0.position.x <= from.x + 0.01 }?.color ?? CGColor(gray: 0, alpha: 1)
+            return Underline(from: from, to: to, width: width, color: color)
+        }
+    }
+
+    private static func strokes(_ info: UnsafeMutableRawPointer?) -> Strokes {
+        Unmanaged<Strokes>.fromOpaque(info!).takeUnretainedValue()
+    }
+
+    private static func point(_ scanner: CGPDFScannerRef) -> CGPoint {
+        var x: CGFloat = 0, y: CGFloat = 0
+        _ = CGPDFScannerPopNumber(scanner, &y)
+        _ = CGPDFScannerPopNumber(scanner, &x)
+        return CGPoint(x: x, y: y)
+    }
+
     private static func isPoint(_ value: UInt16) -> Bool {
         switch value {
         case 0x0591...0x05BD, 0x05BF, 0x05C1, 0x05C2, 0x05C4, 0x05C5, 0x05C7: true
@@ -146,7 +198,7 @@ final class PinkhaPDFPointedLine {
         while offset < text.length, isPoint(text.character(at: offset)) {
             guard var point = nominal(text.character(at: offset), in: glyph.font),
                   CTFontGetAdvancesForGlyphs(glyph.font, .horizontal, &point, nil, 1) == 0 else { return glyph }
-            result.typed.append(Point(glyph: point, offset: offset))
+            result.typed.append(point)
             offset += 1
         }
         result.plain = plain == glyph.glyph ? nil : plain

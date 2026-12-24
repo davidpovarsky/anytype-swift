@@ -49,6 +49,24 @@ final class PinkhaPDFPointedTextTests: XCTestCase {
         }
     }
 
+    func testUnderlineAndTypingOrderOfPointsDoNotChangeTheText() throws {
+        // The same letter with qamats before dagesh, and with dagesh before qamats.
+        let qamatsFirst = "צִו\u{05B8}\u{05BC}ה", dageshFirst = "צִו\u{05BC}\u{05B8}ה"
+        let text = "עֶרֶב \(qamatsFirst) \(dageshFirst) English בְּרָכָה"
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: "pointed", objectID: "underlined", title: "",
+            localeIdentifier: "he-IL", blocks: [
+                .init(id: "plain", text: try .init(text: text), direction: .rightToLeft),
+                .init(id: "underlined", text: try .init(text: text),
+                      inlineStyles: [.init(range: NSRange(location: 0, length: text.utf16.count), styles: .underline)],
+                      direction: .rightToLeft)
+            ])
+        let pdf = try XCTUnwrap(PDFDocument(data: PinkhaPDFExport.data(for: snapshot)))
+        let found = (pdf.string ?? "").split(whereSeparator: \.isWhitespace).map(String.init)
+        for word in text.split(separator: " ").map(String.init) {
+            XCTAssertEqual(found.filter { same($0, word) }.count, 2, word)
+        }
+    }
+
     func testPointedTextLooksTheSameAsPlainCoreText() throws {
         let line = try XCTUnwrap(CTLineCreateWithAttributedString(NSAttributedString(string: words.joined(separator: " "),
             attributes: [NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("Helvetica" as CFString, 24, nil)])) as CTLine?)

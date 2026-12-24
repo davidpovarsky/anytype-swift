@@ -18,7 +18,7 @@ import UIKit
 
 /// One immutable snapshot through both ORIGINAL native exporters. This is an
 /// artifact/adapter case, not mounted capture, native palette or Word acceptance.
-/// Note labels are checked by their painted ink, see assertPaintedBlack.
+/// Whole words and note labels are checked by their painted ink, see assertPainted.
 final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
     private typealias Color = PinkhaAuthoringTextColor
     private let red = Color(red: 224, green: 32, blue: 48)
@@ -92,8 +92,9 @@ final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
         var samples: [ColorSample] = []
         for (token, color) in [("FIRSTFRAGMENT", red), ("English", green), ("CELLLINK", red),
                                ("תּוֹרָה", green), ("NOTEONE", blue), ("NOTETWO", red)] {
-            samples.append(try colorSample(unique(token, in: pdf), label: token,
-                expected: Array(repeating: color, count: token.utf16.count)))
+            let selection = try unique(token, in: pdf)
+            let page = try XCTUnwrap(selection.pages.first)
+            try assertPainted(color, in: selection.bounds(for: page), on: page, token)
         }
         samples.append(try colorSample(unique("TARGET", in: pdf), label: "Final fragment has different start/end colors",
             expected: [green, green, blue, blue, blue, blue]))
@@ -129,15 +130,14 @@ final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
             samples.append(try colorSample(XCTUnwrap(page.selection(for: forward.bounds)),
                 label: "Forward " + number + " samples the START of the final original fragment",
                 expected: [number == "1" ? green : black]))
-            try assertPaintedBlack(reverse.bounds, on: page, "Return " + number + " is the default synthetic note label")
+            try assertPainted(black, in: reverse.bounds, on: page, "Return " + number + " is the default synthetic note label")
         }
         let externalLinks = page.annotations.filter { $0.url == sourceURL }
         XCTAssertEqual(externalLinks.count, 1)
         let external = try XCTUnwrap(externalLinks.first)
         let externalSelection = try XCTUnwrap(page.selection(for: external.bounds))
         XCTAssertEqual(Data((externalSelection.string ?? "").utf8), Data("CELLLINK".utf8))
-        samples.append(try colorSample(externalSelection, label: "Original external source link",
-            expected: Array(repeating: red, count: "CELLLINK".utf16.count)))
+        try assertPainted(red, in: externalSelection.bounds(for: page), on: page, "Original external source link")
 
         // Save every observed PDFKit unit/color before asserting.
         let encoder = JSONEncoder()
@@ -170,10 +170,11 @@ final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
         // acceptance remain separate; retaining ActualText is not their PASS.
     }
 
-    /// PDFKit reports a shifted foreground when it reorders a line that mixes
-    /// Hebrew and Latin, although the page paints the label black. Read the ink.
-    private func assertPaintedBlack(_ bounds: CGRect, on page: PDFPage, _ message: String,
-                                    file: StaticString = #filePath, line: UInt = #line) throws {
+    /// PDFKit reports the foreground of a neighbouring letter when it reorders a
+    /// line that mixes Hebrew and Latin, although the page is painted correctly.
+    /// Every pixel must be a blend of white and the expected color.
+    private func assertPainted(_ color: Color, in bounds: CGRect, on page: PDFPage, _ message: String,
+                               file: StaticString = #filePath, line: UInt = #line) throws {
         let scale: CGFloat = 6, width = Int(ceil(bounds.width * scale)), height = Int(ceil(bounds.height * scale))
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
             bytesPerRow: width * 4, space: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB)),
@@ -184,13 +185,17 @@ final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
         page.draw(with: .mediaBox, to: context)
         let bytes = UnsafeRawBufferPointer(start: try XCTUnwrap(context.data), count: width * height * 4)
-        var darkest = [255, 255, 255]
+        let ink: [Double] = [255 - Double(color.red), 255 - Double(color.green), 255 - Double(color.blue)]
+        let total: Double = ink[0] + ink[1] + ink[2]
+        var strongest = 0.0, foreign = 0
         for index in stride(from: 0, to: bytes.count, by: 4) {
-            let pixel: [Int] = [Int(bytes[index]), Int(bytes[index + 1]), Int(bytes[index + 2])]
-            let sum: Int = pixel[0] + pixel[1] + pixel[2]
-            if sum < darkest[0] + darkest[1] + darkest[2] { darkest = pixel }
+            let pixel: [Double] = [255 - Double(bytes[index]), 255 - Double(bytes[index + 1]), 255 - Double(bytes[index + 2])]
+            let share: Double = (pixel[0] + pixel[1] + pixel[2]) / total
+            strongest = max(strongest, share)
+            if (0..<3).contains(where: { abs(pixel[$0] - share * ink[$0]) > 12 }) { foreign += 1 }
         }
-        XCTAssertLessThan(max(darkest[0], darkest[1], darkest[2]), 40, "\(message): \(darkest)", file: file, line: line)
+        XCTAssertEqual(strongest, 1, accuracy: 0.05, message, file: file, line: line)
+        XCTAssertEqual(foreign, 0, message + ": pixels of another color", file: file, line: line)
     }
 
     private func fixture(sourceURL: URL) throws -> PinkhaDocumentExportSnapshot {
