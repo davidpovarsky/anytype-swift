@@ -29,6 +29,7 @@ public enum PinkhaMiniAppsPresentation {
                                   header: Header? = nil, searchField: SearchField? = nil,
                                   authorize: @escaping () throws -> Void = {},
                                   onOpen: @escaping (UUID?) -> Bool) -> UIViewController {
+        PinkhaMiniAppsHostNames.install()
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
@@ -42,7 +43,7 @@ public enum PinkhaMiniAppsPresentation {
                 try authorize()
             }, embeddedCatalog: {
                 _ = try PinkhaHanlinApplicationCatalog.shared.context()
-                return try await HanlinExternalMiniAppView.embeddedCatalog()
+                return try await HanlinExternalMiniAppView.embeddedCatalog().map(PinkhaMiniAppsHostNames.named)
             },
             onManagePackages: { _ = onOpen(nil) },
             onInvoke: { onOpen($0) })
@@ -58,6 +59,7 @@ public enum PinkhaMiniAppsPresentation {
     public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
                                        appearance: PinkhaHanlinAppearance? = nil,
                                        onReturned: @escaping () -> Void) -> UIViewController {
+        PinkhaMiniAppsHostNames.install()
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         if let requestID {
             let destination = HanlinExternalMiniAppView(requestID: requestID, store: store,
@@ -163,6 +165,7 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
     }
 
     private func load() {
+        PinkhaMiniAppsHostNames.install()
         do {
             _ = try PinkhaHanlinApplicationCatalog.shared.context()
             // Retain only the dismissal handles, not this view's content state.

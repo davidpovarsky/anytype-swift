@@ -32,6 +32,8 @@ enum PinkhaMiniAppsEntry {
     static func button(action: @escaping () -> Void) -> UIButton {
         var configuration = UIButton.Configuration.glassIOS26()
         configuration.image = UIImage(systemName: PinkhaMiniAppsStrings.symbol)
+        // The symbol is wider than the 24pt icons beside it; at the default size it looks heavier.
+        configuration.preferredSymbolConfigurationForImage = .init(pointSize: 15)
         configuration.baseForegroundColor = .Control.primary
         let button = UIButton(configuration: configuration)
         button.accessibilityLabel = PinkhaMiniAppsStrings.title

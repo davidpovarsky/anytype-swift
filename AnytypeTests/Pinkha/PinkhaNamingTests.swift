@@ -50,6 +50,42 @@ final class PinkhaNamingTests: XCTestCase {
         }
     }
 
+    /// The add-ons windows belong to the shared SDK; they must not bring back its names.
+    func testSharedWindowsUseOurNames() throws {
+        let sdkTexts = ["MiniApps",
+                        "Done",
+                        "Search MiniApps",
+                        "Loading MiniApps",
+                        "MiniApps unavailable",
+                        "No MiniApps yet",
+                        "Edit MiniApps and windows",
+                        "Open shared MiniApps in a new window",
+                        "Opening MiniApp…",
+                        "MiniApp unavailable",
+                        "This MiniApp is no longer installed.",
+                        "Transfer from Hanlin",
+                        "The shared MiniApps container is unavailable.",
+                        "This MiniApps request uses an unsupported format.",
+                        "A different MiniApps request already has this identifier.",
+                        "The original MiniApps request could not be found.",
+                        "This MiniApps request already has a different completed result.",
+                        "The selected text changed while the MiniApp was open.",
+                        "The MiniApps link could not be created.",
+                        "The MiniApps catalog contains a duplicate app identifier."]
+        for hebrew in [true, false] {
+            for sdkText in sdkTexts {
+                let text = try XCTUnwrap(PinkhaMiniAppsHostNames.text(sdkText, hebrew: hebrew), sdkText)
+                for old in ["Hanlin", "MiniApp", "אפליקצי", "%"] {
+                    XCTAssertFalse(text.contains(old), text)
+                }
+                // A key missing from the catalog comes back in English.
+                XCTAssertEqual(text.contains { ("א"..."ת").contains($0) }, hebrew, text)
+            }
+        }
+        XCTAssertEqual(PinkhaMiniAppsHostNames.text("MiniApps", hebrew: true), "תוספים")
+        XCTAssertNil(PinkhaMiniAppsHostNames.text("More", hebrew: true))
+    }
+
     func testValuesAreInsertedInEachLanguage() {
         let text: PinkhaText = "Note \(1234)"
         XCTAssertEqual(text.string(hebrew: true), "הערה 1234")
