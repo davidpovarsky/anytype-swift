@@ -2053,10 +2053,6 @@ final class PinkhaOutlineKeyboardFocusReceipt {
 }
 
 enum PinkhaAuthoringStrings {
-    static func text(_ text: PinkhaText, locale: Locale = .current) -> String {
-        text.string(hebrew: locale.language.languageCode?.identifier == "he")
-    }
-
     static func text(_ key: String.LocalizationValue, locale: Locale = .current) -> String {
         String(localized: key, table: "PinkhaAuthoringSidebar", bundle: .main, locale: locale)
     }

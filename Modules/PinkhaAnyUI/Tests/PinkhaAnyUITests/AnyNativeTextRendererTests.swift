@@ -1279,7 +1279,6 @@ extension AnyNativeTextRendererTests {
             XCTAssertEqual(fixture.navigationWriteCount, 1)
             context.runGate.release(rejectFurtherReads: true)
             let acceptedWarning = AnyUIErrorText.text(
-                "תאריך הפתיחה עודכן, אך לא ניתן לבדוק את הערך הנוכחי.",
                 "The last-opened date was updated, but the current value could not be checked.")
             try await self.waitForMountedRefresh(fixture) { model.message == acceptedWarning }
             XCTAssertFalse(model.canWrite)
