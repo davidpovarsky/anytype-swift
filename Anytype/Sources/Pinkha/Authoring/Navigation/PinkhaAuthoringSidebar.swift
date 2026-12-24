@@ -2923,11 +2923,7 @@ struct PinkhaAuthoringSidebarView: View {
                 documentSearchRetry(text("The content or view changed. Refresh the search."))
             case .results:
                 if model.displayedDocumentSearchMatches.isEmpty {
-                    EmptyStateView(title: Loc.nothingFound,
-                        subtitle: model.sectionSearch.isChapter
-                            ? text("No returned excerpts belong to this chapter. This does not establish that the text is absent.")
-                            : "",
-                        style: .plain)
+                    EmptyStateView(title: Loc.nothingFound, style: .plain)
                 }
             case .failed:
                 documentSearchRetry(text("The search did not complete. You can try again."))

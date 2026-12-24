@@ -1,58 +1,43 @@
 import Foundation
 import Services
-import ProtobufMessages
+import PinkhaKit
 import XCTest
 @testable import Anytype
 
-/// Original Services/protobuf fixtures. They do not invoke RPC or replace the
-/// original App's owner, Context, engine, or mounted UI acceptance.
+/// The original block container and traversal. Opening the search and moving to a
+/// match in the mounted editor are checked in the app.
 @MainActor
 final class PinkhaNativeDocumentSearchTests: XCTestCase {
-    func testOriginalNativeRequestBindsOneObjectAndSpaceWithoutChangingQueryBytes() throws {
-        let query = "  שָׁלוֹם e\u{0301} 👩🏽‍💻  "
-        let request = try PinkhaNativeDocumentSearch.request(spaceID: "space", objectID: "document", query: query)
-        XCTAssertEqual(request.spaceId, "space")
-        XCTAssertTrue(request.fullText.utf8.elementsEqual(query.utf8))
-        XCTAssertEqual(request.offset, 0)
-        XCTAssertEqual(request.limit, 1)
-        XCTAssertEqual(request.filters, [
-            SearchHelper.includeIdsFilter(["document"]),
-            SearchHelper.spaceIdFilter("space"),
-            SearchHelper.isDeletedFilter(isDeleted: false)
-        ])
-        XCTAssertTrue(request.sorts.isEmpty)
-        XCTAssertTrue(request.keys.isEmpty)
-        XCTAssertThrowsError(try PinkhaNativeDocumentSearch.request(spaceID: "", objectID: "document", query: query))
-        XCTAssertThrowsError(try PinkhaNativeDocumentSearch.request(spaceID: "space", objectID: "", query: query))
-        XCTAssertThrowsError(try PinkhaNativeDocumentSearch.request(spaceID: "space", objectID: "document", query: " \n"))
+    func testEveryTextBlockIsSearchedInDocumentOrderIncludingNestedOnes() async throws {
+        let container = container()
+        let blocks = try PinkhaNativeDocumentSearch.textBlocks(rootID: "root", container: container,
+            showsDescription: false)
+        XCTAssertEqual(blocks.map(\.id), ["root", "title", "first", "nested", "last"])
+        let found = try await PinkhaDocumentTextSearch.candidates(for: "דברים", in: blocks)
+        XCTAssertEqual(found.map(\.blockID), ["first", "nested", "last"])
     }
 
-    func testOriginalMetadataKeepsBlockIDsExcerptsAndUTF16RangesWithoutPropertySubstitution() throws {
-        var first = SearchMeta()
-        first.blockID = "original-block"
-        first.highlight = "שָׁלוֹם 👩🏽‍💻"
-        var good = Anytype_Model_Range()
-        good.from = 0
-        good.to = Int32(("שָׁלוֹם" as NSString).length)
-        var negative = Anytype_Model_Range()
-        negative.from = -1
-        negative.to = 2
-        first.highlightRanges = [good, negative]
-        var second = first
-        second.highlight = "another excerpt of the same block"
-        var property = first
-        property.blockID = ""
-        property.relationKey = BundledPropertyKey.name.rawValue
-        var empty = first
-        empty.highlight = ""
-        let before = [first, second, property, empty]
-        let result = PinkhaNativeDocumentSearch.candidates(from: before)
-        XCTAssertEqual(result.count, 2)
-        guard result.count == 2 else { return }
-        XCTAssertEqual(result.map(\.blockID), ["original-block", "original-block"])
-        XCTAssertTrue(result[0].excerpt.utf8.elementsEqual(first.highlight.utf8))
-        XCTAssertEqual(result[0].highlights, [NSRange(location: 0, length: Int(good.to))])
-        XCTAssertEqual(result[1].excerpt, second.highlight)
-        XCTAssertEqual(before, [first, second, property, empty])
+    func testTheDescriptionIsSearchedOnlyWhenTheEditorShowsIt() throws {
+        let blocks = try PinkhaNativeDocumentSearch.textBlocks(rootID: "root", container: container(),
+            showsDescription: true)
+        XCTAssertEqual(blocks.map(\.id), ["root", "title", "description", "first", "nested", "last"])
+    }
+
+    private func container() -> InfoContainer {
+        let container = InfoContainer()
+        container.add(block("root", .text(.empty(contentType: .title)),
+            children: ["title", "description", "first", "line", "last"]))
+        container.add(block("title", .text(.plain("הלכות שבת", contentType: .title))))
+        container.add(block("description", .text(.plain("דברים שלא מוצגים", contentType: .description))))
+        container.add(block("first", .text(.plain("דברים בעניין", contentType: .text)), children: ["nested"]))
+        container.add(block("nested", .text(.plain("עוד דְּבָרִים", contentType: .text))))
+        container.add(block("line", .divider(.init(style: .line))))
+        container.add(block("last", .text(.plain("סוף דברים", contentType: .text))))
+        return container
+    }
+
+    private func block(_ id: String, _ content: BlockContent, children: [String] = []) -> BlockInformation {
+        .init(id: id, content: content, backgroundColor: nil, horizontalAlignment: .left,
+            childrenIds: children, configurationData: .init(parentId: nil, backgroundColor: nil), fields: [:])
     }
 }

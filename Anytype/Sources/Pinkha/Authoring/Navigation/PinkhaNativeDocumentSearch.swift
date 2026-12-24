@@ -1,25 +1,21 @@
 import Foundation
-import Factory
 import Services
 import PinkhaKit
 
-/// A bounded consumer of the original stock document's native indexed search.
-/// It does not search managed Any documents through Heart or create a local index.
+/// Searches the text of the open stock document as it is on screen. Heart's indexed
+/// search is meant for finding documents: it returns one best excerpt for each object,
+/// so a word that appears several times in a document showed only once.
 @MainActor
 enum PinkhaNativeDocumentSearch {
     enum Failure: LocalizedError {
-        case unavailable, unavailableReadAuthority, invalidQuery, unexpectedResult
+        case unavailable, invalidQuery
 
         var errorDescription: String? {
             switch self {
             case .unavailable:
                 PinkhaHeartAuthoringStrings.text("Document search is unavailable for the current document's engine.")
-            case .unavailableReadAuthority:
-                PinkhaHeartAuthoringStrings.text("The editor's read authority is unavailable. Reopen the document.")
             case .invalidQuery:
                 PinkhaHeartAuthoringStrings.text("Enter text to search.")
-            case .unexpectedResult:
-                PinkhaHeartAuthoringStrings.text("The search results could not be verified for this document. Try refreshing.")
             }
         }
     }
@@ -33,69 +29,27 @@ enum PinkhaNativeDocumentSearch {
         document is BaseDocument
     }
 
-    static func request(spaceID: String, objectID: String, query: String) throws -> SearchRequest {
-        guard !spaceID.isEmpty, !objectID.isEmpty else {
-            throw PinkhaNativeBlockNavigationError.staleContext
-        }
-        guard query.contains(where: { !$0.isWhitespace }) else { throw Failure.invalidQuery }
-        return SearchRequest(spaceId: spaceID,
-            filters: [SearchHelper.includeIdsFilter([objectID]), SearchHelper.spaceIdFilter(spaceID),
-                      SearchHelper.isDeletedFilter(isDeleted: false)],
-            sorts: [], fullText: query, keys: [], offset: 0, limit: 1)
-    }
-
     static func search(query: String, document: any BaseDocumentProtocol,
                        context: PinkhaNativeBlockNavigation.Context) async throws -> Response {
         guard supports(document) else { throw Failure.unavailable }
-        let editor = try context.validate()
-        guard context.document === document else { throw PinkhaNativeBlockNavigationError.staleContext }
-        guard let nativeOwner = editor.viewModel?.pinkhaOriginalWriteOwner else {
-            throw Failure.unavailableReadAuthority
-        }
-        try nativeOwner.validateDocument(document)
-        let nativeRequest = try request(spaceID: document.spaceId, objectID: document.objectId, query: query)
-        let objectID = document.objectId
-        let operation: @MainActor @Sendable () async throws -> Response = {
-            _ = try context.validate()
-            try nativeOwner.validateDocument(document)
-            let results = try await Container.shared.searchWithMetaMiddleService().search(data: nativeRequest)
-            _ = try context.validate()
-            guard context.document === document,
-                  document.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
-                  document.objectId.utf8.elementsEqual(objectID.utf8),
-                  results.count <= 1 else { throw Failure.unexpectedResult }
-            for result in results {
-                guard result.objectDetails.id.utf8.elementsEqual(objectID.utf8),
-                      result.objectDetails.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
-                      result.objectDetails.isDeleted != true else { throw Failure.unexpectedResult }
-            }
-            let blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
-                container: document.infoContainer).orderedBlocks
-            let liveIDs = Set(blocks.compactMap { block -> String? in
-                guard case .text = block.content else { return nil }
-                return block.id
-            })
-            _ = try context.validate()
-            return Response(candidates: candidates(from: results.flatMap(\.meta)), liveTextBlockIDs: liveIDs)
-        }
-        let response = try await nativeOwner.performRead(
-            contextId: objectID, spaceId: nativeRequest.spaceId,
-            rpcNames: ["ObjectSearchWithMeta"], operation: operation)
+        guard query.contains(where: { !$0.isWhitespace }) else { throw Failure.invalidQuery }
         _ = try context.validate()
-        return response
+        guard context.document === document else { throw PinkhaNativeBlockNavigationError.staleContext }
+        let blocks = try textBlocks(rootID: document.objectId, container: document.infoContainer,
+            showsDescription: document.details?.featuredRelations
+                .contains(BundledPropertyKey.description.rawValue) == true)
+        let candidates = try await PinkhaDocumentTextSearch.candidates(for: query, in: blocks)
+        _ = try context.validate()
+        return Response(candidates: candidates, liveTextBlockIDs: Set(blocks.map(\.id)))
     }
 
-    /// Original Meta.highlightRanges uses UTF-16, not Swift Character offsets.
-    /// The presentation state validates bounds and surrogate boundaries separately.
-    static func candidates(from metadata: [SearchMeta]) -> [PinkhaDocumentSearchState.Candidate] {
-        metadata.compactMap { item in
-            guard !item.blockID.isEmpty, !item.highlight.isEmpty else { return nil }
-            let ranges = item.highlightRanges.compactMap { range -> NSRange? in
-                let start = Int(range.from), end = Int(range.to)
-                guard start >= 0, end > start else { return nil }
-                return NSRange(location: start, length: end - start)
-            }
-            return .init(blockID: item.blockID, excerpt: item.highlight, highlights: ranges)
+    /// Every document has a description block; the editor shows it only when it is featured.
+    static func textBlocks(rootID: String, container: any InfoContainerProtocol,
+                           showsDescription: Bool) throws -> [PinkhaDocumentTextSearch.Block] {
+        try PinkhaNativeBlockTraversal(rootID: rootID, container: container).orderedBlocks.compactMap { block in
+            guard case .text(let content) = block.content,
+                  showsDescription || content.contentType != .description else { return nil }
+            return .init(id: block.id, text: content.text)
         }
     }
 }
