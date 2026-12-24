@@ -156,6 +156,44 @@ struct BlockActionServiceReturnFocusTests {
         #expect(previous.textView.textView.selectedRange == NSRange(location: fixture.sourceText.utf16.count, length: 0))
     }
 
+    @Test("Backspace under an empty row finishes only after that row is deleted")
+    func backspaceWaitsForEmptyRowDeletion() async throws {
+        let blockService = BlockServiceMock()
+        Container.shared.manager.push()
+        defer { Container.shared.manager.pop() }
+        Container.shared.blockService.register { blockService }
+        let ids = ["empty-above", "caret", "below"]
+        let container = InfoContainer()
+        container.add(BlockInformation(id: "page", content: .smartblock(.init(style: .page)), backgroundColor: nil,
+            horizontalAlignment: .left, childrenIds: ids,
+            configurationData: .init(parentId: nil, backgroundColor: nil), fields: [:]))
+        let rows = ids.map {
+            BlockInformation(id: $0, content: .text(.empty(contentType: .text)), backgroundColor: nil,
+                horizontalAlignment: .left, childrenIds: [],
+                configurationData: .init(parentId: "page", backgroundColor: nil), fields: [:])
+        }
+        rows.forEach { container.add($0) }
+        let models = EditorMainItemModelsHolder()
+        models.items = ids.map { .block(MergeRowModel(id: $0, text: "")) }
+        let handler = KeyboardActionHandler(documentId: "document", spaceId: "space",
+            service: BlockActionServiceMock(), toggleStorage: .shared, container: container,
+            modelsHolder: models, editorCollectionController: EditorBlockCollectionController(viewInput: nil))
+
+        var deleted = [String]()
+        var finishedBeforeDeletion = false
+        var handled = false
+        blockService.deleteStub = { blockIds in
+            try await Task.sleep(for: .milliseconds(50))
+            finishedBeforeDeletion = handled
+            deleted += blockIds
+        }
+        try await handler.handle(info: rows[1], textView: UITextView(), action: .delete)
+        handled = true
+
+        #expect(deleted == ["empty-above"])
+        #expect(!finishedBeforeDeletion)
+    }
+
     private func finishMainQueueTurn() async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             DispatchQueue.main.async { continuation.resume() }

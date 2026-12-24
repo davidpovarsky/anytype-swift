@@ -97,8 +97,10 @@ final class BlockServiceMock: BlockServiceProtocol, @unchecked Sendable {
     }
     
     
+    var deleteStub: (@MainActor ([String]) async throws -> Void)?
     func delete(contextId: String, blockIds: [String]) async throws {
-        assertionFailure()
+        guard let deleteStub else { return assertionFailure() }
+        try await deleteStub(blockIds)
     }
     
     func duplicate(contextId: String, targetId: String, blockIds: [String], position: Services.BlockPosition) async throws {

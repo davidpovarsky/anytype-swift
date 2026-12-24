@@ -151,7 +151,10 @@ final class KeyboardActionHandler: KeyboardActionHandlerProtocol {
         let model = modelsHolder?.findModel(beforeBlockId: info.id, acceptingTypes: BlockContentType.allTextTypes)
         
         if let model, model.info.isTextAndEmpty { // Preventing weird animation when previous block is empty
-            service.delete(blockIds: [model.info.id])
+            // Awaited: until the row is gone the next quick Backspace finds it again, fails with
+            // "simple block not found" and leaves the row it should have removed.
+            AnytypeAnalytics.instance().logDeleteBlock()
+            try await blockService.delete(contextId: documentId, blockIds: [model.info.id])
             return
         }
         
