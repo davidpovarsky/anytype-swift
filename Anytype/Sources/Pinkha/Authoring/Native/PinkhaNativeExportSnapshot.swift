@@ -69,7 +69,9 @@ enum PinkhaNativeExportSnapshot {
                 nativeOwner: nativeOwner)
         }
         let allowed: Set<String> = ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]
-        if forNavigation {
+        // A read-only owner cannot close the editor's own writes, so `captureBound`
+        // compares the visible text with the saved text instead.
+        if forNavigation || nativeOwner.isReadOnly {
             return try await nativeOwner.performRead(contextId: document.objectId, spaceId: document.spaceId,
                 rpcNames: allowed, operation: operation)
         }
@@ -87,6 +89,7 @@ enum PinkhaNativeExportSnapshot {
         try validate(document, scope: scope, accounts: accountStorage)
         let visibleBefore = try visibleFence(document)
         let before = try await read(document, scope: scope, accounts: accountStorage)
+        if nativeOwner.isReadOnly, !forNavigation { try requireSavedText(before, document: document) }
         let records = try await associations.listAssociationRecords(
             objectId: scope.objectID, spaceId: scope.spaceID)
         try validate(document, scope: scope, accounts: accountStorage)
@@ -145,6 +148,16 @@ enum PinkhaNativeExportSnapshot {
             view.blocks.sorted { $0.id.utf8.lexicographicallyPrecedes($1.id.utf8) }
                 .map { try $0.serializedData(options: options) }
         return NativeState(blocks: view.blocks, details: details, fence: fence)
+    }
+
+    /// The title and description are filled in from the details, not saved as block text.
+    private static func requireSavedText(_ state: NativeState, document: any BaseDocumentProtocol) throws {
+        for block in state.blocks {
+            guard case .some(.text(let saved)) = block.content,
+                  saved.style != .title, saved.style != .description_ else { continue }
+            guard let visible = document.infoContainer.get(id: block.id)?.textContent,
+                  exact(visible.text, saved.text) else { throw Failure.changedDocument }
+        }
     }
 
     private static func visibleFence(_ document: any BaseDocumentProtocol) throws -> [Data] {

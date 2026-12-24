@@ -62,6 +62,8 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
             }
         }
 
+        try await verifyExportNextToTyping(document: document, owner: owner, typing: typing, typed: typed)
+
         // 2. Questions on the very block that is being typed in.
         var questions = Set<UUID>()
         var savesDuringTyping = 0
@@ -129,6 +131,29 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
     }
 
     // MARK: - Steps
+
+    /// An export started right after typing, or during it, holds a whole saved text or is refused.
+    private func verifyExportNextToTyping(document: any BaseDocumentProtocol, owner: EditorDocumentWriteOwner,
+                                          typing: BlockActionHandler, typed: String) async throws {
+        var refused = 0, previous = "start"
+        for index in 1...20 {
+            let next = "ייצוא " + Self.line(index)
+            let edit = Task { @MainActor in
+                try await typing.changeText(NSAttributedString(string: next).sendable(), blockId: typed)
+            }
+            do {
+                let during = try await PinkhaNativeExportSnapshot.capture(document: document, nativeOwner: owner)
+                let text = during.blocks.first { $0.id == typed }?.text.text
+                XCTAssertTrue(text == previous || text == next, "Exported text that was never typed")
+            } catch PinkhaNativeExportSnapshot.Failure.changedDocument { refused += 1 }
+            try await edit.value
+            try await wait("typed text on screen") { document.infoContainer.get(id: typed)?.textContent?.text == next }
+            let after = try await PinkhaNativeExportSnapshot.capture(document: document, nativeOwner: owner)
+            XCTAssertEqual(after.blocks.first { $0.id == typed }?.text.text, next)
+            previous = next
+        }
+        print("EXPORT_NEXT_TO_TYPING_DONE refusedWhileTyping=\(refused)")
+    }
 
     /// Moves whole chapters of a page long enough for Heart to split into groups, with the same
     /// computation and handler as the sidebar. Nothing may be lost, reordered or left behind.

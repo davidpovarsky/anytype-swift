@@ -25,7 +25,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Decision (owner approved):** the owner of an ordinary Heart editor stays read-only except for two named saves, `EditorDocumentAuthoringSave.studyBoard` and `.footnote`. Each has a closed list of native calls; neither list contains a text write.
 - **Why it is safe beside typing:** typing in ordinary documents has no owner, so the saves cannot be ordered against it. The board writes block fields and one document property, never text. A footnote mark is a native compare-and-set on the exact text, and its body is a new block.
 - **Rejected:** a full write owner for ordinary editors, because it would claim to order and drain typing it never sees. Also rejected: permission by native call alone, because naming an edition uses the same call as the board.
-- **Still refused:** naming or restoring an edition, export snapshots, quoting from the board into the text, and quick ideas.
+- **Still refused:** naming or restoring an edition, export snapshots (allowed since 2026-12-24, see below), quoting from the board into the text, and quick ideas.
 - **Guard:** `EditorOrdinaryReadOnlyAccessTests`, and `EditorOrdinaryConcurrentSaveTests` against the real Heart.
 
 ## 2026-12-24 — Moving a heading in an ordinary document moves its whole chapter
@@ -46,3 +46,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Measured:** compared scalar by scalar in the iOS simulator, 7 of 43 pointed words left the PDF exactly as typed before, and 43 of 43 after.
 - **Rejected:** other fonts (every one tried broke words too); `ActualText` on the marked content (PDFKit ignores it); writing the letter before its point, or all points together (every word broke); drawing every glyph separately (Latin words beside pointed text could no longer be found).
 - Text colours are now exported to PDF as they already were to Word. Before this the PDF export refused any document that had coloured text.
+
+## 2026-12-24 — Ordinary documents can be exported to Word and PDF
+
+- **Problem:** the export menu refused every ordinary document, because its owner cannot promise that the editor finished saving.
+- **Choice:** export only reads. It ends the editing, then reads until the saved text is the text on screen, for up to three seconds, and otherwise says that the edit is still saving. Reads on both sides of the capture must still match.
+- **Rejected:** `withExclusiveRead` for a read-only owner, because it promises that edits drained.
+- **Guard:** the export step of `EditorOrdinaryConcurrentSaveTests` against the real Heart.

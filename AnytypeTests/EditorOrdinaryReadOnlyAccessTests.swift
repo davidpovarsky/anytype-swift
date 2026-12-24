@@ -230,7 +230,7 @@ final class EditorOrdinaryReadOnlyAccessTests: XCTestCase {
         }
     }
 
-    func testAuthoringCanReadButCannotEditOrExport() async throws {
+    func testAuthoringCanReadAndExportButCannotEdit() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let state = makeState()
         let window = UIWindow(windowScene: scene)
@@ -252,11 +252,7 @@ final class EditorOrdinaryReadOnlyAccessTests: XCTestCase {
         XCTAssertThrowsError(try authoring.authorizeWrite()) {
             XCTAssertEqual($0 as? EditorDocumentWriteError, .rejected(.unqualifiedDispatch))
         }
-        XCTAssertThrowsError(try authoring.finishEditingForExport()) {
-            guard case PinkhaNativeExportSnapshot.Failure.unavailableDocument = $0 else {
-                return XCTFail("Unexpected export refusal: \($0)")
-            }
-        }
+        XCTAssertNoThrow(try authoring.finishEditingForExport())
     }
 
     // MARK: - Fixture

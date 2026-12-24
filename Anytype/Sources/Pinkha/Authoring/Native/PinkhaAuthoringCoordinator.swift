@@ -364,9 +364,8 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func finishEditingForExport() throws {
         try authorizeRead()
-        // Refuse before ending the user's editing: a read-only owner cannot prove that
-        // ordinary edits drained, which an export snapshot requires.
-        guard let nativeOwner, !nativeOwner.isReadOnly else {
+        // Refuse before ending the user's editing.
+        guard nativeOwner != nil else {
             throw PinkhaNativeExportSnapshot.Failure.unavailableDocument
         }
         guard let editor, let input = editor.firstResponderView, input.isFirstResponder else { return }
@@ -381,6 +380,21 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized,
                   forNavigation: Bool = false) async throws -> PinkhaDocumentExportSnapshot {
+        // An ordinary document saves the last typing on its own path, which nothing here
+        // can wait for. Read again until the saved text is the text on screen; without
+        // this an export right after typing would miss the last words or be refused.
+        for _ in 0..<20 where nativeOwner?.isReadOnly == true && !forNavigation {
+            do {
+                return try await captureSnapshot(locale: locale, style: style, forNavigation: false)
+            } catch Failure.unsavedText, PinkhaNativeExportSnapshot.Failure.changedDocument {
+                try await Task.sleep(for: .milliseconds(150))
+            }
+        }
+        return try await captureSnapshot(locale: locale, style: style, forNavigation: forNavigation)
+    }
+
+    private func captureSnapshot(locale: Locale, style: TorahReferenceFormatStyle,
+                                 forNavigation: Bool) async throws -> PinkhaDocumentExportSnapshot {
         try authorizeRead()
         if (forNavigation || exportText == nil), let excerpt,
            let native = document.infoContainer.get(id: excerpt.block.id)?.textContent,
