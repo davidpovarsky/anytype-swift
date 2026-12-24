@@ -108,7 +108,7 @@ public struct AnyHeartNativeSourceReviewView: View {
     @ViewBuilder
     private var pinkhaMappings: some View {
         if let source = review.pinkhaSource {
-            AnyNativeSection(AnyHostCopy.text("Pinkha structure and sources")) {
+            AnyNativeSection(AnyHostCopy.text("Document structure and sources")) {
                 count(AnyHostCopy.text("Hierarchy items"), source.hierarchy.count, id: "pinkha-hierarchy")
                 count(AnyHostCopy.text("Documents with a source field"),
                       source.canonicalDocuments.count, id: "pinkha-source-documents")
@@ -118,7 +118,7 @@ public struct AnyHeartNativeSourceReviewView: View {
                       source.issues.count, id: "pinkha-issues")
             }
         } else if let issue = review.pinkhaSourceIssue {
-            AnyNativeSection(AnyHostCopy.text("Pinkha structure requires review")) {
+            AnyNativeSection(AnyHostCopy.text("Document structure requires review")) {
                 AnyNativeNote(AnyHostCopy.text("Source definitions are incomplete or ambiguous. Source data was kept."))
                 AnyNativeDisclosure(AnyHostCopy.text("Review details")) {
                     AnyNativeNote(issue)

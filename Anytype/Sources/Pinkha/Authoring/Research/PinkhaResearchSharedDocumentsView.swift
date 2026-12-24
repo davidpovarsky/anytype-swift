@@ -24,7 +24,7 @@ struct PinkhaResearchSharedDocumentsView: View {
     }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     private var contextIsCurrent: Bool {
         guard let input = load.input else { return false }
@@ -37,22 +37,21 @@ struct PinkhaResearchSharedDocumentsView: View {
                 PinkhaStudySection {
                     sourcePicker(.first, selection: $firstID)
                     sourcePicker(.second, selection: $secondID)
-                    PinkhaStudyButton(tr("חיפוש מסמכים", "Find shared documents")) { beginRead() }
+                    PinkhaStudyButton(tr("Find shared documents")) { beginRead() }
                         .disabled(firstID == nil || secondID == nil || load.isLoading || isOpening
                                   || model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-shared-documents-read")
                     if load.isLoading || isOpening {
                         PinkhaStudyLoading(isOpening
-                            ? tr("פותח…", "Checking the link before opening")
-                            : tr("מחפש…", "Reading original links"))
-                        PinkhaStudyButton(tr("ביטול", "Cancel read")) { retire() }
+                            ? tr("Checking the link before opening")
+                            : tr("Reading original links"))
+                        PinkhaStudyButton(tr("Cancel read")) { retire() }
                             .accessibilityIdentifier("pinkha-shared-documents-cancel")
                     }
                 }
                 if let error = load.error { errorRow(error) }
                 if load.input != nil && !contextIsCurrent {
-                    AnytypeText(tr("המסמך השתנה. רעננו כדי להמשיך.",
-                                   "The reading context changed. Read again to continue."), style: .bodyRegular)
+                    AnytypeText(tr("The reading context changed. Read again to continue."), style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                 }
                 if contextIsCurrent, let input = load.input {
@@ -61,8 +60,7 @@ struct PinkhaResearchSharedDocumentsView: View {
                     }
                     if let review = load.review {
                         if review.matches.isEmpty {
-                            AnytypeText(tr("לא נמצא מסמך על שני המקורות יחד. ייתכן שיש עוד מסמכים שלא נבדקו.",
-                                           "No overlap was found in the returned results. Additional links may still exist."),
+                            AnytypeText(tr("No overlap was found in the returned results. Additional links may still exist."),
                                         style: .bodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-shared-documents-empty")
@@ -75,9 +73,9 @@ struct PinkhaResearchSharedDocumentsView: View {
                                             HStack(spacing: 12) {
                                                 PinkhaStudyRowText(record.title, details: [
                                                     sideTitle(side) + " · " + (record.kind == .note
-                                                        ? tr("הערה", "Note") : tr("מסמך", "Document")),
+                                                        ? tr("Note") : tr("Document")),
                                                     record.blockID?.isEmpty == false
-                                                        ? tr("פתיחה במסמך", "Open the linked passage") : nil
+                                                        ? tr("Open the linked passage") : nil
                                                 ], snippet: record.snippet)
                                                 PinkhaStudyDisclosure()
                                             }
@@ -94,15 +92,14 @@ struct PinkhaResearchSharedDocumentsView: View {
                             }
                         }
                     } else if !load.isLoading {
-                        AnytypeText(tr("ממתין לשני המקורות.",
-                                       "Both source reads must complete before shared documents can be shown."),
+                        AnytypeText(tr("Both source reads must complete before shared documents can be shown."),
                                     style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("מסמכים על שני מקורות יחד", "Documents for two sources")) {
-                PinkhaStudyHeaderButton(tr("סיום", "Done")) { retire(); dismiss() }
+            .pinkhaStudyHeader(tr("Documents for two sources")) {
+                PinkhaStudyHeaderButton(tr("Done")) { retire(); dismiss() }
             }
             .onChange(of: firstID) { _, _ in retire() }
             .onChange(of: secondID) { _, _ in retire() }
@@ -126,8 +123,8 @@ struct PinkhaResearchSharedDocumentsView: View {
                               selection: Binding<UUID?>) -> some View {
         PinkhaStudyPicker(sideTitle(side), value: selection.wrappedValue.flatMap { id in model.sources.first { $0.id == id } }
             .map { PinkhaSourceComparisonChoice(source: $0, locale: locale).referenceTitle }
-            ?? tr("בחירת מקור", "Choose a source"), selection: selection) {
-            Text(tr("בחירת מקור", "Choose a source")).tag(UUID?.none)
+            ?? tr("Choose a source"), selection: selection) {
+            Text(tr("Choose a source")).tag(UUID?.none)
             ForEach(model.sources) { source in
                 let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
                 Text(choice.referenceTitle + " · " + choice.providerID
@@ -149,7 +146,7 @@ struct PinkhaResearchSharedDocumentsView: View {
             if let error = load.failure(for: side) {
                 errorRow(error)
                 if load.canRetry(side) {
-                    PinkhaStudyButton(tr("נסו שוב", "Retry this source")) { retry(side) }
+                    PinkhaStudyButton(tr("Retry this source")) { retry(side) }
                         .disabled(isOpening || model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-shared-documents-retry-\(side.rawValue)")
                 }
@@ -283,25 +280,25 @@ struct PinkhaResearchSharedDocumentsView: View {
     }
 
     private func sideTitle(_ side: PinkhaResearchSharedDocuments.Side) -> String {
-        side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        side == .first ? tr("First source") : tr("Second source")
     }
 
     private func coverageText(_ value: TorahRelatedDocumentsCoverage) -> String {
         switch value {
-        case .spaceWide: tr("נבדק כל המרחב", "Provider coverage: this Space")
-        case .currentDocumentOnly: tr("נבדק המסמך הזה בלבד", "Provider coverage: this document")
-        case .indexedDocumentsOnly: tr("ייתכן שלא כל המסמכים נבדקו", "Provider coverage: indexed documents")
-        case .indexedTargetsOnly: tr("ייתכן שלא כל המסמכים נבדקו", "Provider coverage: indexed targets")
+        case .spaceWide: tr("Provider coverage: this Space")
+        case .currentDocumentOnly: tr("Provider coverage: this document")
+        case .indexedDocumentsOnly: tr("Provider coverage: indexed documents")
+        case .indexedTargetsOnly: tr("Provider coverage: indexed targets")
         }
     }
 
     private func limitationText(_ value: TorahRelatedDocumentsLimitation) -> String {
         switch value {
-        case .blockAssociationsNotIndexed: tr("קישורים של קטעים לא נבדקו", "Block links are not indexed")
-        case .sourceQuotesNotIndexed: tr("ציטוטים לא נבדקו", "Source quotes are not indexed")
-        case .indexFreshnessUnverified: tr("ייתכן שחסרים מסמכים חדשים", "Index freshness is unverified")
-        case .resultLimitReached: tr("לא כל התוצאות מוצגות", "The result limit was reached")
-        case .staleCandidates: tr("חלק מהתוצאות השתנו בינתיים", "Some candidates are stale")
+        case .blockAssociationsNotIndexed: tr("Block links are not indexed")
+        case .sourceQuotesNotIndexed: tr("Source quotes are not indexed")
+        case .indexFreshnessUnverified: tr("Index freshness is unverified")
+        case .resultLimitReached: tr("The result limit was reached")
+        case .staleCandidates: tr("Some candidates are stale")
         }
     }
 
@@ -310,18 +307,16 @@ struct PinkhaResearchSharedDocumentsView: View {
         if let failure = error as? PinkhaResearchSharedDocuments.Failure {
             message = switch failure {
             case .chooseDifferentSources:
-                tr("בחרו שני מקורות שונים.", "Choose two different canonical sources.")
+                tr("Choose two different canonical sources.")
             case .changedSource:
-                tr("המקורות השתנו. סגרו את הלוח ופתחו אותו שוב.", "The selected captures changed. Reload the board.")
+                tr("The selected captures changed. Reload the board.")
             case .invalidReturnedRecord:
-                tr("משהו השתבש. נסו שוב.", "The returned link records could not be verified.")
+                tr("The returned link records could not be verified.")
             case .changedRelationship:
-                tr("הקישור השתנה. חפשו שוב.",
-                   "The link changed or no longer appears in both results. Read the links again.")
+                tr("The link changed or no longer appears in both results. Read the links again.")
             }
         } else if error is TorahRelatedDocumentsAccessError {
-            message = tr("המסמך השתנה. סגרו את הלוח ופתחו אותו שוב.",
-                         "Access to these links changed. Reopen the study tools.")
+            message = tr("Access to these links changed. Reopen the study tools.")
         } else {
             message = PinkhaResearchErrorText.message(error, hebrew: he)
         }

@@ -1,4 +1,5 @@
 import Foundation
+import PinkhaKit
 import Services
 @preconcurrency import Combine
 import SwiftUI
@@ -300,8 +301,8 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
         }
     }
 
-    static func text(_ english: String, _ hebrew: String) -> String {
-        Locale.preferredLanguages.first?.hasPrefix("he") == true ? hebrew : english
+    static func text(_ text: PinkhaText) -> String {
+        text.string(hebrew: Locale.preferredLanguages.first?.hasPrefix("he") == true)
     }
 
     private var originalInputIsCurrent: Bool {
@@ -365,50 +366,29 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
 
     var contextNotice: String? {
         if inputRetired || presentation.isRetired {
-            return Self.text(
-                "This template window is no longer current. Close it to continue.",
-                "חלון התבניות הזה אינו עדכני עוד. יש לסגור אותו כדי להמשיך."
-            )
+            return Self.text("This template window is no longer current. Close it to continue.")
         }
         if !input.hasIdentity {
-            return Self.text(
-                "The original type or Space is unavailable. Templates cannot be loaded here.",
-                "הסוג המקורי או המרחב אינם זמינים. אי אפשר לטעון כאן תבניות."
-            )
+            return Self.text("The original type or Space is unavailable. Templates cannot be loaded here.")
         }
         if showApplyButton && !originalInputIsCurrent {
-            return Self.text(
-                "The original open document is unavailable. No template will be applied here.",
-                "המסמך המקורי הפתוח אינו זמין. לא תוחל כאן תבנית."
-            )
+            return Self.text("The original open document is unavailable. No template will be applied here.")
         }
         if showApplyButton, let document, !document.permissions.canApplyTemplates {
-            return Self.text(
-                "This document currently permits inspection only; applying a template is unavailable.",
-                "המסמך מאפשר כעת עיון בלבד; החלת תבנית אינה זמינה."
-            )
+            return Self.text("This document currently permits inspection only; applying a template is unavailable.")
         }
         return nil
     }
 
     var outcomeNotice: String? {
         if hasUncertainApply {
-            return Self.text(
-                "The template change did not return a complete result. The document may already have changed. Another application is unavailable in this window; reloading templates does not confirm the write.",
-                "לא התקבלה תוצאה מלאה להחלת התבנית. ייתכן שהמסמך כבר השתנה. החלה נוספת אינה זמינה בחלון הזה; טעינת התבניות אינה מאשרת את הכתיבה."
-            )
+            return Self.text("The template change did not return a complete result. The document may already have changed. Another application is unavailable in this window; reloading templates does not confirm the write.")
         }
         if parentDefaultRequestPending {
-            return Self.text(
-                "The default-template request was handed to its original workflow. Its completion is not reported to this window.",
-                "הבקשה לתבנית ברירת מחדל הועברה לזרימה המקורית. תוצאתה אינה מדווחת לחלון הזה."
-            )
+            return Self.text("The default-template request was handed to its original workflow. Its completion is not reported to this window.")
         }
         if successfulClosePending {
-            return Self.text(
-                "The template operation returned. This window will close when its current panel is dismissed.",
-                "פעולת התבנית חזרה. החלון ייסגר לאחר סגירת הלוח שמוצג מעליו."
-            )
+            return Self.text("The template operation returned. This window will close when its current panel is dismissed.")
         }
         return nil
     }
@@ -627,10 +607,7 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
         isLoading = false
         catalogIsCurrent = false
         if !run.retired, run.key == readerKey {
-            catalogNotice = Self.text(
-                "Template updates ended. You can reload the original list.",
-                "עדכוני התבניות הסתיימו. אפשר לטעון שוב את הרשימה המקורית."
-            )
+            catalogNotice = Self.text("Template updates ended. You can reload the original list.")
         }
     }
 
@@ -684,10 +661,7 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
 
     private func rejectCatalog() {
         catalogIsCurrent = false
-        catalogNotice = Self.text(
-            "The template data did not match this original type and Space. Previous previews are retained; applying is unavailable.",
-            "נתוני התבניות אינם תואמים לסוג ולמרחב המקוריים. התצוגות הקודמות נשמרו; החלה אינה זמינה."
-        )
+        catalogNotice = Self.text("The template data did not match this original type and Space. Previous previews are retained; applying is unavailable.")
     }
 
     /// Immediate-call compatibility; the actual View passes its captured intent.

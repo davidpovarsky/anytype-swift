@@ -20,7 +20,7 @@ struct AnyNativeSharedLibraryEntry: View {
         Button {
             visible = true
         } label: {
-            AnyNativeRow(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"), icon: .X24.addMembers) {
+            AnyNativeRow(AnyUIErrorText.text("Shared documents"), icon: .X24.addMembers) {
                 AnyNativeDisclosureIndicator()
             }
         }
@@ -64,7 +64,7 @@ private struct SharedDocuments: View {
                 AnyNativeSection {
                     ForEach(documents) { document in
                         Button { Task { await open(document.id) } } label: {
-                            AnyNativeObjectRow(document.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : document.title,
+                            AnyNativeObjectRow(document.title.isEmpty ? AnyUIErrorText.text("Untitled (no title)") : document.title,
                                                icon: .CustomIcons.document)
                         }
                         .buttonStyle(.plain)
@@ -72,20 +72,19 @@ private struct SharedDocuments: View {
                     }
                     if cursor != nil {
                         Button { Task { await load(next: true) } } label: {
-                            AnyNativeRow(AnyUIErrorText.text("עוד מסמכים", "More documents"), titleColor: .Text.secondary)
+                            AnyNativeRow(AnyUIErrorText.text("More documents"), titleColor: .Text.secondary)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                AnyNativeSection(AnyUIErrorText.text("יצירת מסמך משותף", "Create a shared document")) {
-                    AnyNativeTextFieldRow(AnyUIErrorText.text("כותרת", "Title"), text: $title)
+                AnyNativeSection(AnyUIErrorText.text("Create a shared document")) {
+                    AnyNativeTextFieldRow(AnyUIErrorText.text("Title (plain)"), text: $title)
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-title")
-                    AnyNativeTextFieldRow(AnyUIErrorText.text("פסקה ראשונה", "First paragraph"), text: $paragraph, axis: .vertical)
+                    AnyNativeTextFieldRow(AnyUIErrorText.text("First paragraph"), text: $paragraph, axis: .vertical)
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-paragraph")
-                    AnyNativeToggle(AnyUIErrorText.text("אני מסכים לכך שהשרת יוכל לקרוא את תוכן המסמך",
-                                               "I agree that the server can read this document"), isOn: $confirmsStorage)
+                    AnyNativeToggle(AnyUIErrorText.text("I agree that the server can read this document"), isOn: $confirmsStorage)
                         .accessibilityIdentifier("any-managed-plaintext-consent")
-                    StandardButton(pending == nil ? AnyUIErrorText.text("יצירה", "Create") : AnyUIErrorText.text("ניסיון חוזר", "Retry"),
+                    StandardButton(pending == nil ? AnyUIErrorText.text("Create") : AnyUIErrorText.text("Retry (noun)"),
                                    style: .primaryLarge) {
                         Task { await create() }
                     }
@@ -96,15 +95,15 @@ private struct SharedDocuments: View {
                 if let failure { AnyNativeNote(failure, color: .Pure.red).accessibilityIdentifier("any-managed-error") }
             }
             .disabled(busy)
-            .anyNativeScreenTitle(AnyUIErrorText.text("מסמכים משותפים", "Shared documents"))
+            .anyNativeScreenTitle(AnyUIErrorText.text("Shared documents"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { dismiss() } label: { AnyNativeBarIcon(.X24.close) }
-                        .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close")).disabled(busy)
+                        .accessibilityLabel(AnyUIErrorText.text("Close")).disabled(busy)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { Task { await load(next: false) } } label: { AnyNativeBarIcon(.X24.replace) }
-                        .accessibilityLabel(AnyUIErrorText.text("רענון", "Refresh")).disabled(busy)
+                        .accessibilityLabel(AnyUIErrorText.text("Refresh")).disabled(busy)
                 }
             }
             .navigationDestination(isPresented: $showingEditor) {

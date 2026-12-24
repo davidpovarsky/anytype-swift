@@ -1,5 +1,6 @@
 #if canImport(UIKit)
 import Foundation
+import PinkhaKit
 import UIKit
 import HanlinHostContracts
 import PinkhaHanlinCore
@@ -341,11 +342,11 @@ private final class AnyHanlinUIKitOwner: AnyHanlinSaveMessagePresentationOwner {
         }
         let hebrew = Locale(identifier: context.localeIdentifier).language.languageCode?.identifier == "he"
         try presentDecision(session: session, purpose: .readContext,
-            title: hebrew ? "לאפשר קריאת טקסט?" : "Allow document text access?",
+            title: PinkhaText.string("Allow document text access?", hebrew: hebrew),
             explanation: PinkhaHanlinStrings.readDisclosure(locale: Locale(identifier: context.localeIdentifier),
                 selection: !context.selectionReferences.isEmpty, external: false),
-            allowTitle: hebrew ? "לאפשר לצ׳אט הזה" : "Allow for this presentation",
-            cancelTitle: hebrew ? "ביטול" : "Cancel", answer: answer)
+            allowTitle: PinkhaText.string("Allow for this presentation", hebrew: hebrew),
+            cancelTitle: PinkhaText.string("Cancel", hebrew: hebrew), answer: answer)
     }
 
     func presentCreatePageConfirmation(_ prompt: AnyHanlinCreatePagePrompt,
@@ -358,10 +359,10 @@ private final class AnyHanlinUIKitOwner: AnyHanlinSaveMessagePresentationOwner {
         let name = source?.spaceDisplayName
         let destination = [name, prompt.spaceID].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
         try presentDecision(session: prompt.session, purpose: .createPage,
-            title: hebrew ? "ליצור דף חדש?" : "Create a new page?",
+            title: PinkhaText.string("Create a new page?", hebrew: hebrew),
             explanation: prompt.title + "\n\n" + destination,
-            allowTitle: hebrew ? "יצירת דף" : "Create page",
-            cancelTitle: hebrew ? "ביטול" : "Cancel", answer: answer)
+            allowTitle: PinkhaText.string("Create page", hebrew: hebrew),
+            cancelTitle: PinkhaText.string("Cancel", hebrew: hebrew), answer: answer)
     }
 
     func presentSaveMessageConfirmation(_ prompt: AnyHanlinSaveMessagePrompt,
@@ -376,10 +377,10 @@ private final class AnyHanlinUIKitOwner: AnyHanlinSaveMessagePresentationOwner {
         let destination = [source?.spaceDisplayName, prompt.spaceID]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
         try presentDecision(session: prompt.session, purpose: .saveMessage,
-            title: hebrew ? "לשמור את ההודעה בדף חדש?" : "Save the message in a new page?",
+            title: PinkhaText.string("Save the message in a new page?", hebrew: hebrew),
             explanation: prompt.title + "\n\n" + destination + "\n\n" + prompt.markdown,
-            allowTitle: hebrew ? "שמירת ההודעה" : "Save message",
-            cancelTitle: hebrew ? "ביטול" : "Cancel", answer: answer)
+            allowTitle: PinkhaText.string("Save message", hebrew: hebrew),
+            cancelTitle: PinkhaText.string("Cancel", hebrew: hebrew), answer: answer)
     }
 
     private func presentDecision(

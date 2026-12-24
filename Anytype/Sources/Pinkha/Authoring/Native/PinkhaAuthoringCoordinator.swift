@@ -16,10 +16,10 @@ enum PinkhaAuthoringAction: String {
 
     var title: String {
         switch self {
-        case .research: PinkhaHeartAuthoringStrings.text("Study board")
+        case .research: PinkhaName.studyBoard.text
         case .references: PinkhaHeartAuthoringStrings.text("Recognize references")
         case .history: PinkhaHeartAuthoringStrings.text("Editions and revision comparison")
-        case .quickIdeas: PinkhaHeartAuthoringStrings.text("Quick capture an idea")
+        case .quickIdeas: PinkhaName.quickIdea.text
         case .footnotes: PinkhaHeartAuthoringStrings.text("Footnotes")
         case .footnoteNavigator: PinkhaHeartAuthoringStrings.text("Footnote navigator")
         case .export: PinkhaHeartAuthoringStrings.text("Export and citation format")
@@ -121,7 +121,7 @@ struct PinkhaAuthoringDocumentMenu: View {
             editor.pinkhaAuthoringHost?.showDocumentContents(from: editor)
         } label: {
             Label {
-                Text(PinkhaHeartAuthoringStrings.sidebar("Document contents", locale: locale))
+                Text(PinkhaName.documentContents.text(locale: locale))
             } icon: {
                 Image(systemName: "list.bullet")
                     .foregroundStyle(Color.Text.primary)

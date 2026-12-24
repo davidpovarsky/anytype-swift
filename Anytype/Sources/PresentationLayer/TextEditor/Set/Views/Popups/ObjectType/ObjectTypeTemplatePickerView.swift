@@ -1,4 +1,5 @@
 import SwiftUI
+import PinkhaKit
 
 struct ObjectTypeTemplatePickerView: View {
     @StateObject private var model: ObjectTypeTemplatePickerViewModel
@@ -14,7 +15,7 @@ struct ObjectTypeTemplatePickerView: View {
     }
 
     private var hebrew: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ he: String, _ en: String) -> String { hebrew ? he : en }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: hebrew) }
 
     var body: some View {
         content
@@ -60,7 +61,7 @@ struct ObjectTypeTemplatePickerView: View {
                             IconView(asset: .X24.plus).frame(width: 24, height: 24)
                         })
                         .disabled(model.isPerformingOperation)
-                        .accessibilityLabel(tr("יצירת תבנית", "Create template"))
+                        .accessibilityLabel(tr("Create template"))
                         .accessibilityIdentifier("original-type-template-create")
                     }
                 }
@@ -80,11 +81,11 @@ struct ObjectTypeTemplatePickerView: View {
             }.padding(10).padding(.horizontal, 10)
 
             if model.isPerformingOperation {
-                PinkhaInlineProgress(text: tr("מבצע פעולה בתבניות…", "Updating templates…"))
+                PinkhaInlineProgress(text: tr("Updating templates…"))
                     .padding(.horizontal, 16)
                     .accessibilityIdentifier("original-type-template-operation-progress")
             } else if model.isLoadingTemplates, model.templatesCount == 0 {
-                PinkhaInlineProgress(text: tr("טוען תבניות…", "Loading templates…"))
+                PinkhaInlineProgress(text: tr("Loading templates…"))
                     .padding(.horizontal, 16)
                     .accessibilityIdentifier("original-type-template-loading")
             }
@@ -109,12 +110,12 @@ struct ObjectTypeTemplatePickerView: View {
                 .foregroundStyle(Color.Text.secondary)
             HStack(spacing: 8) {
                 if model.canRetryOperation {
-                    StandardButton(tr("ניסיון נוסף", "Try again"), style: .secondaryXSmall) {
+                    StandardButton(tr("Try again (noun)"), style: .secondaryXSmall) {
                         model.retryOperation(presentationID: presentationID)
                     }
                     .accessibilityIdentifier("original-type-template-retry")
                 }
-                StandardButton(tr("סגירה", "Dismiss"), style: .secondaryXSmall) {
+                StandardButton(tr("Dismiss"), style: .secondaryXSmall) {
                     model.dismissOperationFailure(presentationID: presentationID)
                 }
                 .accessibilityIdentifier("original-type-template-dismiss-error")
@@ -129,13 +130,13 @@ struct ObjectTypeTemplatePickerView: View {
     private func failureTitle(_ kind: ObjectTypeTemplatePickerViewModel.OperationKind) -> String {
         switch kind {
         case .create:
-            return tr("יצירת התבנית לא אושרה", "Template creation could not be confirmed")
+            return tr("Template creation could not be confirmed")
         case .duplicate:
-            return tr("שכפול התבנית לא אושר", "Template duplication could not be confirmed")
+            return tr("Template duplication could not be confirmed")
         case .remove:
-            return tr("הסרת התבנית לא אושרה", "Template removal could not be confirmed")
+            return tr("Template removal could not be confirmed")
         case .setDefault, .unsetDefault:
-            return tr("עדכון תבנית ברירת המחדל לא אושר", "The default template update could not be confirmed")
+            return tr("The default template update could not be confirmed")
         }
     }
 

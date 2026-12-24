@@ -64,21 +64,21 @@ struct AnyNativeSharedAssets: View {
                 }
                 if let cursor {
                     Button { perform { try await load(after: cursor) } } label: {
-                        AnyNativeRow(AnyUIErrorText.text("עוד קבצים", "More files"), titleColor: .Text.secondary)
+                        AnyNativeRow(AnyUIErrorText.text("More files"), titleColor: .Text.secondary)
                     }
                     .buttonStyle(.plain)
                 }
                 if canAttach {
                     if selection != nil {
                         Button { consent = true } label: {
-                            AnyNativeRow(AnyUIErrorText.text("צירוף הקובץ שנבחר", "Attach selected file"), icon: .X24.attachment)
+                            AnyNativeRow(AnyUIErrorText.text("Attach selected file"), icon: .X24.attachment)
                         }.buttonStyle(.plain)
                         Button { selection = nil } label: {
-                            AnyNativeRow(AnyUIErrorText.text("ביטול הבחירה", "Discard selection"), icon: .X24.close)
+                            AnyNativeRow(AnyUIErrorText.text("Discard selection"), icon: .X24.close)
                         }.buttonStyle(.plain)
                     } else {
                         Button { picker = true } label: {
-                            AnyNativeRow(AnyUIErrorText.text("בחירת קובץ", "Select a file"), icon: .X24.plus)
+                            AnyNativeRow(AnyUIErrorText.text("Select a file"), icon: .X24.plus)
                         }.buttonStyle(.plain)
                     }
                 }
@@ -86,11 +86,11 @@ struct AnyNativeSharedAssets: View {
                 if task != nil { AnyNativeLoading() }
             }
             .disabled(task != nil)
-            .anyNativeScreenTitle(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"))
+            .anyNativeScreenTitle(AnyUIErrorText.text("Shared attachments"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { dismiss() } label: { AnyNativeBarIcon(.X24.close) }
-                        .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close"))
+                        .accessibilityLabel(AnyUIErrorText.text("Close"))
                 }
             }
         }
@@ -108,10 +108,9 @@ struct AnyNativeSharedAssets: View {
                 consent = true
             } catch { failure = AnyUIErrorText.describe(error) }
         }
-        .confirmationDialog(AnyUIErrorText.text("לצרף את הקובץ כך שהשרת יוכל לקרוא אותו?",
-                                                "Attach this file so the server can read it?"),
+        .confirmationDialog(AnyUIErrorText.text("Attach this file so the server can read it?"),
                             isPresented: $consent, titleVisibility: .visible) {
-            Button(AnyUIErrorText.text("צירוף", "Attach")) {
+            Button(AnyUIErrorText.text("Attach")) {
                 guard let selection, canAttach else { return }
                 perform {
                     let url = selection.url
@@ -126,9 +125,9 @@ struct AnyNativeSharedAssets: View {
                     try await load(after: nil)
                 }
             }
-            Button(AnyUIErrorText.text("ביטול", "Cancel"), role: .cancel) { }
+            Button(AnyUIErrorText.text("Cancel"), role: .cancel) { }
         } message: {
-            Text(AnyUIErrorText.text("עד 4 מביבייט לקובץ.", "Up to 4 MiB per file."))
+            Text(AnyUIErrorText.text("Up to 4 MiB per file."))
         }
         .fileExporter(isPresented: $export, document: download, contentType: .data,
                       defaultFilename: downloadName) { result in

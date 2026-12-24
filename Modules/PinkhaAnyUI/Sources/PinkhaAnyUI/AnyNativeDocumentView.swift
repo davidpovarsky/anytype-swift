@@ -104,12 +104,12 @@ public struct AnyNativeDocumentView: View {
                         }.disabled(!presentation.canBeginStructuralActivation)
                             .accessibilityIdentifier("any-structural-open-activation")
                     }
-                    Button(PinkhaMiniAppsHostStrings.title, systemImage: "square.grid.2x2") {
+                    Button(PinkhaMiniAppsHostStrings.title, systemImage: PinkhaMiniAppsHostStrings.symbol) {
                         guard canPresentDocumentChild else { return }
                         presentation.presentMiniApps()
                     }.accessibilityIdentifier("any-native-miniapps")
                         .disabled(!presentation.canMutate || presentation.hasPendingEdits || !canPresentDocumentChild)
-                    Button(AnyNativeDocumentCopy.text("Review MiniApps results"), systemImage: "tray.and.arrow.down") {
+                    Button(AnyNativeDocumentCopy.text("Review results from \(PinkhaName.addOns.text)"), systemImage: "tray.and.arrow.down") {
                         guard canPresentDocumentChild else { return }
                         presentation.consumeMiniAppsResults(reviewDeferred: true)
                     }.accessibilityIdentifier("any-native-miniapps-results")

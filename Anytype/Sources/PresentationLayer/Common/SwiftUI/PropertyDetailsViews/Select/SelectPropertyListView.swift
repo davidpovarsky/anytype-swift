@@ -1,4 +1,5 @@
 import SwiftUI
+import PinkhaKit
 
 struct SelectPropertyListView: View {
     @State var viewModel: SelectPropertyListViewModel
@@ -422,23 +423,21 @@ private struct SelectPropertyKeyboardButton: ViewModifier {
 
 enum SelectPropertySelectionReviewCopy {
     private static var isHebrew: Bool { SelectPropertyWorkflowCopy.isHebrew }
-    static var allOptions: String { isHebrew ? "כל האפשרויות" : "All options" }
+    static var allOptions: String { PinkhaText.string("All options", hebrew: isHebrew) }
     static func selected(_ count: Int) -> String {
-        isHebrew ? "נבחרו (\(count))" : "Selected (\(count))"
+        PinkhaText.string("Selected (\(count))", hebrew: isHebrew)
     }
-    static var loadingLabels: String { isHebrew ? "טוען שמות של ערכים נבחרים…" : "Loading selected value names…" }
+    static var loadingLabels: String { PinkhaText.string("Loading selected value names…", hebrew: isHebrew) }
     static var labelsUnavailable: String {
-        isHebrew
-            ? "לא ניתן לטעון חלק משמות הערכים. הבחירה עדיין מוצגת לפי המזהים המקוריים."
-            : "Some value names could not be loaded. The selection is still shown using its original identifiers."
+        PinkhaText.string("Some value names could not be loaded. The selection is still shown using its original identifiers.", hebrew: isHebrew)
     }
-    static var retryLabels: String { isHebrew ? "נסה שוב לטעון שמות" : "Retry loading names" }
+    static var retryLabels: String { PinkhaText.string("Retry loading names", hebrew: isHebrew) }
     static func shown(_ count: Int, total: Int) -> String {
-        isHebrew ? "מוצגים \(count) מתוך \(total) ערכים שנבחרו" : "Showing \(count) of \(total) selected values"
+        PinkhaText.string("Showing \(count) of \(total) selected values", hebrew: isHebrew)
     }
-    static var noSelection: String { isHebrew ? "לא נבחרו ערכים." : "No values are selected." }
-    static var noMatches: String { isHebrew ? "אין ערכים נבחרים שמתאימים לחיפוש." : "No selected values match the search." }
-    static var unavailableOption: String { isHebrew ? "שם האפשרות אינו זמין" : "Option name unavailable" }
-    static var emptyIdentifier: String { isHebrew ? "מזהה האפשרות חסר" : "Option identifier is missing" }
-    static var removeFromField: String { isHebrew ? "הסר מהשדה" : "Remove from field" }
+    static var noSelection: String { PinkhaText.string("No values are selected.", hebrew: isHebrew) }
+    static var noMatches: String { PinkhaText.string("No selected values match the search.", hebrew: isHebrew) }
+    static var unavailableOption: String { PinkhaText.string("Option name unavailable", hebrew: isHebrew) }
+    static var emptyIdentifier: String { PinkhaText.string("Option identifier is missing", hebrew: isHebrew) }
+    static var removeFromField: String { PinkhaText.string("Remove from field", hebrew: isHebrew) }
 }

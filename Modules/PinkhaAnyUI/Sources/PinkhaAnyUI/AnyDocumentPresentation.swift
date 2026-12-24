@@ -1878,8 +1878,8 @@ public enum AnyUIErrorText {
             return AnyHostCopy.text("This action could not be completed. Check the document's status before continuing.")
         }
     }
-    public static func text(_ hebrew: String, _ english: String) -> String {
-        Locale.autoupdatingCurrent.language.languageCode?.identifier == "he" ? hebrew : english
+    public static func text(_ text: PinkhaText) -> String {
+        text.string(hebrew: Locale.autoupdatingCurrent.language.languageCode?.identifier == "he")
     }
 }
 #endif

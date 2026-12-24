@@ -38,7 +38,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var questionTopicRetryTask: Task<Void, Never>?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     var body: some View {
         @Bindable var model = model
@@ -55,12 +55,12 @@ struct PinkhaResearchWorkspaceView: View {
         NavigationStack {
             let board = VStack(spacing: 0) {
                 if tab != Self.relatedTab {
-                    PinkhaStudyTabs(titles: [tr("מקורות", "Sources"), tr("קושיות", "Questions")], selection: $tab)
+                    PinkhaStudyTabs(titles: [tr("Sources"), tr("Questions")], selection: $tab)
                         .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("pinkha-research-tabs")
                 }
                 if showsSearch {
-                    SearchBar(text: $model.searchText, focused: false, placeholder: tr("חיפוש", "Search"))
+                    SearchBar(text: $model.searchText, focused: false, placeholder: tr("Search"))
                 }
 
                 PinkhaStudyList {
@@ -87,63 +87,63 @@ struct PinkhaResearchWorkspaceView: View {
                     return model.receiveSourceDrop(providers)
                 }
             }
-            .pinkhaStudyHeader(tab == Self.relatedTab ? tr("היכן כתבתי על זה", "Where I wrote about this")
-                                                      : tr("לוח הלימוד", "Study board")) {
+            .pinkhaStudyHeader(tab == Self.relatedTab ? tr("Where I wrote about this")
+                                                      : PinkhaName.studyBoard.text(hebrew: he)) {
                 if tab == Self.relatedTab {
-                    PinkhaStudyHeaderBack(tr("חזרה", "Back")) { tab = Self.sourcesTab }
+                    PinkhaStudyHeaderBack(tr("Back")) { tab = Self.sourcesTab }
                 } else {
-                    PinkhaStudyHeaderButton(tr("סגירה", "Close")) { dismiss() }
+                    PinkhaStudyHeaderButton(tr("Close")) { dismiss() }
                 }
             } trailing: {
                 HStack(spacing: 8) {
                     Menu {
-                        Button(tr("השוואת מקורות", "Compare sources")) {
+                        Button(tr("Compare sources")) {
                             retireDocumentReferenceComparison()
                             showsComparison = true
                         }
                         .disabled(model.sources.count < 2)
-                        Button(tr("השוואת מראי מקומות", "Compare document references")) {
+                        Button(tr("Compare document references")) {
                             startDocumentReferenceComparison()
                         }
                         .disabled(model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-research-document-comparison")
-                        Button(tr("מראי מקומות במסמך", "Document references")) {
+                        Button(tr("Document references")) {
                             retireDocumentReferenceComparison()
                             showsCitationReview = true
                         }
                         .disabled(model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-research-citation-review")
-                        Button(tr("קושיות על המקורות", "Questions on these sources")) {
+                        Button(tr("Questions on these sources")) {
                             retireDocumentReferenceComparison()
                             showsTopicQuestions = true
                         }
                         .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-topic-questions-start")
-                        Button(tr("היכן כתבתי על זה", "Where I wrote about this")) {
+                        Button(tr("Where I wrote about this")) {
                             retireDocumentReferenceComparison()
                             tab = Self.relatedTab
                         }
                         .disabled(model.sources.isEmpty)
                         .accessibilityIdentifier("pinkha-research-related")
                     } label: { PinkhaStudyHeaderGlyph(asset: .X24.more) }
-                    .accessibilityLabel(tr("כלי לימוד", "Study tools"))
+                    .accessibilityLabel(tr("Study tools"))
                     .accessibilityIdentifier("pinkha-research-tools")
                     Menu {
-                        Button(tr("הוספת מקור", "Collect a source")) {
+                        Button(tr("Collect a source")) {
                             sourcePickerError = nil
                             retireDocumentReferenceComparison()
                             showsSourcePicker = true
                         }
                         .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
                         .accessibilityIdentifier("pinkha-research-collect")
-                        Button(tr("קושיה חדשה", "New question")) {
+                        Button(tr("New question")) {
                             startNewQuestion()
                         }
                         .disabled(model.selectedBlockID() == nil)
                         .accessibilityIdentifier("pinkha-research-new-question")
                     } label: { PinkhaStudyHeaderGlyph(asset: .X24.plus) }
                     .disabled(!model.canEdit() || model.isSaving)
-                    .accessibilityLabel(tr("הוספה ללוח", "Add to study board"))
+                    .accessibilityLabel(tr("Add to study board"))
                     .accessibilityIdentifier("pinkha-research-add")
                 }
             }
@@ -450,7 +450,7 @@ struct PinkhaResearchWorkspaceView: View {
         if let error = model.error {
             PinkhaStudySection {
                 researchError(error)
-                PinkhaStudyButton(tr("נסו שוב", "Retry")) { Task { await model.reload() } }
+                PinkhaStudyButton(tr("Retry")) { Task { await model.reload() } }
             }
         }
         if model.isLoading && model.sources.isEmpty && model.questions.isEmpty {
@@ -471,31 +471,30 @@ struct PinkhaResearchWorkspaceView: View {
     private var droppedSourcesSection: some View {
         if let batch = model.activeSourceDrop {
             PinkhaStudySection {
-                AnytypeText(tr("נוספו \(batch.savedCount) מתוך \(batch.entries.count) מקורות",
-                               "\(batch.savedCount) of \(batch.entries.count) sources have confirmed saves"),
+                AnytypeText(tr("\(batch.savedCount) of \(batch.entries.count) sources have confirmed saves"),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                 ForEach(batch.entries) { entry in
                     VStack(alignment: .leading, spacing: 8) {
                         PinkhaStudyRowText(
                             entry.transfer.map { he ? $0.hebrewRef ?? $0.canonicalRef : $0.canonicalRef }
-                                ?? tr("מקור \(entry.position + 1)", "Source \(entry.position + 1)"),
+                                ?? tr("Source \(entry.position + 1)"),
                             details: [entry.transfer?.providerID, entry.transfer?.versionTitle,
                                       dropPhaseText(entry.phase), entry.failure])
                         if entry.phase == .loading { PinkhaStudyLoading() }
                         if entry.canReview || entry.canSkip || entry.phase == .failed || entry.phase == .paused {
                             HStack(spacing: 8) {
                                 if entry.canReview {
-                                    PinkhaStudyButton(tr("עיון והוספה", "Review and collect")) { retireDocumentReferenceComparison(); model.reviewDroppedSource(entry.id) }
+                                    PinkhaStudyButton(tr("Review and collect")) { retireDocumentReferenceComparison(); model.reviewDroppedSource(entry.id) }
                                         .disabled(!model.canEdit() || model.isSaving || batch.presentationID != nil)
                                         .accessibilityIdentifier("pinkha-drop-review-\(entry.id.uuidString)")
                                 }
                                 if entry.phase == .failed || entry.phase == .paused {
-                                    PinkhaStudyButton(tr("טעינה מחדש", "Retry loading")) { model.retrySourceDropLoad(entry.id) }
+                                    PinkhaStudyButton(tr("Retry loading")) { model.retrySourceDropLoad(entry.id) }
                                         .disabled(!model.canEdit() || model.isSaving)
                                 }
                                 if entry.canSkip {
-                                    PinkhaStudyButton(tr("דילוג", "Skip")) { model.skipDroppedSource(entry.id) }
+                                    PinkhaStudyButton(tr("Skip")) { model.skipDroppedSource(entry.id) }
                                         .disabled(model.isSaving || batch.presentationID != nil)
                                 }
                             }
@@ -504,25 +503,25 @@ struct PinkhaResearchWorkspaceView: View {
                     .pinkhaStudyCell()
                 }
                 if batch.hasQueuedLoads {
-                    PinkhaStudyButton(tr("עצירת הטעינה", "Stop loading")) { model.cancelPendingSourceDrop() }
+                    PinkhaStudyButton(tr("Stop loading")) { model.cancelPendingSourceDrop() }
                 }
                 if batch.hasPausedLoads {
-                    PinkhaStudyButton(tr("המשך הטעינה", "Resume remaining sources")) { model.resumeStoppedSourceDrop() }
+                    PinkhaStudyButton(tr("Resume remaining sources")) { model.resumeStoppedSourceDrop() }
                         .disabled(!model.canEdit() || model.isSaving)
                         .accessibilityIdentifier("pinkha-drop-resume")
                 }
-                PinkhaStudyButton(tr("ניקוי הרשימה", "Clear this drop")) { model.clearSourceDrop() }
+                PinkhaStudyButton(tr("Clear this drop")) { model.clearSourceDrop() }
                     .disabled(!model.canClearSourceDrop)
                     .accessibilityIdentifier("pinkha-drop-clear")
             } header: {
-                PinkhaStudySectionTitle(tr("מקורות שנגררו", "Dropped sources"))
+                PinkhaStudySectionTitle(tr("Dropped sources"))
             }
             .accessibilityIdentifier("pinkha-source-drop-review")
         } else if model.hasSourceDrop {
             PinkhaStudySection {
-                AnytypeText(tr("אי אפשר להציג את המקורות שנגררו כאן.", "This review is unavailable in the current context."),
+                AnytypeText(tr("This review is unavailable in the current context."),
                             style: .bodyRegular)
-                PinkhaStudyButton(tr("ניקוי הרשימה", "Clear this drop")) { model.clearSourceDrop() }
+                PinkhaStudyButton(tr("Clear this drop")) { model.clearSourceDrop() }
                     .disabled(!model.canClearSourceDrop)
             }
         }
@@ -530,16 +529,16 @@ struct PinkhaResearchWorkspaceView: View {
 
     private func dropPhaseText(_ phase: PinkhaResearchSourceDrop.Phase) -> String {
         switch phase {
-        case .waiting: return tr("ממתין", "Waiting to load")
-        case .loading: return tr("טוען…", "Loading the dropped source")
-        case .ready: return tr("אפשר להוסיף", "Ready for review")
-        case .reviewing: return tr("בעיון", "Under review")
-        case .saving: return tr("שומר…", "Waiting for save acknowledgement")
-        case .saved: return tr("נוסף ללוח", "Save confirmed")
-        case .failed: return tr("טעינת המקור נכשלה", "Source loading failed")
-        case .paused: return tr("הטעינה נעצרה", "Loading stopped; retry is available")
-        case .skipped: return tr("דילגתם", "Skipped")
-        case .unconfirmed: return tr("לא ברור אם נשמר. בדקו שוב", "No save acknowledgement; review again if needed")
+        case .waiting: return tr("Waiting to load")
+        case .loading: return tr("Loading the dropped source")
+        case .ready: return tr("Ready for review")
+        case .reviewing: return tr("Under review")
+        case .saving: return tr("Waiting for save acknowledgement")
+        case .saved: return tr("Save confirmed")
+        case .failed: return tr("Source loading failed")
+        case .paused: return tr("Loading stopped; retry is available")
+        case .skipped: return tr("Skipped")
+        case .unconfirmed: return tr("No save acknowledgement; review again if needed")
         }
     }
 
@@ -547,23 +546,23 @@ struct PinkhaResearchWorkspaceView: View {
         let visible = model.filteredSources
         return PinkhaStudySection {
             if !model.groups.isEmpty {
-                PinkhaStudyPicker(tr("סוגיה", "Topic"), value: model.groupFilter.isEmpty ? tr("הכול", "All") : model.groupFilter, selection: Binding(get: { model.groupFilter }, set: {
+                PinkhaStudyPicker(tr("Topic"), value: model.groupFilter.isEmpty ? tr("All") : model.groupFilter, selection: Binding(get: { model.groupFilter }, set: {
                     studyQuotePreparation.retire()
                     quotePlan.retire()
                     sourceStudy?.retire()
                     excerptFind?.retire()
                     model.groupFilter = $0
                 })) {
-                    Text(tr("הכול", "All")).tag("")
+                    Text(tr("All")).tag("")
                     ForEach(model.groups, id: \.self) { Text($0).tag($0) }
                 }
             }
             if model.topicSources.contains(where: { $0.excerpt != nil }) {
-            PinkhaStudyActionRow(tr("לימוד המקורות ברצף", "Read saved excerpts in this group"),
+            PinkhaStudyActionRow(tr("Read saved excerpts in this group"),
                    icon: .X24.text) { startSourceStudy() }
                 .disabled(model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-source-study-start")
-            PinkhaStudyActionRow(tr("חיפוש בלשון המקורות", "Find within saved excerpts"),
+            PinkhaStudyActionRow(tr("Find within saved excerpts"),
                    icon: .X24.search) { startExcerptFind() }
                 .disabled(model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-excerpt-find-start")
@@ -571,15 +570,13 @@ struct PinkhaResearchWorkspaceView: View {
 
             if visible.isEmpty && !model.isLoading {
                 if !model.sources.isEmpty {
-                    PinkhaStudyMessage(tr("לא נמצאו מקורות", "No sources found"))
+                    PinkhaStudyMessage(tr("No sources found"))
                 } else if model.activeSourceDrop == nil && model.error == nil {
                     EmptyStateView(
-                        title: tr("עדיין אין כאן מקורות", "No sources here yet"),
+                        title: tr("No sources here yet"),
                         subtitle: !model.canEdit() ? viewOnlyText : linkedSources.isEmpty
-                            ? tr("מקורות שתוסיפו למסמך יופיעו כאן. אפשר גם לגרור לכאן מקור.",
-                                 "Sources you add to the document appear here. You can also drag a source here.")
-                            : tr("הוסיפו מקורות מהמסמך, כדי ללמוד אותם יחד, להשוות ולכתוב עליהם.",
-                                 "Add sources from the document to study, compare and write about them together."),
+                            ? tr("Sources you add to the document appear here. You can also drag a source here.")
+                            : tr("Add sources from the document to study, compare and write about them together."),
                         style: .plain)
                 }
             }
@@ -587,40 +584,40 @@ struct PinkhaResearchWorkspaceView: View {
                 sourceRow(source)
                     .pinkhaStudyRow()
                     .contextMenu {
-                        Button(tr("פתיחת מקור", "Open source")) { retireDocumentReferenceComparison(); model.openCollectedSource(source) }
-                        Button(tr("היכן כתבתי על זה", "Where have I written about this?")) {
+                        Button(tr("Open source (any source)")) { retireDocumentReferenceComparison(); model.openCollectedSource(source) }
+                        Button(tr("Where have I written about this?")) {
                             retireDocumentReferenceComparison()
                             model.openCollectedSource(source, related: true)
                         }
-                        Button(tr("קושיות על המקור", "Questions linked to source in this document")) {
+                        Button(tr("Questions linked to source in this document")) {
                             retireDocumentReferenceComparison()
                             sourceForQuestions = source
                         }
                         .disabled(model.isLoading)
                         .accessibilityIdentifier("pinkha-source-linked-questions")
                         if source.excerpt != nil {
-                            Button(tr("לשון המקור", "Read saved excerpt")) { retireDocumentReferenceComparison(); reviewingCollectedSource = source }
+                            Button(tr("Read saved excerpt")) { retireDocumentReferenceComparison(); reviewingCollectedSource = source }
                                 .disabled(model.isLoading)
                                 .accessibilityIdentifier("pinkha-source-review-saved-excerpt")
                             if model.canInsertIntoDocument() {
-                                Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
+                                Button(tr("Insert quote into document")) {
                                     Task { await model.quote(source) }
                                 }
                             }
                         }
-                        Button(tr("שיוך לסוגיה", "Group by topic")) { retireDocumentReferenceComparison(); groupingSource = source }
+                        Button(tr("Group by topic")) { retireDocumentReferenceComparison(); groupingSource = source }
                             .disabled(!model.canEdit())
-                        Button(tr("הזזה למעלה", "Move up")) {
+                        Button(tr("Move up")) {
                             guard let intent = model.moveIntent(for: source, by: -1) else { return }
                             Task { await model.move(intent) }
                         }
                         .disabled(!model.canEdit() || model.isSaving || visible.first?.id == source.id)
-                        Button(tr("הזזה למטה", "Move down")) {
+                        Button(tr("Move down")) {
                             guard let intent = model.moveIntent(for: source, by: 1) else { return }
                             Task { await model.move(intent) }
                         }
                         .disabled(!model.canEdit() || model.isSaving || visible.last?.id == source.id)
-                        Button(tr("הסרה מהלוח", "Remove from basket"), role: .destructive) {
+                        Button(tr("Remove from basket"), role: .destructive) {
                             Task { await model.remove(source) }
                         }.disabled(!model.canEdit())
                     }
@@ -629,7 +626,7 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
     private var viewOnlyText: String {
-        tr("כרגע אפשר כאן רק לעיין, בלי להוסיף.", "You can only read here for now, not add.")
+        tr("You can only read here for now, not add.")
     }
 
     private var showsSearch: Bool {
@@ -666,11 +663,11 @@ struct PinkhaResearchWorkspaceView: View {
                     PinkhaStudyActionRow(TorahAssociationDisplayFormatter.label(for: source, locale: locale),
                                          icon: .X24.plus, opensScreen: false) { collectSource(source) }
                         .disabled(model.isLoading || model.isSaving || sourcePickerSaving)
-                        .accessibilityHint(tr("הוספה ללוח", "Add to study board"))
+                        .accessibilityHint(tr("Add to study board"))
                         .accessibilityIdentifier("pinkha-research-linked-source-\(source.id)")
                 }
             } header: {
-                PinkhaStudySectionTitle(tr("מקורות שבמסמך", "Sources in this document"))
+                PinkhaStudySectionTitle(tr("Sources in this document"))
             }
         }
     }
@@ -695,14 +692,14 @@ struct PinkhaResearchWorkspaceView: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
-        .accessibilityAction(named: Text(tr("קושיות על המקור", "Questions linked to source in this document"))) {
+        .accessibilityAction(named: Text(tr("Questions linked to source in this document"))) {
             guard !model.isLoading else { return }
             retireDocumentReferenceComparison()
             sourceForQuestions = source
         }
         let accessibleRow = Group {
             if source.excerpt != nil {
-                row.accessibilityAction(named: Text(tr("לשון המקור", "Read saved excerpt"))) {
+                row.accessibilityAction(named: Text(tr("Read saved excerpt"))) {
                     guard !model.isLoading else { return }
                     retireDocumentReferenceComparison()
                     reviewingCollectedSource = source
@@ -749,25 +746,22 @@ struct PinkhaResearchWorkspaceView: View {
         PinkhaStudySection {
             if let error = studyQuotePreparation.error { researchError(error) }
             if quotePlan.isPreparing {
-                PinkhaStudyLoading(tr("טוען…", "Checking the collected group…"))
+                PinkhaStudyLoading(tr("Checking the collected group…"))
             } else if quotePlan.plan?.phase == .retired || quotePlan.plan == nil {
-                PinkhaStudyActionRow(tr("הוספת ציטוטים למסמך", "Prepare quotations for writing"),
+                PinkhaStudyActionRow(tr("Prepare quotations for writing"),
                        icon: .X24.tick, action: quotePlan.prepareAction(binding))
                     .disabled(!quotePlan.canStart || model.topicSources.isEmpty)
                     .accessibilityIdentifier("pinkha-quote-plan-prepare")
                 if quotePlan.hasUnconfirmedInsertion {
-                    AnytypeText(tr("לא ברור אם הציטוט הקודם נוסף. בדקו במסמך לפני שתוסיפו שוב.",
-                            "A previous insertion is unconfirmed. This window will not resubmit it; inspect the original document."), style: .uxBodyRegular)
+                    AnytypeText(tr("A previous insertion is unconfirmed. This window will not resubmit it; inspect the original document."), style: .uxBodyRegular)
                         .accessibilityIdentifier("pinkha-quote-plan-uncertain-barrier")
                 } else if let error = quotePlan.error { researchError(error) }
             }
             if let plan = quotePlan.plan, plan.phase != .retired {
-                AnytypeText(tr("אפשר לצטט \(plan.eligibleCount) מתוך \(plan.input.sources.count) מקורות.",
-                        "\(plan.eligibleCount) of \(plan.input.sources.count) captures in this group can be prepared."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                AnytypeText(tr("\(plan.eligibleCount) of \(plan.input.sources.count) captures in this group can be prepared."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                 if plan.phase == .selecting {
                     if !quotePlan.preparationRequestedIDs.isEmpty {
-                        AnytypeText(tr("בחרתם \(quotePlan.preparationRequestedIDs.count) מקורות. \(quotePlan.unavailablePreparationIDs.count) מהם אי אפשר לצטט, והם מסומנים ברשימה.",
-                                "\(quotePlan.preparationRequestedIDs.count) captures were requested from source study; \(quotePlan.unavailablePreparationIDs.count) are unavailable for insertion and remain identified below."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                        AnytypeText(tr("\(quotePlan.preparationRequestedIDs.count) captures were requested from source study; \(quotePlan.unavailablePreparationIDs.count) are unavailable for insertion and remain identified below."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-quote-plan-study-selection")
                     }
                     ForEach(plan.input.sources) { source in
@@ -784,32 +778,30 @@ struct PinkhaResearchWorkspaceView: View {
                         .disabled(!quotePlan.canAct || !plan.canSelect(source.id))
                         .accessibilityIdentifier("pinkha-quote-plan-choice-\(source.id.uuidString)")
                         if quotePlan.unavailablePreparationIDs.contains(source.id) {
-                            AnytypeText(tr("את המקור הזה אי אפשר לצטט כאן.",
-                                    "This requested study capture could not be selected for insertion."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                            AnytypeText(tr("This requested study capture could not be selected for insertion."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-quote-plan-study-unavailable-\(source.id.uuidString)")
                         }
                         if !plan.canSelect(source.id) {
-                            AnytypeText(tr("לא ידוע מאיזו מהדורה הלשון, ולכן אי אפשר לצטט.",
-                                    "No retained capture with a qualified edition is available for insertion."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                            AnytypeText(tr("No retained capture with a qualified edition is available for insertion."), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                         }
                     }
                     if !plan.selectedIDs.isEmpty {
-                        PinkhaStudySectionTitle(tr("סדר הציטוטים", "Preparation order"))
+                        PinkhaStudySectionTitle(tr("Preparation order"))
                         ForEach(plan.selectedIDs, id: \.self) { id in
                             if let source = plan.input.source(for: id) {
                                 HStack(spacing: 8) {
                                     quotePlanSourceLabel(source)
-                                    PinkhaStudyButton(tr("למעלה", "Up"),
+                                    PinkhaStudyButton(tr("Up"),
                                            action: quotePlan.action(.move(id, -1), binding: binding))
                                         .disabled(plan.selectedIDs.first == id || !quotePlan.canAct)
-                                    PinkhaStudyButton(tr("למטה", "Down"),
+                                    PinkhaStudyButton(tr("Down"),
                                            action: quotePlan.action(.move(id, 1), binding: binding))
                                         .disabled(plan.selectedIDs.last == id || !quotePlan.canAct)
                                 }
                             }
                         }
                     }
-                    PinkhaStudyButton(tr("המשך", "Review selected quotations"),
+                    PinkhaStudyButton(tr("Review selected quotations"),
                            action: quotePlan.action(.beginReview, binding: binding))
                         .disabled(plan.selectedIDs.isEmpty || !quotePlan.canAct)
                         .accessibilityIdentifier("pinkha-quote-plan-review")
@@ -837,45 +829,44 @@ struct PinkhaResearchWorkspaceView: View {
                             AnytypeText(excerpt.text, style: .bodyRegular).lineLimit(8).textSelection(.enabled)
                                 .accessibilityIdentifier("pinkha-quote-plan-retained-preview")
                         }
-                        PinkhaStudyButton(tr("הציטוט המלא", "Read the complete retained excerpt"),
+                        PinkhaStudyButton(tr("Read the complete retained excerpt"),
                                action: quotePlan.action(.preview(source.id), binding: binding))
                             .disabled(!quotePlan.canAct || plan.phase != .reviewing)
                             .accessibilityIdentifier("pinkha-quote-plan-read")
                         HStack {
-                            PinkhaStudyButton(tr("הקודם", "Previous"), action: quotePlan.action(.step(-1), binding: binding))
+                            PinkhaStudyButton(tr("Previous"), action: quotePlan.action(.step(-1), binding: binding))
                                 .disabled(plan.selectedIDs.first == source.id || !quotePlan.canAct)
                             Spacer()
-                            PinkhaStudyButton(tr("הבא", "Next"), action: quotePlan.action(.step(1), binding: binding))
+                            PinkhaStudyButton(tr("Next"), action: quotePlan.action(.step(1), binding: binding))
                                 .disabled(plan.selectedIDs.last == source.id || !quotePlan.canAct)
                         }
-                        PinkhaStudyActionRow(tr("הוספת הציטוט למסמך", "Insert this quotation into the document"),
+                        PinkhaStudyActionRow(tr("Insert this quotation into the document"),
                                icon: .X24.plusRounded,
                                action: quotePlan.action(.insert, binding: binding))
                             .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)
                             .accessibilityIdentifier("pinkha-quote-plan-insert")
-                        PinkhaStudyButton(tr("דילוג", "Skip this quotation"),
+                        PinkhaStudyButton(tr("Skip this quotation"),
                                action: quotePlan.action(.skip, binding: binding))
                             .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)
                     }
-                    AnytypeText(tr("נוספו \(plan.confirmedCount) ציטוטים.", "\(plan.confirmedCount) insertions were acknowledged."), style: .caption1Regular).accessibilityIdentifier("pinkha-quote-plan-acknowledged")
+                    AnytypeText(tr("\(plan.confirmedCount) insertions were acknowledged."), style: .caption1Regular).accessibilityIdentifier("pinkha-quote-plan-acknowledged")
                     if plan.phase == .stopped {
-                        AnytypeText(tr("ההוספה נעצרה. בדקו במסמך מה כבר נוסף לפני שתתחילו שוב.",
-                                "The plan stopped. Check the document and sources before preparing again. An unconfirmed insertion will not be resubmitted from this plan."), style: .uxBodyRegular)
+                        AnytypeText(tr("The plan stopped. Check the document and sources before preparing again. An unconfirmed insertion will not be resubmitted from this plan."), style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-quote-plan-stopped")
                     }
                 }
-                PinkhaStudyButton(tr("סיום", "Close preparation plan"), action: quotePlan.closeAction(binding))
+                PinkhaStudyButton(tr("Close preparation plan"), action: quotePlan.closeAction(binding))
                     .accessibilityIdentifier("pinkha-quote-plan-close")
             }
             if quotePlan.plan?.isBusy == true {
-                PinkhaStudyLoading(tr("מוסיף…", "Waiting for the original operation to return…"))
+                PinkhaStudyLoading(tr("Waiting for the original operation to return…"))
                     .accessibilityIdentifier("pinkha-quote-plan-operation-pending")
             } else if quotePlan.isReturning {
-                PinkhaStudyLoading(tr("רק רגע…", "Checking return to the same collected group…"))
+                PinkhaStudyLoading(tr("Checking return to the same collected group…"))
             }
         } header: {
-            PinkhaStudySectionTitle(tr("ציטוטים", "Quotations for writing"))
+            PinkhaStudySectionTitle(tr("Quotations for writing"))
         }
         .accessibilityIdentifier("pinkha-quote-plan")
     }
@@ -887,18 +878,17 @@ struct PinkhaResearchWorkspaceView: View {
 
     private func quotePlanOutcome(_ outcome: PinkhaResearchQuotePlan.Outcome) -> String {
         switch outcome {
-        case .pending: tr("טרם נוסף", "Pending")
-        case .confirmed: tr("נוסף", "Insertion acknowledged")
-        case .unconfirmed: tr("לא ברור אם נוסף", "Insertion unconfirmed")
-        case .skipped: tr("דילגתם", "Skipped")
+        case .pending: tr("Pending")
+        case .confirmed: tr("Insertion acknowledged")
+        case .unconfirmed: tr("Insertion unconfirmed")
+        case .skipped: tr("Skipped")
         }
     }
 
     private func quotePlanReview(_ child: PinkhaResearchQuotePlanPresentation.Preview) -> some View {
         let binding = quotePlanBinding
         return PinkhaCollectedSourceReviewView(model: model, source: child.source, presentation: .init(
-            controls: AnyView(PinkhaStudyNote(tr("לעיון בלבד. חזרו לרשימה כדי להוסיף את הציטוט.",
-                                      "Read only; return to the plan to insert a quotation."))),
+            controls: AnyView(PinkhaStudyNote(tr("Read only; return to the plan to insert a quotation."))),
             isCurrent: { quotePlan.previewIsCurrent(child, binding: binding) },
             validate: { try await quotePlan.validatePreview(child, binding: binding) },
             readerWillOpen: { try quotePlan.readerWillOpen(child, input: $0, binding: binding) },
@@ -910,14 +900,14 @@ struct PinkhaResearchWorkspaceView: View {
     private var questionsSection: some View {
         PinkhaStudySection {
             if !model.questions.isEmpty {
-                PinkhaStudyToggle(tr("גם קושיות מיושבות", "Include resolved"), isOn: Binding(
+                PinkhaStudyToggle(tr("Include resolved"), isOn: Binding(
                     get: { model.showsResolved }, set: { model.showsResolved = $0 }))
                     .accessibilityIdentifier("pinkha-research-include-resolved")
             }
             if model.questions.count > 1 || model.questionKindFilter != nil || model.questionTopicFilter != nil {
-                PinkhaStudyPicker(tr("סוג הקושיה", "Question kind"), value: PinkhaResearchQuestionKindText.filterLabel(model.questionKindFilter, hebrew: he), selection: Binding(
+                PinkhaStudyPicker(tr("Question kind (definite)"), value: PinkhaResearchQuestionKindText.filterLabel(model.questionKindFilter, hebrew: he), selection: Binding(
                     get: { model.questionKindFilter }, set: { model.questionKindFilter = $0 })) {
-                    Text(tr("כל הסוגים", "All kinds")).tag(PinkhaQuestionKind?.none)
+                    Text(tr("All kinds")).tag(PinkhaQuestionKind?.none)
                     ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
                         Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(Optional(kind))
                     }
@@ -926,31 +916,30 @@ struct PinkhaResearchWorkspaceView: View {
                 questionTopicControls
             }
             if model.filteredQuestions.count > 1 {
-                PinkhaStudyActionRow(tr("לימוד הקושיות ברצף", "Review displayed questions"),
+                PinkhaStudyActionRow(tr("Review displayed questions"),
                        icon: .X24.View.gallery) { startQuestionStudy() }
                     .disabled(model.isLoading || model.isSaving)
                     .accessibilityIdentifier("pinkha-question-study-start")
             }
             if model.questions.isEmpty && !model.isLoading && model.error == nil {
                 EmptyStateView(
-                    title: tr("עדיין אין כאן קושיות", "No questions here yet"),
-                    subtitle: !model.canEdit() ? viewOnlyText : tr("עמדו על שורה במסמך וכתבו עליה קושיה. אפשר להוסיף תירוץ אחר כך.",
-                                 "Place the cursor on a line in the document and write a question about it. You can add an answer later."),
+                    title: tr("No questions here yet"),
+                    subtitle: !model.canEdit() ? viewOnlyText : tr("Place the cursor on a line in the document and write a question about it. You can add an answer later."),
                     style: .plain,
                     buttonData: model.canEdit() && model.selectedBlockID() != nil
-                        ? .init(title: tr("קושיה חדשה", "New question")) { startNewQuestion() } : nil)
+                        ? .init(title: tr("New question")) { startNewQuestion() } : nil)
             } else if model.filteredQuestions.isEmpty && !model.questions.isEmpty
                         && (model.questionTopicFilter == nil || model.activeQuestionTopics != nil) {
                 PinkhaStudyMessage(model.hasSearchQuery || model.questionKindFilter != nil || model.questionTopicFilter != nil
-                    ? tr("לא נמצאו קושיות", "No matching questions")
-                    : tr("כל הקושיות מיושבות", "All questions are resolved"))
+                    ? tr("No matching questions")
+                    : tr("All questions are resolved"))
             }
             ForEach(model.filteredQuestions) { question in
                 Button { retireDocumentReferenceComparison(); model.openQuestion(question) } label: {
                     HStack(spacing: 12) {
                         PinkhaStudyRowText(question.text, details: [
                             PinkhaResearchQuestionKindText.label(question.kind, hebrew: he)
-                                + (question.state == .resolved ? " · " + tr("מיושבת", "Resolved") : "")
+                                + (question.state == .resolved ? " · " + tr("Resolved") : "")
                         ], snippet: question.resolution, titleLineLimit: 4)
                         PinkhaStudyDisclosure()
                     }
@@ -958,30 +947,30 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 .buttonStyle(.plain)
                 .pinkhaStudyRow()
-                .accessibilityValue(question.state == .resolved ? tr("מיושבת", "Resolved") : tr("פתוחה", "Open"))
+                .accessibilityValue(question.state == .resolved ? tr("Resolved") : tr("Open"))
                 .accessibilityIdentifier("pinkha-open-question-\(question.id.uuidString)")
-                .accessibilityAction(named: Text(tr("הקושיה והתירוץ", "View question and resolution"))) {
+                .accessibilityAction(named: Text(tr("View question and resolution"))) {
                     retireDocumentReferenceComparison()
                     reviewingQuestion = question
                 }
                 .contextMenu {
-                    Button(tr("הקושיה והתירוץ", "View question and resolution")) {
+                    Button(tr("View question and resolution")) {
                         retireDocumentReferenceComparison()
                         reviewingQuestion = question
                     }
-                    Button(tr("לימוד ברצף מכאן", "Review from this question")) {
+                    Button(tr("Review from this question")) {
                         startQuestionStudy(at: question.id)
                     }
                     .disabled(model.isLoading || model.isSaving)
-                    Button(tr("עריכה", "Edit")) {
+                    Button(tr("Edit")) {
                         editingQuestion = question
                         retireDocumentReferenceComparison()
                         showsQuestionEditor = true
                     }.disabled(!model.canEdit())
-                    Button(question.state == .resolved ? tr("החזרה לעיון", "Reopen") : tr("סימון כמיושבת", "Resolve")) {
+                    Button(question.state == .resolved ? tr("Reopen") : tr("Resolve")) {
                         Task { await model.toggle(question) }
                     }.disabled(!model.canEdit())
-                    Button(tr("למקום במסמך", "Go to document location")) { retireDocumentReferenceComparison(); model.openQuestion(question) }
+                    Button(tr("Go to document location")) { retireDocumentReferenceComparison(); model.openQuestion(question) }
                 }
             }
         }
@@ -995,45 +984,43 @@ struct PinkhaResearchWorkspaceView: View {
             let choices = projection?.choices ?? []
             let labels = choices.map { $0.label(locale: locale) }
             if !choices.isEmpty || model.questionTopicFilter != nil {
-            PinkhaStudyPicker(tr("נושא", "Linked topic"), value: model.questionTopicFilter.map { selected in
-                choices.first { $0.id == selected }?.label(locale: locale) ?? tr("הנושא שנבחר", "Selected topic")
-            } ?? tr("כל הנושאים", "All topics"), selection: Binding(
+            PinkhaStudyPicker(tr("Linked topic"), value: model.questionTopicFilter.map { selected in
+                choices.first { $0.id == selected }?.label(locale: locale) ?? tr("Selected topic")
+            } ?? tr("All topics"), selection: Binding(
                 get: { model.questionTopicFilter }, set: { model.questionTopicFilter = $0 })) {
-                Text(tr("כל הנושאים", "All topics")).tag(PinkhaResearchQuestionTopics.TopicID?.none)
+                Text(tr("All topics")).tag(PinkhaResearchQuestionTopics.TopicID?.none)
                 ForEach(choices) { choice in
                     Text(choice.label(locale: locale) + (labels.filter { $0 == choice.label(locale: locale) }.count > 1
                         ? " · " + choice.id.providerID : ""))
                         .tag(Optional(choice.id))
                 }
                 if let selected = model.questionTopicFilter, !choices.contains(where: { $0.id == selected }) {
-                    Text(tr("הנושא שנבחר", "Selected topic"))
+                    Text(tr("Selected topic"))
                         .tag(Optional(selected))
                 }
             }
             .accessibilityIdentifier("pinkha-research-question-topic")
             }
             if model.questionTopicsAreLoading {
-                PinkhaStudyLoading(tr("טוען נושאים…", "Loading linked topics"))
+                PinkhaStudyLoading(tr("Loading linked topics"))
                     .accessibilityIdentifier("pinkha-research-question-topics-loading")
             } else if let projection {
                 if projection.unavailableRecordCount > 0 {
-                    AnytypeText(tr("חלק מהנושאים אינם מוצגים.",
-                                   "Some topic associations cannot be used for filtering."), style: .caption1Regular)
+                    AnytypeText(tr("Some topic associations cannot be used for filtering."), style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-research-question-topics-incomplete")
                 }
                 if let selected = model.questionTopicFilter, !choices.contains(where: { $0.id == selected }) {
-                    AnytypeText(tr("הנושא שבחרתם כבר אינו מופיע.",
-                                   "The selected topic is unavailable in the current list."), style: .caption1Regular)
+                    AnytypeText(tr("The selected topic is unavailable in the current list."), style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                 }
             } else if !model.isLoading {
-                AnytypeText(tr("הנושאים לא נטענו.", "Linked topics could not be loaded."),
+                AnytypeText(tr("Linked topics could not be loaded."),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-research-question-topics-unavailable")
                 if let error = model.questionTopicReadError { researchError(error) }
-                PinkhaStudyButton(tr("נסו שוב", "Reload topics")) {
+                PinkhaStudyButton(tr("Reload topics")) {
                     questionTopicRetryTask?.cancel()
                     questionTopicRetryTask = Task { await model.reloadQuestionTopics() }
                 }
@@ -1045,14 +1032,14 @@ struct PinkhaResearchWorkspaceView: View {
 
     private var relatedSection: some View {
         PinkhaStudySection {
-            PinkhaStudyActionRow(tr("מסמכים על המקורות האלה", "Documents for this collected group"), icon: .X24.objects) { retireDocumentReferenceComparison(); showsTopicDocuments = true }
+            PinkhaStudyActionRow(tr("Documents for this collected group"), icon: .X24.objects) { retireDocumentReferenceComparison(); showsTopicDocuments = true }
                 .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-study-topic-documents")
-            PinkhaStudyActionRow(tr("מסמכים על שני מקורות יחד", "Documents for two sources"), icon: .X24.object) { retireDocumentReferenceComparison(); showsSharedDocuments = true }
+            PinkhaStudyActionRow(tr("Documents for two sources"), icon: .X24.object) { retireDocumentReferenceComparison(); showsSharedDocuments = true }
                 .disabled(model.sources.count < 2 || model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-study-shared-documents")
             if let source = model.activeSource {
-                PinkhaStudyPicker(tr("מקור", "Source"), value: source.title(prefersHebrew: he), selection: Binding(
+                PinkhaStudyPicker(tr("Source"), value: source.title(prefersHebrew: he), selection: Binding(
                     get: { model.activeSource?.id ?? source.id },
                     set: { model.selectedSourceID = $0 })) {
                     ForEach(model.topicSources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
@@ -1060,7 +1047,7 @@ struct PinkhaResearchWorkspaceView: View {
                 if model.relatedIsLoading {
                     PinkhaStudyLoading()
                     if model.activeRelated != nil {
-                        AnytypeText(tr("מתעדכן…", "Showing previous results while refreshing"),
+                        AnytypeText(tr("Showing previous results while refreshing"),
                                     style: .caption1Regular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-related-previous-results")
@@ -1068,7 +1055,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 if let error = model.activeRelatedError {
                     researchError(error)
-                    PinkhaStudyButton(tr("נסו שוב", "Retry")) {
+                    PinkhaStudyButton(tr("Retry")) {
                         relatedRetryTask?.cancel()
                         relatedRetryTask = Task { await model.reloadRelated(force: true) }
                     }
@@ -1078,14 +1065,14 @@ struct PinkhaResearchWorkspaceView: View {
                     relatedDocumentControls
                     if snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty {
                         AnytypeText(snapshot.coverage == .currentDocumentOnly
-                            ? tr("מהמסמך הזה בלבד", "Results from this document")
-                            : tr("ייתכן שיש עוד", "Currently available links"),
+                            ? tr("Results from this document")
+                            : tr("Currently available links"),
                             style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                     }
                     if documents.isEmpty && !model.relatedIsLoading {
                         AnytypeText(model.hasSearchQuery || model.hasRelatedDocumentFilters
-                            ? tr("לא נמצאו מסמכים", "No links match this search and these filters")
-                            : tr("עדיין לא כתבתם על המקור הזה", "No linked documents found"), style: .bodyRegular)
+                            ? tr("No links match this search and these filters")
+                            : tr("No linked documents found"), style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
                     ForEach(documents) { document in
@@ -1105,11 +1092,11 @@ struct PinkhaResearchWorkspaceView: View {
                         .accessibilityIdentifier("pinkha-study-related-\(document.id)")
                     }
                 }
-                PinkhaStudyActionRow(tr("כל מה שכתבתי על המקור", "All links to source"), icon: .X24.linkToExistingObject) { retireDocumentReferenceComparison(); model.openCollectedSource(source, related: true) }
+                PinkhaStudyActionRow(tr("All links to source"), icon: .X24.linkToExistingObject) { retireDocumentReferenceComparison(); model.openCollectedSource(source, related: true) }
             } else {
                 AnytypeText(model.sources.isEmpty
-                    ? tr("הוסיפו מקור כדי לראות היכן כתבתם עליו", "Collect a source to show linked documents")
-                    : tr("אין מקורות בסוגיה הזאת", "No sources in the selected topic"),
+                    ? tr("Collect a source to show linked documents")
+                    : tr("No sources in the selected topic"),
                     style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
             }
@@ -1118,55 +1105,55 @@ struct PinkhaResearchWorkspaceView: View {
 
     private var relatedKindLabel: String {
         switch model.relatedKindFilter {
-        case .all: tr("מסמכים והערות", "Documents and notes")
-        case .documents: tr("מסמכים", "Documents")
-        case .notes: tr("הערות", "Notes")
+        case .all: tr("Documents and notes")
+        case .documents: tr("Documents")
+        case .notes: tr("Notes")
         }
     }
 
     private var relatedTargetLabel: String {
         switch model.relatedTargetFilter {
-        case .all: tr("הכול", "All targets")
-        case .documents: tr("המסמך כולו", "Whole document")
-        case .passages: tr("קטע במסמך", "Linked passage")
+        case .all: tr("All targets")
+        case .documents: tr("Whole document")
+        case .passages: tr("Linked passage")
         }
     }
 
     @ViewBuilder
     private var relatedDocumentControls: some View {
-        PinkhaStudyPicker(tr("הצג", "Show"), value: relatedKindLabel, selection: Binding(
+        PinkhaStudyPicker(tr("Show"), value: relatedKindLabel, selection: Binding(
             get: { model.relatedKindFilter }, set: { model.relatedKindFilter = $0 })) {
-            Text(tr("מסמכים והערות", "Documents and notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.all)
-            Text(tr("מסמכים", "Documents")).tag(PinkhaResearchRelatedDocumentList.KindFilter.documents)
-            Text(tr("הערות", "Notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.notes)
+            Text(tr("Documents and notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.all)
+            Text(tr("Documents")).tag(PinkhaResearchRelatedDocumentList.KindFilter.documents)
+            Text(tr("Notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.notes)
         }
         .accessibilityIdentifier("pinkha-study-related-kind")
-        PinkhaStudyPicker(tr("מה מקושר", "Link target"), value: relatedTargetLabel, selection: Binding(
+        PinkhaStudyPicker(tr("Link target"), value: relatedTargetLabel, selection: Binding(
             get: { model.relatedTargetFilter }, set: { model.relatedTargetFilter = $0 })) {
-            Text(tr("הכול", "All targets")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.all)
-            Text(tr("המסמך כולו", "Whole document")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.documents)
-            Text(tr("קטע במסמך", "Linked passage")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.passages)
+            Text(tr("All targets")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.all)
+            Text(tr("Whole document")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.documents)
+            Text(tr("Linked passage")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.passages)
         }
         .accessibilityIdentifier("pinkha-study-related-target")
-        PinkhaStudyPicker(tr("מיון", "Sort"), value: model.relatedOrdering == .title
-            ? tr("לפי כותרת", "Title") : tr("עודכן לאחרונה", "Recently updated"), selection: Binding(
+        PinkhaStudyPicker(tr("Sort"), value: model.relatedOrdering == .title
+            ? tr("Title") : tr("Recently updated"), selection: Binding(
             get: { model.relatedOrdering }, set: { model.relatedOrdering = $0 })) {
-            Text(tr("לפי כותרת", "Title")).tag(PinkhaResearchRelatedDocumentList.Ordering.title)
-            Text(tr("עודכן לאחרונה", "Recently updated")).tag(PinkhaResearchRelatedDocumentList.Ordering.recentlyUpdated)
+            Text(tr("Title")).tag(PinkhaResearchRelatedDocumentList.Ordering.title)
+            Text(tr("Recently updated")).tag(PinkhaResearchRelatedDocumentList.Ordering.recentlyUpdated)
         }
         .accessibilityIdentifier("pinkha-study-related-order")
         if model.hasRelatedDocumentFilters {
-            PinkhaStudyButton(tr("ניקוי הסינון", "Clear link filters")) { model.resetRelatedDocumentFilters() }
+            PinkhaStudyButton(tr("Clear link filters")) { model.resetRelatedDocumentFilters() }
                 .accessibilityIdentifier("pinkha-study-related-reset")
         }
     }
 
     private func relatedDocumentDetails(_ document: TorahRelatedDocument) -> [String?] {
         [
-            (document.kind == .note ? tr("הערה", "Note") : tr("מסמך", "Document"))
-                + (document.blockID?.isEmpty == false ? " · " + tr("קטע במסמך", "Linked passage") : ""),
+            (document.kind == .note ? tr("Note") : tr("Document"))
+                + (document.blockID?.isEmpty == false ? " · " + tr("Linked passage") : ""),
             document.updatedAt.map {
-                tr("עודכן: ", "Updated: ")
+                tr("Updated: ")
                     + $0.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
             }
         ]
@@ -1190,12 +1177,12 @@ struct PinkhaResearchWorkspaceView: View {
                     .accessibilityIdentifier("pinkha-research-source-choice-\(source.id)")
                 }
                 if sourcePickerSaving {
-                    PinkhaStudyLoading(tr("שומר…", "Saving source…"))
+                    PinkhaStudyLoading(tr("Saving source…"))
                         .accessibilityIdentifier("pinkha-research-source-saving")
                 }
             }
-            .pinkhaStudyHeader(tr("הוספת מקור", "Collect a source")) {
-                PinkhaStudyHeaderButton(tr("סגירה", "Close")) {
+            .pinkhaStudyHeader(tr("Collect a source")) {
+                PinkhaStudyHeaderButton(tr("Close")) {
                     guard !sourcePickerSaving else { return }
                     showsSourcePicker = false
                 }
@@ -1236,15 +1223,13 @@ enum PinkhaResearchErrorText {
         if let value = error as? AnytypePinkhaResearchMetadataStore.Failure {
             switch value {
             case .writeUncertain:
-                return hebrew ? "לא ברור אם זה נשמר. בדקו במסמך לפני שתנסו שוב."
-                    : "Saving could not be verified. Check the document before trying again."
+                return PinkhaText.string("Saving could not be verified. Check the document before trying again.", hebrew: hebrew)
             case .conflict, .readbackFailed:
-                return hebrew ? "המסמך השתנה. רעננו כדי להמשיך." : "The document changed. Refresh to continue."
+                return PinkhaText.string("The document changed. Refresh to continue.", hebrew: hebrew)
             case .closedDocument, .wrongScope:
-                return hebrew ? "המסמך השתנה. סגרו את הלוח ופתחו אותו שוב."
-                    : "The document changed. Reopen the writing tools."
+                return PinkhaText.string("The document changed. Reopen the writing tools.", hebrew: hebrew)
             case .permissionDenied:
-                return hebrew ? "אין כעת הרשאה לשנות את המסמך." : "You cannot currently edit this document."
+                return PinkhaText.string("You cannot currently edit this document.", hebrew: hebrew)
             default:
                 break
             }
@@ -1252,16 +1237,15 @@ enum PinkhaResearchErrorText {
         if let value = error as? PinkhaResearchError {
             switch value {
             case .writeConflict:
-                return hebrew ? "המסמך השתנה. רעננו כדי להמשיך." : "The document changed. Refresh to continue."
+                return PinkhaText.string("The document changed. Refresh to continue.", hebrew: hebrew)
             case .readOnly:
-                return hebrew ? "המסמך פתוח לקריאה בלבד." : "This document is read-only."
+                return PinkhaText.string("This document is read-only.", hebrew: hebrew)
             case .missingBlock, .missingItem:
-                return hebrew ? "המקום במסמך השתנה. רעננו כדי להמשיך." : "This location changed. Refresh to continue."
+                return PinkhaText.string("This location changed. Refresh to continue.", hebrew: hebrew)
             case .excerptRetentionNotAllowed:
-                return hebrew ? "אפשר לשמור כאן רק את מראה המקום." : "You can save a source link."
+                return PinkhaText.string("You can save a source link.", hebrew: hebrew)
             case .sourceEditionUnavailable:
-                return hebrew ? "לשון המקור שמורה, אבל לא ידוע מאיזו מהדורה היא. בחרו את המהדורה מתוך המקור עצמו."
-                    : "The collected excerpt is preserved, but its edition identity cannot be reopened. Select the original edition through the source provider."
+                return PinkhaText.string("The collected excerpt is preserved, but its edition identity cannot be reopened. Select the original edition through the source provider.", hebrew: hebrew)
             default:
                 break
             }
@@ -1269,7 +1253,7 @@ enum PinkhaResearchErrorText {
         if let localized = error as? LocalizedError, let message = localized.errorDescription {
             return message
         }
-        return hebrew ? "משהו השתבש. נסו שוב." : "Unable to complete this now. Try again."
+        return PinkhaText.string("Unable to complete this now. Try again.", hebrew: hebrew)
     }
 }
 

@@ -15,23 +15,23 @@ struct PinkhaFootnoteNavigatorView: View {
     }
 
     private var he: Bool { TorahAssociationDisplayFormatter.prefersHebrew(locale) }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     var body: some View {
         let presentationID = session.id
         VStack(spacing: 0) {
-            PinkhaSheetHeader(title: tr("הערות שוליים", "Footnote navigator"),
-                              closeTitle: tr("סגירה", "Close"),
+            PinkhaSheetHeader(title: tr("Footnote navigator"),
+                              closeTitle: tr("Close"),
                               closeIdentifier: "pinkha-footnote-navigator-close") {
                 session.close(); dismiss()
             } trailing: {
-                PinkhaSheetRefreshButton(accessibilityTitle: tr("רענון", "Refresh from document"),
+                PinkhaSheetRefreshButton(accessibilityTitle: tr("Refresh from document"),
                                          accessibilityIdentifier: "pinkha-footnote-navigator-refresh",
                                          isLoading: false) { session.refresh() }
                     .disabled(session.isRetired)
             }
             SearchBar(text: Binding(get: { session.query }, set: session.setQuery), focused: false,
-                      placeholder: tr("חיפוש בהערות", "Find note or reference text"),
+                      placeholder: tr("Find note or reference text"),
                       shouldShowDivider: false)
             statusFilter
             statusHeader
@@ -65,8 +65,8 @@ struct PinkhaFootnoteNavigatorView: View {
     }
 
     private var statusFilter: some View {
-        PinkhaSheetMenuRow(title: tr("הצגת הערות", "Show notes"), value: statusTitle(session.status)) {
-            Picker(tr("הצגת הערות", "Show notes"), selection: Binding(
+        PinkhaSheetMenuRow(title: tr("Show notes"), value: statusTitle(session.status)) {
+            Picker(tr("Show notes"), selection: Binding(
                 get: { session.status }, set: session.setStatus)) {
                 ForEach([PinkhaFootnoteNavigator.Status.all, .resolved, .issues], id: \.self) { status in
                     Text(statusTitle(status)).tag(status)
@@ -82,9 +82,9 @@ struct PinkhaFootnoteNavigatorView: View {
 
     private func statusTitle(_ status: PinkhaFootnoteNavigator.Status) -> String {
         switch status {
-        case .all: tr("הכול", "All")
-        case .resolved: tr("מקושרות", "Resolved")
-        case .issues: tr("לבדיקה", "Need review")
+        case .all: tr("All")
+        case .resolved: tr("Resolved (references)")
+        case .issues: tr("Need review")
         }
     }
 
@@ -92,16 +92,15 @@ struct PinkhaFootnoteNavigatorView: View {
     private var statusHeader: some View {
         VStack(alignment: .leading, spacing: 0) {
             if session.isLoading {
-                PinkhaSheetProgressRow(text: tr("טוען…", "Reading document notes…"))
+                PinkhaSheetProgressRow(text: tr("Reading document notes…"))
                     .accessibilityIdentifier("pinkha-footnote-navigator-loading")
             }
             if session.isPreparingNavigation {
-                PinkhaSheetProgressRow(text: tr("פותח…", "Checking the current note…"))
+                PinkhaSheetProgressRow(text: tr("Checking the current note…"))
                     .accessibilityIdentifier("pinkha-footnote-navigator-preparing")
             }
             if session.isStale {
-                PinkhaSheetMessage(text: tr("המסמך השתנה. רעננו כדי לפתוח הערה.",
-                                            "Showing the previous read. Refresh before opening a note."))
+                PinkhaSheetMessage(text: tr("Showing the previous read. Refresh before opening a note."))
                     .accessibilityIdentifier("pinkha-footnote-navigator-stale")
             }
             if let error = session.error {
@@ -113,8 +112,7 @@ struct PinkhaFootnoteNavigatorView: View {
                     .accessibilityIdentifier("pinkha-footnote-navigator-original-message")
             }
             if let navigator = session.navigator {
-                AnytypeText(tr("\(session.visibleRows.count) מתוך \(navigator.rows.count) הערות · \(navigator.issueCount) לבדיקה",
-                               "\(session.visibleRows.count) of \(navigator.rows.count) notes · \(navigator.issueCount) need review"),
+                AnytypeText(tr("\(session.visibleRows.count) of \(navigator.rows.count) notes · \(navigator.issueCount) need review"),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .padding(.vertical, 8)
@@ -131,8 +129,8 @@ struct PinkhaFootnoteNavigatorView: View {
                 LazyVStack(spacing: 0) {
                     if session.visibleRows.isEmpty, session.navigator != nil {
                         AnytypeText(session.navigator?.rows.isEmpty == true
-                            ? tr("אין הערות שוליים במסמך", "This document has no footnotes")
-                            : tr("לא נמצאו הערות", "No notes match the search and filter"),
+                            ? tr("This document has no footnotes")
+                            : tr("No notes match the search and filter"),
                             style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .multilineTextAlignment(.center)
@@ -165,7 +163,7 @@ struct PinkhaFootnoteNavigatorView: View {
                             .lineLimit(2)
                     }
                     AnytypeText(row.bodyText.isEmpty
-                        ? tr("פתיחת ההערה", "Open the original note body") : row.bodyText,
+                        ? tr("Open the original note body") : row.bodyText,
                         style: .uxCalloutRegular)
                         .foregroundStyle(Color.Text.primary)
                         .lineLimit(3)
@@ -185,7 +183,7 @@ struct PinkhaFootnoteNavigatorView: View {
         .buttonStyle(.plain)
         .disabled(!session.canFilter)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(session.selection.anchor == row.anchor ? tr("נבחרה", "Selected") : "")
+        .accessibilityValue(session.selection.anchor == row.anchor ? tr("Selected (feminine)") : "")
         .accessibilityIdentifier("pinkha-footnote-navigator-row-\(row.anchor.id.uuidString)")
     }
 
@@ -201,7 +199,7 @@ struct PinkhaFootnoteNavigatorView: View {
                             .accessibilityIdentifier("pinkha-footnote-navigator-issue")
                     }
                     if !row.fragments.isEmpty {
-                        AnytypeText(tr("המקום במסמך", "Document reference"), style: .caption1Regular)
+                        AnytypeText(tr("Document reference"), style: .caption1Regular)
                             .foregroundStyle(Color.Text.secondary)
                         // Original resolver order and full fragment text, with
                         // each original block's own base direction.
@@ -214,7 +212,7 @@ struct PinkhaFootnoteNavigatorView: View {
                                         ? .rightToLeft : .leftToRight)
                         }
                     }
-                    AnytypeText(tr("ההערה", "Note body"), style: .caption1Regular)
+                    AnytypeText(tr("Note body"), style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                     ForEach(Array(row.bodyBlocks.enumerated()), id: \.offset) { _, block in
                         VStack(alignment: .leading, spacing: 6) {
@@ -226,23 +224,21 @@ struct PinkhaFootnoteNavigatorView: View {
                                         block.direction.isRightToLeft(locale: locale) ? .rightToLeft : .leftToRight)
                             }
                             if block.image != nil {
-                                attachmentLabel(tr("תמונה. אפשר לראות אותה במסמך",
-                                                   "Image in note body — open in editor"), icon: .X24.picture)
+                                attachmentLabel(tr("Image in note body — open in editor"), icon: .X24.picture)
                             }
                             if block.table != nil {
-                                attachmentLabel(tr("טבלה",
-                                                   "Original table; cell text follows"), icon: .X24.View.table)
+                                attachmentLabel(tr("Original table; cell text follows"), icon: .X24.View.table)
                             }
                         }
                     }
                     if row.bodyText.isEmpty, row.bodyBlocks.allSatisfy({ $0.image == nil }) {
-                        PinkhaSheetMessage(text: tr("ההערה ריקה.", "The note body is currently empty."))
+                        PinkhaSheetMessage(text: tr("The note body is currently empty."))
                     }
                     VStack(spacing: 8) {
                         ForEach(Array(row.bodyTargets.enumerated()), id: \.offset) { index, blockID in
                             StandardButton(row.bodyTargets.count == 1
-                                ? tr("פתיחת ההערה", "Open note body")
-                                : tr("פתיחת חלק \(index + 1)", "Open body block \(index + 1)"),
+                                ? tr("Open note body")
+                                : tr("Open body block \(index + 1)"),
                                 style: .secondaryMedium) {
                                 session.openBody(blockID)
                             }
@@ -250,7 +246,7 @@ struct PinkhaFootnoteNavigatorView: View {
                             .accessibilityIdentifier("pinkha-footnote-navigator-open-body-\(index)")
                         }
                         if row.issue == nil {
-                            StandardButton(tr("חזרה למקום במסמך", "Return to reference"), style: .secondaryMedium) {
+                            StandardButton(tr("Return to reference"), style: .secondaryMedium) {
                                 session.openReference()
                             }
                             .disabled(!session.canNavigate)
@@ -263,8 +259,7 @@ struct PinkhaFootnoteNavigatorView: View {
             }
             .accessibilityIdentifier("pinkha-footnote-navigator-detail")
         } else {
-            AnytypeText(tr("בחרו הערה כדי לקרוא אותה.",
-                           "Select a note to read its complete reference and body."), style: .uxBodyRegular)
+            AnytypeText(tr("Select a note to read its complete reference and body."), style: .uxBodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .multilineTextAlignment(.center)
                 .padding(20)
@@ -284,17 +279,16 @@ struct PinkhaFootnoteNavigatorView: View {
 
     private var movementControls: some View {
         HStack {
-            movementButton(tr("הקודמת", "Previous"), direction: .previous,
+            movementButton(tr("Previous (feminine)"), direction: .previous,
                            identifier: "pinkha-footnote-navigator-previous")
             Spacer()
             if let position = session.position {
-                AnytypeText(tr("\(position) מתוך \(session.visibleRows.count)",
-                               "\(position) of \(session.visibleRows.count)"), style: .caption1Regular)
+                AnytypeText(tr("\(position) of \(session.visibleRows.count)"), style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-footnote-navigator-position")
             }
             Spacer()
-            movementButton(tr("הבאה", "Next"), direction: .next,
+            movementButton(tr("Next (feminine)"), direction: .next,
                            identifier: "pinkha-footnote-navigator-next")
         }
         .padding(.horizontal, 20)
@@ -312,33 +306,29 @@ struct PinkhaFootnoteNavigatorView: View {
     }
 
     private func title(_ row: PinkhaFootnoteNavigator.Row) -> String {
-        if let number = row.number { return tr("הערה \(number)", "Note \(number)") }
-        return row.issue.map(issueTitle) ?? tr("הערה לבדיקה", "Note needs review")
+        if let number = row.number { return tr("Note \(number)") }
+        return row.issue.map(issueTitle) ?? tr("Note needs review")
     }
 
     private func issueTitle(_ reason: PinkhaFootnoteProjection.Issue.Reason) -> String {
         switch reason {
-        case .missingAnchor: tr("אין ציון להערה במסמך", "Missing reference")
-        case .ambiguousAnchor: tr("כמה ציונים לאותה הערה", "Ambiguous reference")
-        case .emptyNote: tr("הערה ריקה", "Empty note")
-        case .nestedFootnote: tr("הערה בתוך הערה", "Nested reference")
+        case .missingAnchor: tr("Missing reference")
+        case .ambiguousAnchor: tr("Ambiguous reference")
+        case .emptyNote: tr("Empty note")
+        case .nestedFootnote: tr("Nested reference")
         }
     }
 
     private func issueExplanation(_ reason: PinkhaFootnoteProjection.Issue.Reason) -> String {
         switch reason {
         case .missingAnchor:
-            tr("ההערה שמורה, אבל הציון שלה נמחק מהמסמך.",
-               "The note body is preserved, but its reference is currently missing.")
+            tr("The note body is preserved, but its reference is currently missing.")
         case .ambiguousAnchor:
-            tr("ההערה מצוינת במסמך יותר מפעם אחת.",
-               "A single reference cannot be selected safely. You can inspect the original body.")
+            tr("A single reference cannot be selected safely. You can inspect the original body.")
         case .emptyNote:
-            tr("ההערה ריקה.",
-               "The note body currently has no content. It has no substituted number or reference.")
+            tr("The note body currently has no content. It has no substituted number or reference.")
         case .nestedFootnote:
-            tr("ציון ההערה נמצא בתוך הערה אחרת. אפשר לתקן במסמך.",
-               "The original projection found a reference inside a note. Inspect the block in the editor.")
+            tr("The original projection found a reference inside a note. Inspect the block in the editor.")
         }
     }
 
@@ -347,11 +337,11 @@ struct PinkhaFootnoteNavigatorView: View {
             return PinkhaAuthoringMessages.message(for: error)
         }
         return switch failure {
-        case .wrongDocument: tr("המסמך השתנה. סגרו ופתחו שוב.", "The document identity changed. Reopen the navigator.")
-        case .missingRow, .hiddenRow: tr("ההערה כבר אינה ברשימה.", "The note is no longer in the selected list.")
-        case .changedSource: tr("המסמך השתנה. רעננו לפני פתיחת ההערה.", "The document changed. Refresh before opening the note.")
-        case .missingBody: tr("ההערה אינה זמינה כרגע.", "The original note body is currently unavailable.")
-        case .unresolvedReference: tr("אי אפשר למצוא את מקום ההערה במסמך.", "A unique note reference cannot currently be opened.")
+        case .wrongDocument: tr("The document identity changed. Reopen the navigator.")
+        case .missingRow, .hiddenRow: tr("The note is no longer in the selected list.")
+        case .changedSource: tr("The document changed. Refresh before opening the note.")
+        case .missingBody: tr("The original note body is currently unavailable.")
+        case .unresolvedReference: tr("A unique note reference cannot currently be opened.")
         }
     }
 }

@@ -24,7 +24,7 @@ struct PinkhaResearchCitationReviewView: View {
     @State private var selectedRowIDs: Set<Int> = []
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
     private var currentScope: PinkhaResearchCitationReview.Scope? { try? model.citationReviewScope() }
     private var isBusy: Bool {
         state.isLoading || state.isCopying || comparison.blocksParent || !comparison.isParentVisible
@@ -36,7 +36,7 @@ struct PinkhaResearchCitationReviewView: View {
         NavigationStack {
             PinkhaStudyList {
                 PinkhaStudySection {
-                    PinkhaStudyPicker(tr("צורת הכתיבה", "Format"), value: styleTitle(style), selection: $style) {
+                    PinkhaStudyPicker(tr("Format"), value: styleTitle(style), selection: $style) {
                         ForEach(TorahReferenceFormatStyle.allCases, id: \.self) { value in
                             Text(styleTitle(value)).tag(value)
                         }
@@ -44,67 +44,63 @@ struct PinkhaResearchCitationReviewView: View {
                     .disabled(isBusy)
                     .accessibilityIdentifier("pinkha-citation-format")
                     PinkhaStudyButton(state.review == nil
-                        ? tr("הצגת מראי המקומות", "Read document references")
-                        : tr("רענון", "Read again")) { read() }
+                        ? tr("Read document references")
+                        : tr("Read again")) { read() }
                         .disabled(scope == nil || isBusy)
                         .accessibilityIdentifier("pinkha-citation-read")
                     if state.isLoading || state.isCopying {
                         PinkhaStudyLoading(state.isCopying
-                            ? tr("מעתיק…", "Checking records before copying")
-                            : tr("טוען…", "Reading references"))
-                        PinkhaStudyButton(tr("ביטול", "Cancel")) { retire() }
+                            ? tr("Checking records before copying")
+                            : tr("Reading references"))
+                        PinkhaStudyButton(tr("Cancel")) { retire() }
                             .accessibilityIdentifier("pinkha-citation-cancel")
                     }
                 }
                 if let error = state.error { errorRow(error) }
                 if let error = comparison.error { errorRow(error) }
                 if comparison.isChecking || comparison.isReturning {
-                    PinkhaStudyLoading(tr("טוען…",
-                                    "Checking the complete records for comparison or return"))
-                    PinkhaStudyButton(tr("ביטול", "Cancel")) { retire() }
+                    PinkhaStudyLoading(tr("Checking the complete records for comparison or return"))
+                    PinkhaStudyButton(tr("Cancel")) { retire() }
                         .accessibilityIdentifier("pinkha-citation-comparison-cancel")
                 }
                 if scope == nil {
-                    AnytypeText(tr("משהו השתבש. סגרו את הלוח ופתחו אותו שוב.",
-                                   "The reading context is unavailable. Reload or reopen the study workspace."),
+                    AnytypeText(tr("The reading context is unavailable. Reload or reopen the study workspace."),
                                 style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                 }
                 if let review = state.review, review.input.scope == scope {
                     PinkhaStudySection {
-                        AnytypeText(tr("מראי מקומות: ", "Returned references: ")
+                        AnytypeText(tr("Returned references: ")
                             + "\(review.rows.count)", style: .bodyRegular)
                         if review.otherKindCount > 0 {
-                            AnytypeText(tr("קישורים אחרים שאינם מוצגים: ",
-                                           "Other kinds of links excluded from this review: ")
+                            AnytypeText(tr("Other kinds of links excluded from this review: ")
                                 + "\(review.otherKindCount)", style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                         }
                         if review.rows.isEmpty {
-                            AnytypeText(tr("אין מראי מקומות במסמך הזה.",
-                                           "No references were returned for this document."), style: .bodyRegular)
+                            AnytypeText(tr("No references were returned for this document."), style: .bodyRegular)
                         } else {
-                            PinkhaStudyActionRow(tr("העתקת כל מראי המקומות", "Copy all displayed references"),
+                            PinkhaStudyActionRow(tr("Copy all displayed references"),
                                    icon: .X24.copy, opensScreen: false) {
                                 copy(.all, reviewID: review.id)
                             }
                             .disabled(isBusy)
                             .accessibilityIdentifier("pinkha-citation-copy-all")
-                            AnytypeText(tr("נבחרו להעתקה: ", "Selected for copying: ")
+                            AnytypeText(tr("Selected for copying: ")
                                 + "\(selectedIDs(in: review).count)", style: .caption1Regular)
                                 .accessibilityIdentifier("pinkha-citation-selected-count")
                             HStack {
-                                PinkhaStudyButton(tr("בחירת הכול", "Select all")) { selectAll(in: review) }
+                                PinkhaStudyButton(tr("Select all")) { selectAll(in: review) }
                                     .disabled(isBusy || selectedIDs(in: review).count == review.rows.count)
                                     .accessibilityIdentifier("pinkha-citation-select-all")
                                 Spacer()
-                                PinkhaStudyButton(tr("ניקוי הבחירה", "Clear selection")) {
+                                PinkhaStudyButton(tr("Clear selection")) {
                                     clearSelection(reviewID: review.id)
                                 }
                                 .disabled(isBusy || selectedIDs(in: review).isEmpty)
                                 .accessibilityIdentifier("pinkha-citation-clear-selection")
                             }
-                            PinkhaStudyActionRow(tr("העתקת מראי המקומות שנבחרו", "Copy selected references"),
+                            PinkhaStudyActionRow(tr("Copy selected references"),
                                    icon: .X24.copy, opensScreen: false) {
                                 copy(.rows(selectedIDs(in: review).sorted()), reviewID: review.id)
                             }
@@ -114,7 +110,7 @@ struct PinkhaResearchCitationReviewView: View {
                                 selectedRowIDs: selectedIDs(in: review).sorted(), locale: locale, style: style,
                                 current: { currentComparisonContext() },
                                 prepareParent: { discardForComparison() })
-                            PinkhaStudyActionRow(tr("השוואת שני מראי המקומות שנבחרו", "Compare the two selected references"),
+                            PinkhaStudyActionRow(tr("Compare the two selected references"),
                                    icon: .X24.View.gallery) {
                                 compareAction?.invoke()
                             }
@@ -122,7 +118,7 @@ struct PinkhaResearchCitationReviewView: View {
                             .accessibilityIdentifier("pinkha-citation-compare-selected")
                         }
                         if let count = state.copiedCount {
-                            AnytypeText(tr("הועתקו: ", "Sent to clipboard: ") + "\(count)",
+                            AnytypeText(tr("Sent to clipboard: ") + "\(count)",
                                         style: .caption1Regular)
                                 .accessibilityIdentifier("pinkha-citation-copied")
                         }
@@ -136,7 +132,7 @@ struct PinkhaResearchCitationReviewView: View {
                                 PinkhaStudyRowText(row.label, details: [locationTitle(row), row.record.item.providerID])
                             }
                             .disabled(isBusy)
-                            .accessibilityLabel(tr("בחירת מראה מקום: ", "Select reference: ") + row.label)
+                            .accessibilityLabel(tr("Select reference: ") + row.label)
                             .accessibilityIdentifier("pinkha-citation-select-\(row.id)")
                             Button { copy(.row(row.id), reviewID: review.id) } label: {
                                 Image(asset: .X24.copy)
@@ -146,14 +142,14 @@ struct PinkhaResearchCitationReviewView: View {
                                     .fixTappableArea()
                             }
                             .disabled(isBusy)
-                            .accessibilityLabel(tr("העתקת מראה מקום זה", "Copy this reference"))
+                            .accessibilityLabel(tr("Copy this reference"))
                             .accessibilityIdentifier("pinkha-citation-copy-\(row.id)")
                         }
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("מראי מקומות במסמך", "Document references")) {
-                PinkhaStudyHeaderButton(tr("סיום", "Done")) { retire(); dismiss() }
+            .pinkhaStudyHeader(tr("Document references")) {
+                PinkhaStudyHeaderButton(tr("Done")) { retire(); dismiss() }
             }
             .onChange(of: state.review?.id) { _, id in
                 if selectionReviewID != id {
@@ -311,20 +307,19 @@ struct PinkhaResearchCitationReviewView: View {
 
     private func styleTitle(_ value: TorahReferenceFormatStyle) -> String {
         switch value {
-        case .localized: tr("רגילה", "Interface language")
-        case .canonical: tr("באנגלית, כמו בספריא", "Canonical reference")
-        case .qualified: tr("בהרחבה", "Qualified source label")
+        case .localized: tr("Interface language")
+        case .canonical: tr("Canonical reference")
+        case .qualified: tr("Qualified source label")
         }
     }
 
     private func locationTitle(_ row: PinkhaResearchCitationReview.Row) -> String {
         switch row.location {
-        case .document: tr("על המסמך כולו", "Document link")
-        case .block: tr("על קטע במסמך", "Block link")
-        case .semantic: tr("על מילים במסמך", "Text passage link")
+        case .document: tr("Document link")
+        case .block: tr("Block link")
+        case .semantic: tr("Text passage link")
         case .invalidSemantic:
-            tr("לא ידוע היכן במסמך מופיע מראה המקום.",
-               "The retained anchor data is invalid; the reference is shown unchanged.")
+            tr("The retained anchor data is invalid; the reference is shown unchanged.")
         }
     }
 
@@ -333,28 +328,23 @@ struct PinkhaResearchCitationReviewView: View {
         if let failure = error as? PinkhaResearchCitationReview.Failure {
             message = switch failure {
             case .changed:
-                tr("מראי המקומות השתנו. רעננו ונסו שוב.",
-                   "The references or reading context changed. Read again before copying.")
+                tr("The references or reading context changed. Read again before copying.")
             case .invalidScope, .foreignRecord, .unavailable:
-                tr("משהו השתבש. סגרו ופתחו שוב.",
-                   "The records cannot be verified for this document. Reopen the review.")
+                tr("The records cannot be verified for this document. Reopen the review.")
             case .emptyLabel:
-                tr("לאחד ממראי המקומות אין שם, ולכן דבר לא הועתק.",
-                   "A selected reference has no label. Nothing was copied.")
+                tr("A selected reference has no label. Nothing was copied.")
             }
         } else if let failure = error as? PinkhaDocumentReferenceComparison.Failure {
             message = switch failure {
             case .chooseTwo:
-                tr("בחרו שני מראי מקומות להשוואה.", "Select exactly two occurrences to compare.")
+                tr("Select exactly two occurrences to compare.")
             case .invalidReference:
-                tr("את אחד המקורות אי אפשר לפתוח להשוואה.", "One occurrence cannot be opened by the original comparison.")
+                tr("One occurrence cannot be opened by the original comparison.")
             case .changed, .unavailable:
-                tr("מראי המקומות השתנו. רעננו ונסו שוב.",
-                   "The review or reading context changed. Read again before comparing.")
+                tr("The review or reading context changed. Read again before comparing.")
             }
         } else if error is TorahRelatedDocumentsAccessError {
-            message = tr("המסמך השתנה. סגרו את הלוח ופתחו אותו שוב.",
-                         "Access changed. Reopen the study tools.")
+            message = tr("Access changed. Reopen the study tools.")
         } else {
             message = PinkhaResearchErrorText.message(error, hebrew: he)
         }
@@ -671,7 +661,7 @@ private struct PinkhaCitationSelectedComparisonView: View {
             })
             .id(sheet.pair.id)
             .safeAreaInset(edge: .bottom) {
-                PinkhaStudyButton(he ? "חזרה למראי המקומות" : "Return to reference review") {
+                PinkhaStudyButton(PinkhaText.string("Return to reference review", hebrew: he)) {
                     session.hide(sheet.id)
                 }
                 .padding(12)

@@ -1,4 +1,5 @@
 import Services
+import PinkhaKit
 import Foundation
 
 @MainActor
@@ -53,14 +54,12 @@ final class PropertyCalendarViewModel {
     var canOpenDate: Bool { presentation.context == context && presentation.canBrowse && output != nil }
 
     var pendingMessage: String {
-        isHebrew ? "ממתין לתוצאת שינוי התאריך…" : "Waiting for the date change…"
+        PinkhaText.string("Waiting for the date change…", hebrew: isHebrew)
     }
 
     var contextMessage: String? {
         guard presentation.retired || !context.isValid || presentation.context != context else { return nil }
-        return isHebrew
-            ? "ההקשר של מאפיין התאריך אינו זמין עוד בחלון זה."
-            : "This date property's context is no longer available in this sheet."
+        return PinkhaText.string("This date property's context is no longer available in this sheet.", hebrew: isHebrew)
     }
 
     private var isHebrew: Bool { Locale.preferredLanguages.first?.hasPrefix("he") == true }
@@ -158,9 +157,7 @@ final class PropertyCalendarViewModel {
             } catch {
                 unconfirmed = true
                 if presentation.ownsCurrentParent(operation) {
-                    self.error = isHebrew
-                        ? "לא ניתן לאשר את תוצאת שינוי התאריך. שינויים נוספים מושהים בחלון זה."
-                        : "The date change could not be confirmed. Further changes are paused in this sheet."
+                    self.error = PinkhaText.string("The date change could not be confirmed. Further changes are paused in this sheet.", hebrew: isHebrew)
                 }
                 return
             }

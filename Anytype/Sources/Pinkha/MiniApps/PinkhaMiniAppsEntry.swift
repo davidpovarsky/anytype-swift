@@ -31,7 +31,7 @@ enum PinkhaMiniAppsEntry {
 
     static func button(action: @escaping () -> Void) -> UIButton {
         var configuration = UIButton.Configuration.glassIOS26()
-        configuration.image = UIImage(systemName: "square.grid.2x2")
+        configuration.image = UIImage(systemName: PinkhaMiniAppsStrings.symbol)
         configuration.baseForegroundColor = .Control.primary
         let button = UIButton(configuration: configuration)
         button.accessibilityLabel = PinkhaMiniAppsStrings.title
@@ -57,7 +57,7 @@ enum PinkhaMiniAppsEntry {
                 guard let selection = PinkhaMiniAppsTextSelection(
                     textView: textView, range: range, editor: editor) else { return nil }
                 return UIAction(title: PinkhaMiniAppsStrings.title,
-                    image: UIImage(systemName: "square.grid.2x2"),
+                    image: UIImage(systemName: PinkhaMiniAppsStrings.symbol),
                     identifier: .init("pinkha.miniapps.selection")) { [weak editor] _ in
                     guard let editor else { return }
                     PinkhaMiniAppsCoordinator.shared.present(editor: editor, selection: selection)
@@ -76,7 +76,7 @@ struct PinkhaMiniAppsSettingsRow: View {
     var body: some View {
         SettingsSectionItemView(
             name: PinkhaMiniAppsStrings.title,
-            imageAsset: .X24.View.gallery,
+            imageAsset: .system(name: PinkhaMiniAppsStrings.symbol),
             onTap: { showsCatalog = true }
         )
         .accessibilityIdentifier("pinkha.miniapps.settings")

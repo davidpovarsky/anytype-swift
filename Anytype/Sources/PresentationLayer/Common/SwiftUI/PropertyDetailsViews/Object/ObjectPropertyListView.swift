@@ -71,8 +71,8 @@ struct ObjectPropertyListView: View {
         if viewModel.workflow.isWorking || (viewModel.isSearching && viewModel.options.isEmpty) {
             PinkhaInlineProgress(
                 text: viewModel.workflow.isWorking
-                    ? ObjectPropertyListWorkflow.text("Updating property…", "מעדכן את המאפיין…")
-                    : ObjectPropertyListWorkflow.text("Searching…", "מחפש…")
+                    ? ObjectPropertyListWorkflow.text("Updating property…")
+                    : ObjectPropertyListWorkflow.text("Searching…")
             )
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
@@ -94,7 +94,7 @@ struct ObjectPropertyListView: View {
             VStack(alignment: .leading, spacing: 8) {
                 AnytypeText(error, style: .caption1Regular)
                 StandardButton(
-                    ObjectPropertyListWorkflow.text("Retry search", "נסה לחפש שוב"),
+                    ObjectPropertyListWorkflow.text("Retry search"),
                     style: .secondaryXSmall
                 ) {
                     viewModel.retrySearch()
@@ -155,11 +155,11 @@ struct ObjectPropertyListView: View {
             let selected = viewModel.selectionReviewModeAction(.selected)
             HStack(spacing: 0) {
                 PinkhaScopeTab(
-                    title: ObjectPropertyListWorkflow.text("All results", "כל התוצאות"),
+                    title: ObjectPropertyListWorkflow.text("All results"),
                     isSelected: viewModel.reviewMode == .all, onTap: all
                 )
                 PinkhaScopeTab(
-                    title: ObjectPropertyListWorkflow.text("Selected links", "קשרים שנבחרו"),
+                    title: ObjectPropertyListWorkflow.text("Selected links"),
                     isSelected: viewModel.reviewMode == .selected, onTap: selected
                 )
             }
@@ -183,8 +183,7 @@ struct ObjectPropertyListView: View {
             .padding(.vertical, 8)
         if snapshot.rows.contains(where: { $0.option == nil }) {
             AnytypeText(ObjectPropertyListWorkflow.text(
-                "Some linked targets could not be loaded. Their links remain listed.",
-                "לא ניתן לטעון חלק מהיעדים המקושרים. הקשרים אליהם נשארים ברשימה."
+                "Some linked targets could not be loaded. Their links remain listed."
             ), style: .caption1Regular)
             .foregroundStyle(Color.Text.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -222,7 +221,7 @@ struct ObjectPropertyListView: View {
                 ))
                 .disabled(!actions.canOpen)
                 .accessibilityHint(ObjectPropertyListWorkflow.text(
-                    "Open the linked object or file", "פתיחת האובייקט או הקובץ המקושר"
+                    "Open the linked object or file"
                 ))
             } else {
                 // Same ghost placeholder as a deleted row in ObjectPropertyOptionView.
@@ -231,7 +230,7 @@ struct ObjectPropertyListView: View {
                         .frame(width: 48, height: 48)
                         .accessibilityHidden(true)
                     AnytypeText(ObjectPropertyListWorkflow.text(
-                        "Linked target \(position) is unavailable", "היעד המקושר ה־\(position) אינו זמין"
+                        "Linked target \(position) is unavailable"
                     ), style: .uxTitle2Regular)
                     .foregroundStyle(Color.Text.tertiary)
                     .lineLimit(1)
@@ -246,7 +245,7 @@ struct ObjectPropertyListView: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(ObjectPropertyListWorkflow.text(
-                "Remove link from this property", "ניתוק הקשר מהמאפיין הזה"
+                "Remove link from this property"
             ))
             .modifier(keyboardButton(
                 keyboard.targets.first { $0.role == .unlink && $0.rawID == Array(row.id.utf8) },
@@ -370,7 +369,7 @@ struct ObjectPropertyListView: View {
                         Image(asset: .X18.attention)
                             .foregroundStyle(Color.Control.secondary)
                             .accessibilityLabel(ObjectPropertyListWorkflow.text(
-                                "Selection is not confirmed", "הבחירה אינה מאושרת"
+                                "Selection is not confirmed"
                             ))
                     }
                 }

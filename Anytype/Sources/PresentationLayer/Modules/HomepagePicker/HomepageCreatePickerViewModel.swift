@@ -1,4 +1,5 @@
 import Foundation
+import PinkhaKit
 import Services
 
 /// The existing Home coordinator supplies UI correspondence only. This is not
@@ -97,25 +98,15 @@ final class HomepageCreatePickerViewModel {
         let hebrew = Locale.preferredLanguages.first?.hasPrefix("he") == true
         switch notice {
         case .contextChanged:
-            return hebrew
-                ? "המרחב או ההרשאה השתנו. אפשר לסגור את החלון בלי ליצור דף בית."
-                : "The space or permission changed. You can close this window without creating a homepage."
+            return PinkhaText.string("The space or permission changed. You can close this window without creating a homepage.", hebrew: hebrew)
         case .uncertain:
-            return hebrew
-                ? "לא התקבלה תוצאה מלאה. ייתכן שהאובייקט כבר נוצר או שדף הבית השתנה. הבחירה נשמרת כאן; יצירה נוספת אינה זמינה כדי למנוע כפילות. סגירה אינה מבטלת את הפעולה."
-                : "The operation did not return a complete result. The object may already exist or the homepage may have changed. Your choice stays here; another creation is unavailable to avoid duplicates. Closing does not undo the operation."
+            return PinkhaText.string("The operation did not return a complete result. The object may already exist or the homepage may have changed. Your choice stays here; another creation is unavailable to avoid duplicates. Closing does not undo the operation.", hebrew: hebrew)
         case .homepageUnconfirmed:
-            return hebrew
-                ? "האובייקט נוצר, אך הגדרת דף הבית לא אושרה. אפשר לסגור את החלון. יצירה נוספת אינה זמינה כדי למנוע כפילות."
-                : "The object was created, but the homepage setting was not confirmed. You can close this window. Another creation is unavailable to avoid duplicates."
+            return PinkhaText.string("The object was created, but the homepage setting was not confirmed. You can close this window. Another creation is unavailable to avoid duplicates.", hebrew: hebrew)
         case .unexpectedResult:
-            return hebrew
-                ? "השירות החזיר תוצאה שאי אפשר לפתוח בבטחה במרחב הזה. לא ניצור אובייקט נוסף. אפשר לסגור את החלון."
-                : "The service returned a result that cannot be opened safely in this space. No additional object will be created. You can close this window."
+            return PinkhaText.string("The service returned a result that cannot be opened safely in this space. No additional object will be created. You can close this window.", hebrew: hebrew)
         case .completionUnavailable:
-            return hebrew
-                ? "השירות סיים את הפעולה, אך אי אפשר להמשיך למסך מהחלון הזה. התוצאה נשמרת כאן ולא ניצור שוב. אפשר לסגור את החלון."
-                : "The service returned a result, but this window cannot continue to the destination. The result is retained here and creation will not be repeated. You can close this window."
+            return PinkhaText.string("The service returned a result, but this window cannot continue to the destination. The result is retained here and creation will not be repeated. You can close this window.", hebrew: hebrew)
         }
     }
 

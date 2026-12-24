@@ -1,4 +1,5 @@
 import PinkhaHanlinCore
+import PinkhaKit
 import Foundation
 import UIKit
 import HanlinHostContracts
@@ -22,9 +23,9 @@ final class PinkhaHanlinReadConsent {
         let explanation = PinkhaHanlinStrings.readDisclosure(locale: locale, selection: selection, external: externalRead)
         let allowTitle: String
         if externalRead {
-            allowTitle = hebrew ? "לאפשר לחיבור הזה" : "Allow for this connection"
+            allowTitle = PinkhaText.string("Allow for this connection", hebrew: hebrew)
         } else {
-            allowTitle = hebrew ? "לאפשר לצ׳אט הזה" : "Allow for this presentation"
+            allowTitle = PinkhaText.string("Allow for this presentation", hebrew: hebrew)
         }
         let allowed: Bool = await withTaskCancellationHandler {
           await withCheckedContinuation { continuation in
@@ -33,10 +34,10 @@ final class PinkhaHanlinReadConsent {
                 continuation.resume(returning: allowed)
             }) else { continuation.resume(returning: false); return }
             let alert = PinkhaHanlinConsentController(purpose: .readContext,
-                title: hebrew ? "לאפשר קריאת טקסט?" : "Allow document text access?",
+                title: PinkhaText.string("Allow document text access?", hebrew: hebrew),
                 explanation: explanation,
                 allowTitle: allowTitle,
-                cancelTitle: hebrew ? "ביטול" : "Cancel", decision: current, validate: validate)
+                cancelTitle: PinkhaText.string("Cancel", hebrew: hebrew), decision: current, validate: validate)
             self.alert = alert
             presenter.present(alert, animated: true) { [weak current, weak alert] in
                 if alert?.viewIfLoaded?.window == nil { current?.resolve(false) }

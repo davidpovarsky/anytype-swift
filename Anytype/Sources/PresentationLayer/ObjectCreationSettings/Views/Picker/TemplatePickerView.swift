@@ -77,8 +77,8 @@ struct TemplatePickerView: View {
         if viewModel.isLoading || viewModel.isApplying {
             PinkhaInlineProgress(
                 text: viewModel.isApplying
-                    ? TemplatePickerViewModel.text("Applying template…", "מחיל תבנית…")
-                    : TemplatePickerViewModel.text("Loading templates…", "טוען תבניות…")
+                    ? TemplatePickerViewModel.text("Applying template…")
+                    : TemplatePickerViewModel.text("Loading templates…")
             )
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
@@ -101,7 +101,7 @@ struct TemplatePickerView: View {
             VStack(alignment: .leading, spacing: 8) {
                 AnytypeText(notice, style: .caption1Regular)
                 StandardButton(
-                    TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות"), style: .secondaryXSmall
+                    TemplatePickerViewModel.text("Reload templates"), style: .secondaryXSmall
                 ) {
                     viewModel.reloadTemplates()
                 }
@@ -182,7 +182,7 @@ struct TemplatePickerView: View {
                                 .id(item.id)
                                 .accessibilityValue(
                                     item.id == viewModel.selectedTemplate
-                                        ? TemplatePickerViewModel.text("Selected", "נבחרה") : ""
+                                        ? TemplatePickerViewModel.text("Selected (feminine)") : ""
                                 )
                             }
                         }
@@ -264,7 +264,7 @@ struct TemplatePickerView: View {
 
     private func catalogTitle(_ item: TemplatePickerViewModel.Item) -> String {
         item.object.objectName.isEmpty
-            ? TemplatePickerViewModel.text("Untitled template", "תבנית ללא שם")
+            ? TemplatePickerViewModel.text("Untitled template")
             : item.object.objectName
     }
 
@@ -279,10 +279,10 @@ struct TemplatePickerView: View {
         if viewModel.items.isEmpty {
             if !viewModel.isLoading && viewModel.contextNotice == nil {
                 EmptyStateView(
-                    title: TemplatePickerViewModel.text("No templates yet", "אין עדיין תבניות"),
+                    title: TemplatePickerViewModel.text("No templates yet"),
                     style: .plain,
                     buttonData: EmptyStateView.ButtonData(
-                        title: TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות"),
+                        title: TemplatePickerViewModel.text("Reload templates"),
                         action: { viewModel.reloadTemplates() }
                     )
                 )
@@ -294,8 +294,8 @@ struct TemplatePickerView: View {
             // No TabView is bound to a vanished selection. Its automatic page
             // fallback cannot silently select the replacement at an old index.
             EmptyStateView(
-                title: TemplatePickerViewModel.text("This template is unavailable", "התבנית אינה זמינה"),
-                subtitle: TemplatePickerViewModel.text("Choose another template", "יש לבחור תבנית אחרת"),
+                title: TemplatePickerViewModel.text("This template is unavailable"),
+                subtitle: TemplatePickerViewModel.text("Choose another template"),
                 style: .plain
             )
         } else {
@@ -312,7 +312,7 @@ struct TemplatePickerView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(maxHeight: .infinity)
             .allowsHitTesting(viewModel.canChooseTemplate)
-            .accessibilityLabel(TemplatePickerViewModel.text("Template preview", "תצוגת תבנית"))
+            .accessibilityLabel(TemplatePickerViewModel.text("Template preview"))
             .accessibilityValue(viewModel.selectedItem()?.object.objectName ?? "")
         }
     }
@@ -343,7 +343,7 @@ struct TemplatePickerView: View {
             Image(asset: .X24.close)
                 .foregroundStyle(Color.Control.secondary)
         }
-        .accessibilityLabel(TemplatePickerViewModel.text("Close", "סגור"))
+        .accessibilityLabel(TemplatePickerViewModel.text("Close (short)"))
     }
 
     @ViewBuilder

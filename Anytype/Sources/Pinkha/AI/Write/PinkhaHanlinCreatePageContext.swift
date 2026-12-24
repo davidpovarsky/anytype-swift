@@ -1,4 +1,5 @@
 import PinkhaHanlinCore
+import PinkhaKit
 import Foundation
 @preconcurrency import Combine
 import Factory
@@ -221,18 +222,18 @@ final class PinkhaHanlinCreatePageContext {
                 pendingIdentity = identity
                 let isSave = markdown != nil
                 let title = isSave
-                    ? (hebrew ? "לשמור את ההודעה בדף חדש?" : "Save the message in a new page?")
-                    : (hebrew ? "ליצור דף חדש?" : "Create a new page?")
+                    ? (PinkhaText.string("Save the message in a new page?", hebrew: hebrew))
+                    : (PinkhaText.string("Create a new page?", hebrew: hebrew))
                 // Exact title/body and ORIGINAL native Space are visible. They
                 // remain in memory only and are never written to the metadata journal.
                 var message = "\(documentTitle)\n\n\(member.spaceView.name)\n\(session.context.namespace.space)"
                 if let markdown {
-                    message += "\n\n" + (hebrew ? "גוף ההודעה המלא:" : "Complete message body:") + "\n" + markdown
+                    message += "\n\n" + (PinkhaText.string("Complete message body:", hebrew: hebrew)) + "\n" + markdown
                 }
                 let alert = PinkhaHanlinConsentController(purpose: isSave ? .saveMessage : .createPage,
                     title: title, explanation: message,
-                    allowTitle: isSave ? (hebrew ? "שמירת ההודעה" : "Save message") : (hebrew ? "יצירת דף" : "Create page"),
-                    cancelTitle: hebrew ? "ביטול" : "Cancel", decision: current) { [weak self] in
+                    allowTitle: isSave ? (PinkhaText.string("Save message", hebrew: hebrew)) : (PinkhaText.string("Create page", hebrew: hebrew)),
+                    cancelTitle: PinkhaText.string("Cancel", hebrew: hebrew), decision: current) { [weak self] in
                         guard let self else { throw HanlinHostError.staleContext }
                         let live = try self.validateNativeIdentity(identity, requireUnexpired: true)
                         guard live.id.utf8.elementsEqual(type.id.utf8) else { throw HanlinHostError.staleContext }

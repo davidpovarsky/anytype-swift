@@ -1,4 +1,5 @@
 import Foundation
+import PinkhaKit
 import SwiftUI
 
 /// Local presentation admission only. Native authorization and durable state remain
@@ -225,21 +226,19 @@ final class SelectPropertyWorkflow {
 enum SelectPropertyWorkflowCopy {
     static var isHebrew: Bool { Locale.preferredLanguages.first?.hasPrefix("he") == true }
     static var updating: String {
-        isHebrew ? "מעדכן…" : "Updating…"
+        PinkhaText.string("Updating…", hebrew: isHebrew)
     }
     static var loading: String {
-        isHebrew ? "טוען אפשרויות…" : "Loading options…"
+        PinkhaText.string("Loading options…", hebrew: isHebrew)
     }
     static var searchFailure: String {
-        isHebrew ? "לא ניתן לטעון את האפשרויות כרגע." : "Options could not be loaded."
+        PinkhaText.string("Options could not be loaded.", hebrew: isHebrew)
     }
     static var retrySearch: String {
-        isHebrew ? "נסה שוב את החיפוש" : "Retry search"
+        PinkhaText.string("Retry search (options)", hebrew: isHebrew)
     }
     static var unconfirmed: String {
-        isHebrew
-            ? "לא ניתן לאמת את תוצאת השינוי. עריכה נוספת בחלון זה הושהתה; אפשר להמשיך לחפש. אין לחזור על הפעולה."
-            : "The change could not be confirmed. Further edits in this window are paused; search remains available. Do not repeat the operation."
+        PinkhaText.string("The change could not be confirmed. Further edits in this window are paused; search remains available. Do not repeat the operation.", hebrew: isHebrew)
     }
 }
 

@@ -27,7 +27,7 @@ struct PinkhaResearchTopicDocumentsView: View {
     }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
     private var contextIsCurrent: Bool {
         guard let input = load.input, embeddedEntry?.isCurrent != false else { return false }
         return (try? model.validateTopicDocumentsSnapshot(input)) != nil
@@ -38,9 +38,9 @@ struct PinkhaResearchTopicDocumentsView: View {
             PinkhaStudyList {
                 PinkhaStudySection {
                     AnytypeText(model.groupFilter.isEmpty
-                        ? tr("כל המקורות", "All sources collected in this document")
-                        : tr("סוגיה: ", "Collected group: ") + model.groupFilter, style: .bodyRegular)
-                    PinkhaStudyButton(tr("חיפוש מסמכים", "Read documents for this group"),
+                        ? tr("All sources collected in this document")
+                        : tr("Collected group: ") + model.groupFilter, style: .bodyRegular)
+                    PinkhaStudyButton(tr("Read documents for this group"),
                            action: embeddedAction { beginRead() })
                         .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving
                                   || load.hasPendingReads || isOpening || captureReview.hasHandoff
@@ -48,9 +48,9 @@ struct PinkhaResearchTopicDocumentsView: View {
                         .accessibilityIdentifier("pinkha-topic-documents-read")
                     if load.hasPendingReads || isOpening {
                         PinkhaStudyLoading(isOpening
-                            ? tr("פותח…", "Checking the link before opening")
-                            : tr("מחפש…", "Reading sources one at a time"))
-                        PinkhaStudyButton(tr("ביטול", "Cancel read"), action: embeddedAction { retire() })
+                            ? tr("Checking the link before opening")
+                            : tr("Reading sources one at a time"))
+                        PinkhaStudyButton(tr("Cancel read"), action: embeddedAction { retire() })
                             .accessibilityIdentifier("pinkha-topic-documents-cancel")
                     }
                 }
@@ -58,20 +58,17 @@ struct PinkhaResearchTopicDocumentsView: View {
                 captureHandoffStatus
                 if load.input != nil && !contextIsCurrent {
                     AnytypeText(embeddedEntry == nil
-                        ? tr("המקורות השתנו. חפשו שוב.",
-                             "The group or reading context changed. Read again to continue.")
-                        : tr("המקורות השתנו. חזרו ללימוד ופתחו שוב.",
-                             "The group or reading context changed. Return to study to check the original capture again."),
+                        ? tr("The group or reading context changed. Read again to continue.")
+                        : tr("The group or reading context changed. Return to study to check the original capture again."),
                                 style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                 }
                 if contextIsCurrent, let input = load.input {
                     PinkhaStudySection {
-                        AnytypeText(tr("מקורות שנבדקו: ", "Sources read: ")
+                        AnytypeText(tr("Sources read: ")
                             + "\(load.loadedSourceCount)/\(input.sources.count)", style: .bodyRegular)
                         if load.failedSourceCount > 0 {
-                            AnytypeText(tr("חלק מהמקורות לא נבדקו. ייתכן שיש עוד מסמכים.",
-                                           "Some source reads failed. These results are partial."),
+                            AnytypeText(tr("Some source reads failed. These results are partial."),
                                         style: .bodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-topic-documents-partial")
@@ -80,7 +77,7 @@ struct PinkhaResearchTopicDocumentsView: View {
                             sourceStatus(source)
                         }
                     } header: {
-                        PinkhaStudySectionTitle(tr("המקורות שנבדקו", "Coverage for each source"))
+                        PinkhaStudySectionTitle(tr("Coverage for each source"))
                     }
                     if let review = load.review {
                         let visibleDocuments = review.filteredDocuments(matching: documentQuery,
@@ -98,16 +95,13 @@ struct PinkhaResearchTopicDocumentsView: View {
                         } else {
                             if review.documents.isEmpty {
                                 AnytypeText(review.loadedSourceCount == 0
-                                    ? tr("החיפוש לא הצליח. נסו שוב.",
-                                         "No link read succeeded. Retry a failed source.")
-                                    : tr("לא נמצאו מסמכים. ייתכן שיש עוד מסמכים שלא נבדקו.",
-                                         "Completed reads returned no documents. Additional links may still exist."),
+                                    ? tr("No link read succeeded. Retry a failed source.")
+                                    : tr("Completed reads returned no documents. Additional links may still exist."),
                                     style: .bodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-topic-documents-empty")
                             } else if visibleDocuments.isEmpty {
-                                AnytypeText(tr("לא נמצאו מסמכים. אפשר לנקות את הסינון.",
-                                               "No documents match these filters. Clear them to see all results already read."),
+                                AnytypeText(tr("No documents match these filters. Clear them to see all results already read."),
                                             style: .bodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-topic-documents-filter-empty")
@@ -131,8 +125,8 @@ struct PinkhaResearchTopicDocumentsView: View {
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("מסמכים על המקורות האלה", "Documents for collected sources")) {
-                PinkhaStudyHeaderButton(embeddedEntry == nil ? tr("סיום", "Done") : tr("חזרה ללימוד", "Return to study"),
+            .pinkhaStudyHeader(tr("Documents for collected sources")) {
+                PinkhaStudyHeaderButton(embeddedEntry == nil ? tr("Done") : tr("Return to study"),
                                         asset: embeddedEntry == nil ? .X24.close : .X24.back,
                        action: captureReview.closeParentAction(perform:
                            PinkhaResearchTopicDocumentsStudyEntry.closeAction(for: embeddedEntry) {
@@ -180,11 +174,11 @@ struct PinkhaResearchTopicDocumentsView: View {
                                      review: PinkhaResearchTopicDocuments) -> some View {
         if source.excerpt != nil {
             let action = captureAction(source, review: review)
-            PinkhaStudyButton(tr("לשון המקור", "Review saved capture")) { _ = action.invoke() }
+            PinkhaStudyButton(tr("Review saved capture")) { _ = action.invoke() }
                 .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)
                 .accessibilityIdentifier("pinkha-topic-capture-review-\(source.id.uuidString)")
         } else {
-            AnytypeText(tr("שמור כאן מראה המקום בלבד.", "No retained text was collected for this capture."),
+            AnytypeText(tr("No retained text was collected for this capture."),
                         style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-topic-capture-unavailable-\(source.id.uuidString)")
@@ -232,7 +226,7 @@ struct PinkhaResearchTopicDocumentsView: View {
 
     private func captureChildControls(_ child: PinkhaResearchTopicDocumentCaptureReview.Child) -> some View {
         PinkhaStudySection {
-            AnytypeText(tr("לשון המקור", "Capture from the group-document review"),
+            AnytypeText(tr("Capture from the group-document review"),
                         style: .bodyRegular)
         }
         .accessibilityIdentifier("pinkha-topic-capture-origin-\(child.id.uuidString)")
@@ -245,22 +239,22 @@ struct PinkhaResearchTopicDocumentsView: View {
                 AnytypeText(sourceTitle(state.origin.source), style: .bodyRegular)
                 if state.isLoading {
                     PinkhaStudyLoading(state.child == nil
-                        ? tr("טוען…", "Checking saved capture…")
-                        : tr("רק רגע…", "Checking the group before returning…"))
+                        ? tr("Checking saved capture…")
+                        : tr("Checking the group before returning…"))
                 } else if let error = state.error {
                     errorRow(error)
                 } else if state.hasActuallyDismissed {
-                    AnytypeText(tr("רק רגע…", "Waiting for the document review to return."),
+                    AnytypeText(tr("Waiting for the document review to return."),
                                 style: .caption1Regular)
                 } else {
-                    AnytypeText(tr("המקור פתוח.", "The saved capture is open."),
+                    AnytypeText(tr("The saved capture is open."),
                                 style: .caption1Regular)
                 }
                 if captureReview.canRetry {
-                    PinkhaStudyButton(tr("נסו שוב", "Check again"), action: captureReview.retryAction())
+                    PinkhaStudyButton(tr("Check again"), action: captureReview.retryAction())
                         .accessibilityIdentifier("pinkha-topic-capture-retry")
                 }
-                PinkhaStudyButton(tr("סגירה", "Discard this review"), action: captureReview.discardAction())
+                PinkhaStudyButton(tr("Discard this review"), action: captureReview.discardAction())
                     .accessibilityIdentifier("pinkha-topic-capture-discard")
             }
             .accessibilityIdentifier("pinkha-topic-capture-handoff")
@@ -279,13 +273,13 @@ struct PinkhaResearchTopicDocumentsView: View {
     @ViewBuilder
     private func connectionControls(_ review: PinkhaResearchTopicDocuments) -> some View {
         PinkhaStudySection {
-            PinkhaStudyPicker(tr("הצגה", "Document view"), value: overlap.mode == .connections
-                ? tr("על כמה מקורות יחד", "Source connections") : tr("כל המסמכים", "All documents"), selection: Binding(
+            PinkhaStudyPicker(tr("Document view"), value: overlap.mode == .connections
+                ? tr("Source connections") : tr("All documents"), selection: Binding(
                 get: { overlap.mode },
                 set: parentValueAction { _ = overlap.setMode($0, reviewID: review.id) })) {
-                Text(tr("כל המסמכים", "All documents"))
+                Text(tr("All documents"))
                     .tag(PinkhaResearchTopicDocumentOverlapPresentation.Mode.allDocuments)
-                Text(tr("על כמה מקורות יחד", "Source connections"))
+                Text(tr("Source connections"))
                     .tag(PinkhaResearchTopicDocumentOverlapPresentation.Mode.connections)
             }
             .accessibilityIdentifier("pinkha-topic-connections-mode")
@@ -300,11 +294,11 @@ struct PinkhaResearchTopicDocumentsView: View {
                     }
                     .accessibilityIdentifier("pinkha-topic-connections-source-\(source.id.stableID)")
                 }
-                AnytypeText(tr("מקורות שנבחרו: ", "Different sources selected: ")
+                AnytypeText(tr("Different sources selected: ")
                     + "\(overlap.selectedSourceIDs.count)/\(overlap.sources.count)", style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                 if !overlap.selectedSourceIDs.isEmpty {
-                    PinkhaStudyButton(tr("חזרה לכל המסמכים", "Clear selection and show all documents"),
+                    PinkhaStudyButton(tr("Clear selection and show all documents"),
                            action: embeddedAction {
                                _ = overlap.clear(reviewID: review.id)
                            })
@@ -312,10 +306,10 @@ struct PinkhaResearchTopicDocumentsView: View {
                 }
             }
         } header: {
-            PinkhaStudySectionTitle(tr("מסמכים על כמה מקורות יחד", "Documents connecting sources"))
+            PinkhaStudySectionTitle(tr("Documents connecting sources"))
         } footer: {
             if overlap.mode == .connections && overlap.selectedSourceIDs.count < 2 {
-                AnytypeText(tr("בחרו לפחות שני מקורות", "At least two distinct sources required"),
+                AnytypeText(tr("At least two distinct sources required"),
                             style: .caption1Regular)
             }
         }
@@ -327,20 +321,17 @@ struct PinkhaResearchTopicDocumentsView: View {
                                    documents: [PinkhaResearchTopicDocumentOverlap.Document]) -> some View {
         if overlap.selectedSourceIDs.count < 2 {
             AnytypeText(tr(
-                "בחרו שני מקורות או יותר, ויוצגו המסמכים שכתבתם על כולם יחד.",
                 "Choose two or more different sources to review documents connecting them."),
                 style: .bodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-topic-connections-choose")
         } else if overlap.error != nil {
-            AnytypeText(tr("המקורות השתנו. חפשו שוב.",
-                           "The source selection could not be verified. Read the group documents again."),
+            AnytypeText(tr("The source selection could not be verified. Read the group documents again."),
                         style: .bodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-topic-connections-error")
         } else if documents.isEmpty {
             AnytypeText(tr(
-                "לא נמצאו מסמכים על המקורות האלה יחד. ייתכן שיש עוד מסמכים שלא נבדקו.",
                 "No connection evidence matched this selection and filter. Missing reads or limited coverage do not prove that additional links are absent."),
                 style: .bodyRegular)
                 .foregroundStyle(Color.Text.secondary)
@@ -350,7 +341,7 @@ struct PinkhaResearchTopicDocumentsView: View {
             let other = documents.filter { !$0.isObservedForEverySelectedSource }
             if !complete.isEmpty {
                 PinkhaStudySection {
-                    AnytypeText(tr("נכתבו על כל המקורות שבחרתם: ", "Observed for every selected source: ")
+                    AnytypeText(tr("Observed for every selected source: ")
                         + "\(complete.count)", style: .bodyRegular)
                 }
                 ForEach(complete) { document in
@@ -359,7 +350,7 @@ struct PinkhaResearchTopicDocumentsView: View {
             }
             if !other.isEmpty {
                 PinkhaStudySection {
-                    AnytypeText(tr("קישורים נוספים: ", "Other evidence from selected sources: ")
+                    AnytypeText(tr("Other evidence from selected sources: ")
                         + "\(other.count)", style: .bodyRegular)
                 }
                 ForEach(other) { document in
@@ -372,7 +363,7 @@ struct PinkhaResearchTopicDocumentsView: View {
     private func connectionDocument(_ document: PinkhaResearchTopicDocumentOverlap.Document,
                                     review: PinkhaResearchTopicDocuments) -> some View {
         PinkhaStudySection {
-            AnytypeText(tr("מקורות: ", "Sources with an observed link: ")
+            AnytypeText(tr("Sources with an observed link: ")
                 + "\(document.observedSourceCount)/\(document.evidence.count)", style: .bodyRegular)
             ForEach(document.evidence) { evidence in
                 VStack(alignment: .leading, spacing: 8) {
@@ -384,15 +375,13 @@ struct PinkhaResearchTopicDocumentsView: View {
                             captureReviewButton(observation.capture.source, review: review)
                             switch observation.state {
                             case .linked:
-                                AnytypeText(tr("קישורים: ", "Returned links: ")
+                                AnytypeText(tr("Returned links: ")
                                     + "\(observation.targets.count)", style: .caption1Regular)
                             case .returnedWithoutRecord:
-                                AnytypeText(tr("המקור הזה אינו מופיע במסמך.",
-                                               "This read returned no record for the document."),
+                                AnytypeText(tr("This read returned no record for the document."),
                                             style: .caption1Regular)
                             case .unavailable:
-                                AnytypeText(tr("המקור הזה לא נבדק.",
-                                               "This read has no accepted result. See its source status above."),
+                                AnytypeText(tr("This read has no accepted result. See its source status above."),
                                             style: .caption1Regular)
                             }
                             if let snapshot = observation.snapshot {
@@ -406,7 +395,7 @@ struct PinkhaResearchTopicDocumentsView: View {
                     }
                 }
             }
-            AnytypeText(tr("כל הקישורים במסמך", "All original links for this document"),
+            AnytypeText(tr("All original links for this document"),
                         style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
             ForEach(Array(document.original.targets.enumerated()), id: \.offset) { index, target in
@@ -432,25 +421,25 @@ struct PinkhaResearchTopicDocumentsView: View {
     private func documentFilters(_ review: PinkhaResearchTopicDocuments,
                                  visibleCount: Int) -> some View {
         PinkhaStudySection {
-            PinkhaStudySearchField(tr("חיפוש", "Search titles, passages and references"), text: Binding(get: { documentQuery }, set: parentValueAction { documentQuery = $0 }), identifier: "pinkha-topic-documents-search")
+            PinkhaStudySearchField(tr("Search titles, passages and references"), text: Binding(get: { documentQuery }, set: parentValueAction { documentQuery = $0 }), identifier: "pinkha-topic-documents-search")
                 .submitLabel(.search)
-            PinkhaStudyPicker(tr("מקור", "Collected source"), value: review.input.sources.first { $0.id == documentSourceID }
-                       .map { sourceTitle($0) } ?? tr("כל המקורות", "All sources"),
+            PinkhaStudyPicker(tr("Collected source"), value: review.input.sources.first { $0.id == documentSourceID }
+                       .map { sourceTitle($0) } ?? tr("All sources"),
                    selection: Binding(get: { documentSourceID }, set: parentValueAction { documentSourceID = $0 })) {
-                Text(tr("כל המקורות", "All sources")).tag(UUID?.none)
+                Text(tr("All sources")).tag(UUID?.none)
                 ForEach(Array(review.input.sources.enumerated()), id: \.element.id) { index, source in
                     Text("\(index + 1). " + sourceTitle(source)).tag(Optional(source.id))
                 }
             }
             .accessibilityIdentifier("pinkha-topic-documents-source-filter")
             HStack {
-                AnytypeText(tr("מסמכים מוצגים: ", "Documents shown: ")
+                AnytypeText(tr("Documents shown: ")
                     + "\(visibleCount)/\(review.documents.count)", style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-topic-documents-filter-count")
                 Spacer()
                 if !documentQuery.isEmpty || documentSourceID != nil {
-                    PinkhaStudyButton(tr("ניקוי הסינון", "Clear filters"), action: embeddedAction {
+                    PinkhaStudyButton(tr("Clear filters"), action: embeddedAction {
                         documentQuery = ""
                         documentSourceID = nil
                     })
@@ -458,7 +447,7 @@ struct PinkhaResearchTopicDocumentsView: View {
                 }
             }
         } header: {
-            PinkhaStudySectionTitle(tr("סינון", "Filter the documents read"))
+            PinkhaStudySectionTitle(tr("Filter the documents read"))
         }
         .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)
     }
@@ -469,13 +458,13 @@ struct PinkhaResearchTopicDocumentsView: View {
             PinkhaStudyRowText(sourceTitle(source))
             switch load.status(for: source.id) {
             case .waiting:
-                AnytypeText(tr("ממתין", "Waiting to read"), style: .caption1Regular)
+                AnytypeText(tr("Waiting to read"), style: .caption1Regular)
             case .loading:
                 PinkhaStudyLoading()
             case .loaded:
                 if let snapshot = load.snapshot(for: source.id) {
                     AnytypeText(coverageText(snapshot.coverage), style: .caption1Regular)
-                    AnytypeText(tr("קישורים: ", "Returned records: ")
+                    AnytypeText(tr("Returned records: ")
                         + "\(snapshot.documents.count)", style: .caption1Regular)
                     ForEach(Array(snapshot.limitations.enumerated()), id: \.offset) { _, limitation in
                         AnytypeText(limitationText(limitation), style: .caption1Regular)
@@ -483,7 +472,7 @@ struct PinkhaResearchTopicDocumentsView: View {
                 }
             case .failed:
                 if let error = load.failure(for: source.id) { errorRow(error) }
-                PinkhaStudyButton(tr("נסו שוב", "Retry this source"),
+                PinkhaStudyButton(tr("Retry this source"),
                        action: embeddedAction { retry(source.id) })
                     .disabled(load.hasPendingReads || isOpening || captureReview.hasHandoff)
                     .accessibilityIdentifier("pinkha-topic-source-retry-\(source.id.uuidString)")
@@ -502,9 +491,9 @@ struct PinkhaResearchTopicDocumentsView: View {
         HStack(spacing: 12) {
             PinkhaStudyRowText(target.record.title, details: [
                 input.source(for: target.sourceID).map { sourceTitle($0) },
-                target.record.kind == .note ? tr("הערה", "Note") : tr("מסמך", "Document"),
+                target.record.kind == .note ? tr("Note") : tr("Document"),
                 target.record.blockID?.isEmpty == false
-                    ? tr("פתיחה במסמך", "Open the linked passage") : nil
+                    ? tr("Open the linked passage") : nil
             ], snippet: target.record.snippet)
             PinkhaStudyDisclosure()
         }
@@ -633,20 +622,20 @@ struct PinkhaResearchTopicDocumentsView: View {
 
     private func coverageText(_ value: TorahRelatedDocumentsCoverage) -> String {
         switch value {
-        case .spaceWide: tr("נבדק כל המרחב", "Provider coverage: this Space")
-        case .currentDocumentOnly: tr("נבדק המסמך הזה בלבד", "Provider coverage: this document")
-        case .indexedDocumentsOnly: tr("ייתכן שלא כל המסמכים נבדקו", "Provider coverage: indexed documents")
-        case .indexedTargetsOnly: tr("ייתכן שלא כל המסמכים נבדקו", "Provider coverage: indexed targets")
+        case .spaceWide: tr("Provider coverage: this Space")
+        case .currentDocumentOnly: tr("Provider coverage: this document")
+        case .indexedDocumentsOnly: tr("Provider coverage: indexed documents")
+        case .indexedTargetsOnly: tr("Provider coverage: indexed targets")
         }
     }
 
     private func limitationText(_ value: TorahRelatedDocumentsLimitation) -> String {
         switch value {
-        case .blockAssociationsNotIndexed: tr("קישורים של קטעים לא נבדקו", "Block links are not indexed")
-        case .sourceQuotesNotIndexed: tr("ציטוטים לא נבדקו", "Source quotes are not indexed")
-        case .indexFreshnessUnverified: tr("ייתכן שחסרים מסמכים חדשים", "Index freshness is unverified")
-        case .resultLimitReached: tr("לא כל התוצאות מוצגות", "The result limit was reached")
-        case .staleCandidates: tr("חלק מהתוצאות השתנו בינתיים", "Some candidates are stale")
+        case .blockAssociationsNotIndexed: tr("Block links are not indexed")
+        case .sourceQuotesNotIndexed: tr("Source quotes are not indexed")
+        case .indexFreshnessUnverified: tr("Index freshness is unverified")
+        case .resultLimitReached: tr("The result limit was reached")
+        case .staleCandidates: tr("Some candidates are stale")
         }
     }
 
@@ -654,20 +643,17 @@ struct PinkhaResearchTopicDocumentsView: View {
         let message: String
         if let failure = error as? PinkhaResearchTopicDocuments.Failure {
             message = switch failure {
-            case .emptyGroup: tr("אין מקורות בסוגיה הזאת.", "The selected group has no sources.")
-            case .ambiguousCapture: tr("משהו השתבש. סגרו את הלוח ופתחו אותו שוב.",
-                                      "The capture identities are ambiguous. Reload the board.")
+            case .emptyGroup: tr("The selected group has no sources.")
+            case .ambiguousCapture: tr("The capture identities are ambiguous. Reload the board.")
             case .changedGroup, .changedSources:
-                tr("המקורות השתנו. סגרו את הלוח ופתחו אותו שוב.",
-                   "The group or collected sources changed. Reload the board.")
+                tr("The group or collected sources changed. Reload the board.")
             case .invalidReturnedRecord:
-                tr("משהו השתבש. נסו שוב.", "The returned link records could not be verified.")
+                tr("The returned link records could not be verified.")
             case .changedRelationship:
-                tr("הקישור השתנה. חפשו שוב.", "The link changed or was removed. Read the links again.")
+                tr("The link changed or was removed. Read the links again.")
             }
         } else if error is TorahRelatedDocumentsAccessError {
-            message = tr("המסמך השתנה. סגרו את הלוח ופתחו אותו שוב.",
-                         "Access to these links changed. Reopen the study tools.")
+            message = tr("Access to these links changed. Reopen the study tools.")
         } else {
             message = PinkhaResearchErrorText.message(error, hebrew: he)
         }

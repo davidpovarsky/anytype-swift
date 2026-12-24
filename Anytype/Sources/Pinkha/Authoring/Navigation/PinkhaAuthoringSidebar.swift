@@ -2053,8 +2053,8 @@ final class PinkhaOutlineKeyboardFocusReceipt {
 }
 
 enum PinkhaAuthoringStrings {
-    static func text(_ hebrew: String, _ english: String, locale: Locale = .current) -> String {
-        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    static func text(_ text: PinkhaText, locale: Locale = .current) -> String {
+        text.string(hebrew: locale.language.languageCode?.identifier == "he")
     }
 
     static func text(_ key: String.LocalizationValue, locale: Locale = .current) -> String {
@@ -2735,7 +2735,7 @@ struct PinkhaAuthoringSidebarView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .newDivider()
             .accessibilityElement(children: .contain)
-            .accessibilityLabel(text("Document contents"))
+            .accessibilityLabel(PinkhaName.documentContents.text(locale: locale))
             .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
             if let openAuthoringAction {
                 switch model.state.documentFacet {

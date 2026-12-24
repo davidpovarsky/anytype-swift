@@ -1,9 +1,13 @@
 #if canImport(UIKit) && canImport(HanlinMiniAppsBridge)
 import Foundation
 import HanlinMiniAppsBridge
+import PinkhaKit
 
 public enum PinkhaMiniAppsHostStrings {
-    public static var title: String { text("MiniApps") }
+    public static var title: String { PinkhaName.addOns.text }
+    /// The one place for the add-ons icon. An outline, because the editor bar is
+    /// drawn in thin outlines; a grid of squares already means "gallery view" here.
+    public static let symbol = "puzzlepiece.extension"
     public static var operationChangeTitle: String { text("Confirm changed action") }
     public static var apply: String { text("Apply result") }
     public static var cancel: String { text("Cancel") }
@@ -32,7 +36,7 @@ public enum PinkhaMiniAppsHostStrings {
         text("Could not confirm that the edit was saved. The result was kept.")
     }
     public static var companionMissing: String {
-        text("Install Hanlin MiniApps to continue.")
+        text("Install the \(PinkhaName.addOns.text) app to continue.")
     }
 
     public static func operationChangeMessage(_ operation: MiniAppOperation) -> String {

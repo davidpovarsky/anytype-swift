@@ -265,12 +265,12 @@ struct PinkhaNativeFootnotesView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PinkhaSheetHeader(title: title("הערות שוליים", "Footnotes"), closeTitle: title("סגירה", "Close"),
+            PinkhaSheetHeader(title: title("Footnotes"), closeTitle: title("Close"),
                               closeIdentifier: "pinkha.footnotes.close", isCloseDisabled: isBusy) {
                 guard !isBusy else { return }
                 cancelNavigation(); dismiss()
             } trailing: {
-                PinkhaSheetRefreshButton(accessibilityTitle: title("רענון", "Refresh footnotes"),
+                PinkhaSheetRefreshButton(accessibilityTitle: title("Refresh footnotes"),
                                          accessibilityIdentifier: "pinkha.footnotes.refresh",
                                          isLoading: isBusy) {
                     cancelNavigation(); Task { await refresh() }
@@ -281,13 +281,13 @@ struct PinkhaNativeFootnotesView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     if let message { PinkhaSheetMessage(text: message) }
                     composer
-                    SectionHeaderView(title: title("הערות שוליים", "Footnotes"))
+                    SectionHeaderView(title: title("Footnotes"))
                     if model.entries.isEmpty && model.issues.isEmpty {
-                        PinkhaSheetMessage(text: title("אין הערות שוליים במסמך", "This document has no footnotes"))
+                        PinkhaSheetMessage(text: title("This document has no footnotes"))
                     }
                     ForEach(model.entries, id: \.anchor.id) { entryRow($0) }
                     if !model.issues.isEmpty {
-                        SectionHeaderView(title: title("הערות לבדיקה", "Notes needing review"))
+                        SectionHeaderView(title: title("Notes needing review"))
                         ForEach(model.issues, id: \.anchor.id) { issueRow($0) }
                     }
                 }
@@ -316,7 +316,7 @@ struct PinkhaNativeFootnotesView: View {
 
     @ViewBuilder
     private var composer: some View {
-        SectionHeaderView(title: title("הוספת הערה", "Add a footnote to the selection"),
+        SectionHeaderView(title: title("Add a footnote to the selection"),
                           increasedTopPadding: false)
         TextEditor(text: $draft.text)
             .font(AnytypeFontBuilder.font(anytypeFont: .bodyRegular))
@@ -324,24 +324,24 @@ struct PinkhaNativeFootnotesView: View {
             .scrollContentBackground(.hidden)
             .frame(minHeight: 100)
             .focused($isDraftFocused)
-            .accessibilityLabel(title("תוכן ההערה", "Footnote text"))
+            .accessibilityLabel(title("Footnote text"))
             .accessibilityIdentifier("pinkha.footnotes.body")
             .pinkhaFramedInput(isFocused: isDraftFocused)
-        StandardButton(title("שמירה", "Save footnote"), inProgress: isBusy, style: .primaryMedium) {
+        StandardButton(title("Save footnote"), inProgress: isBusy, style: .primaryMedium) {
             addNote()
         }
         .disabled(isBusy || model.hasUnconfirmedSave || draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         .accessibilityIdentifier("pinkha.footnotes.create")
         .padding(.top, 12)
         if model.hasUnconfirmedSave {
-            StandardButton(title("בדיקת ההערה הקודמת", "Check the previous save"), style: .secondaryMedium) {
+            StandardButton(title("Check the previous save"), style: .secondaryMedium) {
                 checkPreviousSave()
             }
             .disabled(isBusy)
             .padding(.top, 8)
         }
         if let lastNumber {
-            PinkhaSheetMessage(text: title("נשמרה הערה \(lastNumber)", "Footnote \(lastNumber) saved"))
+            PinkhaSheetMessage(text: title("Footnote \(lastNumber) saved"))
         }
     }
 
@@ -353,9 +353,9 @@ struct PinkhaNativeFootnotesView: View {
                 .textSelection(.enabled)
             HStack(spacing: 8) {
                 if let first = entry.bodyBlocks.first {
-                    StandardButton(title("עריכה במסמך", "Edit in document"), style: .secondarySmall) { openBody(first.id) }
+                    StandardButton(title("Edit in document"), style: .secondarySmall) { openBody(first.id) }
                 }
-                StandardButton(title("חזרה למקום במסמך", "Return to reference"), style: .secondarySmall) {
+                StandardButton(title("Return to reference"), style: .secondarySmall) {
                     runNavigation { willNavigate in
                         try await model.returnToReference(anchor: entry.anchor, willNavigate: willNavigate)
                     }
@@ -378,12 +378,11 @@ struct PinkhaNativeFootnotesView: View {
                 AnytypeText(issueTitle(issue.reason), style: .uxTitle2Medium)
                     .foregroundStyle(Color.Text.primary)
             }
-            AnytypeText(title("ההערה שמורה. אפשר לפתוח אותה, או לבטל את המחיקה במסמך.",
-                              "The original note body is preserved. Open it, or restore its reference with Undo in the editor."),
+            AnytypeText(title("The original note body is preserved. Open it, or restore its reference with Undo in the editor."),
                         style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
             ForEach(issue.bodyBlockIDs, id: \.self) { blockID in
-                StandardButton(title("פתיחת ההערה", "Open note"), style: .secondarySmall) { openBody(blockID) }
+                StandardButton(title("Open note"), style: .secondarySmall) { openBody(blockID) }
                     .disabled(isBusy)
             }
         }
@@ -394,7 +393,7 @@ struct PinkhaNativeFootnotesView: View {
 
     private var isBusy: Bool { draft.isSubmitting || model.isSaving }
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
-    private func title(_ he: String, _ en: String) -> String { isHebrew ? he : en }
+    private func title(_ text: PinkhaText) -> String { text.string(hebrew: isHebrew) }
 
     private func refresh() async {
         do { try await model.refresh(); message = nil }
@@ -477,28 +476,25 @@ struct PinkhaNativeFootnotesView: View {
 
     private func issueTitle(_ reason: PinkhaFootnoteProjection.Issue.Reason) -> String {
         switch reason {
-        case .missingAnchor: title("אין ציון להערה במסמך", "Reference is currently missing")
-        case .ambiguousAnchor: title("כמה ציונים לאותה הערה", "Reference is ambiguous")
-        case .emptyNote: title("הערה ריקה", "Note body is empty")
-        case .nestedFootnote: title("הערה בתוך הערה", "A reference is nested inside a note")
+        case .missingAnchor: title("Reference is currently missing")
+        case .ambiguousAnchor: title("Reference is ambiguous")
+        case .emptyNote: title("Note body is empty")
+        case .nestedFootnote: title("A reference is nested inside a note")
         }
     }
 
     private func show(_ error: Error) {
         switch error {
         case PinkhaNativeFootnoteError.invalidSelection:
-            message = title("סמנו מילה במסמך ופתחו שוב את הערות השוליים.", "Select text in the document and reopen Footnotes.")
+            message = title("Select text in the document and reopen Footnotes.")
         case PinkhaNativeFootnoteError.nestedFootnote:
-            message = title("סמנו במסמך את המקום של ההערה.", "Select text in the document body for a new reference.")
+            message = title("Select text in the document body for a new reference.")
         case PinkhaNativeFootnoteError.saveUnconfirmed:
-            message = title("לא ברור אם ההערה הקודמת נשמרה. בדקו אותה לפני שתוסיפו עוד.",
-                            "The save is not yet verified. Check the previous save before creating another note.")
+            message = title("The save is not yet verified. Check the previous save before creating another note.")
         case PinkhaNativeFootnoteError.referenceUnresolved:
-            message = title("ההערה שמורה, אבל מקומה במסמך לא נמצא.",
-                            "The exact reference could not be located. The note body is preserved.")
+            message = title("The exact reference could not be located. The note body is preserved.")
         default:
-            message = title("משהו השתבש. מה שכתבתם נשמר כאן; נסו שוב.",
-                            "The action could not finish. Your form text and existing document blocks are preserved.")
+            message = title("The action could not finish. Your form text and existing document blocks are preserved.")
         }
     }
 }

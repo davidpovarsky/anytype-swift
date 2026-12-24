@@ -24,23 +24,23 @@ struct PinkhaResearchQuestionEditor: View {
     }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     var body: some View {
         NavigationStack {
             PinkhaStudyList {
-                PinkhaStudySection(tr("קושיה", "Question")) {
-                    PinkhaStudyTextEditor(tr("תוכן הקושיה", "Question text"), text: $text, minHeight: 120)
+                PinkhaStudySection(tr("Question")) {
+                    PinkhaStudyTextEditor(tr("Question text"), text: $text, minHeight: 120)
                         .accessibilityIdentifier("pinkha-question-text")
-                    PinkhaStudyPicker(tr("סוג", "Kind"), value: PinkhaResearchQuestionKindText.label(kind, hebrew: he), selection: $kind) {
+                    PinkhaStudyPicker(tr("Kind"), value: PinkhaResearchQuestionKindText.label(kind, hebrew: he), selection: $kind) {
                         ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
                             Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(kind)
                         }
                     }
                 }
-                PinkhaStudySection(tr("תירוץ", "Resolution")) {
-                    PinkhaStudyTextEditor(tr("תוכן התירוץ", "Resolution text"), text: $resolution, minHeight: 100)
-                    PinkhaStudyToggle(tr("מיושבת", "Resolved"), isOn: Binding(
+                PinkhaStudySection(tr("Resolution")) {
+                    PinkhaStudyTextEditor(tr("Resolution text"), text: $resolution, minHeight: 100)
+                    PinkhaStudyToggle(tr("Resolved"), isOn: Binding(
                         get: { state == .resolved }, set: { state = $0 ? .resolved : .open }))
                 }
                 if let error {
@@ -48,10 +48,10 @@ struct PinkhaResearchQuestionEditor: View {
                 }
             }
             .disabled(isSubmitting)
-            .pinkhaStudyHeader(expected == nil ? tr("קושיה חדשה", "New question") : tr("עריכת קושיה", "Edit question")) {
-                PinkhaStudyHeaderButton(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
+            .pinkhaStudyHeader(expected == nil ? tr("New question") : tr("Edit question")) {
+                PinkhaStudyHeaderButton(tr("Cancel")) { dismiss() }.disabled(isSubmitting)
             } trailing: {
-                PinkhaStudyHeaderTextButton(tr("שמירה", "Save")) {
+                PinkhaStudyHeaderTextButton(tr("Save")) {
                     guard !isSubmitting else { return }
                     do {
                         let draft = try submission()
@@ -121,10 +121,10 @@ struct PinkhaResearchGroupEditor: View {
     var body: some View {
         NavigationStack {
             PinkhaStudyList {
-                FramedTextField(placeholder: he ? "סוגיה" : "Topic", shouldFocus: false, text: $group)
+                FramedTextField(placeholder: PinkhaText.string("Topic", hebrew: he), shouldFocus: false, text: $group)
                     .accessibilityIdentifier("pinkha-group-name")
                 if !model.groups.isEmpty {
-                    PinkhaStudySection(he ? "סוגיות קיימות" : "Existing topics") {
+                    PinkhaStudySection(PinkhaText.string("Existing topics", hebrew: he)) {
                         ForEach(model.groups, id: \.self) { name in
                             Button { group = name } label: {
                                 HStack(spacing: 12) {
@@ -146,10 +146,10 @@ struct PinkhaResearchGroupEditor: View {
                 }
             }
             .disabled(isSubmitting)
-            .pinkhaStudyHeader(he ? "שיוך לסוגיה" : "Group by topic") {
-                PinkhaStudyHeaderButton(he ? "ביטול" : "Cancel") { dismiss() }.disabled(isSubmitting)
+            .pinkhaStudyHeader(PinkhaText.string("Group by topic", hebrew: he)) {
+                PinkhaStudyHeaderButton(PinkhaText.string("Cancel", hebrew: he)) { dismiss() }.disabled(isSubmitting)
             } trailing: {
-                PinkhaStudyHeaderTextButton(he ? "שמירה" : "Save") {
+                PinkhaStudyHeaderTextButton(PinkhaText.string("Save", hebrew: he)) {
                     guard !isSubmitting else { return }
                     let submittedGroup = group.trimmingCharacters(in: .whitespacesAndNewlines)
                     isSubmitting = true
@@ -179,15 +179,15 @@ enum PinkhaResearchQuestionKindText {
     static let orderedKinds: [PinkhaQuestionKind] = [.needsStudy, .question, .proofToCheck, .unfinishedAnswer]
 
     static func filterLabel(_ kind: PinkhaQuestionKind?, hebrew: Bool) -> String {
-        kind.map { label($0, hebrew: hebrew) } ?? (hebrew ? "כל הסוגים" : "All kinds")
+        kind.map { label($0, hebrew: hebrew) } ?? (PinkhaText.string("All kinds", hebrew: hebrew))
     }
 
     static func label(_ kind: PinkhaQuestionKind, hebrew: Bool) -> String {
         switch kind {
-        case .needsStudy: return hebrew ? "צריך עיון" : "Needs study"
-        case .question: return hebrew ? "קושיה" : "Question"
-        case .proofToCheck: return hebrew ? "ראיה לבדיקה" : "Proof to check"
-        case .unfinishedAnswer: return hebrew ? "תירוץ לא גמור" : "Unfinished answer"
+        case .needsStudy: return PinkhaText.string("Needs study", hebrew: hebrew)
+        case .question: return PinkhaText.string("Question", hebrew: hebrew)
+        case .proofToCheck: return PinkhaText.string("Proof to check", hebrew: hebrew)
+        case .unfinishedAnswer: return PinkhaText.string("Unfinished answer", hebrew: hebrew)
         }
     }
 }

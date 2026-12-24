@@ -278,7 +278,7 @@ struct PinkhaResearchQuestionStudyView: View {
     @Environment(\.locale) private var locale
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     private struct ContentID: Hashable {
         let question: UUID
@@ -326,26 +326,22 @@ struct PinkhaResearchQuestionStudyView: View {
                                 state: PinkhaResearchQuestionStudy,
                                 card: PinkhaResearchQuestionStudy.RenderedCard) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            AnytypeText(tr("\(focus.questionIDs.count) מתוך \(focus.capturedCount) קושיות",
-                           "Focused study: \(focus.questionIDs.count) of \(focus.capturedCount)"),
+            AnytypeText(tr("Focused study: \(focus.questionIDs.count) of \(focus.capturedCount)"),
                         style: .caption1Regular)
                 .accessibilityIdentifier("pinkha-question-study-focus-count")
             if let position = focus.position(of: state.current.id) {
-                AnytypeText(tr("קושיה \(position + 1) בתוצאות הסינון",
-                               "Question \(position + 1) in the matches"), style: .caption1Regular)
+                AnytypeText(tr("Question \(position + 1) in the matches"), style: .caption1Regular)
             } else {
                 AnytypeText(focus.questionIDs.isEmpty
-                    ? tr("לא נמצאו קושיות אחרות.",
-                         "No matches in the last accepted read. The current question and full working set are retained.")
-                    : tr("הקושיה הזאת אינה בין הקושיות שסיננתם.",
-                         "This question no longer matches. Previous and Next use matching questions in the original order."),
+                    ? tr("No matches in the last accepted read. The current question and full working set are retained.")
+                    : tr("This question no longer matches. Previous and Next use matching questions in the original order."),
                     style: .caption1Regular)
                     .accessibilityIdentifier("pinkha-question-study-focus-outside")
             }
             AnytypeText(focusDescription(focus.filter), style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-question-study-focus-criteria")
-            PinkhaStudyButton(tr("חזרה לכל הקושיות", "Return to full working set"),
+            PinkhaStudyButton(tr("Return to full working set"),
                    action: session.reviewAction(.clearFocus, from: card))
                 .disabled(session.isBusy || !session.isCurrent)
                 .accessibilityIdentifier("pinkha-question-study-focus-clear")
@@ -361,14 +357,14 @@ struct PinkhaResearchQuestionStudyView: View {
         if filter.query.contains(where: { !$0.isWhitespace }) { parts.append(filter.query) }
         if let kind = filter.questionKind {
             parts.append(PinkhaResearchQuestionKindText.label(kind, hebrew: he))
-        } else { parts.append(tr("כל הסוגים", "All kinds")) }
+        } else { parts.append(tr("All kinds")) }
         parts.append(filter.includesResolved
-            ? tr("גם קושיות מיושבות", "Including resolved questions")
-            : tr("קושיות פתוחות בלבד", "Open questions only"))
+            ? tr("Including resolved questions")
+            : tr("Open questions only"))
         switch filter.availability {
-        case .all: parts.append(tr("גם קושיות שנמחקו", "Including absent questions"))
-        case .available: parts.append(tr("קיימות", "Present in the last read"))
-        case .missing: parts.append(tr("נמחקו", "Absent from the last read"))
+        case .all: parts.append(tr("Including absent questions"))
+        case .available: parts.append(tr("Present in the last read"))
+        case .missing: parts.append(tr("Absent from the last read"))
         }
         return parts.joined(separator: " · ")
     }
@@ -605,13 +601,13 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
     }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     private func availabilityLabel(_ value: PinkhaResearchQuestionStudy.NavigationAvailability) -> String {
         switch value {
-        case .all: tr("כולן", "All")
-        case .available: tr("קיימות", "Present in the last read")
-        case .missing: tr("נמחקו", "Absent from the last read")
+        case .all: tr("All (feminine)")
+        case .available: tr("Present in the last read")
+        case .missing: tr("Absent from the last read")
         }
     }
 
@@ -622,29 +618,26 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
         NavigationStack {
             PinkhaStudyList {
                 PinkhaStudySection {
-                    AnytypeText(tr("\(state.entries.count) קושיות",
-                                   "\(state.entries.count) questions in this working set"),
+                    AnytypeText(tr("\(state.entries.count) questions in this working set"),
                                 style: .bodyRegular)
                     if let rendered {
-                        AnytypeText(tr("\(rendered.entries.count) מתוך \(rendered.capturedCount) קושיות",
-                                       "\(rendered.entries.count) of \(rendered.capturedCount) match these filters"),
+                        AnytypeText(tr("\(rendered.entries.count) of \(rendered.capturedCount) match these filters"),
                                     style: .caption1Regular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-question-study-filter-count")
-                        PinkhaStudyButton(tr("לימוד הקושיות שנמצאו", "Study these matches"),
+                        PinkhaStudyButton(tr("Study these matches"),
                                action: navigation.focusedStudyAction(from: rendered))
                             .disabled(!canSelect || rendered.entries.isEmpty)
                             .accessibilityIdentifier("pinkha-question-study-focus-begin")
                     }
                     if !session.isCurrent {
-                        AnytypeText(tr("הקושיות השתנו. חזרו לקושיה ורעננו.",
-                                       "The snapshot changed or is unavailable. Return to the question and refresh the working set."),
+                        AnytypeText(tr("The snapshot changed or is unavailable. Return to the question and refresh the working set."),
                                     style: .caption1Regular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-question-study-index-stale")
                     }
                     if state.phase != .selecting {
-                        PinkhaStudyLoading(tr("בודק את הקושיות…", "Checking questions…"))
+                        PinkhaStudyLoading(tr("Checking questions…"))
                             .accessibilityIdentifier("pinkha-question-study-index-checking")
                     }
                     if let error = navigation.error {
@@ -653,36 +646,36 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                             .accessibilityIdentifier("pinkha-question-study-filter-error")
                     }
                 }
-                PinkhaStudySection(tr("סינון", "Filter this working set")) {
-                    PinkhaStudySearchField(tr("חיפוש בקושיה ובתירוץ", "Search question and resolution"), text: Binding(
+                PinkhaStudySection(tr("Filter this working set")) {
+                    PinkhaStudySearchField(tr("Search question and resolution"), text: Binding(
                         get: { navigation.filter.query },
                         set: navigation.queryChangeAction(in: ticket)), identifier: "pinkha-question-study-filter-query")
-                    PinkhaStudyPicker(tr("סוג", "Kind"), value: PinkhaResearchQuestionKindText.filterLabel(navigation.filter.questionKind, hebrew: he), selection: Binding(
+                    PinkhaStudyPicker(tr("Kind"), value: PinkhaResearchQuestionKindText.filterLabel(navigation.filter.questionKind, hebrew: he), selection: Binding(
                         get: { navigation.filter.questionKind },
                         set: navigation.kindChangeAction(in: ticket))) {
-                        Text(tr("כל הסוגים", "All kinds")).tag(Optional<PinkhaQuestionKind>.none)
+                        Text(tr("All kinds")).tag(Optional<PinkhaQuestionKind>.none)
                         ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
                             Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he))
                                 .tag(Optional(kind))
                         }
                     }
                     .accessibilityIdentifier("pinkha-question-study-filter-kind")
-                    PinkhaStudyToggle(tr("גם קושיות מיושבות", "Include resolved questions"), isOn: Binding(
+                    PinkhaStudyToggle(tr("Include resolved questions"), isOn: Binding(
                         get: { navigation.filter.includesResolved },
                         set: navigation.includesResolvedChangeAction(in: ticket)))
                         .accessibilityIdentifier("pinkha-question-study-filter-resolved")
-                    PinkhaStudyPicker(tr("הצגה", "Availability"), value: availabilityLabel(navigation.filter.availability), selection: Binding(
+                    PinkhaStudyPicker(tr("Availability"), value: availabilityLabel(navigation.filter.availability), selection: Binding(
                         get: { navigation.filter.availability },
                         set: navigation.availabilityChangeAction(in: ticket))) {
-                        Text(tr("כולן", "All")).tag(PinkhaResearchQuestionStudy.NavigationAvailability.all)
-                        Text(tr("קיימות", "Present in the last read"))
+                        Text(tr("All (feminine)")).tag(PinkhaResearchQuestionStudy.NavigationAvailability.all)
+                        Text(tr("Present in the last read"))
                             .tag(PinkhaResearchQuestionStudy.NavigationAvailability.available)
-                        Text(tr("נמחקו", "Absent from the last read"))
+                        Text(tr("Absent from the last read"))
                             .tag(PinkhaResearchQuestionStudy.NavigationAvailability.missing)
                     }
                     .accessibilityIdentifier("pinkha-question-study-filter-availability")
                     if let rendered {
-                        PinkhaStudyButton(tr("ניקוי הסינון", "Clear filters"),
+                        PinkhaStudyButton(tr("Clear filters"),
                                action: navigation.resetAction(from: rendered))
                             .disabled(!navigation.filter.isActive)
                             .accessibilityIdentifier("pinkha-question-study-filter-clear")
@@ -692,8 +685,7 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                 PinkhaStudySection {
                     if let rendered {
                         if rendered.entries.isEmpty {
-                            AnytypeText(tr("לא נמצאו קושיות. אפשר לנקות את הסינון.",
-                                           "No questions match these filters. The complete working set is retained."),
+                            AnytypeText(tr("No questions match these filters. The complete working set is retained."),
                                         style: .bodyRegular)
                                 .accessibilityIdentifier("pinkha-question-study-filter-empty")
                         }
@@ -701,12 +693,12 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                             Button(action: navigation.selectionAction(.question(entry.id), from: rendered)) {
                                 HStack(spacing: 12) {
                                     PinkhaStudyRowText(entry.question.text, details: [
-                                        state.position(of: entry.id).map { tr("קושיה \($0 + 1)", "Question \($0 + 1)") },
+                                        state.position(of: entry.id).map { tr("Question \($0 + 1)") },
                                         PinkhaResearchQuestionKindText.label(entry.question.kind, hebrew: he) + " · "
                                             + (entry.isMissing
-                                                ? tr("נמחקה", "Absent from the current read")
+                                                ? tr("Absent from the current read")
                                                 : entry.question.state == .resolved
-                                                    ? tr("מיושבת", "Resolved") : tr("פתוחה", "Open"))
+                                                    ? tr("Resolved") : tr("Open"))
                                     ], titleLineLimit: 3)
                                     if entry.id == ticket.originQuestionID { PinkhaStudyCheckmark() }
                                 }
@@ -716,22 +708,22 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                             .pinkhaStudyRow()
                             .disabled(!canSelect)
                             .accessibilityValue(entry.id == ticket.originQuestionID
-                                ? tr("הקושיה הנוכחית", "Current question") : "")
+                                ? tr("Current question") : "")
                             .accessibilityIdentifier("pinkha-question-study-index-row-\(entry.id.uuidString)")
                         }
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("בחירת קושיה", "Choose a question")) {
+            .pinkhaStudyHeader(tr("Choose a question")) {
                 if let rendered {
-                    PinkhaStudyHeaderBack(tr("חזרה לקושיה", "Return to question"),
+                    PinkhaStudyHeaderBack(tr("Return to question"),
                            action: navigation.selectionAction(.origin, from: rendered))
                         .disabled(!canSelect)
                         .accessibilityIdentifier("pinkha-question-study-index-cancel")
                 }
             } trailing: {
                 if let rendered {
-                    PinkhaStudyHeaderButton(tr("סיום", "Close working set"),
+                    PinkhaStudyHeaderButton(tr("Close working set"),
                            action: navigation.closeAction(from: rendered, dismiss: { dismiss() }))
                         .accessibilityIdentifier("pinkha-question-study-index-close")
                 }

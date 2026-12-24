@@ -15,30 +15,28 @@ struct PinkhaResearchSourceCaptureView: View {
     @State private var isSubmitting = false
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ he: String, _ en: String) -> String { self.he ? he : en }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: self.he) }
 
     var body: some View {
         NavigationStack {
             PinkhaStudyList {
                 if let dropReview, !model.isSourceDropReviewCurrent(dropReview) {
                     PinkhaStudySection {
-                        AnytypeText(tr("המקור כבר אינו זמין כאן. סגרו ובחרו אותו שוב.",
-                                       "This review is no longer available. Close it and select a source in the current context."),
+                        AnytypeText(tr("This review is no longer available. Close it and select a source in the current context."),
                                     style: .bodyRegular)
                     }
                 } else {
-                    PinkhaStudySection(tr("מקור", "Source")) {
+                    PinkhaStudySection(tr("Source")) {
                         PinkhaStudyRowText(he ? transfer.hebrewRef ?? transfer.canonicalRef : transfer.canonicalRef,
                                            details: [transfer.versionTitle, transfer.providerID, transfer.license])
                     }
-                    PinkhaStudySection(tr("הקטע שנבחר", "Selected excerpt")) {
+                    PinkhaStudySection(tr("Selected excerpt (chosen)")) {
                         AnytypeText(transfer.text, style: .bodyRegular).textSelection(.enabled)
-                        PinkhaStudyToggle(tr("לשמור גם את לשון המקור", "Keep the excerpt with the source reference"),
+                        PinkhaStudyToggle(tr("Keep the excerpt with the source reference"),
                                isOn: $includesText)
                             .disabled(!model.canRetainExcerpt(transfer))
                         if !model.canRetainExcerpt(transfer) {
-                            AnytypeText(tr("יישמר מראה המקום בלבד. אפשר לפתוח את המקור בכל עת.",
-                                "This source will be collected as a link and can be opened in the original reader."),
+                            AnytypeText(tr("This source will be collected as a link and can be opened in the original reader."),
                                 style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                         }
                     }
@@ -51,10 +49,10 @@ struct PinkhaResearchSourceCaptureView: View {
                 }
             }
             .disabled(isSubmitting)
-            .pinkhaStudyHeader(tr("הוספת מקור", "Collect source")) {
-                PinkhaStudyHeaderButton(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
+            .pinkhaStudyHeader(tr("Collect source")) {
+                PinkhaStudyHeaderButton(tr("Cancel")) { dismiss() }.disabled(isSubmitting)
             } trailing: {
-                PinkhaStudyHeaderTextButton(tr("הוספה", "Collect")) {
+                PinkhaStudyHeaderTextButton(tr("Collect")) {
                     guard !isSubmitting else { return }
                     let retainsExcerpt = includesText
                     isSubmitting = true

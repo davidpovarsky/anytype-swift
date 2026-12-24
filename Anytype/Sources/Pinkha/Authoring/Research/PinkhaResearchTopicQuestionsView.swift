@@ -23,7 +23,7 @@ struct PinkhaResearchTopicQuestionsView: View {
     @State private var editingQuestion: PinkhaOpenQuestion?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
 
     private var activeQuestions: PinkhaResearchTopicQuestions? {
         guard let projection = state.projection,
@@ -44,19 +44,17 @@ struct PinkhaResearchTopicQuestionsView: View {
         NavigationStack {
             PinkhaStudyList {
                 PinkhaStudySection {
-                    PinkhaStudyRowText(model.groupFilter.isEmpty ? tr("כל המקורות", "All collected sources")
-                        : model.groupFilter, details: [tr("\(model.topicSources.count) מקורות",
-                                                          "\(model.topicSources.count) captures in this group")])
+                    PinkhaStudyRowText(model.groupFilter.isEmpty ? tr("All collected sources")
+                        : model.groupFilter, details: [tr("\(model.topicSources.count) captures in this group")])
                         .textSelection(.enabled)
-                    PinkhaStudyButton(tr(projection == nil ? "הצגת הקושיות" : "רענון",
-                              projection == nil ? "Read linked questions" : "Refresh links")) { readQuestions() }
+                    PinkhaStudyButton(tr(projection == nil ? "Read linked questions" : "Refresh links")) { readQuestions() }
                         .disabled(state.isLoading || state.isOpening || model.isLoading || model.isSaving
                                   || model.topicSources.isEmpty || !canPresentQuestion)
                         .accessibilityIdentifier("pinkha-topic-questions-read")
                     if state.isLoading || state.isOpening {
-                        PinkhaStudyLoading(state.isOpening ? tr("בודק את הקושיה…", "Checking question…")
-                            : tr("טוען…", "Reading links…"))
-                        PinkhaStudyButton(tr("ביטול", "Cancel read")) { retire() }
+                        PinkhaStudyLoading(state.isOpening ? tr("Checking question…")
+                            : tr("Reading links…"))
+                        PinkhaStudyButton(tr("Cancel read")) { retire() }
                             .accessibilityIdentifier("pinkha-topic-questions-cancel")
                     }
                 }
@@ -68,16 +66,15 @@ struct PinkhaResearchTopicQuestionsView: View {
                 } else if !state.isLoading {
                     PinkhaStudySection {
                         AnytypeText(state.error.map { PinkhaResearchErrorText.message($0, hebrew: he) }
-                            ?? tr("כאן יופיעו הקושיות שכתבתם על המקורות שבלוח.",
-                                  "Choose Read to check the current collected group's links."),
+                            ?? tr("Choose Read to check the current collected group's links."),
                             style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-topic-questions-unavailable")
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("קושיות על המקורות", "Collected group's questions")) {
-                PinkhaStudyHeaderButton(tr("סגירה", "Close")) { retire(); questionStudy?.retire(); dismiss() }
+            .pinkhaStudyHeader(tr("Collected group's questions")) {
+                PinkhaStudyHeaderButton(tr("Close")) { retire(); questionStudy?.retire(); dismiss() }
             }
             .sheet(isPresented: $showsQuestionEditor, onDismiss: {
                 questionEditorDidDismiss(studyEditor, session: studySession)
@@ -130,33 +127,33 @@ struct PinkhaResearchTopicQuestionsView: View {
     @ViewBuilder
     private func filters(_ projection: PinkhaResearchTopicQuestions) -> some View {
         PinkhaStudySection {
-            PinkhaStudySearchField(tr("חיפוש בקושיה או בתירוץ", "Search question or resolution"), text: $query, identifier: "pinkha-topic-questions-query")
-            PinkhaStudyPicker(tr("סוג קושיה", "Question kind"), value: PinkhaResearchQuestionKindText.filterLabel(questionKind, hebrew: he), selection: $questionKind) {
-                Text(tr("כל הסוגים", "All kinds")).tag(Optional<PinkhaQuestionKind>.none)
+            PinkhaStudySearchField(tr("Search question or resolution"), text: $query, identifier: "pinkha-topic-questions-query")
+            PinkhaStudyPicker(tr("Question kind"), value: PinkhaResearchQuestionKindText.filterLabel(questionKind, hebrew: he), selection: $questionKind) {
+                Text(tr("All kinds")).tag(Optional<PinkhaQuestionKind>.none)
                 ForEach(PinkhaQuestionKind.allCases, id: \.rawValue) { kind in
                     Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(Optional(kind))
                 }
             }
             .accessibilityIdentifier("pinkha-topic-questions-kind")
-            PinkhaStudyToggle(tr("גם קושיות מיושבות", "Include resolved questions"), isOn: $includesResolved)
+            PinkhaStudyToggle(tr("Include resolved questions"), isOn: $includesResolved)
                 .accessibilityIdentifier("pinkha-topic-questions-resolved")
             if overlap.mode == .allQuestions {
-                PinkhaStudyPicker(tr("מקור", "Source capture"), value: projection.input.sources.enumerated()
+                PinkhaStudyPicker(tr("Source capture"), value: projection.input.sources.enumerated()
                     .first { $0.element.id == sourceID }.map { sourceLabel($0.element, ordinal: $0.offset) }
-                    ?? tr("כל המקורות", "All captures in group"), selection: $sourceID) {
-                    Text(tr("כל המקורות", "All captures in group")).tag(Optional<UUID>.none)
+                    ?? tr("All captures in group"), selection: $sourceID) {
+                    Text(tr("All captures in group")).tag(Optional<UUID>.none)
                     ForEach(Array(projection.input.sources.enumerated()), id: \.element.id) { ordinal, source in
                         Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))
                     }
                 }
                 .accessibilityIdentifier("pinkha-topic-questions-source")
             }
-            PinkhaStudyButton(tr("ניקוי הסינון", "Clear local filters")) { resetFilters() }
+            PinkhaStudyButton(tr("Clear local filters")) { resetFilters() }
                 .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil
                           && overlap.mode == .allQuestions && overlap.selectedSourceIDs.isEmpty)
                 .accessibilityIdentifier("pinkha-topic-questions-clear-filters")
         } header: {
-            PinkhaStudySectionTitle(tr("סינון", "Filter this list"))
+            PinkhaStudySectionTitle(tr("Filter this list"))
         }
         .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
                   || !canPresentQuestion)
@@ -173,12 +170,12 @@ struct PinkhaResearchTopicQuestionsView: View {
     @ViewBuilder
     private func sharedQuestionControls(_ projection: PinkhaResearchTopicQuestions) -> some View {
         PinkhaStudySection {
-            PinkhaStudyPicker(tr("רשימת קושיות", "Question list"), value: overlap.mode == .sharedQuestions
-                ? tr("על כמה מקורות יחד", "Shared by sources") : tr("כל הקושיות", "All linked"), selection: Binding(
+            PinkhaStudyPicker(tr("Question list"), value: overlap.mode == .sharedQuestions
+                ? tr("Shared by sources") : tr("All linked"), selection: Binding(
                 get: { overlap.mode },
                 set: { _ = overlap.setMode($0, reviewID: projection.id) })) {
-                Text(tr("כל הקושיות", "All linked")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.allQuestions)
-                Text(tr("על כמה מקורות יחד", "Shared by sources")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.sharedQuestions)
+                Text(tr("All linked")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.allQuestions)
+                Text(tr("Shared by sources")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.sharedQuestions)
             }
             .accessibilityIdentifier("pinkha-topic-question-overlap-mode")
             if overlap.mode == .sharedQuestions {
@@ -195,12 +192,10 @@ struct PinkhaResearchTopicQuestionsView: View {
                     }
                     .accessibilityIdentifier("pinkha-topic-question-overlap-source-" + source.id.stableID)
                 }
-                AnytypeText(tr("\(overlap.selectedSourceIDs.count) מקורות שונים נבחרו",
-                               "\(overlap.selectedSourceIDs.count) distinct sources selected"), style: .caption1Regular)
+                AnytypeText(tr("\(overlap.selectedSourceIDs.count) distinct sources selected"), style: .caption1Regular)
                     .accessibilityIdentifier("pinkha-topic-question-overlap-count")
                 if overlap.selectedSourceIDs.count < 2 {
-                    AnytypeText(tr("בחרו לפחות שני מקורות שונים. מהדורות של אותו מקור נחשבות למקור אחד.",
-                                   "Choose at least two different canonical sources. Repeated captures and editions of one source count once."),
+                    AnytypeText(tr("Choose at least two different canonical sources. Repeated captures and editions of one source count once."),
                                 style: .caption1Regular)
                         .accessibilityIdentifier("pinkha-topic-question-overlap-guidance")
                 }
@@ -210,7 +205,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                 }
             }
         } header: {
-            PinkhaStudySectionTitle(tr("קושיות על כמה מקורות יחד", "Study questions shared by sources"))
+            PinkhaStudySectionTitle(tr("Study questions shared by sources"))
         }
         .disabled(!overlap.isCurrent(projection.id) || state.isOpening || state.isLoading
                   || model.isLoading || model.isSaving || !canPresentQuestion)
@@ -220,21 +215,18 @@ struct PinkhaResearchTopicQuestionsView: View {
     private func sharedEvidence(_ row: PinkhaResearchTopicQuestions.Row) -> some View {
         if overlap.mode == .sharedQuestions, let shared = overlap.projection {
             let evidence = shared.evidence(for: row.id)
-            AnytypeText(tr("נכתבה על כל \(evidence.count) המקורות שבחרתם",
-                           "Links observed for all \(evidence.count) selected sources"), style: .caption1Regular)
+            AnytypeText(tr("Links observed for all \(evidence.count) selected sources"), style: .caption1Regular)
                 .accessibilityIdentifier("pinkha-topic-question-overlap-evidence")
             ForEach(evidence) { source in
                 ForEach(source.source.captures) { capture in
                     if let coverage = capture.coverage {
                         if coverage.unavailableRecordCount > 0 {
-                            AnytypeText(tr("מקור \(capture.ordinal + 1): ייתכן שיש עוד קושיות שלא נטענו.",
-                                           "Capture \(capture.ordinal + 1): \(coverage.unavailableRecordCount) other links are unavailable for review."),
+                            AnytypeText(tr("Capture \(capture.ordinal + 1): \(coverage.unavailableRecordCount) other links are unavailable for review."),
                                         style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                         }
                     } else {
-                        AnytypeText(tr("מקור \(capture.ordinal + 1) לא נבדק.",
-                                       "Coverage is unavailable for capture \(capture.ordinal + 1)."), style: .caption1Regular)
+                        AnytypeText(tr("Coverage is unavailable for capture \(capture.ordinal + 1)."), style: .caption1Regular)
                     }
                 }
             }
@@ -248,13 +240,12 @@ struct PinkhaResearchTopicQuestionsView: View {
                                   includesResolved: includesResolved)
             : projection.filteredRows(query: query, questionKind: questionKind,
                                       includesResolved: includesResolved, sourceID: sourceID)
-        PinkhaStudySection(tr("קושיות במסמך", "Linked questions in this document")) {
-            AnytypeText(tr("\(visibleRows.count) מתוך \(projection.rows.count) קושיות",
-                           "\(visibleRows.count) of \(projection.rows.count) linked questions"), style: .caption1Regular)
+        PinkhaStudySection(tr("Linked questions in this document")) {
+            AnytypeText(tr("\(visibleRows.count) of \(projection.rows.count) linked questions"), style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-topic-questions-filter-count")
             if !visibleRows.isEmpty {
-                PinkhaStudyButton(tr("לימוד הקושיות ברצף", "Study displayed group questions")) {
+                PinkhaStudyButton(tr("Study displayed group questions")) {
                     startStudy()
                 }
                 .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
@@ -263,21 +254,17 @@ struct PinkhaResearchTopicQuestionsView: View {
             }
             if overlap.mode == .sharedQuestions && visibleRows.isEmpty {
                 AnytypeText(overlap.selectedSourceIDs.count < 2
-                    ? tr("בחרו לפחות שני מקורות.",
-                         "Choose at least two sources to show shared questions.")
-                    : tr("לא נמצאה קושיה על כל המקורות שבחרתם. ייתכן שחלק מהקושיות לא נטענו.",
-                         "This read found no question matching the filters with an observed link to every selected source. Unavailable links may hide matches."),
+                    ? tr("Choose at least two sources to show shared questions.")
+                    : tr("This read found no question matching the filters with an observed link to every selected source. Unavailable links may hide matches."),
                     style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-topic-question-overlap-empty")
             } else if projection.rows.isEmpty {
-                AnytypeText(tr("עדיין לא כתבתם קושיות על המקורות האלה.",
-                               "No linked questions were found in this read."), style: .bodyRegular)
+                AnytypeText(tr("No linked questions were found in this read."), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-topic-questions-empty")
             } else if visibleRows.isEmpty {
-                AnytypeText(tr("לא נמצאו קושיות. אפשר לשנות את הסינון או לנקות אותו.",
-                               "No questions match the local filters. Change them or clear the filters."), style: .bodyRegular)
+                AnytypeText(tr("No questions match the local filters. Change them or clear the filters."), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-topic-questions-filter-empty")
             }
@@ -287,7 +274,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             PinkhaStudyRowText(row.question.text, details: [
                                 PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he) + " · "
-                                + (row.question.state == .resolved ? tr("מיושבת", "Resolved") : tr("פתוחה", "Open"))
+                                + (row.question.state == .resolved ? tr("Resolved") : tr("Open"))
                             ], titleLineLimit: 4)
                             sharedEvidence(row)
                             ForEach(row.matches) { match in
@@ -302,12 +289,12 @@ struct PinkhaResearchTopicQuestionsView: View {
                         .fixTappableArea()
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint(tr("הקושיה והתירוץ", "Full question and resolution"))
+                    .accessibilityHint(tr("Full question and resolution"))
                     .accessibilityIdentifier("pinkha-topic-question-review")
-                    PinkhaStudyRowMenu(tr("פעולות נוספות", "More actions")) {
-                        Button(tr("לימוד ברצף מכאן", "Study from this question")) { startStudy(at: row.id) }
+                    PinkhaStudyRowMenu(tr("More actions")) {
+                        Button(tr("Study from this question")) { startStudy(at: row.id) }
                             .accessibilityIdentifier("pinkha-topic-question-study-from")
-                        Button(tr("מעבר למקום במסמך", "Go to location in document")) { navigate(to: row, review: false) }
+                        Button(tr("Go to location in document")) { navigate(to: row, review: false) }
                             .accessibilityIdentifier("pinkha-topic-question-open")
                     }
                 }
@@ -325,11 +312,10 @@ struct PinkhaResearchTopicQuestionsView: View {
                 if let source = projection.input.groupInput.source(for: coverage.sourceID) {
                     VStack(alignment: .leading, spacing: 2) {
                         PinkhaStudyRowText(sourceLabel(source, ordinal: coverage.sourceOrdinal), details: [
-                            tr("\(coverage.questionCount) קושיות", "\(coverage.questionCount) linked questions")
+                            tr("\(coverage.questionCount) linked questions")
                         ])
                         if coverage.unavailableRecordCount > 0 {
-                            AnytypeText(tr("ייתכן שיש עוד קושיות שלא נטענו.",
-                                           "\(coverage.unavailableRecordCount) links cannot be reviewed for this capture. Questions may be missing."),
+                            AnytypeText(tr("\(coverage.unavailableRecordCount) links cannot be reviewed for this capture. Questions may be missing."),
                                         style: .relation2Regular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-topic-questions-incomplete")
@@ -339,7 +325,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                 }
             }
         } header: {
-            PinkhaStudySectionTitle(tr("המקורות שנבדקו", "Captures checked"))
+            PinkhaStudySectionTitle(tr("Captures checked"))
         }
     }
 
@@ -352,9 +338,9 @@ struct PinkhaResearchTopicQuestionsView: View {
 
     private func scopeLabel(_ scope: PinkhaResearchSourceQuestions.Scope) -> String {
         switch scope {
-        case .document: tr("על המסמך כולו", "Linked to whole document")
-        case .block: tr("על הקטע של הקושיה", "Linked to question's block")
-        case .excerpt: tr("על המילים שסומנו", "Linked to marked excerpt")
+        case .document: tr("Linked to whole document")
+        case .block: tr("Linked to question's block")
+        case .excerpt: tr("Linked to marked excerpt")
         }
     }
 

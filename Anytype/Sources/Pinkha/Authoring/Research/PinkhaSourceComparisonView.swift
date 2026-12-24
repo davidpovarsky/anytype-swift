@@ -87,7 +87,7 @@ struct PinkhaSourceComparisonView: View {
     private var currentPassageScope: Passage.Scope? { passageScope() }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
     private var left: PinkhaCollectedSource? { sources.first { $0.id == leftID } }
     private var right: PinkhaCollectedSource? { sources.first { $0.id == rightID } }
     private struct ReadRequestID: Equatable {
@@ -175,8 +175,8 @@ struct PinkhaSourceComparisonView: View {
         return NavigationStack {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
-                    sourcePicker(source: left, pane: .first, label: tr("מקור ראשון", "First source"))
-                    sourcePicker(source: right, pane: .second, label: tr("מקור שני", "Second source"))
+                    sourcePicker(source: left, pane: .first, label: tr("First source"))
+                    sourcePicker(source: right, pane: .second, label: tr("Second source"))
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
@@ -188,14 +188,14 @@ struct PinkhaSourceComparisonView: View {
                 }
                 if passage.request != nil { passageReview.padding(.horizontal).padding(.bottom, 8) }
                 if insertion.isInFlight {
-                    PinkhaStudyLoading(tr("מוסיף…", "Adding the collected excerpt…"))
+                    PinkhaStudyLoading(tr("Adding the collected excerpt…"))
                         .accessibilityIdentifier("pinkha-comparison-inserting")
                         .padding(.horizontal).padding(.bottom, 8)
                 }
                 if let error = insertion.error {
                     VStack(alignment: .leading, spacing: 6) {
                         AnytypeText(comparisonErrorMessage(error), style: .uxBodyRegular)
-                        AnytypeText(tr("אפשר לסגור ולבדוק את המסמך.", "You can close this view and check the document."), style: .uxBodyRegular)
+                        AnytypeText(tr("You can close this view and check the document."), style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
                     .accessibilityIdentifier("pinkha-comparison-insertion-error")
@@ -204,7 +204,7 @@ struct PinkhaSourceComparisonView: View {
                 if let navigationError {
                     VStack {
                         AnytypeText(comparisonErrorMessage(navigationError), style: .uxBodyRegular)
-                        PinkhaStudyButton(tr("סגירה", "Dismiss")) { self.navigationError = nil }
+                        PinkhaStudyButton(tr("Dismiss")) { self.navigationError = nil }
                     }.padding()
                 }
                 GeometryReader { geometry in
@@ -235,8 +235,8 @@ struct PinkhaSourceComparisonView: View {
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("השוואת מקורות", "Compare sources")) {
-                PinkhaStudyHeaderButton(tr("סגירה", "Close")) {
+            .pinkhaStudyHeader(tr("Compare sources")) {
+                PinkhaStudyHeaderButton(tr("Close")) {
                     guard !anyInsertionInFlight else { return }
                     differenceReview.retire()
                     dismiss()
@@ -244,26 +244,26 @@ struct PinkhaSourceComparisonView: View {
                 .disabled(anyInsertionInFlight)
             } trailing: {
                 HStack(spacing: 8) {
-                    PinkhaStudyHeaderButton(tr("חיפוש במקורות", "Find in loaded passages"), asset: .X24.search) {
+                    PinkhaStudyHeaderButton(tr("Find in loaded passages"), asset: .X24.search) {
                         showsFind.toggle()
                     }
                     .disabled(anyInsertionInFlight)
                     .accessibilityAddTraits(showsFind ? .isSelected : [])
                     .accessibilityIdentifier("pinkha-comparison-find-toggle")
                     Menu {
-                        Toggle(tr("מעבר בין קטעים מקבילים", "Navigate shared passages"), isOn: $showsAlignment)
+                        Toggle(tr("Navigate shared passages"), isOn: $showsAlignment)
                             .disabled(anyInsertionInFlight)
                             .accessibilityIdentifier("pinkha-comparison-alignment-toggle")
-                        Toggle(tr("גלילה מתואמת", "Synchronized scrolling"), isOn: $synchronizesScroll)
+                        Toggle(tr("Synchronized scrolling"), isOn: $synchronizesScroll)
                             .disabled(!hasAlignedSegments)
-                        Toggle(tr("סימון שינויי נוסח", "Mark text differences"), isOn: $showsTextDifferences)
+                        Toggle(tr("Mark text differences"), isOn: $showsTextDifferences)
                             .disabled(leftPane.isLoading || rightPane.isLoading
                                       || leftDocument == nil || rightDocument == nil)
                             .accessibilityIdentifier("pinkha-comparison-differences")
                     } label: {
                         PinkhaStudyHeaderGlyph(asset: .X24.more)
                     }
-                    .accessibilityLabel(tr("אפשרויות השוואה", "Comparison options"))
+                    .accessibilityLabel(tr("Comparison options"))
                     .accessibilityIdentifier("pinkha-comparison-options")
                 }
             }
@@ -308,7 +308,7 @@ struct PinkhaSourceComparisonView: View {
             .sheet(item: $choosingPane) { pane in
                 PinkhaSourceComparisonChoiceView(sources: sources,
                     selection: pane == .first ? $leftID : $rightID,
-                    title: pane == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source"))
+                    title: pane == .first ? tr("First source") : tr("Second source"))
             }
             .interactiveDismissDisabled(anyInsertionInFlight)
             .accessibilityIdentifier("pinkha-source-comparison")
@@ -319,9 +319,9 @@ struct PinkhaSourceComparisonView: View {
     private var passageReview: some View {
         if let request = passage.request {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(tr("הקטע שנבחר להוספה", "Passage selected for insertion"), style: .uxTitle2Semibold)
+                AnytypeText(tr("Passage selected for insertion"), style: .uxTitle2Semibold)
                 AnytypeText(
-                    (request.context.side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source"))
+                    (request.context.side == .first ? tr("First source") : tr("Second source"))
                     + " · " + (he ? request.segment.hebrewRef ?? request.segment.canonicalRef : request.segment.canonicalRef),
                     style: .caption1Regular)
                 AnytypeText(he ? request.document.version.versionTitleInHebrew ?? request.document.version.versionTitle
@@ -330,7 +330,7 @@ struct PinkhaSourceComparisonView: View {
                 if let license = request.document.version.license, !license.isEmpty {
                     AnytypeText(license, style: .caption1Regular)
                 }
-                PinkhaStudyDisclosureGroup(tr("הטקסט המלא של הקטע", "Full passage text"), isExpanded: $showsPassageText) {
+                PinkhaStudyDisclosureGroup(tr("Full passage text"), isExpanded: $showsPassageText) {
                     ScrollView {
                         AnytypeText(request.segment.text, style: .uxBodyRegular)
                             .textSelection(.enabled)
@@ -343,22 +343,21 @@ struct PinkhaSourceComparisonView: View {
                     .accessibilityIdentifier("pinkha-comparison-selected-passage-text")
                 }
                 if passage.isInFlight {
-                    PinkhaStudyLoading(tr("מוסיף את הקטע למסמך…", "Adding the passage to the document…"))
+                    PinkhaStudyLoading(tr("Adding the passage to the document…"))
                         .accessibilityIdentifier("pinkha-comparison-passage-inserting")
                 } else if let error = passage.error {
                     AnytypeText(comparisonErrorMessage(error), style: .bodyRegular)
-                    AnytypeText(tr("אפשר לסגור ולבדוק את המסמך לפני ניסיון נוסף.",
-                                   "You can close this view and check the document before another attempt."),
+                    AnytypeText(tr("You can close this view and check the document before another attempt."),
                                 style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                 } else if passage.isReviewing {
                     HStack {
-                        PinkhaStudyButton(tr("הוספת הקטע למסמך", "Insert passage into document"), style: .primarySmall) {
+                        PinkhaStudyButton(tr("Insert passage into document"), style: .primarySmall) {
                             insertSelectedPassage(request)
                         }
                         .disabled(!insertion.canBegin || !canInsert() || currentPassageScope != request.scope)
                         .accessibilityIdentifier("pinkha-comparison-passage-insert")
-                        PinkhaStudyButton(tr("ביטול הבחירה", "Cancel selection")) { passage.clearReview() }
+                        PinkhaStudyButton(tr("Cancel selection")) { passage.clearReview() }
                             .accessibilityIdentifier("pinkha-comparison-passage-clear")
                     }
                 }
@@ -373,15 +372,15 @@ struct PinkhaSourceComparisonView: View {
         }
         switch failure {
         case .changedScope:
-            return tr("המסמך או רשימת המקורות השתנו. בחרו את הקטע שוב.", failure.localizedDescription)
+            return tr("The document or accepted source list changed. Select the passage again.")
         case .changedSource:
-            return tr("המקור שנבחר השתנה. בחרו את הקטע שוב.", failure.localizedDescription)
+            return tr("The selected source changed. Select the passage again.")
         case .changedDocument:
-            return tr("הקטע או המהדורה השתנו. בחרו את הקטע שוב.", failure.localizedDescription)
+            return tr("The loaded passage or edition changed. Select the passage again.")
         case .ambiguousSegment:
-            return tr("את הקטע הזה אי אפשר להוסיף לבדו.", failure.localizedDescription)
+            return tr("This source does not identify this passage unambiguously.")
         case .unavailablePassage:
-            return tr("את הקטע הזה אי אפשר להוסיף.", failure.localizedDescription)
+            return tr("This loaded passage is not available for this insertion.")
         }
     }
 
@@ -438,12 +437,12 @@ struct PinkhaSourceComparisonView: View {
 
     private var alignmentControls: some View {
         VStack(alignment: .leading, spacing: 8) {
-            AnytypeText(tr("קטעים מקבילים", "Shared passages"), style: .uxTitle2Semibold)
+            AnytypeText(tr("Shared passages"), style: .uxTitle2Semibold)
             if alignmentPresentation.isPreparing(context: alignmentContext) {
-                PinkhaStudyLoading(tr("טוען…", "Preparing loaded-passage navigation"))
+                PinkhaStudyLoading(tr("Preparing loaded-passage navigation"))
             } else if let error = alignmentPresentation.failure(context: alignmentContext) {
                 AnytypeText(comparisonErrorMessage(error), style: .caption1Regular)
-                PinkhaStudyButton(tr("נסו שוב", "Try again")) { refreshAlignment() }
+                PinkhaStudyButton(tr("Try again")) { refreshAlignment() }
             } else if let result = activeAlignment {
                 if let reason = result.unavailableReason {
                     AnytypeText(alignmentUnavailableText(reason), style: .caption1Regular)
@@ -454,22 +453,19 @@ struct PinkhaSourceComparisonView: View {
                             .foregroundStyle(Color.Text.secondary)
                     }
                     if result.matches.isEmpty {
-                        AnytypeText(tr("אין קטעים מקבילים בשני המקורות.",
-                                       "The loaded texts have no shared passage references."), style: .bodyRegular)
+                        AnytypeText(tr("The loaded texts have no shared passage references."), style: .bodyRegular)
                             .accessibilityIdentifier("pinkha-comparison-alignment-empty")
                     } else {
                         HStack {
-                            PinkhaStudyButton(tr("הקטע הקודם", "Previous passage")) { moveAlignment(.previous, in: result) }
+                            PinkhaStudyButton(tr("Previous passage")) { moveAlignment(.previous, in: result) }
                                 .accessibilityIdentifier("pinkha-comparison-alignment-previous")
-                            AnytypeText(tr("\(result.position(of: selectedAlignmentID) ?? 0) מתוך \(result.matches.count)",
-                                           "\(result.position(of: selectedAlignmentID) ?? 0) of \(result.matches.count)"),
+                            AnytypeText(tr("\(result.position(of: selectedAlignmentID) ?? 0) of \(result.matches.count)"),
                                         style: .caption1Regular)
                                 .accessibilityIdentifier("pinkha-comparison-alignment-position")
-                            PinkhaStudyButton(tr("הקטע הבא", "Next passage")) { moveAlignment(.next, in: result) }
+                            PinkhaStudyButton(tr("Next passage")) { moveAlignment(.next, in: result) }
                                 .accessibilityIdentifier("pinkha-comparison-alignment-next")
                         }
-                        PinkhaStudyDisclosureGroup(tr("כל הקטעים המקבילים, בסדר המקור הראשון (\(result.matches.count))",
-                                                      "Shared passages in first-source order (\(result.matches.count))"),
+                        PinkhaStudyDisclosureGroup(tr("Shared passages in first-source order (\(result.matches.count))"),
                                                    isExpanded: $showsAlignmentMatches) {
                             ScrollView {
                                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -492,8 +488,7 @@ struct PinkhaSourceComparisonView: View {
                     }
                 }
             } else {
-                AnytypeText(tr("ממתין לשני המקורות.",
-                               "Load both sources to prepare shared navigation."), style: .caption1Regular)
+                AnytypeText(tr("Load both sources to prepare shared navigation."), style: .caption1Regular)
             }
         }
         .disabled(anyInsertionInFlight)
@@ -501,28 +496,26 @@ struct PinkhaSourceComparisonView: View {
     }
 
     private func alignmentCoverage(_ result: Alignment, side: Alignment.Side) -> String {
-        let name = side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let name = side == .first ? tr("First source") : tr("Second source")
         let version = result.document(for: side)?.version
         let edition = version.map { he ? $0.versionTitleInHebrew ?? $0.versionTitle : $0.versionTitle } ?? ""
         let unmatched = result.unmatchedCount(for: side) ?? 0
         return name + (edition.isEmpty ? "" : " · " + edition) + ": "
-            + tr("\(result.matches.count) קטעים מקבילים מתוך \(result.loadedCount(for: side)); \(unmatched) ללא מקביל.",
-                 "\(result.matches.count) shared of \(result.loadedCount(for: side)) loaded; \(unmatched) without a loaded counterpart.")
+            + tr("\(result.matches.count) shared of \(result.loadedCount(for: side)) loaded; \(unmatched) without a loaded counterpart.")
     }
 
     private func alignmentUnavailableText(_ reason: Alignment.UnavailableReason) -> String {
         switch reason {
         case .notLoaded:
-            tr("ממתין לשני המקורות.", "Both sources must be loaded.")
+            tr("Both sources must be loaded.")
         case .noSegments:
-            tr("אחד המקורות עדיין לא נטען.", "One source has no loaded passages.")
+            tr("One source has no loaded passages.")
         case .missingProvenance:
-            tr("אי אפשר להקביל בין המקורות האלה.", "Source identity is insufficient for shared navigation.")
+            tr("Source identity is insufficient for shared navigation.")
         case .incompatibleSources:
-            tr("אי אפשר להקביל בין המקורות האלה.", "The sources do not share a provider and compatible book context.")
+            tr("The sources do not share a provider and compatible book context.")
         case .ambiguousTargets:
-            tr("אי אפשר להקביל בין המקורות האלה.",
-               "Passage targets are ambiguous; the original reader remains available.")
+            tr("Passage targets are ambiguous; the original reader remains available.")
         }
     }
 
@@ -604,18 +597,18 @@ struct PinkhaSourceComparisonView: View {
     private var findControls: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                PinkhaStudySearchField(tr("מילה או ביטוי", "Find text in passages"), text: $findQuery, identifier: "pinkha-comparison-find-query")
+                PinkhaStudySearchField(tr("Find text in passages"), text: $findQuery, identifier: "pinkha-comparison-find-query")
                     .submitLabel(.search)
                     .onSubmit { performFind() }
-                PinkhaStudyButton(tr("חיפוש", "Find")) { performFind() }
+                PinkhaStudyButton(tr("Find")) { performFind() }
                     .disabled(Find.normalizedQuery(findQuery).isEmpty
                               || (findLeftDocument == nil && findRightDocument == nil))
                     .accessibilityIdentifier("pinkha-comparison-find-submit")
             }
             if findPresentation.isSearching(context: findContext, query: findQuery) {
                 HStack {
-                    PinkhaStudyLoading(tr("מחפש…", "Finding loaded passages"))
-                    PinkhaStudyButton(tr("ביטול", "Cancel")) { retireFind() }
+                    PinkhaStudyLoading(tr("Finding loaded passages"))
+                    PinkhaStudyButton(tr("Cancel")) { retireFind() }
                         .accessibilityIdentifier("pinkha-comparison-find-cancel")
                 }
             }
@@ -630,29 +623,27 @@ struct PinkhaSourceComparisonView: View {
                         .foregroundStyle(Color.Text.secondary)
                 }
                 if result.matches.isEmpty {
-                    AnytypeText(tr("לא נמצאו תוצאות.",
-                                   "No matching passages were found in the text searched."), style: .bodyRegular)
+                    AnytypeText(tr("No matching passages were found in the text searched."), style: .bodyRegular)
                         .accessibilityIdentifier("pinkha-comparison-find-empty")
                 } else {
                     HStack {
-                        PinkhaStudyButton(tr("הקודם", "Previous")) { moveFind(.previous, in: result) }
+                        PinkhaStudyButton(tr("Previous")) { moveFind(.previous, in: result) }
                             .keyboardShortcut("g", modifiers: [.command, .shift])
                             .accessibilityIdentifier("pinkha-comparison-find-previous")
                         AnytypeText(findPosition(in: result), style: .caption1Regular)
                             .accessibilityIdentifier("pinkha-comparison-find-position")
-                        PinkhaStudyButton(tr("הבא", "Next")) { moveFind(.next, in: result) }
+                        PinkhaStudyButton(tr("Next")) { moveFind(.next, in: result) }
                             .keyboardShortcut("g", modifiers: .command)
                             .accessibilityIdentifier("pinkha-comparison-find-next")
                     }
                     if let selected = result.matches.first(where: { $0.id == selectedFindID }) {
                         AnytypeText(findTitle(selected), style: .caption1Regular)
-                        PinkhaStudyButton(tr("פתיחה במקור", "Open passage in original reader")) {
+                        PinkhaStudyButton(tr("Open passage in original reader")) {
                             selectFind(selected, in: result, openReader: true)
                         }
                         .accessibilityIdentifier("pinkha-comparison-find-open")
                     }
-                    PinkhaStudyDisclosureGroup(tr("כל הקטעים התואמים (\(result.matches.count))",
-                                                  "Matching passages (\(result.matches.count))"),
+                    PinkhaStudyDisclosureGroup(tr("Matching passages (\(result.matches.count))"),
                                                isExpanded: $showsFindMatches) {
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 0) {
@@ -679,31 +670,30 @@ struct PinkhaSourceComparisonView: View {
     }
 
     private func findTitle(_ match: Find.Match) -> String {
-        let side = match.side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let side = match.side == .first ? tr("First source") : tr("Second source")
         let reference = he ? match.segment.hebrewRef ?? match.segment.canonicalRef : match.segment.canonicalRef
         return side + " · " + reference
     }
 
     private func findPosition(in result: Find) -> String {
         let index = result.matches.firstIndex { $0.id == selectedFindID }.map { $0 + 1 } ?? 0
-        return tr("\(index) מתוך \(result.matches.count)", "\(index) of \(result.matches.count)")
+        return tr("\(index) of \(result.matches.count)")
     }
 
     private func findCoverage(_ result: Find, side: Find.Side) -> String {
-        let name = side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let name = side == .first ? tr("First source") : tr("Second source")
         let version = result.document(for: side)?.version
         let edition = version.map { he ? $0.versionTitleInHebrew ?? $0.versionTitle : $0.versionTitle } ?? ""
         let detail: String
         switch result.availability(for: side) {
         case .notLoaded:
-            detail = tr("עדיין לא נטען.", "Not searched: no loaded text is available.")
+            detail = tr("Not searched: no loaded text is available.")
         case .noSegments:
-            detail = tr("עדיין לא נטען.", "No passages are loaded.")
+            detail = tr("No passages are loaded.")
         case .ambiguousTargets:
-            detail = tr("פתחו את המקור עצמו כדי לחפש בו.",
-                        "Passage targets are ambiguous; use the original reader.")
+            detail = tr("Passage targets are ambiguous; use the original reader.")
         case .searched(let count):
-            detail = tr("נבדקו \(count) קטעים.", "Searched \(count) loaded passages.")
+            detail = tr("Searched \(count) loaded passages.")
         }
         return name + (edition.isEmpty ? "" : " · " + edition) + ": " + detail
     }
@@ -788,12 +778,12 @@ struct PinkhaSourceComparisonView: View {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     AnytypeText(label, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
-                    AnytypeText(choice?.referenceTitle ?? tr("בחרו מקור", "Choose a source"), style: .previewTitle2Medium)
+                    AnytypeText(choice?.referenceTitle ?? tr("Choose a source (instruction)"), style: .previewTitle2Medium)
                         .foregroundStyle(Color.Text.primary)
                         .lineLimit(2)
                     if let choice {
                         AnytypeText(choice.versionTitle
-                            ?? tr("המהדורה לא ידועה", "Edition title unavailable"),
+                            ?? tr("Edition title unavailable"),
                                     style: .relation3Regular)
                             .foregroundStyle(Color.Text.secondary)
                             .lineLimit(1)
@@ -814,7 +804,7 @@ struct PinkhaSourceComparisonView: View {
         .disabled(anyInsertionInFlight)
         .accessibilityLabel(label)
         .accessibilityValue(choice.map {
-            [$0.referenceTitle, $0.versionTitle ?? tr("המהדורה לא ידועה", "Edition title unavailable"),
+            [$0.referenceTitle, $0.versionTitle ?? tr("Edition title unavailable"),
              $0.providerID].joined(separator: ", ")
         } ?? "")
         .accessibilityIdentifier("pinkha-comparison-\(pane.rawValue)-choose")
@@ -830,19 +820,17 @@ struct PinkhaSourceComparisonView: View {
             } else {
                 VStack(alignment: .leading, spacing: 6) {
                     if comparison.languageContext == .unspecified {
-                        AnytypeText(tr("שפת המקור לא צוינה.",
-                                "Comparing the loaded text literally. Source language unspecified."), style: .uxBodyRegular)
+                        AnytypeText(tr("Comparing the loaded text literally. Source language unspecified."), style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-comparison-language-unspecified")
                     }
                     AnytypeText(comparison.changedSegmentCount == 0
-                         ? tr("לא נמצאו שינויי נוסח.", "No text differences in the loaded segments.")
-                         : tr("שינויי נוסח ב־\(comparison.changedSegmentCount) מתוך \(comparison.loadedSegmentCount) הקטעים.",
-                              "Text differs in \(comparison.changedSegmentCount) of \(comparison.loadedSegmentCount) loaded segments."), style: .uxBodyRegular)
+                         ? tr("No text differences in the loaded segments.")
+                         : tr("Text differs in \(comparison.changedSegmentCount) of \(comparison.loadedSegmentCount) loaded segments."), style: .uxBodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-comparison-differences-summary")
                     if comparison.changedSegmentCount > 0 {
-                        AnytypeText(tr("שינויי הנוסח מסומנים בקו.", "Changed passages are underlined."), style: .uxBodyRegular)
+                        AnytypeText(tr("Changed passages are underlined."), style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-comparison-differences-legend")
                         differenceReviewControls
@@ -851,7 +839,7 @@ struct PinkhaSourceComparisonView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else {
-            AnytypeText(tr("ממתין לשני המקורות.", "Waiting for both sources before comparing."), style: .uxBodyRegular)
+            AnytypeText(tr("Waiting for both sources before comparing."), style: .uxBodyRegular)
                 .foregroundStyle(Color.Text.secondary)
         }
     }
@@ -863,44 +851,41 @@ struct PinkhaSourceComparisonView: View {
            let navigation = differenceReview.navigation {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    PinkhaStudySearchField(tr("חיפוש בשינויים", "Search changed passages"), text: Binding(
+                    PinkhaStudySearchField(tr("Search changed passages"), text: Binding(
                         get: { differenceReview.id == presentationID ? differenceReview.query : "" },
                         set: { differenceReview.setQuery($0, presentationID: presentationID,
                                                          localeIdentifier: locale.identifier) }), identifier: "pinkha-difference-review-query")
-                    PinkhaStudyButton(tr("ניקוי", "Clear")) {
+                    PinkhaStudyButton(tr("Clear")) {
                         differenceReview.setQuery("", presentationID: presentationID,
                                                   localeIdentifier: locale.identifier)
                     }
                     .disabled(differenceReview.query.isEmpty)
                     .accessibilityIdentifier("pinkha-difference-review-reset")
                 }
-                AnytypeText(tr("\(navigation.rows.count) מתוך \(review.rows.count) קטעים שהשתנו",
-                        "\(navigation.rows.count) of \(review.rows.count) changed passages"), style: .caption1Regular)
+                AnytypeText(tr("\(navigation.rows.count) of \(review.rows.count) changed passages"), style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-difference-review-coverage")
                 HStack {
-                    PinkhaStudyButton(tr("השינוי הקודם", "Previous difference")) {
+                    PinkhaStudyButton(tr("Previous difference")) {
                         moveDifferenceReview(.previous, presentationID: presentationID, navigationID: navigation.id)
                     }
                     .accessibilityIdentifier("pinkha-difference-review-previous")
                     Spacer()
-                    AnytypeText(tr("\(navigation.position ?? 0) מתוך \(navigation.rows.count)",
-                            "\(navigation.position ?? 0) of \(navigation.rows.count)"), style: .caption1Regular)
+                    AnytypeText(tr("\(navigation.position ?? 0) of \(navigation.rows.count)"), style: .caption1Regular)
                         .accessibilityIdentifier("pinkha-difference-review-position")
                     Spacer()
-                    PinkhaStudyButton(tr("השינוי הבא", "Next difference")) {
+                    PinkhaStudyButton(tr("Next difference")) {
                         moveDifferenceReview(.next, presentationID: presentationID, navigationID: navigation.id)
                     }
                     .accessibilityIdentifier("pinkha-comparison-next-difference")
                 }
                 .disabled(navigation.rows.isEmpty)
                 if navigation.rows.isEmpty && !review.rows.isEmpty {
-                    AnytypeText(tr("לא נמצאו שינויים. אפשר לנקות את החיפוש.",
-                            "No changed passages match this search. Clear the query to see all differences."), style: .uxBodyRegular)
+                    AnytypeText(tr("No changed passages match this search. Clear the query to see all differences."), style: .uxBodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-difference-review-filtered-empty")
                 }
-                PinkhaStudyDisclosureGroup(tr("בחירת קטע שהשתנה", "Choose a changed passage"),
+                PinkhaStudyDisclosureGroup(tr("Choose a changed passage"),
                                 isExpanded: $showsDifferenceReviewMatches) {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 0) {
@@ -920,7 +905,7 @@ struct PinkhaSourceComparisonView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityValue(navigation.selectedID == row.id
-                                                    ? tr("נבחר", "Selected") : "")
+                                                    ? tr("Selected") : "")
                                 .accessibilityIdentifier("pinkha-difference-review-row-\(row.id)")
                             }
                         }
@@ -929,7 +914,7 @@ struct PinkhaSourceComparisonView: View {
                 }
                 .accessibilityIdentifier("pinkha-difference-review-list")
                 if let selected = navigation.selected {
-                    PinkhaStudyDisclosureGroup(tr("שני הנוסחים המלאים", "Both complete texts"),
+                    PinkhaStudyDisclosureGroup(tr("Both complete texts"),
                                     isExpanded: $showsDifferenceReviewText) {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 12) {
@@ -951,12 +936,10 @@ struct PinkhaSourceComparisonView: View {
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-difference-review-error")
         } else if anyInsertionInFlight {
-            AnytypeText(tr("רק רגע…",
-                    "Difference review resumes after the current operation finishes."), style: .uxBodyRegular)
+            AnytypeText(tr("Difference review resumes after the current operation finishes."), style: .uxBodyRegular)
                 .foregroundStyle(Color.Text.secondary)
         } else if let pair = differencePair, differencePresentation.reviewError(for: pair) != nil {
-            AnytypeText(tr("המקורות לא נטענו במלואם. נסו שוב.",
-                    "The complete texts could not be validated for review. You can reload the sources."), style: .uxBodyRegular)
+            AnytypeText(tr("The complete texts could not be validated for review. You can reload the sources."), style: .uxBodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-difference-review-unavailable")
         }
@@ -969,7 +952,7 @@ struct PinkhaSourceComparisonView: View {
         let segment = row.segment(for: side)
         let first = side == .first
         return VStack(alignment: .leading, spacing: 6) {
-            AnytypeText(first ? tr("נוסח ראשון", "First text") : tr("נוסח שני", "Second text"), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+            AnytypeText(first ? tr("First text") : tr("Second text"), style: .caption1Regular).foregroundStyle(Color.Text.secondary)
             AnytypeText(he ? document.version.versionTitleInHebrew ?? document.version.versionTitle
                     : document.version.versionTitle, style: .caption1Regular)
             AnytypeText(document.providerID, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
@@ -981,8 +964,8 @@ struct PinkhaSourceComparisonView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, document.version.direction == "rtl" ? .rightToLeft : .leftToRight)
                 .accessibilityIdentifier("pinkha-difference-review-\(side.rawValue)-text")
-            PinkhaStudyButton(first ? tr("פתיחת הקטע הראשון במקור", "Open first original passage")
-                         : tr("פתיחת הקטע השני במקור", "Open second original passage")) {
+            PinkhaStudyButton(first ? tr("Open first original passage")
+                         : tr("Open second original passage")) {
                 openDifferenceReview(row.id, side: side, presentationID: presentationID, navigationID: navigationID)
             }
             .accessibilityIdentifier("pinkha-difference-review-\(side.rawValue)-open")
@@ -1050,30 +1033,24 @@ struct PinkhaSourceComparisonView: View {
     private func differenceReviewError(_ failure: Differences.Review.Failure) -> String {
         switch failure {
         case .changedPresentation, .changedPair, .changedDocument, .missingRow:
-            tr("המקורות השתנו. פתחו שוב את השוואת הנוסחים.",
-               "The sources or review changed. Reopen difference review before navigating.")
+            tr("The sources or review changed. Reopen difference review before navigating.")
         case .invalidDocumentPayload:
-            tr("המקורות לא נטענו במלואם.", "The complete texts could not be validated for review.")
+            tr("The complete texts could not be validated for review.")
         }
     }
 
     private func differenceUnavailableText(_ reason: Differences.UnavailableReason) -> String {
         switch reason {
         case .missingProvenance:
-            tr("לא ידוע מאיזו מהדורה הלשון, ולכן אי אפשר להשוות נוסחים.",
-               "Edition identity is incomplete, so text comparison is unavailable.")
+            tr("Edition identity is incomplete, so text comparison is unavailable.")
         case .incompatibleSources:
-            tr("אפשר להשוות נוסחים רק בין מהדורות של אותו מקור.",
-               "Difference marking requires editions of the same source and range.")
+            tr("Difference marking requires editions of the same source and range.")
         case .differentLanguages:
-            tr("אפשר להשוות נוסחים רק באותה שפה.",
-               "Text difference marking requires sources in the same language.")
+            tr("Text difference marking requires sources in the same language.")
         case .incompatibleSegments:
-            tr("החלוקה לקטעים שונה בין המהדורות, ולכן אי אפשר להשוות.",
-               "The segments do not align uniquely for text comparison.")
+            tr("The segments do not align uniquely for text comparison.")
         case .missingText:
-            tr("חסר קטע באחת המהדורות, ולכן אי אפשר להשוות.",
-               "Text is missing from a segment, so comparison is unavailable.")
+            tr("Text is missing from a segment, so comparison is unavailable.")
         }
     }
 
@@ -1114,7 +1091,7 @@ struct PinkhaSourceComparisonView: View {
                 .padding(.horizontal)
                 VStack(alignment: .leading, spacing: 2) {
                     if source?.excerpt != nil {
-                        AnytypeText(tr("הציטוט", "Collected excerpt"), style: .caption1Regular)
+                        AnytypeText(tr("Collected excerpt"), style: .caption1Regular)
                     }
                     AnytypeText(he ? document.version.versionTitleInHebrew ?? document.version.versionTitle
                                 : document.version.versionTitle, style: .caption1Regular)
@@ -1134,7 +1111,7 @@ struct PinkhaSourceComparisonView: View {
                         ForEach(document.segments) { segment in
                             VStack(alignment: .leading, spacing: 6) {
                                 if differences?.hasDifference(at: segment.canonicalRef) == true {
-                                    AnytypeText(tr("שינוי נוסח", "Different text"), style: .caption1Medium)
+                                    AnytypeText(tr("Different text"), style: .caption1Medium)
                                         .foregroundStyle(Color.Text.secondary)
                                         .accessibilityIdentifier("pinkha-comparison-\(id)-difference-\(segment.id)")
                                 }
@@ -1147,7 +1124,7 @@ struct PinkhaSourceComparisonView: View {
                                     .textSelection(.enabled)
                                     .fixedSize(horizontal: false, vertical: true)
                                 if let source, source.excerpt == nil, makePassage != nil, insertPassage != nil {
-                                    PinkhaStudyButton(tr("בחירת קטע להוספה", "Select passage to insert"), style: .secondaryXSmall) {
+                                    PinkhaStudyButton(tr("Select passage to insert"), style: .secondaryXSmall) {
                                         selectPassage(document: document, pane: state, source: source, segment: segment)
                                     }
                                     .disabled(!insertion.canBegin || !passage.canSelect || !canInsert()
@@ -1160,13 +1137,13 @@ struct PinkhaSourceComparisonView: View {
                             .contextMenu {
                                 if let alignment,
                                    let match = alignment.match(for: segment.id, on: id == "first" ? .first : .second) {
-                                    Button(tr("הצגת הקטע המקביל", "Show counterpart")) {
+                                    Button(tr("Show counterpart")) {
                                         selectAlignment(match, resultID: alignment.id, counterpartOf: id == "first" ? .first : .second)
                                     }
                                     .disabled(anyInsertionInFlight)
                                     .accessibilityIdentifier("pinkha-comparison-\(id)-counterpart-\(segment.id)")
                                 }
-                                Button(tr("פתיחת קטע", "Open segment")) {
+                                Button(tr("Open segment")) {
                                     guard !anyInsertionInFlight else { return }
                                     open(document: document, pane: state, source: source, segmentRef: segment.canonicalRef)
                                 }
@@ -1186,13 +1163,13 @@ struct PinkhaSourceComparisonView: View {
             VStack(spacing: 12) {
                 AnytypeText(source.title(prefersHebrew: he), style: .uxTitle2Semibold)
                 if !state.matches(source) || state.isLoading {
-                    PinkhaStudyLoading(tr("טוען מקור", "Loading source"))
+                    PinkhaStudyLoading(tr("Loading source"))
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-loading")
                 } else if let error = state.error {
                     AnytypeText(comparisonErrorMessage(error), style: .uxBodyRegular)
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-error")
-                    PinkhaStudyButton(tr("נסו שוב", "Retry"), action: retry)
-                        .accessibilityLabel("\(tr("נסו שוב", "Retry")): \(source.title(prefersHebrew: he))")
+                    PinkhaStudyButton(tr("Retry"), action: retry)
+                        .accessibilityLabel("\(tr("Retry")): \(source.title(prefersHebrew: he))")
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-retry")
                 }
             }
@@ -1220,7 +1197,7 @@ struct PinkhaSourceComparisonView: View {
                                   source: PinkhaCollectedSource, paneID: String) -> some View {
         HStack(spacing: 12) {
             if let insertExcerpt {
-                PinkhaStudyButton(tr("הוספת הציטוט למסמך", "Insert collected excerpt into document")) {
+                PinkhaStudyButton(tr("Insert collected excerpt into document")) {
                     insertCollectedExcerpt(document: document, pane: pane, source: source,
                                            operation: insertExcerpt)
                 }
@@ -1231,7 +1208,7 @@ struct PinkhaSourceComparisonView: View {
                 Image(asset: .X32.dragDrop)
                     .renderingMode(.template)
                     .foregroundStyle(Color.Control.secondary)
-                AnytypeText(tr("גרירת הציטוט", "Drag collected excerpt"), style: .caption1Regular)
+                AnytypeText(tr("Drag collected excerpt"), style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
             }
                 .fixTappableArea()
@@ -1245,7 +1222,7 @@ struct PinkhaSourceComparisonView: View {
                         return NSItemProvider()
                     }
                 }
-                .accessibilityLabel(tr("גרירת הציטוט למסמך", "Drag the collected excerpt into a document"))
+                .accessibilityLabel(tr("Drag the collected excerpt into a document"))
                 .accessibilityIdentifier("pinkha-comparison-\(paneID)-drag")
         }
         .disabled(anyInsertionInFlight)

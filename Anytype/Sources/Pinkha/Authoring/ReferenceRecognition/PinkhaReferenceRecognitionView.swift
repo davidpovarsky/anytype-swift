@@ -20,7 +20,7 @@ struct PinkhaReferenceRecognitionView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PinkhaSheetHeader(title: title("מראי מקומות", "References"), closeTitle: title("סגור", "Close"),
+            PinkhaSheetHeader(title: title("References"), closeTitle: title("Close (short)"),
                               closeIdentifier: "pinkha.recognition.close",
                               isCloseDisabled: !interaction.canDismiss) { close() }
             ScrollViewReader { proxy in
@@ -39,12 +39,11 @@ struct PinkhaReferenceRecognitionView: View {
                             discoverSection
                         }
                         if (review?.rejectedCandidateCount ?? 0) > 0 {
-                            PinkhaSheetMessage(text: title("חלק מההצעות לא התאימו למיקום המקורי בקטע ולא הוצגו.",
-                                "Some suggestions did not match their original position in the excerpt and were not shown."))
+                            PinkhaSheetMessage(text: title("Some suggestions did not match their original position in the excerpt and were not shown."))
                                 .accessibilityIdentifier("pinkha.recognition.unmatchedSuggestions")
                         }
                         if interaction.isConfirming {
-                            PinkhaSheetProgressRow(text: title("מאשר קישור…", "Confirming link…"))
+                            PinkhaSheetProgressRow(text: title("Confirming link…"))
                                 .accessibilityIdentifier("pinkha.recognition.confirming")
                         }
                     }
@@ -68,19 +67,18 @@ struct PinkhaReferenceRecognitionView: View {
     }
 
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
-    private func title(_ hebrew: String, _ english: String) -> String { isHebrew ? hebrew : english }
+    private func title(_ text: PinkhaText) -> String { text.string(hebrew: isHebrew) }
 
     private var consentAlert: some View {
         BottomAlertView(
-            title: title("לשלוח את הקטע הנבחר לספריא?", "Send the selected excerpt to Sefaria?"),
-            message: title("הקטע המוצג יישלח לשירות חיצוני לזיהוי. קישורים יישמרו רק לאחר שתאשר אותם.",
-                           "The displayed excerpt will be sent to an external service for recognition. Links are saved only when you confirm them.")
+            title: title("Send the selected excerpt to Sefaria?"),
+            message: title("The displayed excerpt will be sent to an external service for recognition. Links are saved only when you confirm them.")
         ) {
-            BottomAlertButton(text: title("שלח את הקטע הזה", "Send this excerpt"), style: .primary) {
+            BottomAlertButton(text: title("Send this excerpt"), style: .primary) {
                 showConsent = false
                 recognize()
             }
-            BottomAlertButton(text: title("ביטול", "Cancel"), style: .secondary) {
+            BottomAlertButton(text: title("Cancel"), style: .secondary) {
                 showConsent = false
             }
         }
@@ -88,7 +86,7 @@ struct PinkhaReferenceRecognitionView: View {
 
     @ViewBuilder
     private var excerptSection: some View {
-        SectionHeaderView(title: title("הקטע הנבחר", "Selected excerpt"), increasedTopPadding: false)
+        SectionHeaderView(title: title("Selected excerpt"), increasedTopPadding: false)
         highlightedExcerpt
             .textSelection(.enabled)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -100,9 +98,9 @@ struct PinkhaReferenceRecognitionView: View {
             .accessibilityIdentifier("pinkha.recognition.excerpt")
         if let review, !review.visibleOccurrences.isEmpty {
             HStack(spacing: 8) {
-                StandardButton(title("האזכור הבא", "Next mention"), style: .secondarySmall) { self.review?.focusNext() }
+                StandardButton(title("Next mention"), style: .secondarySmall) { self.review?.focusNext() }
                     .accessibilityIdentifier("pinkha.recognition.nextMention")
-                StandardButton(title("נקה סימון", "Clear highlight"), style: .secondarySmall) { self.review?.focus(nil) }
+                StandardButton(title("Clear highlight"), style: .secondarySmall) { self.review?.focus(nil) }
                     .disabled(review.focusedOccurrenceID == nil)
             }
             .disabled(interaction.isBusy)
@@ -112,14 +110,14 @@ struct PinkhaReferenceRecognitionView: View {
 
     @ViewBuilder
     private var discoverSection: some View {
-        StandardButton(title("זהה מראי מקומות", "Recognize references"),
+        StandardButton(title("Recognize references"),
                        inProgress: interaction.isRecognizing, style: .primaryMedium) { showConsent = true }
             .disabled(interaction.isBusy)
             .accessibilityIdentifier("pinkha.recognition.discover")
             .padding(.top, 16)
         if attempted && !interaction.isBusy && message == nil
             && (review?.rejectedCandidateCount ?? 0) == 0 {
-            PinkhaSheetMessage(text: title("לא נמצאו מראי מקומות בקטע הזה.", "No references were found in this excerpt."))
+            PinkhaSheetMessage(text: title("No references were found in this excerpt."))
         }
     }
 
@@ -132,28 +130,27 @@ struct PinkhaReferenceRecognitionView: View {
 
     @ViewBuilder
     private func candidateReview(_ current: PinkhaReferenceCandidateReview, showExcerpt: @escaping () -> Void) -> some View {
-        SectionHeaderView(title: title("בחר ואשר כל קישור", "Choose and confirm each link"))
+        SectionHeaderView(title: title("Choose and confirm each link"))
         if current.visibleOccurrences.isEmpty {
-            PinkhaSheetMessage(text: title("כל ההצעות הוסתרו.", "All suggestions were dismissed."))
+            PinkhaSheetMessage(text: title("All suggestions were dismissed."))
                 .accessibilityIdentifier("pinkha.recognition.allDismissed")
         }
         if current.dismissedOccurrenceCount > 0 {
-            StandardButton(title("הצג שוב הצעות שהוסתרו", "Show dismissed suggestions"), style: .secondarySmall) {
+            StandardButton(title("Show dismissed suggestions"), style: .secondarySmall) {
                 review?.restoreDismissed()
             }
             .disabled(interaction.isBusy)
             .accessibilityIdentifier("pinkha.recognition.restoreSuggestions")
         }
         ForEach(current.visibleOccurrences) { occurrence in
-            SectionHeaderView(title: title("אזכור \(occurrence.ordinal) מתוך \(current.occurrences.count)",
-                                           "Mention \(occurrence.ordinal) of \(current.occurrences.count)")) {
+            SectionHeaderView(title: title("Mention \(occurrence.ordinal) of \(current.occurrences.count)")) {
                 Button { review?.dismiss(occurrence.id) } label: {
-                    AnytypeText(title("הסתר", "Dismiss"), style: .uxTitle2Regular)
+                    AnytypeText(title("Dismiss (hide)"), style: .uxTitle2Regular)
                         .foregroundStyle(Color.Control.secondary)
                 }
                 .buttonStyle(.plain)
                 .disabled(interaction.isBusy)
-                .accessibilityLabel(title("הסתר הצעות לאזכור הזה", "Dismiss suggestions for this mention"))
+                .accessibilityLabel(title("Dismiss suggestions for this mention"))
                 .accessibilityIdentifier("pinkha.recognition.dismiss.\(occurrence.id)")
             }
             mentionRow(occurrence, isFocused: current.focusedOccurrenceID == occurrence.id, showExcerpt: showExcerpt)
@@ -173,13 +170,13 @@ struct PinkhaReferenceRecognitionView: View {
         .buttonStyle(.plain)
         .disabled(interaction.isBusy)
         .accessibilityIdentifier("pinkha.recognition.mention.\(occurrence.id)")
-        .accessibilityValue(isFocused ? title("מסומן", "Highlighted") : "")
+        .accessibilityValue(isFocused ? title("Highlighted") : "")
     }
 
     private func candidateRow(_ candidate: PinkhaReferenceCandidate) -> some View {
         Button { save(candidate) } label: {
             row(isHebrew ? candidate.hebrewReference ?? candidate.canonicalReference : candidate.canonicalReference,
-                subtitle: candidate.isAmbiguous ? title("הפניה אפשרית", "Possible match") : nil,
+                subtitle: candidate.isAmbiguous ? title("Possible match") : nil,
                 icon: linked.contains(candidate.id) ? .X24.tick : .X24.linkToExistingObject)
         }
         .buttonStyle(.plain)
@@ -260,23 +257,21 @@ struct PinkhaReferenceRecognitionView: View {
 
     private func confirmationErrorMessage(_ error: Error) -> String {
         if case .some(.staleSelection) = error as? PinkhaRecognitionError { return errorMessage(error) }
-        return title("לא ניתן לאמת את הקישור. בדוק את המסמך לפני ניסיון נוסף.",
-                     "The link could not be confirmed. Check the document before trying again.")
+        return title("The link could not be confirmed. Check the document before trying again.")
     }
 
     private func errorMessage(_ error: Error) -> String {
         switch error as? PinkhaRecognitionError {
         case .staleSelection:
-            return title("הקטע השתנה. בחר אותו מחדש לפני זיהוי או קישור.", "The excerpt changed. Select it again before recognizing or linking.")
+            return title("The excerpt changed. Select it again before recognizing or linking.")
         case .excerptTooLong:
-            return title("בחר קטע קצר יותר, עד 2,048 תווים.", "Select a shorter excerpt, up to 2,048 characters.")
+            return title("Select a shorter excerpt, up to 2,048 characters.")
         case .timedOut:
-            return title("הזיהוי לא הסתיים בזמן. הטקסט שלך נשמר.", "Recognition timed out. Your text is unchanged.")
+            return title("Recognition timed out. Your text is unchanged.")
         case .consentRequired:
-            return title("נדרש אישור לשליחת הקטע הזה לספריא.", "Consent is required to send this excerpt to Sefaria.")
+            return title("Consent is required to send this excerpt to Sefaria.")
         default:
-            return title("לא ניתן להשלים כרגע. הטקסט שלך נשמר; אפשר לנסות שוב כשיש חיבור.",
-                         "Unable to finish now. Your text is unchanged; try again when connected.")
+            return title("Unable to finish now. Your text is unchanged; try again when connected.")
         }
     }
 }

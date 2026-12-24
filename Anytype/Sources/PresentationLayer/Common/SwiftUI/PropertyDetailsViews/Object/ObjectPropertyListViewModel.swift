@@ -1,4 +1,5 @@
 import Foundation
+import PinkhaKit
 import Combine
 import Services
 import SwiftUI
@@ -238,34 +239,22 @@ final class ObjectPropertyListWorkflow {
         }
     }
 
-    nonisolated static func text(_ english: String, _ hebrew: String) -> String {
-        Locale.preferredLanguages.first?.hasPrefix("he") == true ? hebrew : english
+    nonisolated static func text(_ text: PinkhaText) -> String {
+        text.string(hebrew: Locale.preferredLanguages.first?.hasPrefix("he") == true)
     }
 
     var outcomeNotice: String? {
         guard hasUncertainOutcome else { return nil }
         if operation == .unlink {
-            return Self.text(
-                "Removal of this link did not return a complete result. The property may already have changed. Further changes are unavailable here; searching again does not confirm removal.",
-                "הסרת הקשר לא החזירה תוצאה מלאה. ייתכן שהמאפיין כבר השתנה. שינויים נוספים אינם זמינים כאן; חיפוש נוסף אינו מאשר את ההסרה."
-            )
+            return Self.text("Removal of this link did not return a complete result. The property may already have changed. Further changes are unavailable here; searching again does not confirm removal.")
         }
         if knownArchivedID != nil {
-            return Self.text(
-                "The archive operation returned, but removal from this property could not be confirmed. Further changes are unavailable here. Closing does not undo the operation.",
-                "פעולת ההעברה לארכיון חזרה, אך הסרת הקישור מהמאפיין לא אושרה. שינויים נוספים אינם זמינים כאן. סגירה אינה מבטלת את הפעולה."
-            )
+            return Self.text("The archive operation returned, but removal from this property could not be confirmed. Further changes are unavailable here. Closing does not undo the operation.")
         }
         if knownDuplicateID != nil {
-            return Self.text(
-                "A copy was returned, but its link to this property could not be confirmed. No additional copy will be created here. Closing does not undo the operation.",
-                "הוחזר מזהה של עותק, אך הקישור שלו למאפיין לא אושר. לא ייווצר כאן עותק נוסף. סגירה אינה מבטלת את הפעולה."
-            )
+            return Self.text("A copy was returned, but its link to this property could not be confirmed. No additional copy will be created here. Closing does not undo the operation.")
         }
-        return Self.text(
-            "The change did not return a complete result. The property or object may already have changed. Further changes are unavailable here; a search retry does not confirm the write.",
-            "לא התקבלה תוצאה מלאה לשינוי. ייתכן שהמאפיין או האובייקט כבר השתנו. שינויים נוספים אינם זמינים כאן; חיפוש נוסף אינו מאשר את הכתיבה."
-        )
+        return Self.text("The change did not return a complete result. The property or object may already have changed. Further changes are unavailable here; a search retry does not confirm the write.")
     }
 }
 
@@ -343,13 +332,11 @@ final class ObjectPropertyListViewModel {
             switch self {
             case .invalidSearch:
                 return ObjectPropertyListWorkflow.text(
-                    "The search returned ambiguous object identifiers. The previous results are retained.",
-                    "החיפוש החזיר מזהי אובייקטים שאינם חד־משמעיים. התוצאות הקודמות נשמרו."
+                    "The search returned ambiguous object identifiers. The previous results are retained."
                 )
             case .invalidDuplicate:
                 return ObjectPropertyListWorkflow.text(
-                    "The duplicate operation did not return a distinct object identifier.",
-                    "פעולת השכפול לא החזירה מזהה נפרד של אובייקט."
+                    "The duplicate operation did not return a distinct object identifier."
                 )
             }
         }
@@ -697,8 +684,7 @@ final class ObjectPropertyListViewModel {
     var contextNotice: String? {
         guard !configurationMatches || workflow.isRetired else { return nil }
         return ObjectPropertyListWorkflow.text(
-            "This property context is no longer current. No further change will be sent from this window.",
-            "ההקשר של המאפיין אינו עדכני עוד. לא יישלח שינוי נוסף מהחלון הזה."
+            "This property context is no longer current. No further change will be sent from this window."
         )
     }
 
@@ -931,18 +917,16 @@ final class ObjectPropertyListViewModel {
 
     var selectionReviewSummary: String {
         if isSearching {
-            return ObjectPropertyListWorkflow.text("Loading selected links…", "טוען את הקשרים שנבחרו…")
+            return ObjectPropertyListWorkflow.text("Loading selected links…")
         }
         let snapshot = selectionReviewSnapshot
         guard snapshot.representsCurrentSelection else {
             return ObjectPropertyListWorkflow.text(
-                "The current selection cannot be confirmed here.",
-                "לא ניתן לאשר כאן את הבחירה הנוכחית."
+                "The current selection cannot be confirmed here."
             )
         }
         return ObjectPropertyListWorkflow.text(
-            "Showing \(snapshot.visibleRows.count) of \(snapshot.rows.count) selected links",
-            "מוצגים \(snapshot.visibleRows.count) מתוך \(snapshot.rows.count) קשרים שנבחרו"
+            "Showing \(snapshot.visibleRows.count) of \(snapshot.rows.count) selected links"
         )
     }
 
@@ -950,9 +934,9 @@ final class ObjectPropertyListViewModel {
         let snapshot = selectionReviewSnapshot
         guard snapshot.representsCurrentSelection, snapshot.visibleRows.isEmpty else { return nil }
         return snapshot.rows.isEmpty
-            ? ObjectPropertyListWorkflow.text("No selected links.", "אין קשרים שנבחרו.")
+            ? ObjectPropertyListWorkflow.text("No selected links.")
             : ObjectPropertyListWorkflow.text(
-                "No selected links match this search.", "אין קשרים נבחרים התואמים לחיפוש הזה."
+                "No selected links match this search."
             )
     }
 
@@ -1109,8 +1093,7 @@ final class ObjectPropertyListViewModel {
         // A newer successful search cannot authorize an older row callback.
         guard snapshot == deletionSnapshot else {
             interactionError = ObjectPropertyListWorkflow.text(
-                "The list has changed. Choose the object again before deleting it.",
-                "הרשימה השתנתה. יש לבחור שוב את האובייקט לפני מחיקתו."
+                "The list has changed. Choose the object again before deleting it."
             )
             return
         }
@@ -1118,8 +1101,7 @@ final class ObjectPropertyListViewModel {
         guard indexSet.count == 1, let index = indexSet.first,
               snapshot.options.indices.contains(index) else {
             interactionError = ObjectPropertyListWorkflow.text(
-                "Choose one object at a time for this confirmation.",
-                "יש לבחור אובייקט אחד בכל פעם לאישור הזה."
+                "Choose one object at a time for this confirmation."
             )
             return
         }

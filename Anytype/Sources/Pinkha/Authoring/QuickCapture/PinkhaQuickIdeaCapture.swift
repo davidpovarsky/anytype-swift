@@ -15,9 +15,9 @@ enum PinkhaIdeaWritingKind: String, CaseIterable, Identifiable {
     }
     func title(hebrew: Bool) -> String {
         switch self {
-        case .chiddush: hebrew ? "חידוש" : "Chiddush"
-        case .article: hebrew ? "מאמר" : "Article"
-        case .research: hebrew ? "מחקר" : "Research"
+        case .chiddush: PinkhaText.string("Chiddush", hebrew: hebrew)
+        case .article: PinkhaText.string("Article", hebrew: hebrew)
+        case .research: PinkhaText.string("Research", hebrew: hebrew)
         }
     }
 }
@@ -278,7 +278,7 @@ struct PinkhaQuickIdeaCaptureView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PinkhaSheetHeader(title: title("תיבת רעיונות", "Quick ideas"), closeTitle: title("סגירה", "Close"),
+            PinkhaSheetHeader(title: title("Quick ideas"), closeTitle: title("Close"),
                               closeIdentifier: "pinkha.capture.close", isCloseDisabled: busy) {
                 requestClose()
             } trailing: {
@@ -291,14 +291,14 @@ struct PinkhaQuickIdeaCaptureView: View {
                     if let captured { capturedSection(captured) }
                     if !pending.isEmpty { pendingSection }
                     if didLoadPending, pending.isEmpty, captured == nil, message == nil {
-                        PinkhaSheetMessage(text: title("עדיין אין כאן רעיונות", "This document has no saved ideas"))
+                        PinkhaSheetMessage(text: title("This document has no saved ideas"))
                     }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
             }
             .scrollIndicators(.never)
-            StandardButton(title("כתבו רעיון", "Capture an idea"), style: .primaryLarge) { openCapture() }
+            StandardButton(title("Capture an idea"), style: .primaryLarge) { openCapture() }
                 .disabled(busy || requiresRegistration)
                 .accessibilityIdentifier("pinkha.capture.openNative")
                 .padding(.horizontal, 20)
@@ -317,8 +317,7 @@ struct PinkhaQuickIdeaCaptureView: View {
                 openCapture()
             }
             do { try await reloadPending() }
-            catch { message = title("הרעיונות לא נטענו. מה שכתבתם שמור.",
-                                    "The idea list could not load. Its contents remain in the original documents.") }
+            catch { message = title("The idea list could not load. Its contents remain in the original documents.") }
         }
         .sheet(item: $nativeCapture, onDismiss: {
             if let captureModel { Task { await captureModel.onDismiss() } }
@@ -330,21 +329,20 @@ struct PinkhaQuickIdeaCaptureView: View {
 
     private var closeAlert: some View {
         BottomAlertView(
-            title: title("לסגור כעת?", "Close now?"),
-            message: title("הרעיון שמור, אבל עדיין אינו מופיע ברשימה.",
-                           "Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing.")
+            title: title("Close now?"),
+            message: title("Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing.")
         ) {
             if let captured {
-                BottomAlertButton(text: title("פתיחת הרעיון", "Open original document"), style: .primary) {
+                BottomAlertButton(text: title("Open original document"), style: .primary) {
                     afterCloseConfirmation = { openObject(captured.objectId, captured.spaceId); dismiss() }
                     showCloseConfirmation = false
                 }
             }
-            BottomAlertButton(text: title("סגירה", "Close now"), style: .warning) {
+            BottomAlertButton(text: title("Close now"), style: .warning) {
                 afterCloseConfirmation = { dismiss() }
                 showCloseConfirmation = false
             }
-            BottomAlertButton(text: title("ביטול", "Cancel"), style: .secondary) {
+            BottomAlertButton(text: title("Cancel"), style: .secondary) {
                 showCloseConfirmation = false
             }
         }
@@ -353,24 +351,23 @@ struct PinkhaQuickIdeaCaptureView: View {
     @ViewBuilder
     private func registrationStatus(_ registration: PinkhaQuickIdeaRegistration) -> some View {
         if registration.state == .needsRetry {
-            PinkhaSheetMessage(text: title("הרעיון שמור, אבל עדיין אינו מופיע ברשימה.",
-                                           "Your idea is saved in its original document. Adding it to the ideas list has not been confirmed."))
-            StandardButton(title("נסו שוב", "Retry adding to list"), style: .secondaryMedium) {
+            PinkhaSheetMessage(text: title("Your idea is saved in its original document. Adding it to the ideas list has not been confirmed."))
+            StandardButton(title("Retry adding to list"), style: .secondaryMedium) {
                 registerPublishedIdea(registration)
             }
             .disabled(busy)
             .accessibilityIdentifier("pinkha.capture.retryRegistration")
         } else {
-            PinkhaSheetProgressRow(text: title("מוסיף לרשימה…", "Adding the saved idea to the list…"))
+            PinkhaSheetProgressRow(text: title("Adding the saved idea to the list…"))
         }
     }
 
     @ViewBuilder
     private func capturedSection(_ captured: QuickCaptureCreatedBanner) -> some View {
-        SectionHeaderView(title: title("הרעיון נשמר", "Idea saved"))
+        SectionHeaderView(title: title("Idea saved"))
         VStack(alignment: .leading, spacing: 0) {
-            PinkhaSheetMenuRow(title: title("סוג", "Type"), value: kind.title(hebrew: isHebrew)) {
-                Picker(title("סוג", "Type"), selection: $kind) {
+            PinkhaSheetMenuRow(title: title("Type"), value: kind.title(hebrew: isHebrew)) {
+                Picker(title("Type"), selection: $kind) {
                     ForEach(PinkhaIdeaWritingKind.allCases) { kind in Text(kind.title(hebrew: isHebrew)).tag(kind) }
                 }
                 .pickerStyle(.inline)
@@ -378,7 +375,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             }
             if let source {
                 Toggle(isOn: $useSource) {
-                    AnytypeText(title("קישור למקור: ", "Link to source: ")
+                    AnytypeText(title("Link to source: ")
                                 + (isHebrew ? source.labelHe : source.labelEn ?? source.canonicalKey),
                                 style: .uxBodyRegular)
                         .foregroundStyle(Color.Text.primary)
@@ -387,17 +384,17 @@ struct PinkhaQuickIdeaCaptureView: View {
                 .frame(minHeight: 52)
                 .newDivider()
             }
-            StandardButton(title("שמירה", "Save classification"), style: .secondaryMedium) {
+            StandardButton(title("Save classification"), style: .secondaryMedium) {
                 run { try await bridge.classify(captured, kind: kind, source: useSource ? source : nil) }
             }
             .padding(.vertical, 12)
-            SettingsSectionItemView(name: title("פתיחת הרעיון", "Open original document"),
+            SettingsSectionItemView(name: title("Open original document"),
                                     imageAsset: .X24.open) {
                 openObject(captured.objectId, captured.spaceId); dismiss()
             }
             SettingsSectionItemView(name: addedToDocument
-                                        ? title("נוסף קישור למסמך", "Document link added")
-                                        : title("הוספה למסמך", "Add to current document or board"),
+                                        ? title("Document link added")
+                                        : title("Add to current document or board"),
                                     imageAsset: addedToDocument ? .X24.tick : .X24.linkToExistingObject,
                                     decoration: nil) {
                 run {
@@ -411,7 +408,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             }
             .disabled(captured.spaceId != spaceID || addedToDocument)
             .accessibilityIdentifier("pinkha.capture.linkToDocument")
-            SettingsSectionItemView(name: title("העברה לארכיון", "Archive"),
+            SettingsSectionItemView(name: title("Archive"),
                                     imageAsset: .X24.bin, decoration: nil) {
                 run {
                     try await bridge.archive(captured)
@@ -428,14 +425,14 @@ struct PinkhaQuickIdeaCaptureView: View {
 
     @ViewBuilder
     private var pendingSection: some View {
-        SectionHeaderView(title: title("להמשך עיון", "Ideas to revisit"))
+        SectionHeaderView(title: title("Ideas to revisit"))
         ForEach(pending) { reference in
             Button {
                 guard !busy, !requiresRegistration else { return }
                 captured = reference.banner; addedToDocument = false; registration = nil
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
-                    AnytypeText(nativeTitles[reference.objectID] ?? title("פתיחת הרעיון", "Open saved idea"),
+                    AnytypeText(nativeTitles[reference.objectID] ?? title("Open saved idea"),
                                 style: .uxTitle2Medium)
                         .foregroundStyle(Color.Text.primary)
                     AnytypeText(reference.createdAt.formatted(
@@ -469,7 +466,7 @@ struct PinkhaQuickIdeaCaptureView: View {
     }
     private var requiresRegistration: Bool { registration?.requiresRegistration == true }
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
-    private func title(_ he: String, _ en: String) -> String { isHebrew ? he : en }
+    private func title(_ text: PinkhaText) -> String { text.string(hebrew: isHebrew) }
 
     private func openCapture() {
         guard !busy, !requiresRegistration else { return }
@@ -478,7 +475,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             addedToDocument = false; nativeCapture = nil
             guard banner.spaceId.utf8.elementsEqual(spaceID.utf8) else {
                 captured = nil
-                message = title("הרעיון נשמר.", "The idea was saved in the Space selected in Quick Capture.")
+                message = title("The idea was saved in the Space selected in Quick Capture.")
                 return
             }
             captured = banner
@@ -511,8 +508,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             guard acknowledged else { return }
             do { try await reloadPending() }
             catch {
-                message = title("הרעיון נוסף לרשימה. היא תתעדכן בהמשך.",
-                                "Your idea was added to the list, but the list could not refresh. You can open the original document or capture another idea.")
+                message = title("Your idea was added to the list, but the list could not refresh. You can open the original document or capture another idea.")
             }
         }
     }
@@ -532,12 +528,10 @@ struct PinkhaQuickIdeaCaptureView: View {
             do { try await operation() }
             catch is CancellationError { return }
             catch EditorDocumentWriteError.rejected(.unqualifiedDispatch) {
-                message = title("הרעיון שמור. כדי לשנות אותו, פתחו אותו.",
-                                "Your idea is saved. Open its original document to classify or archive it; its authorized editing context is not currently available.")
+                message = title("Your idea is saved. Open its original document to classify or archive it; its authorized editing context is not currently available.")
             }
             catch {
-                message = title("הרעיון שמור, אבל העדכון לא הצליח. נסו שוב.",
-                                "Your idea is saved. The list, classification or link could not update; open it and try again.")
+                message = title("Your idea is saved. The list, classification or link could not update; open it and try again.")
             }
         }
     }

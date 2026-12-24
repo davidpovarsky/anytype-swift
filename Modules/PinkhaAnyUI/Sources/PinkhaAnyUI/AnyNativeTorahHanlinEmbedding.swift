@@ -1,5 +1,6 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import Foundation
+import PinkhaKit
 import Observation
 import SwiftUI
 import UIKit
@@ -240,7 +241,7 @@ final class AnyNativeTorahHanlinEmbedding {
             Group {
                 if let controller { PinkhaHanlinEmbeddedChat(controller: controller) }
                 else if let failure {
-                    ContentUnavailableView(AnyHostCopy.text("Hanlin is unavailable"),
+                    ContentUnavailableView(AnyHostCopy.text("\(PinkhaName.assistant.text) is unavailable"),
                         systemImage: "doc.badge.ellipsis", description: Text(failure))
                 } else { ProgressView() }
             }

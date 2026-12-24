@@ -186,7 +186,7 @@ public struct AnyNativeManagedDocumentView: View {
                 AnyNativeDocumentView(presentation: presentation)
                     .toolbar {
                         if let read = presentation.read {
-                            Button(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"),
+                            Button(AnyUIErrorText.text("Shared attachments"),
                                    systemImage: "paperclip") { showingAssets = true }
                                 .accessibilityIdentifier("any-managed-attachments")
                                 .sheet(isPresented: $showingAssets) {

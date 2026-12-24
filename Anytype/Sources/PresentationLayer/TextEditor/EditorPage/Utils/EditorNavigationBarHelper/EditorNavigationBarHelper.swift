@@ -95,7 +95,7 @@ final class EditorNavigationBarHelper {
                     .accessibilityLabel(Loc.more)
             } additionalMenuItems: {
                 Button(action: onMiniAppsTap) {
-                    Label(PinkhaMiniAppsStrings.title, systemImage: "square.grid.2x2")
+                    Label(PinkhaMiniAppsStrings.title, systemImage: PinkhaMiniAppsStrings.symbol)
                 }
                 .accessibilityIdentifier("pinkha.miniapps.menu")
 

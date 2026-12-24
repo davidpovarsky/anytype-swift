@@ -12,7 +12,7 @@ struct PinkhaSourceComparisonChoiceView: View {
     @State private var query = ""
 
     private var he: Bool { TorahAssociationDisplayFormatter.prefersHebrew(locale) }
-    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+    private func tr(_ text: PinkhaText) -> String { text.string(hebrew: he) }
     private var choices: [PinkhaSourceComparisonChoice] {
         PinkhaSourceComparisonChoice.matching(sources, query: query, locale: locale)
     }
@@ -20,12 +20,12 @@ struct PinkhaSourceComparisonChoiceView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                SearchBar(text: $query, focused: false, placeholder: tr("חיפוש מקור או מהדורה", "Search source or edition"))
+                SearchBar(text: $query, focused: false, placeholder: tr("Search source or edition"))
                 PinkhaStudyList {
                     if choices.isEmpty {
                         PinkhaStudyMessage(sources.isEmpty
-                            ? tr("עדיין אין כאן מקורות", "No collected sources")
-                            : tr("לא נמצאו מקורות או מהדורות מתאימים", "No matching sources or editions"))
+                            ? tr("No collected sources")
+                            : tr("No matching sources or editions"))
                             .accessibilityIdentifier("pinkha-comparison-choices-empty")
                     }
                     ForEach(choices) { choice in
@@ -35,7 +35,7 @@ struct PinkhaSourceComparisonChoiceView: View {
                         } label: {
                             HStack(spacing: 12) {
                                 PinkhaStudyRowText(choice.referenceTitle, details: [
-                                    choice.versionTitle ?? tr("המהדורה לא ידועה", "Edition title unavailable"),
+                                    choice.versionTitle ?? tr("Edition title unavailable"),
                                     choice.providerID, choice.license, choice.group
                                 ], snippet: choice.excerpt)
                                 if selection == choice.id { PinkhaStudyCheckmark() }
@@ -44,13 +44,13 @@ struct PinkhaSourceComparisonChoiceView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityElement(children: .combine)
-                        .accessibilityValue(selection == choice.id ? tr("נבחר", "Selected") : "")
+                        .accessibilityValue(selection == choice.id ? tr("Selected") : "")
                         .accessibilityIdentifier("pinkha-comparison-source-choice-\(choice.id.uuidString)")
                     }
                 }
             }
             .pinkhaStudyHeader(title) {
-                PinkhaStudyHeaderButton(tr("סגירה", "Close")) { dismiss() }
+                PinkhaStudyHeaderButton(tr("Close")) { dismiss() }
             }
             .accessibilityIdentifier("pinkha-comparison-source-choices")
         }

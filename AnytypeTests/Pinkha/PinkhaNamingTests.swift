@@ -1,0 +1,66 @@
+import XCTest
+import PinkhaKit
+import PinkhaHanlinUI
+@testable import Anytype
+
+/// Keeps the feature names in one place (`PinkhaNames.xcstrings`).
+final class PinkhaNamingTests: XCTestCase {
+    func testEveryNameHasBothLanguages() {
+        for name in PinkhaName.allCases {
+            XCTAssertNotEqual(name.text(hebrew: true), name.rawValue)
+            XCTAssertNotEqual(name.text(hebrew: false), name.rawValue)
+            XCTAssertNotEqual(name.text(hebrew: true), name.text(hebrew: false))
+        }
+        XCTAssertEqual(PinkhaMiniAppsHostStrings.title, PinkhaName.addOns.text)
+        XCTAssertEqual(PinkhaHanlinStrings.title, PinkhaName.assistant.text)
+        XCTAssertNotNil(UIImage(systemName: PinkhaMiniAppsHostStrings.symbol))
+    }
+
+    /// iOS reads these messages itself, so they cannot take the name from a variable.
+    func testPermissionMessagesUseTheAddOnsName() throws {
+        let keys = ["NSContactsUsageDescription", "NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription",
+                    "NSHomeKitUsageDescription", "NSLocationWhenInUseUsageDescription",
+                    "NSSpeechRecognitionUsageDescription", "NSPhotoLibraryUsageDescription", "NSAlarmKitUsageDescription"]
+        for (language, hebrew) in [("he", true), ("en", false)] {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: "InfoPlist", ofType: "strings",
+                                                      inDirectory: nil, forLocalization: language))
+            let table = try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
+            for key in keys {
+                let message = try XCTUnwrap(table[key], key).lowercased()
+                XCTAssertTrue([PinkhaName.addOns, .addOn].contains {
+                    message.contains($0.text(hebrew: hebrew).lowercased())
+                }, "\(language) \(key): \(message)")
+            }
+        }
+    }
+
+    func testNoTableStillShowsAReplacedName() throws {
+        let root = Bundle.main.bundleURL
+        let files = try XCTUnwrap(FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }
+            .filter { $0.lastPathComponent.hasPrefix("Pinkha") && $0.pathExtension == "strings" }
+        XCTAssertTrue(files.contains { $0.lastPathComponent == "PinkhaTexts.strings" })
+        for file in files {
+            let table = try XCTUnwrap(NSDictionary(contentsOf: file) as? [String: Any], file.path)
+            for (key, value) in table {
+                for old in ["Hanlin", "MiniApp", "mini app", "מיני־אפליקצי"] {
+                    XCTAssertFalse("\(value)".localizedCaseInsensitiveContains(old), "\(file.lastPathComponent) \(key)")
+                }
+            }
+        }
+    }
+
+    func testValuesAreInsertedInEachLanguage() {
+        let text: PinkhaText = "Note \(1234)"
+        XCTAssertEqual(text.string(hebrew: true), "הערה 1234")
+        XCTAssertEqual(text.string(hebrew: false), "Note 1234")
+        // The Hebrew wording uses only the first of the two values.
+        XCTAssertEqual(PinkhaText.string("Capture \(3): \(7) other links are unavailable for review.", hebrew: true),
+                       "מקור 3: ייתכן שיש עוד קושיות שלא נטענו.")
+        // A value that looks like a placeholder stays as it was typed.
+        XCTAssertEqual(PinkhaText.string("\("%@") of \("%2$@") sources", hebrew: false), "%@ of %2$@ sources")
+        // One English word, two Hebrew forms.
+        XCTAssertEqual(PinkhaText.string("Next (feminine)", hebrew: true), "הבאה")
+        XCTAssertEqual(PinkhaText.string("Next (feminine)", hebrew: false), "Next")
+    }
+}
