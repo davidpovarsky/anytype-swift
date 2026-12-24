@@ -27,3 +27,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Rejected:** a full write owner for ordinary editors, because it would claim to order and drain typing it never sees. Also rejected: permission by native call alone, because naming an edition uses the same call as the board.
 - **Still refused:** naming or restoring an edition, export snapshots, quoting from the board into the text, and quick ideas.
 - **Guard:** `EditorOrdinaryReadOnlyAccessTests`, and `EditorOrdinaryConcurrentSaveTests` against the real Heart.
+
+## 2026-12-24 — Moving a heading in an ordinary document moves its whole chapter
+
+- **Decision (owner approved):** in ordinary documents the sidebar moves a chapter: the heading and what follows it, up to the next heading of the same or a higher level. Anytype keeps that text as siblings of the heading, so moving only the heading block left the text behind.
+- **How:** one original `blockService.move` call with all the block IDs, as the editor's own drag does, so it is one Undo. Heart's invisible page groups are treated as one list. The move is computed again before it runs and refuses if the chapter or its neighbor changed.
+- **Limits:** up and down swap with a chapter of the same level. A chosen destination is a heading of the same or a higher level, because landing beside a lower one would cut another chapter in two. Footnote bodies stay at the end of the page.
+- **Level and paragraph:** both use the editor's own calls. "Change heading parent" is not offered there: it indents only the heading line, and the level menu does what a learner expects.
+- **Rejected:** a write owner for ordinary documents only for these actions; see the 2026-12-23 entry.
+- **Unchanged:** documents with a write owner keep their captured single-block commands.
+- **Guard:** `PinkhaNativeHeadingChapterTests`, and the chapter step of `EditorOrdinaryConcurrentSaveTests` against the real Heart.

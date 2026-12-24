@@ -42,6 +42,9 @@ enum PinkhaNativeHeadingStyle {
     static func availableLevels(for expected: Snapshot,
                                 in context: PinkhaNativeBlockNavigation.Context) throws -> [Int] {
         let editor = try context.validate()
+        if try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: context.document) != nil {
+            return Array(1...4)
+        }
         let route = try originalRoute(editor: editor, document: context.document)
         return try (1...4).filter {
             route.permitsRichCommand(.style(try style(for: $0)), blockIDs: [expected.blockID])
@@ -53,7 +56,8 @@ enum PinkhaNativeHeadingStyle {
                         onFailure: @escaping @MainActor (Error) -> Void) throws {
         let editor = try context.validate()
         let document = context.document
-        let route = try originalRoute(editor: editor, document: document)
+        let ordinary = try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: document)
+        let route = ordinary == nil ? try originalRoute(editor: editor, document: document) : nil
         let path = try PinkhaNativeBlockTraversal(rootID: document.objectId,
             container: document.infoContainer).path(to: expected.blockID)
         let current = try snapshot(spaceID: document.spaceId, objectID: document.objectId, path: path)
@@ -63,6 +67,17 @@ enum PinkhaNativeHeadingStyle {
         } catch { throw Failure.changed }
 
         try context.validate(path: path.map(\.id))
+        if let ordinary {
+            // An ordinary document has no owner to capture for; this is the style menu's own call.
+            guard case .submit(let desiredLevel) = decision else { return }
+            let style = try style(for: desiredLevel)
+            Task { @MainActor in
+                do { try await ordinary.turnInto(style, blockId: expected.blockID, route: nil) }
+                catch { onFailure(error) }
+            }
+            return
+        }
+        guard let route else { throw Failure.unavailable }
         let currentRoute = try originalRoute(editor: editor, document: document)
         guard ObjectIdentifier(currentRoute) == ObjectIdentifier(route),
               (1...4).contains(level),

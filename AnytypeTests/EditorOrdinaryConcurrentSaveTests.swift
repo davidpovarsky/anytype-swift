@@ -123,11 +123,73 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         try await verify(page, typed: typed, anchored: anchored, note: note, questions: questions, research: second)
         print("CONCURRENT_SAVE_DONE keystrokes=\(Self.keystrokes) questions=\(questions.count) "
               + "savesDuringTyping=\(savesDuringTyping) marksLandedDuringTyping=\(marksDuringTyping)")
+        try await verifyChapterMoves(spaceID: page.spaceId)
         try await reopened.model.document.close()
         _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
     }
 
     // MARK: - Steps
+
+    /// Moves whole chapters of a page long enough for Heart to split into groups, with the same
+    /// computation and handler as the sidebar. Nothing may be lost, reordered or left behind.
+    private func verifyChapterMoves(spaceID: String) async throws {
+        let created = try await Container.shared.objectActionsService().createObject(
+            name: "Chapters", typeUniqueKey: .page, shouldDeleteEmptyObject: false, shouldSelectType: false,
+            shouldSelectTemplate: false, spaceId: spaceID, origin: .none, templateId: nil)
+        let page = EditorPageObject(objectId: created.id, spaceId: spaceID)
+        let state = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        state.model.viewDidLoad()
+        let document = state.model.document
+        try await wait("chapters page") { document.isOpened && document.permissions.canEditBlocks }
+        // Three chapters; every one ends in an EMPTY row, which Heart could treat as replaceable.
+        let rows = (1...3).flatMap { chapter in
+            ["#\(chapter)"] + (1...25).map { "\(chapter).\($0)" } + [""]
+        }
+        var target = "header"
+        var ids: [String] = []
+        for row in rows {
+            let block = Anytype_Model_Block.with {
+                $0.restrictions = .init()
+                $0.text = .with { $0.text = row; $0.style = row.hasPrefix("#") ? .header1 : .paragraph }
+            }
+            target = try await ClientCommands.blockCreate(.with {
+                $0.contextID = page.objectId; $0.targetID = target; $0.position = .bottom; $0.block = block
+            }).invoke().blockID
+            ids.append(target)
+        }
+        let first = ids[0], second = ids[27], third = ids[54]
+        let chapters = [Array(ids[0..<27]), Array(ids[27..<54]), Array(ids[54..<81])]
+        func order() throws -> [String] {
+            let known = Set(ids)
+            return try PinkhaNativeBlockTraversal(rootID: document.objectId, container: document.infoContainer)
+                .orderedBlocks.map(\.id).filter { known.contains($0) }
+        }
+        func step(_ placement: PinkhaNativeHeadingChapter.Placement, _ heading: String,
+                  expected: [Int], line: UInt = #line) async throws {
+            let move = try XCTUnwrap(PinkhaNativeHeadingChapter.move(placement, of: heading, in: .init(
+                rootID: document.objectId, container: document.infoContainer)), line: line)
+            let handler = try XCTUnwrap(state.model.actionHandler as? any EditorOrdinaryBlockMoving, line: line)
+            XCTAssertFalse(handler.usesCapturedRichCommands)
+            try await handler.moveBlocks(move.blockIDs, targetID: move.targetID, position: move.position)
+            let wanted = expected.flatMap { chapters[$0] }
+            try await wait("move at line \(line)") { (try? order()) == wanted }
+        }
+        try await wait("chapters") { (try? order()) == ids }
+        let native = try await nativeBlocks(page)
+        print("CONCURRENT_SAVE_GROUPS \(native.values.filter { $0.layout.style == .div && $0.childrenIds.count > 0 }.count)")
+        try await step(.down, first, expected: [1, 0, 2])
+        try await step(.up, third, expected: [1, 2, 0])
+        try await step(.after(first), second, expected: [2, 0, 1])
+        try await step(.before(third), second, expected: [1, 2, 0])
+        let texts = try await nativeBlocks(page)
+        XCTAssertEqual(ids.map { texts[$0]?.text.text }, rows)
+        // Each move is one step back for the learner.
+        _ = try await ClientCommands.objectUndo(.with { $0.contextID = page.objectId }).invoke()
+        try await wait("undo") { (try? order()) == [2, 0, 1].flatMap { chapters[$0] } }
+        try await document.close()
+        print("CONCURRENT_SAVE_CHAPTERS_DONE rows=\(rows.count)")
+    }
 
     private static func line(_ index: Int) -> String {
         "הקלדה \(index) " + String(repeating: "א", count: index % 40)

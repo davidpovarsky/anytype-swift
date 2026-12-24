@@ -12,9 +12,17 @@ protocol EditorCapturedTextActionHandling: AnyObject {
     func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws
 }
 
+/// Moves blocks the way the editor's own drag does, for a caller outside its selection mode.
+/// Documents whose owner captures every command refuse here and keep that route.
+@MainActor
+protocol EditorOrdinaryBlockMoving: BlockActionHandlerProtocol {
+    var usesCapturedRichCommands: Bool { get }
+    func moveBlocks(_ blockIds: [String], targetID: String, position: BlockPosition) async throws
+}
+
 @MainActor
 final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextActionHandling,
-    EditorCapturedRichCommandHandling, Sendable {
+    EditorCapturedRichCommandHandling, EditorOrdinaryBlockMoving, Sendable {
     private let document: any BaseDocumentProtocol
     
     private let service: any BlockActionServiceProtocol
@@ -213,6 +221,18 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         return true
     }
     
+    func moveBlocks(_ blockIds: [String], targetID: String, position: BlockPosition) async throws {
+        guard !usesCapturedRichCommands else {
+            refuseRichCommand("moveMustCaptureBeforeTask")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        guard blockIds.isNotEmpty, !blockIds.contains(targetID) else { return }
+        AnytypeAnalytics.instance().logReorderBlock(count: blockIds.count)
+        try await blockService.move(
+            contextId: document.objectId, blockIds: blockIds,
+            targetContextID: document.objectId, dropTargetID: targetID, position: position)
+    }
+
     func moveToPage(blockIds: [String], pageId: String) async throws {
         AnytypeAnalytics.instance().logMoveBlock()
         try await blockService.moveToPage(objectId: document.objectId, blockIds: blockIds, pageId: pageId)

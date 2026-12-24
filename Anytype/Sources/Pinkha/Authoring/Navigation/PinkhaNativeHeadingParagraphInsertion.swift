@@ -53,6 +53,9 @@ enum PinkhaNativeHeadingParagraphInsertion {
             throw Failure.changed
         }
         try context.validate(path: snapshot.path.map(\.id))
+        if try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: context.document) != nil {
+            return try Request(snapshot: snapshot, context: context, route: nil)
+        }
         let route = try originalRoute(editor: editor, document: context.document)
         guard route.permitsRichCommand(.insertParagraph, blockIDs: [snapshot.blockID]) else {
             throw Failure.unavailable
@@ -64,12 +67,13 @@ enum PinkhaNativeHeadingParagraphInsertion {
     final class Request {
         let snapshot: Snapshot
         private let context: PinkhaNativeBlockNavigation.Context
-        private let route: any EditorCapturedRichCommandHandling
+        /// Nil in an ordinary document, which adds the row through the editor's own handler.
+        private let route: (any EditorCapturedRichCommandHandling)?
         private var intent: Intent.Request
         var id: UUID { intent.id }
 
         fileprivate init(snapshot: Snapshot, context: PinkhaNativeBlockNavigation.Context,
-                         route: any EditorCapturedRichCommandHandling) throws {
+                         route: (any EditorCapturedRichCommandHandling)?) throws {
             self.snapshot = snapshot
             self.context = context
             self.route = route
@@ -84,21 +88,37 @@ enum PinkhaNativeHeadingParagraphInsertion {
             }
             let editor = try context.validate()
             let document = context.document
-            let currentRoute = try originalRoute(editor: editor, document: document)
-            guard ObjectIdentifier(currentRoute) == ObjectIdentifier(route) else { throw Failure.changed }
+            let ordinary = try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: document)
+            guard (ordinary == nil) == (route != nil) else { throw Failure.changed }
+            if let route {
+                let currentRoute = try originalRoute(editor: editor, document: document)
+                guard ObjectIdentifier(currentRoute) == ObjectIdentifier(route) else { throw Failure.changed }
+            }
             let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
                 container: document.infoContainer)
             let current = try PinkhaNativeHeadingParagraphInsertion.snapshot(spaceID: document.spaceId,
                 objectID: document.objectId, generation: generation, path: traversal.path(to: snapshot.blockID))
             guard snapshot.matchesNative(current) else { throw Failure.changed }
             try context.validate(path: current.path.map(\.id))
-            guard route.permitsRichCommand(.insertParagraph, blockIDs: [snapshot.blockID]) else {
+            if let route, !route.permitsRichCommand(.insertParagraph, blockIDs: [snapshot.blockID]) {
                 throw Failure.unavailable
             }
             let blockID: String
             do { blockID = try intent.consume(current: current.value) }
             catch { throw Failure.changed }
 
+            if let ordinary {
+                // The original call replaces an EMPTY row; a non-empty text keeps the heading.
+                let keepsHeading = NSAttributedString(string: " ").sendable()
+                Task { @MainActor in
+                    do {
+                        _ = try await ordinary.addBlock(.text(.text), blockId: blockID,
+                                                        blockText: keepsHeading, position: .bottom)
+                    } catch { onFailure(error) }
+                }
+                return
+            }
+            guard let route else { throw Failure.unavailable }
             // No await precedes this original capture. Refusal stays refusal;
             // there is no createEmptyBlock/addBlock or uncaptured fallback.
             let submission = try route.captureRichCommand(.insertParagraph,

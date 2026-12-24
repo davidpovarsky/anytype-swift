@@ -15,6 +15,27 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var headingHierarchyReview: HeadingHierarchyReview?
     @Published private(set) var headingDestinationReview: HeadingDestinationReview?
 
+    /// A chapter of an ordinary document: where it can go, with its text.
+    @Published private(set) var chapterMoveReview: ChapterMoveReview?
+
+    @MainActor
+    struct ChapterMoveReview {
+        struct Option: Identifiable {
+            let placement: PinkhaNativeHeadingChapter.Placement
+            let move: PinkhaNativeHeadingChapter.Move
+            var id: PinkhaNativeHeadingChapter.Placement { placement }
+        }
+        let id = UUID()
+        let headingID: String
+        let title: String
+        let hasText: Bool
+        /// Empty for the up/down panel; otherwise the headings to choose from.
+        var choices: [PinkhaNativeHeadingChapter.Choice] = []
+        var target: PinkhaNativeHeadingChapter.Choice?
+        var options: [Option]
+        let context: PinkhaNativeBlockNavigation.Context
+    }
+
     @MainActor
     struct HeadingDestinationReview {
         let id = UUID()
@@ -662,9 +683,17 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             let context = try makeSearchContext()
             guard context.document === document else { throw PinkhaNativeHeadingMove.Failure.changed }
-            _ = try context.validate()
+            let editor = try context.validate()
             let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
                 container: document.infoContainer)
+            if try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: document) != nil {
+                let options = try chapterOptions([.up, .down], headingID: row.id, in: traversal)
+                guard let first = options.first else { throw PinkhaNativeHeadingChapter.Failure.nowhere }
+                chapterMoveReview = ChapterMoveReview(headingID: row.id, title: row.heading.title,
+                    hasText: first.move.chapterCount > 1, options: options, context: context)
+                error = nil
+                return
+            }
             let values = try PinkhaNativeHeadingMove.snapshots(spaceID: document.spaceId,
                 objectID: document.objectId, generation: headingMoveGeneration, blockID: row.id, traversal: traversal)
             let matching = values.filter {
@@ -692,6 +721,73 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         // This never cancels or changes the original captured native Task.
         headingMoveOperationEpoch = UUID()
         if headingMoveReview != nil { headingMoveReview = nil }
+        if chapterMoveReview != nil { chapterMoveReview = nil }
+    }
+
+    /// Ordinary documents move whole chapters and set the level directly. Indenting the bare
+    /// heading line under another one is only offered where a write owner is present.
+    var movesWholeChapters: Bool {
+        guard observing, isCurrent(), let context = try? makeSearchContext?(), context.document === document,
+              let editor = try? context.validate() else { return false }
+        return (try? PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: document)) != nil
+    }
+
+    private func chapterOptions(_ placements: [PinkhaNativeHeadingChapter.Placement], headingID: String,
+                                in traversal: PinkhaNativeBlockTraversal) throws -> [ChapterMoveReview.Option] {
+        try placements.compactMap { placement in
+            try PinkhaNativeHeadingChapter.move(placement, of: headingID, in: traversal).map {
+                .init(placement: placement, move: $0)
+            }
+        }
+    }
+
+    func cancelChapterMoveReview(reviewID: UUID) {
+        guard chapterMoveReview?.id == reviewID else { return }
+        cancelHeadingMoveReview()
+    }
+
+    /// Nil returns to the list of headings.
+    func chooseChapterDestination(_ targetID: String?, reviewID: UUID) {
+        guard var review = chapterMoveReview, review.id == reviewID else { return }
+        do {
+            guard observing, isCurrent(), document.isOpened, review.context.document === document else {
+                throw PinkhaNativeHeadingChapter.Failure.changed
+            }
+            _ = try review.context.validate()
+            review.target = review.choices.first { $0.id == targetID }
+            review.options = []
+            if let targetID {
+                let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                    container: document.infoContainer)
+                review.options = try chapterOptions([.before(targetID), .after(targetID)],
+                    headingID: review.headingID, in: traversal)
+                guard !review.options.isEmpty else { throw PinkhaNativeHeadingChapter.Failure.changed }
+            }
+            chapterMoveReview = review
+            error = nil
+        } catch {
+            chapterMoveReview = nil
+            guard observing, isCurrent() else { return }
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func moveChapter(_ option: ChapterMoveReview.Option, reviewID: UUID) {
+        guard let review = chapterMoveReview, review.id == reviewID else { return }
+        let context = review.context
+        chapterMoveReview = nil
+        let report = { [weak self] (failure: Error) in
+            guard let self, self.observing, self.isCurrent(), context.document === self.document else { return }
+            self.rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: failure)
+        }
+        do {
+            guard observing, isCurrent(), document.isOpened, context.document === document else {
+                throw PinkhaNativeHeadingChapter.Failure.changed
+            }
+            try PinkhaNativeHeadingChapter.perform(option.move, placement: option.placement,
+                blockID: review.headingID, in: context, onFailure: report)
+        } catch { report(error) }
     }
 
     func moveHeading(_ snapshot: PinkhaNativeHeadingMove.Snapshot, reviewID: UUID) {
@@ -889,9 +985,21 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             let context = try makeSearchContext()
             guard context.document === document else { throw PinkhaNativeHeadingDestination.Failure.changed }
-            _ = try context.validate()
+            let editor = try context.validate()
             let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
                 container: document.infoContainer)
+            if try PinkhaNativeHeadingChapter.ordinaryHandler(editor: editor, document: document) != nil {
+                let choices = try PinkhaNativeHeadingChapter.choices(for: row.id, in: traversal)
+                guard let first = choices.first,
+                      let sample = try chapterOptions([.before(first.id), .after(first.id)],
+                                                      headingID: row.id, in: traversal).first else {
+                    throw PinkhaNativeHeadingChapter.Failure.nowhere
+                }
+                chapterMoveReview = ChapterMoveReview(headingID: row.id, title: row.heading.title,
+                    hasText: sample.move.chapterCount > 1, choices: choices, options: [], context: context)
+                error = nil
+                return
+            }
             let catalog = try PinkhaNativeHeadingDestination.catalog(spaceID: document.spaceId,
                 objectID: document.objectId, generation: headingMoveGeneration, blockID: row.id, traversal: traversal)
             guard catalog.blockID.utf8.elementsEqual(row.id.utf8),
@@ -2309,6 +2417,9 @@ struct PinkhaAuthoringSidebarView: View {
             if model.state.documentFacet == .outline, let review = model.headingMoveReview {
                 headingMoveControls(review)
             }
+            if model.state.documentFacet == .outline, let review = model.chapterMoveReview {
+                chapterMoveControls(review)
+            }
             if model.state.documentFacet == .outline, let review = model.headingParagraphReview {
                 headingParagraphControls(review)
             }
@@ -2447,6 +2558,58 @@ struct PinkhaAuthoringSidebarView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
+    }
+
+    private func chapterMoveControls(_ review: PinkhaAuthoringSidebarModel.ChapterMoveReview) -> some View {
+        reviewPanel(text("Move chapter"), cancelLabel: text("Cancel move"),
+            cancelID: "pinkha.authoring.chapter.move.cancel",
+            identifier: "pinkha.authoring.chapter.move.review",
+            cancel: { model.cancelChapterMoveReview(reviewID: review.id) }) {
+            reviewSubject(review.title, identifier: "pinkha.authoring.chapter.move.title")
+            if review.hasText {
+                PinkhaInspectorNotice(text("The chapter moves together with its text."))
+            }
+            ForEach(review.options) { option in
+                Button { model.moveChapter(option, reviewID: review.id) } label: { chapterMoveRow(option) }
+                    .buttonStyle(.plain)
+            }
+            if review.target != nil {
+                Button { model.chooseChapterDestination(nil, reviewID: review.id) } label: {
+                    PinkhaInspectorRow(title: text("Choose another destination"), showsDivider: false)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("pinkha.authoring.chapter.move.chooseAgain")
+            } else if !review.choices.isEmpty {
+                ListSectionHeaderView(title: text("Where should the chapter move?"),
+                                      increasedTopPadding: false, bottomPadding: 4)
+                    .padding(.horizontal, 16)
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(review.choices) { choice in
+                            Button { model.chooseChapterDestination(choice.id, reviewID: review.id) } label: {
+                                PinkhaInspectorRow(title: choice.title.isEmpty ? Loc.untitled : choice.title,
+                                                   subtitles: [text("Heading \(choice.level)")])
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("pinkha.authoring.chapter.move.target.\(choice.id)")
+                        }
+                    }
+                }
+                .frame(maxHeight: 220)
+                .accessibilityIdentifier("pinkha.authoring.chapter.move.choices")
+            }
+        }
+    }
+
+    private func chapterMoveRow(_ option: PinkhaAuthoringSidebarModel.ChapterMoveReview.Option) -> some View {
+        let neighbor = option.move.neighborTitle.isEmpty ? Loc.untitled : option.move.neighborTitle
+        let isBefore = switch option.placement {
+        case .up, .before: true
+        case .down, .after: false
+        }
+        return PinkhaInspectorRow(title: isBefore ? text("Before “\(neighbor)”") : text("After “\(neighbor)”"),
+                                  icon: isBefore ? .X24.Arrow.up : .X24.Arrow.down)
+            .accessibilityIdentifier("pinkha.authoring.chapter.move.\(isBefore ? "before" : "after")")
     }
 
     private func headingMoveControls(_ review: PinkhaAuthoringSidebarModel.HeadingMoveReview) -> some View {
@@ -3452,10 +3615,11 @@ struct PinkhaAuthoringSidebarView: View {
             .accessibilityIdentifier("pinkha.authoring.heading.level.\(row.id)")
         }
         if model.canPrepareHeadingMove(for: row) {
+            let wholeChapter = model.movesWholeChapters
             Button {
                 model.prepareHeadingMove(for: row)
             } label: {
-                Label(text("Move heading and nested blocks"),
+                Label(wholeChapter ? text("Move chapter…") : text("Move heading and nested blocks"),
                     systemImage: "arrow.up.arrow.down")
             }
             .accessibilityIdentifier("pinkha.authoring.heading.move.\(row.id)")
@@ -3466,16 +3630,18 @@ struct PinkhaAuthoringSidebarView: View {
                     systemImage: "text.badge.plus")
             }
             .accessibilityIdentifier("pinkha.authoring.heading.paragraph.\(row.id)")
-            Button {
-                model.prepareHeadingHierarchy(for: row)
-            } label: {
-                Label(text("Change heading parent…"), systemImage: "arrow.up.arrow.down")
+            if !wholeChapter {
+                Button {
+                    model.prepareHeadingHierarchy(for: row)
+                } label: {
+                    Label(text("Change heading parent…"), systemImage: "arrow.up.arrow.down")
+                }
+                .accessibilityIdentifier("pinkha.authoring.heading.hierarchy.\(row.id)")
             }
-            .accessibilityIdentifier("pinkha.authoring.heading.hierarchy.\(row.id)")
             Button {
                 model.prepareHeadingDestination(for: row)
             } label: {
-                Label(text("Move to chosen heading…"),
+                Label(wholeChapter ? text("Move chapter elsewhere…") : text("Move to chosen heading…"),
                     systemImage: "arrow.up.arrow.down")
             }
             .accessibilityIdentifier("pinkha.authoring.heading.destination.\(row.id)")

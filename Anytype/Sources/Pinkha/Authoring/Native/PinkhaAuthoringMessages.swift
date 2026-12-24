@@ -30,6 +30,14 @@ enum PinkhaAuthoringMessages {
             default: break
             }
         }
+        // Each of these says what happened; the general text below hid that.
+        if let explained: any LocalizedError = error as? PinkhaNativeHeadingChapter.Failure
+            ?? error as? PinkhaNativeHeadingMove.Failure ?? error as? PinkhaNativeHeadingDestination.Failure
+            ?? error as? PinkhaNativeHeadingHierarchy.Failure ?? error as? PinkhaNativeHeadingStyle.Failure
+            ?? error as? PinkhaNativeHeadingParagraphInsertion.Failure ?? error as? PinkhaNativeBlockTraversal.Failure,
+           let description = explained.errorDescription {
+            return description
+        }
         if error is EditorDocumentWriteError {
             return text("This action is not available for the current document. Return to the document and reopen the tools.")
         }
