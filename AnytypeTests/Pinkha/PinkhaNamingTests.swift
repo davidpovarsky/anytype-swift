@@ -91,6 +91,21 @@ final class PinkhaNamingTests: XCTestCase {
         XCTAssertNil(PinkhaMiniAppsHostNames.text("More", hebrew: true))
     }
 
+    /// Anytype calls a saved state of a document a version. "Edition" is kept for
+    /// printed books, and learners do not know blocks or native history.
+    func testHistorySpeaksOfVersions() throws {
+        for (language, words) in [("he", ["מהדור", "בלוק", "היסטוריה המקורית"]), ("en", ["edition", "block", "native", "revision"])] {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: "PinkhaRevisionHistory", ofType: "strings",
+                                                      inDirectory: nil, forLocalization: language))
+            let table = try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
+            for (key, text) in table {
+                for word in words {
+                    XCTAssertFalse(text.localizedCaseInsensitiveContains(word), "\(language) \(key): \(text)")
+                }
+            }
+        }
+    }
+
     func testValuesAreInsertedInEachLanguage() {
         let text: PinkhaText = "Note \(1234)"
         XCTAssertEqual(text.string(hebrew: true), "הערה 1234")
