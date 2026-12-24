@@ -184,10 +184,13 @@ final class PinkhaNativeTextColorCrossFormatTests: XCTestCase {
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
         page.draw(with: .mediaBox, to: context)
         let bytes = UnsafeRawBufferPointer(start: try XCTUnwrap(context.data), count: width * height * 4)
-        let darkest = try XCTUnwrap(stride(from: 0, to: bytes.count, by: 4)
-            .map { [Int(bytes[$0]), Int(bytes[$0 + 1]), Int(bytes[$0 + 2])] }
-            .min { $0.reduce(0, +) < $1.reduce(0, +) })
-        XCTAssertLessThan(try XCTUnwrap(darkest.max()), 40, "\(message): \(darkest)", file: file, line: line)
+        var darkest = [255, 255, 255]
+        for index in stride(from: 0, to: bytes.count, by: 4) {
+            let pixel: [Int] = [Int(bytes[index]), Int(bytes[index + 1]), Int(bytes[index + 2])]
+            let sum: Int = pixel[0] + pixel[1] + pixel[2]
+            if sum < darkest[0] + darkest[1] + darkest[2] { darkest = pixel }
+        }
+        XCTAssertLessThan(max(darkest[0], darkest[1], darkest[2]), 40, "\(message): \(darkest)", file: file, line: line)
     }
 
     private func fixture(sourceURL: URL) throws -> PinkhaDocumentExportSnapshot {
