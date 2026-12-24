@@ -380,17 +380,12 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized,
                   forNavigation: Bool = false) async throws -> PinkhaDocumentExportSnapshot {
-        // An ordinary document saves the last typing on its own path, which nothing here
-        // can wait for. Read again until the saved text is the text on screen; without
-        // this an export right after typing would miss the last words or be refused.
-        for _ in 0..<20 where nativeOwner?.isReadOnly == true && !forNavigation {
-            do {
-                return try await captureSnapshot(locale: locale, style: style, forNavigation: false)
-            } catch Failure.unsavedText, PinkhaNativeExportSnapshot.Failure.changedDocument {
-                try await Task.sleep(for: .milliseconds(150))
-            }
+        guard nativeOwner?.isReadOnly == true, !forNavigation else {
+            return try await captureSnapshot(locale: locale, style: style, forNavigation: forNavigation)
         }
-        return try await captureSnapshot(locale: locale, style: style, forNavigation: forNavigation)
+        return try await PinkhaNativeExportSnapshot.whenSaved {
+            try await captureSnapshot(locale: locale, style: style, forNavigation: false)
+        }
     }
 
     private func captureSnapshot(locale: Locale, style: TorahReferenceFormatStyle,

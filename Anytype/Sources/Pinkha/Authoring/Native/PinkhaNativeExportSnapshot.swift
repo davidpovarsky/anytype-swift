@@ -79,6 +79,22 @@ enum PinkhaNativeExportSnapshot {
             rpcNames: allowed, operation: operation)
     }
 
+    /// An ordinary document saves the last typing on its own path, which nothing here
+    /// can wait for. Read again until the saved text is the text on screen; without
+    /// this an export right after typing would miss the last words or be refused.
+    static func whenSaved(
+        _ capture: () async throws -> PinkhaDocumentExportSnapshot
+    ) async throws -> PinkhaDocumentExportSnapshot {
+        for _ in 0..<20 {
+            do {
+                return try await capture()
+            } catch PinkhaAuthoringController.Failure.unsavedText, Failure.changedDocument {
+                try await Task.sleep(for: .milliseconds(150))
+            }
+        }
+        return try await capture()
+    }
+
     private static func captureBound(
         document: any BaseDocumentProtocol, locale: Locale, citationStyle: TorahReferenceFormatStyle,
         associations: AnytypeTorahAssociationRepository, accountStorage: any BasicUserInfoStorageProtocol,

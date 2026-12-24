@@ -148,7 +148,9 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
             } catch PinkhaNativeExportSnapshot.Failure.changedDocument { refused += 1 }
             try await edit.value
             try await wait("typed text on screen") { document.infoContainer.get(id: typed)?.textContent?.text == next }
-            let after = try await PinkhaNativeExportSnapshot.capture(document: document, nativeOwner: owner)
+            let after = try await PinkhaNativeExportSnapshot.whenSaved {
+                try await PinkhaNativeExportSnapshot.capture(document: document, nativeOwner: owner)
+            }
             XCTAssertEqual(after.blocks.first { $0.id == typed }?.text.text, next)
             previous = next
         }
