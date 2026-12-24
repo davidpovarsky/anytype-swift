@@ -20,6 +20,8 @@ protocol EditorPageViewModelProtocol: AnyObject {
     func viewDidLoad()
     func viewWillAppear()
     func viewDidAppear()
+    var awaitsInitialFocus: Bool { get }
+    func didApplyEditing(_ isEditing: Bool)
     func viewWillDisappear()
     func viewDidDissapear()
 

@@ -20,6 +20,11 @@ final class EditorCursorManager {
     private let focusPolicy: EditorCursorFocusPolicy
     private var currentType: String?
     private var didAppearedOnce = false
+    private var isEditingApplied = false
+    /// The first caret is requested once, but only when a row can take it. After a launch the
+    /// page can appear before its rows load or before editing is allowed; counting that
+    /// attempt as done left a new page with no caret and no keyboard.
+    private(set) var awaitsInitialFocus = true
     private var lastBlockFocus: BlockFocus?
     private var pendingBlockFocus: BlockFocus?
 
@@ -45,21 +50,26 @@ final class EditorCursorManager {
 
     func didAppeared(with blocks: [EditorItem], type: String?) {
         currentType = type
-
-        if !didAppearedOnce {
-            setInitialFocus(blocks: blocks)
-        }
-
         didAppearedOnce = true
+        deliverInitialFocusIfReady(blocks: blocks)
+    }
+
+    /// Reports the editing state the rows already carry, not the one that was only requested.
+    func didApplyEditing(_ isEditing: Bool, with blocks: [EditorItem]) {
+        isEditingApplied = isEditing
+        deliverInitialFocusIfReady(blocks: blocks)
     }
 
     func handleGeneralUpdate(with blocks: [EditorItem], type: String?) {
-        guard didAppearedOnce, type != self.currentType else {
-            return
-        }
+        guard didAppearedOnce else { return }
+        let typeChanged = type != currentType
+        currentType = type
 
-        self.currentType = type
-        setInitialFocus(blocks: blocks)
+        if awaitsInitialFocus {
+            deliverInitialFocusIfReady(blocks: blocks)
+        } else if typeChanged {
+            setInitialFocus(blocks: blocks)
+        }
     }
 
     func applyCurrentFocus(shouldInvalidateFocus: Bool = true) {
@@ -111,6 +121,22 @@ final class EditorCursorManager {
 
     // MARK: - Private
 
+    private func deliverInitialFocusIfReady(blocks: [EditorItem]) {
+        guard awaitsInitialFocus, didAppearedOnce, isEditingApplied else { return }
+        let hasRows = blocks.contains { if case .block = $0 { true } else { false } }
+        guard hasRows else { return }
+        awaitsInitialFocus = false
+        // The person, or a more specific request, already chose where to write.
+        guard focusRequestId == nil else { return }
+        setInitialFocus(blocks: blocks)
+    }
+
+    /// Also keeps the request for a row whose cell is configured only after this moment.
+    private func requestFocus(on model: any BlockViewModelProtocol, position: BlockFocusPosition) {
+        blockFocus = BlockFocus(id: model.blockId, position: position)
+        applyCurrentFocus(shouldInvalidateFocus: false)
+    }
+
     private func setInitialFocus(blocks: [EditorItem]) {
         switch focusPolicy {
         case .firstEmptyTextBlock:
@@ -129,8 +155,8 @@ final class EditorCursorManager {
             return nil
         })
 
-        if firstModel?.content.isEmpty ?? false {
-            firstModel?.set(focus: .beginning)
+        if let firstModel, firstModel.content.isEmpty {
+            requestFocus(on: firstModel, position: .beginning)
         }
     }
 
@@ -148,6 +174,6 @@ final class EditorCursorManager {
         }
         // Prefer an empty block after the content over the end of the content itself
         let trailingEmpty = textModels.last.flatMap { $0.content.isEmpty ? $0 : nil }
-        (trailingEmpty ?? lastNonEmpty).set(focus: .end)
+        requestFocus(on: trailingEmpty ?? lastNonEmpty, position: .end)
     }
 }

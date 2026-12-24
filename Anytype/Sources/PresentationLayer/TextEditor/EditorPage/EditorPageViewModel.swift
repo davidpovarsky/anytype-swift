@@ -631,6 +631,12 @@ extension EditorPageViewModel {
         cursorManager.didAppeared(with: modelsHolder.items, type: document.details?.type)
     }
     
+    var awaitsInitialFocus: Bool { cursorManager.awaitsInitialFocus }
+
+    func didApplyEditing(_ isEditing: Bool) {
+        cursorManager.didApplyEditing(isEditing, with: modelsHolder.items)
+    }
+    
     func viewWillDisappear() {}
     
     func viewDidDissapear() {}

@@ -336,6 +336,13 @@ final class EditorPageController: UIViewController {
             view.endEditing(true)
             view.isUserInteractionEnabled = false
         }
+
+        guard viewModel.awaitsInitialFocus else { return }
+        var isEditingState = false
+        if case .editing = state { isEditingState = true }
+        // Rows pick up the new editing state on layout; until then they refuse the caret.
+        if isEditingState { collectionView.layoutIfNeeded() }
+        viewModel.didApplyEditing(isEditingState)
     }
 
     func bindViewModel() {
