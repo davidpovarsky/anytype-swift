@@ -7,7 +7,9 @@ import Foundation
 /// PDF readers rebuild words from glyph positions. CoreText places a vowel
 /// point a fraction of a point beside its letter, and the point has no width of
 /// its own, so PDFKit read that sliver as a word space ("בְּרָ כָה"). The wide
-/// ayin used under vowels was also copied as U+FB20 instead of ayin.
+/// ayin used under vowels was also copied as U+FB20 instead of ayin, and a font
+/// that joins a letter and its point into one glyph (Arial Hebrew on iOS) was
+/// copied as a presentation form that a plain text search does not match.
 ///
 /// Such glyphs are painted as outlines exactly where CoreText put them, and the
 /// same characters are written as invisible text attached to their letter.
@@ -21,12 +23,17 @@ final class PinkhaPDFPointedLine {
         let font: CTFont
         let color: CGColor
         let character: UInt16
+        let offset: Int
+        /// Plain letter to write instead of the painted one, nil when it is already plain.
+        var plain: CGGlyph?
+        /// Every point typed after this letter, in typing order.
+        var typed: [Point] = []
         var isPoint: Bool { PinkhaPDFPointedLine.isPoint(character) }
     }
+    private struct Point { let glyph: CGGlyph; let offset: Int }
     private struct OutlineKey: Hashable { let font: CTFont; let glyph: CGGlyph }
 
     private static let all = CFRange(location: 0, length: 0)
-    private static let ayin: UInt16 = 0x05E2
     private var outlines: [OutlineKey: CGPath] = [:]
 
     func draw(_ line: CTLine, text: String, in context: CGContext) {
@@ -38,7 +45,7 @@ final class PinkhaPDFPointedLine {
         context.saveGState()
         var points: [Glyph] = []
         for run in runs {
-            guard run.contains(where: \.isPoint) else {
+            guard run.contains(where: { $0.isPoint || $0.plain != nil }) else {
                 // Drawn whole: separate glyphs would split a Latin word.
                 if let first = run.first { attach(&points, to: first, origin: origin, in: context) }
                 context.textPosition = origin
@@ -49,7 +56,7 @@ final class PinkhaPDFPointedLine {
                 // An RTL run is stored left to right, so points precede their letter.
                 if glyph.isPoint { points.append(glyph); continue }
                 attach(&points, to: glyph, origin: origin, in: context)
-                if let plain = Self.plainAyin(for: glyph) {
+                if let plain = glyph.plain {
                     outline(glyph, origin: origin, in: context)
                     hidden(plain, of: glyph, at: glyph.position, origin: origin, in: context)
                 } else {
@@ -62,9 +69,19 @@ final class PinkhaPDFPointedLine {
     }
 
     private func attach(_ points: inout [Glyph], to letter: Glyph, origin: CGPoint, in context: CGContext) {
+        for point in points { outline(point, origin: origin, in: context) }
+        // The font may join some typed points to the letter. The rest are matched
+        // by glyph: beside a joined point CoreText reports the wrong text index.
+        var typed = letter.typed
+        var written: [(Glyph, Point)] = []
         for point in points {
-            outline(point, origin: origin, in: context)
-            hidden(point.glyph, of: point, at: letter.position, origin: origin, in: context)
+            let match = typed.firstIndex { $0.glyph == point.glyph } ?? typed.firstIndex { $0.offset == point.offset }
+            written.append((point, Point(glyph: point.glyph, offset: match.map { typed.remove(at: $0).offset } ?? point.offset)))
+        }
+        if letter.plain != nil { written += typed.map { (letter, $0) } }
+        // Last typed first, because the line is written from left to right.
+        for (source, point) in written.sorted(by: { $0.1.offset > $1.1.offset }) {
+            hidden(point.glyph, of: source, at: letter.position, origin: origin, in: context)
         }
         points.removeAll(keepingCapacity: true)
     }
@@ -97,7 +114,7 @@ final class PinkhaPDFPointedLine {
                 let offset = indices[index] - start
                 guard offset >= 0, offset < text.length else { return nil }
                 let glyph = Glyph(run: run, index: index, glyph: glyphs[index], position: positions[index],
-                                  font: font, color: color, character: text.character(at: offset))
+                                  font: font, color: color, character: text.character(at: offset), offset: offset)
                 if glyph.isPoint {
                     // A point that has its own width (monospaced code) would
                     // overlap its letter in the text layer and break the word.
@@ -110,7 +127,7 @@ final class PinkhaPDFPointedLine {
         }
         // A line cannot start with a detached point after its last letter.
         guard let last = result.last(where: { !$0.isEmpty })?.last, !last.isPoint else { return nil }
-        return result
+        return result.map { $0.map { withPlainText($0, text: text) } }
     }
 
     private static func isPoint(_ value: UInt16) -> Bool {
@@ -120,11 +137,25 @@ final class PinkhaPDFPointedLine {
         }
     }
 
-    private static func plainAyin(for glyph: Glyph) -> CGGlyph? {
-        guard glyph.character == ayin else { return nil }
-        var character = ayin, plain: CGGlyph = 0
-        guard CTFontGetGlyphsForCharacters(glyph.font, &character, &plain, 1), plain != glyph.glyph else { return nil }
-        return plain
+    /// Finds the letter and points behind a glyph that joins them. A font that
+    /// lacks one of them keeps its own glyph and its own copied text.
+    private static func withPlainText(_ glyph: Glyph, text: NSString) -> Glyph {
+        guard !glyph.isPoint, (0x05D0...0x05EA).contains(glyph.character),
+              let plain = nominal(glyph.character, in: glyph.font) else { return glyph }
+        var result = glyph, offset = glyph.offset + 1
+        while offset < text.length, isPoint(text.character(at: offset)) {
+            guard var point = nominal(text.character(at: offset), in: glyph.font),
+                  CTFontGetAdvancesForGlyphs(glyph.font, .horizontal, &point, nil, 1) == 0 else { return glyph }
+            result.typed.append(Point(glyph: point, offset: offset))
+            offset += 1
+        }
+        result.plain = plain == glyph.glyph ? nil : plain
+        return result
+    }
+
+    private static func nominal(_ character: UInt16, in font: CTFont) -> CGGlyph? {
+        var character = character, glyph: CGGlyph = 0
+        return CTFontGetGlyphsForCharacters(font, &character, &glyph, 1) ? glyph : nil
     }
 
     private func outline(_ glyph: Glyph, origin: CGPoint, in context: CGContext) {

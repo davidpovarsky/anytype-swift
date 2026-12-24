@@ -7,12 +7,15 @@ import XCTest
 
 /// Pointed Hebrew must leave the PDF as whole words. Before
 /// PinkhaPDFPointedLine about half of these words were split by a false space.
-/// A final kaf with sheva is left out: the macOS fallback font folds the pair
-/// into one glyph and drops the sheva from copied text. In the iOS simulator
-/// (Arial Hebrew) the same writer kept such words whole.
+/// Scalars are compared, because String equality hides a presentation form
+/// that other programs' plain search would miss.
 final class PinkhaPDFPointedTextTests: XCTestCase {
     private let words = ("וּבְּרָכָה הֶעָרָה בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ עַל פְּנֵי תְהוֹם "
-        + "וְרוּחַ מְרַחֶפֶת הַמָּיִם שְׁמַע יִשְׂרָאֵל עֲבוֹדָה עֵץ צִוָּה לָנוּ מֹשֶׁה קְהִלַּת יַעֲקֹב דָּבָר חָכְמָה זָכָר").split(separator: " ").map(String.init)
+        + "וְרוּחַ מְרַחֶפֶת הַמָּיִם שְׁמַע יִשְׂרָאֵל עֲבוֹדָה עֵץ צִוָּה לָנוּ מֹשֶׁה קְהִלַּת יַעֲקֹב דָּבָר חָכְמָה זָכָר וְחֹשֶׁךְ").split(separator: " ").map(String.init)
+
+    private func same(_ first: String, _ second: String) -> Bool {
+        first.unicodeScalars.elementsEqual(second.unicodeScalars)
+    }
 
     func testPointedWordsStayWholeInBodyHeadingAndFootnote() throws {
         let anchor = try PinkhaSemanticTextAnchor(spaceID: "pointed", objectID: "words")
@@ -27,9 +30,9 @@ final class PinkhaPDFPointedTextTests: XCTestCase {
         for legacy in [false, true] {
             let pdf = try XCTUnwrap(PDFDocument(data: PinkhaPDFExport.data(for: snapshot, legacyTags: legacy)))
             let found = (pdf.string ?? "").split(whereSeparator: \.isWhitespace).map(String.init)
-            for word in ["הִלְכוֹת", "שַׁבָּת"] { XCTAssertEqual(found.filter { $0 == word }.count, 1, word) }
+            for word in ["הִלְכוֹת", "שַׁבָּת"] { XCTAssertEqual(found.filter { same($0, word) }.count, 1, word) }
             // The first word carries the note number in the body.
-            for word in words.dropFirst() { XCTAssertEqual(found.filter { $0 == word }.count, 2, word) }
+            for word in words.dropFirst() { XCTAssertEqual(found.filter { same($0, word) }.count, 2, word) }
             XCTAssertFalse((pdf.string ?? "").unicodeScalars.contains("\u{FB20}"))
         }
     }
