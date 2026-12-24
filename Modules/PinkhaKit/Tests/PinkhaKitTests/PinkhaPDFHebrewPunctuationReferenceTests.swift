@@ -16,7 +16,7 @@ final class PinkhaPDFHebrewPunctuationReferenceTests: XCTestCase {
     private static let schema = "pinkha-original-whole-hebrew-punctuation-reference-v1"
     private static let preimageCommit = "e148df2febb718d747ae2be9e33b81a598f0c040"
     private static let preimageWriterSHA256 = "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1"
-    private static let candidateWriterSHA256 = "23af399849e4429c8c220177832237f1e431a1dfa94a0179da2b97599a9c0069"
+    private static let candidateWriterSHA256 = "37a8507e01c09d6fd48004314280a7df017aa739cc111a587ef3582da11c0218"
     private static let documentFixtureSHA256 = "d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21"
     private static let longBodyFixtureSHA256 = "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211"
     private static let maxReferenceBytes = 64 * 1024 * 1024

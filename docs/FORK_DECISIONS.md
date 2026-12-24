@@ -37,3 +37,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Rejected:** a write owner for ordinary documents only for these actions; see the 2026-12-23 entry.
 - **Unchanged:** documents with a write owner keep their captured single-block commands.
 - **Guard:** `PinkhaNativeHeadingChapterTests`, and the chapter step of `EditorOrdinaryConcurrentSaveTests` against the real Heart.
+
+## 2026-12-24 — Pointed Hebrew in the PDF export has its own text layer
+
+- **Problem:** about half of the pointed words copied or searched in an exported PDF came out broken ("בְּרָ כָה"), and ayin under a vowel became U+FB20. PDF readers treat the sliver between a letter and its zero-width vowel point as a word space.
+- **Choice:** `PinkhaPDFPointedLine` paints vowel points as outlines where CoreText put them and writes the same characters as invisible text attached to their letter. Runs without points stay whole CoreText runs. Underlined lines and monospaced code keep the plain CoreText path.
+- **Rejected:** other fonts (every one tried broke words too); `ActualText` on the marked content (PDFKit ignores it); writing the letter before its point, or all points together (every word broke); drawing every glyph separately (Latin words beside pointed text could no longer be found).
+- Text colours are now exported to PDF as they already were to Word. Before this the PDF export refused any document that had coloured text.
