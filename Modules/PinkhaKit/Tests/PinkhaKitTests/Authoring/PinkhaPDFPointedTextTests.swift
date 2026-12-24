@@ -8,7 +8,8 @@ import XCTest
 /// Pointed Hebrew must leave the PDF as whole words. Before
 /// PinkhaPDFPointedLine about half of these words were split by a false space.
 /// A final kaf with sheva is left out: the macOS fallback font folds the pair
-/// into one glyph and drops the sheva. The iOS font keeps it.
+/// into one glyph and drops the sheva from copied text. In the iOS simulator
+/// (Arial Hebrew) the same writer kept such words whole.
 final class PinkhaPDFPointedTextTests: XCTestCase {
     private let words = ("וּבְּרָכָה הֶעָרָה בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ עַל פְּנֵי תְהוֹם "
         + "וְרוּחַ מְרַחֶפֶת הַמָּיִם שְׁמַע יִשְׂרָאֵל עֲבוֹדָה עֵץ צִוָּה לָנוּ מֹשֶׁה קְהִלַּת יַעֲקֹב דָּבָר חָכְמָה זָכָר").split(separator: " ").map(String.init)
