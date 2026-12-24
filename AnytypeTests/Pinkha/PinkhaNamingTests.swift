@@ -53,6 +53,9 @@ final class PinkhaNamingTests: XCTestCase {
     /// The add-ons windows belong to the shared SDK; they must not bring back its names.
     func testSharedWindowsUseOurNames() throws {
         let sdkTexts = ["MiniApps",
+                        "Apps",
+                        "Manage MiniApps",
+                        "Edit list",
                         "Done",
                         "Search MiniApps",
                         "Loading MiniApps",
@@ -83,6 +86,8 @@ final class PinkhaNamingTests: XCTestCase {
             }
         }
         XCTAssertEqual(PinkhaMiniAppsHostNames.text("MiniApps", hebrew: true), "תוספים")
+        XCTAssertEqual(PinkhaMiniAppsHostNames.text("Manage MiniApps", hebrew: true), "ניהול תוספים")
+        XCTAssertEqual(PinkhaMiniAppsHostNames.text("Edit list", hebrew: true), "עריכת הרשימה")
         XCTAssertNil(PinkhaMiniAppsHostNames.text("More", hebrew: true))
     }
 

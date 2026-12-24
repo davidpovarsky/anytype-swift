@@ -17,7 +17,9 @@ public enum PinkhaMiniAppsHostNames {
         let one = PinkhaName.addOn.text(hebrew: hebrew)
         let text: PinkhaText
         switch sdkText {
-        case "MiniApps": return names
+        case "MiniApps", "Apps": return names
+        case "Manage MiniApps": text = "Manage \(names)"
+        case "Edit list": text = "Edit list"
         case "Done": text = "Done"
         case "Search MiniApps": text = "Search \(names)"
         case "Loading MiniApps": text = "Loading \(names)"
