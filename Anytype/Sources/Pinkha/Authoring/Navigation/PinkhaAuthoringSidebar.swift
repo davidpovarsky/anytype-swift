@@ -2247,6 +2247,7 @@ struct PinkhaAuthoringSidebarView: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel(text("Navigation"))
             .accessibilityIdentifier("pinkha.authoring.sidebar.page")
+            documentSearchButton
             if let close {
                 Button { model.retireDocumentSearchPresentation(resetScope: true); model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
                     PinkhaInspectorIcon(asset: .X24.close)
@@ -2259,6 +2260,29 @@ struct PinkhaAuthoringSidebarView: View {
         .frame(height: 48)
         .padding(.horizontal, 8)
         .fixTappableArea()
+    }
+
+    /// Search sits here as an icon: with it among the pills, the last one was cut in the narrow sidebar.
+    private var documentSearchButton: some View {
+        let isDocument = model.state.page == .document
+        let selected = model.state.documentFacet == .search
+        return Button {
+            UISelectionFeedbackGenerator().selectionChanged()
+            model.state.documentFacet = .search
+        } label: {
+            Image(asset: .X24.search)
+                .foregroundStyle(selected ? Color.Control.primary : Color.Control.secondary)
+                .frame(width: 44, height: 44)
+                .fixTappableArea()
+        }
+        .buttonStyle(.plain)
+        // Keeps its place on the library page, so the page tabs do not jump.
+        .opacity(isDocument ? 1 : 0)
+        .disabled(!isDocument)
+        .accessibilityHidden(!isDocument)
+        .accessibilityLabel(text("Search this document"))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("pinkha.authoring.sidebar.search")
     }
 
     private func pageTab(_ page: PinkhaSidebarPage, title: String) -> some View {
@@ -2509,7 +2533,8 @@ struct PinkhaAuthoringSidebarView: View {
     }
 
     /// The type pills under the original GlobalSearchView search field.
-    private func facetPill(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    private func facetPill(_ title: String, selected: Bool, horizontalPadding: CGFloat = 10,
+                           action: @escaping () -> Void) -> some View {
         Button {
             UISelectionFeedbackGenerator().selectionChanged()
             action()
@@ -2518,7 +2543,7 @@ struct PinkhaAuthoringSidebarView: View {
                 .foregroundStyle(selected ? Color.Text.inversion : Color.Text.secondary)
                 .lineLimit(1)
                 .padding(.vertical, 6)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, horizontalPadding)
                 .background(selected ? Color.Control.secondary : .clear)
                 .clipShape(.rect(cornerRadius: 16))
                 .fixTappableArea()
@@ -2530,25 +2555,19 @@ struct PinkhaAuthoringSidebarView: View {
 
     private var documentFacetPicker: some View {
         VStack(spacing: 0) {
-            ScrollViewReader { proxy in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 0) {
-                        ForEach(PinkhaSidebarDocumentFacet.allCases, id: \.self) { facet in
-                            facetPill(facetTitle(facet), selected: model.state.documentFacet == facet) {
-                                model.state.documentFacet = facet
-                            }
-                            .id(facet)
+            // The sidebar can be only 280 points wide: tighten the pills before letting them scroll.
+            ViewThatFits(in: .horizontal) {
+                facetPills(horizontalPadding: 10)
+                facetPills(horizontalPadding: 6)
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) { facetPills(horizontalPadding: 10) }
+                        .onAppear { proxy.scrollTo(model.state.documentFacet) }
+                        .onChange(of: model.state.documentFacet) { _, facet in
+                            withAnimation { proxy.scrollTo(facet) }
                         }
-                    }
-                    .padding(.bottom, 10)
-                    .padding(.horizontal, 6)
-                }
-                // The narrow inspector cannot fit all six; keep the open one visible.
-                .onAppear { proxy.scrollTo(model.state.documentFacet) }
-                .onChange(of: model.state.documentFacet) { _, facet in
-                    withAnimation { proxy.scrollTo(facet) }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .newDivider()
             .accessibilityElement(children: .contain)
             .accessibilityLabel(text("Document contents"))
@@ -2561,6 +2580,20 @@ struct PinkhaAuthoringSidebarView: View {
                 }
             }
         }
+    }
+
+    private func facetPills(horizontalPadding: CGFloat) -> some View {
+        HStack(spacing: 0) {
+            ForEach(PinkhaSidebarDocumentFacet.allCases.filter { $0 != .search }, id: \.self) { facet in
+                facetPill(facetTitle(facet), selected: model.state.documentFacet == facet,
+                          horizontalPadding: horizontalPadding) {
+                    model.state.documentFacet = facet
+                }
+                .id(facet)
+            }
+        }
+        .padding(.bottom, 10)
+        .padding(.horizontal, 6)
     }
 
     private func facetTitle(_ facet: PinkhaSidebarDocumentFacet) -> String {
