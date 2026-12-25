@@ -69,3 +69,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Icon:** `PinkhaMiniAppsHostStrings.symbol`. Anytype's own `extension-puzzle` was compared and ruled out for now: it is a filled glyph and looks heavy beside the bar's thin outlines. The grid was replaced because Anytype uses it for the gallery view.
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
+
+## 2026-12-25 — The sample study channel is written by the app from one neutral file
+
+- **Choice:** the text lives once, in an engine-neutral file (`PinkhaSampleChannel`). In Heart, `PinkhaHeartSampleChannelWriter` creates ordinary documents with the same block fields, marks and repositories the editor uses. In Any the same file becomes Markdown.
+- **Rejected:** a ready Heart export for the middleware's import (the way Anytype ships its own first space). Footnote markers and study-board records contain the space and object IDs, and both are new on every import, so they would point nowhere. Any cannot read such a file either.
+- **Summaries use the article type:** attached sources are shown in the header only for חידוש, מאמר and מחקר. On an ordinary page they are saved but the learner does not see them there.
+- **Any for now:** it has no footnotes or study board, so these become text at the end of the document.
+- **Not connected yet:** nothing in the app calls the writer; the three pilot documents are test data until the owner approves the texts.
+- **Guard:** `PinkhaHeartSampleChannelWriterTests` (real Heart, disposable simulator), `PinkhaSampleChannelTests`.
