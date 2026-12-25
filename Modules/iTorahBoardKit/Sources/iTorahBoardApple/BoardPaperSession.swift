@@ -243,7 +243,11 @@ public final class BoardPaperSession: ObservableObject {
                     element.properties["points"] = .array([line.start,line.end].map {
                         .array([.number(Double($0.x)/1600), .number(Double($0.y)/1000), .number(1)])
                     })
-                default: element.kind = "apple"
+                default:
+                    // The editor also offers shapes the portable kinds have no name for, such as the rounded
+                    // rectangle. A new one is a rectangle to other engines and keeps its own shape in the native
+                    // payload below; as kind "apple" no commit would accept it and it would reopen as unavailable.
+                    if originals[id] == nil { element.kind = "rectangle" }
                 }
                 if !text.isEmpty || element.properties["text"] != nil { element.properties["text"] = .string(text) }
                 if let link = shape.attributedText.link, ["http", "https"].contains(link.scheme) {

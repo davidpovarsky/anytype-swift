@@ -151,6 +151,28 @@ struct BoardPaperTests {
         #expect(String(restored.attributedText.characters) == "מָקוֹר")
     }
 
+    @Test @available(iOS 27, macOS 27, *)
+    func testAShapeWithNoPortableKindIsSavedAndKeepsItsLook() async throws {
+        var (base, _) = try fixture()
+        base.elements = []
+        let session = try BoardPaperSession(document: base, editable: true)
+        var paper = session.markup
+        let shape = ShapeMarkup(shape: .regularPolygon(sides: 6), frame: CGRect(x: 50, y: 30, width: 150, height: 120),
+                                strokeColor: CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+        try #require(paper.subelements.append(shape).inserted)
+        session.update(paper)
+        let draft = try await session.draft()
+        let element = try #require(draft.document.elements.first)
+        #expect(BoardDocument.portableKinds.contains(element.kind))
+        let operation = BoardOperation(operationID: UUID().uuidString, boardID: base.id,
+                                       expectedRevision: base.revision, upsert: draft.document.elements)
+        let committed = try base.applying(operation, editableKinds: BoardDocument.portableKinds)
+        let opened = try BoardPaperSession(document: committed, editable: true)
+        #expect(opened.readOnlyIDs.isEmpty)
+        let restored = try #require(opened.markup.subelements.first as? ShapeMarkup)
+        #expect(restored.shape == shape.shape)
+    }
+
     #if os(iOS)
     @Test @available(iOS 27, *)
     func testIOSNativeCanvasAndToolPicker() throws {
