@@ -77,7 +77,9 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
             XCTAssertEqual(notes.issues, [])
             XCTAssertEqual(notes.entries.map { $0.bodyBlocks.map(\.text.text) }, wantedNotes.map { [$0.body] })
             let wantedTexts = document.blocks.filter { $0.style != .table }.map(\.text)
-            XCTAssertEqual(snapshot.blocks.map(\.text.text).filter(Set(wantedTexts).contains), wantedTexts)
+            // Table cells ("row-column" IDs) may repeat a heading; they are checked below.
+            XCTAssertEqual(snapshot.blocks.filter { !$0.id.contains("-") }.map(\.text.text)
+                .filter(Set(wantedTexts).contains), wantedTexts)
 
             // Links, from this document and back from the documents it names.
             let native = try await ClientCommands.objectShow(.with {
