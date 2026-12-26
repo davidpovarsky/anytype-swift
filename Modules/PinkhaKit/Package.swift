@@ -27,7 +27,7 @@ let package = Package(
                 .product(name: "TorahInspectorCore", package: "TorahInspectorKit")
             ],
             path: "Sources/PinkhaKit",
-            resources: [.process("Editor/Resources"), .process("Naming/Resources")],
+            resources: [.process("Editor/Resources"), .process("Naming/Resources"), .process("SampleChannel/Resources")],
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ]

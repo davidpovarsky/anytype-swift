@@ -5,8 +5,8 @@ import Testing
 @Suite("Sample channel content")
 struct PinkhaSampleChannelTests {
     private func full() throws -> PinkhaSampleChannel {
-        let url = try #require(Bundle.module.url(forResource: "PinkhaSampleChannel", withExtension: "json"))
-        return try .decode(Data(contentsOf: url))
+        // A missing or unreadable file only hides the button and skips the signup, so it must fail here.
+        try #require(PinkhaSampleChannel.bundled)
     }
 
     private func channel(_ blocks: String) throws -> PinkhaSampleChannel {

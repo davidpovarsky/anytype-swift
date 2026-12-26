@@ -93,3 +93,8 @@ once for a new account, and from a Settings row for everyone else. A deleted cha
   added by a button on the Spaces page only.
 - `PinkhaSampleChannel.bundled` is nil until the text is added to the PinkhaKit resources. That is the
   switch: the owner reads every text before it is in the app.
+
+## 2026-12-26 — The sample channel's text is in the app
+
+The owner read and approved the 21 documents, so `PinkhaSampleChannel.json` is now a PinkhaKit resource and
+`PinkhaSampleChannel.bundled` is no longer nil. Every change to these texts needs the owner's approval again.

@@ -17,9 +17,7 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
         let environment = ProcessInfo.processInfo.environment
         try XCTSkipUnless(environment["PINKHA_DISPOSABLE_HEART"] == "1", "Needs a disposable simulator")
         try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
-        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSampleChannel.json")
-        let channel = try PinkhaSampleChannel.decode(Data(contentsOf: fixture))
+        let channel = try XCTUnwrap(PinkhaSampleChannel.bundled)
         try await makeDisposableAccount()
         // As in the app: the account's first space is open while the channel is written beside it.
         let clock = ContinuousClock(), started = clock.now
