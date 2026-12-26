@@ -78,3 +78,18 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Any for now:** it has no footnotes or study board, so these become text at the end of the document.
 - **Not connected yet:** nothing in the app calls the writer; the three pilot documents are test data until the owner approves the texts.
 - **Guard:** `PinkhaHeartSampleChannelWriterTests` (real Heart, disposable simulator), `PinkhaSampleChannelTests`.
+
+## 2026-12-26 — The sample channel is added beside the signup, and replaced if it was cut short
+
+The owner approved the three pilot texts and the full channel. The app now creates it as a separate space:
+once for a new account, and from a Settings row for everyone else. A deleted channel is not brought back.
+
+- It is written in the background after the signup has succeeded, so it can neither delay nor fail it.
+- The app remembers a space it started and did not finish. The next launch deletes that space and writes a
+  new one. Rejected: continuing from the middle, because half-written notes and questions cannot be told
+  apart from the learner’s own changes.
+- The lists are ordinary queries by type, so a chiddush the learner adds appears in them.
+- Any has no footnotes, study board, folders or queries: there the same file becomes documents with links,
+  added by a button on the Spaces page only.
+- `PinkhaSampleChannel.bundled` is nil until the text is added to the PinkhaKit resources. That is the
+  switch: the owner reads every text before it is in the app.
