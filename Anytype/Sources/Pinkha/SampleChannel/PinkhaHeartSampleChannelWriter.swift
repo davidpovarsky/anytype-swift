@@ -172,36 +172,52 @@ final class PinkhaHeartSampleChannelWriter {
             $0.columns = UInt32(rows.first?.count ?? 0)
             $0.withHeaderRow = false
         }).invoke().blockID
-        let blocks = try await ClientCommands.objectShow(.with {
-            $0.contextID = objectID
-            $0.objectID = objectID
-            $0.spaceID = spaceID
-        }).invoke().objectView.blocks
+        func stored() async throws -> [Anytype_Model_Block] {
+            try await ClientCommands.objectShow(.with {
+                $0.contextID = objectID
+                $0.objectID = objectID
+                $0.spaceID = spaceID
+            }).invoke().objectView.blocks
+        }
+        let blocks = try await stored()
         func children(_ id: String) -> [String] { blocks.first { $0.id == id }?.childrenIds ?? [] }
         let parts = children(table)
         guard parts.count == 2 else { throw Failure.saveUnconfirmed }
         let (columnIDs, rowIDs) = (children(parts[0]), children(parts[1]))
         guard rowIDs.count == rows.count, columnIDs.count == rows.first?.count else { throw Failure.saveUnconfirmed }
         // Heart stores an empty table without cells; this creates them under "row-column" IDs.
-        try await ClientCommands.blockTableRowListFill(.with {
-            $0.contextID = objectID
-            $0.blockIds = rowIDs
-        }).invoke()
-        for (rowID, row) in zip(rowIDs, rows) {
-            for (columnID, text) in zip(columnIDs, row) {
+        func fillRows() async throws {
+            try await ClientCommands.blockTableRowListFill(.with {
+                $0.contextID = objectID
+                $0.blockIds = rowIDs
+            }).invoke()
+        }
+        try await fillRows()
+        var missing = zip(rowIDs, rows).flatMap { rowID, row in
+            zip(columnIDs, row).map { (id: rowID + "-" + $0, text: $1, isHeader: rowID == rowIDs.first) }
+        }
+        // Heart answers "saved" while the text of a cell still waits in memory, and only logs a later
+        // failure. So read the table back and write again what is not there.
+        for _ in 0..<3 {
+            for cell in missing {
                 // Bold instead of Heart's header row: that one has a background colour, which the
                 // Word and PDF export refuses.
-                let bold = rowID == rowIDs.first
-                    ? [Self.mark(.bold, "", NSRange(location: 0, length: text.utf16.count))] : []
+                let bold = cell.isHeader
+                    ? [Self.mark(.bold, "", NSRange(location: 0, length: cell.text.utf16.count))] : []
                 try await ClientCommands.blockTextSetText(.with {
                     $0.contextID = objectID
-                    $0.blockID = rowID + "-" + columnID
-                    $0.text = text
+                    $0.blockID = cell.id
+                    $0.text = cell.text
                     $0.marks = .with { $0.marks = bold }
                 }).invoke()
             }
+            // Any structural command makes Heart apply the waiting text; this one changes nothing else.
+            try await fillRows()
+            let texts = Dictionary(try await stored().map { ($0.id, $0.text.text) }, uniquingKeysWith: { first, _ in first })
+            missing = missing.filter { texts[$0.id] != $0.text }
+            if missing.isEmpty { return table }
         }
-        return table
+        throw Failure.saveUnconfirmed
     }
 
     private static func mark(_ type: Anytype_Model_Block.Content.Text.Mark.TypeEnum, _ param: String,

@@ -87,8 +87,14 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
             }).invoke().objectView
             let cells = Dictionary(native.blocks.map { ($0.id, $0.text.text) }, uniquingKeysWith: { first, _ in first })
             let tables = native.blocks.filter { if case .table = $0.content { true } else { false } }
-            XCTAssertEqual(tables.count, document.blocks.filter { $0.style == .table }.count)
-            for text in document.blocks.flatMap({ $0.rows ?? [] }).joined() { XCTAssertTrue(cells.values.contains(text), text) }
+            // Every cell in its own place: the same word may stand in two rows.
+            func children(_ id: String) -> [String] { native.blocks.first { $0.id == id }?.childrenIds ?? [] }
+            let written = tables.map { table -> [[String]] in
+                let parts = children(table.id)
+                guard parts.count == 2 else { return [] }
+                return children(parts[1]).map { row in children(parts[0]).map { cells[row + "-" + $0] ?? "missing" } }
+            }
+            XCTAssertEqual(written, document.blocks.compactMap(\.rows))
             let linked = native.blocks.flatMap { $0.text.marks.marks }.filter { $0.type == .object }.map(\.param)
             XCTAssertEqual(linked, document.blocks.flatMap { $0.links ?? [] }.map { ids[$0.document] ?? "" })
             let wantedBacklinks = Set(channel.documents.filter { other in
