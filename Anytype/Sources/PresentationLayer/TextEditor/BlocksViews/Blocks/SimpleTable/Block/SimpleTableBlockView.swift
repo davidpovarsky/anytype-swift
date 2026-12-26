@@ -46,6 +46,10 @@ final class SimpleTableBlockView: UIView, BlockContentView {
             )
         )
 
+        viewModel?.$isRightToLeft.sink { [weak spreadsheetLayout] isRightToLeft in
+            spreadsheetLayout?.isRightToLeft = isRightToLeft
+        }.store(in: &modelsSubscriptions)
+
         viewModel?.$widths.sink { [weak spreadsheetLayout] width in
             spreadsheetLayout?.itemWidths = width
         }.store(in: &modelsSubscriptions)

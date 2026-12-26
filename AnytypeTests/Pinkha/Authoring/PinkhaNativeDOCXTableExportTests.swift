@@ -32,7 +32,7 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
             XCTAssertEqual(tables.count, 1, "Native cells must be an editable table, not loose paragraphs")
             guard let actual = tables.first else { continue }
             XCTAssertTrue(actual.descendants("w:bidiVisual").isEmpty,
-                          "Original physical columns remain left-to-right even for Hebrew text")
+                          "Only the table's own direction mirrors it, not Hebrew text in one of its cells")
             XCTAssertEqual(actual.descendants("w:gridCol").count, 2)
             let rows = actual.children.filter { $0.name == "w:tr" }
             XCTAssertEqual(rows.count, 2)

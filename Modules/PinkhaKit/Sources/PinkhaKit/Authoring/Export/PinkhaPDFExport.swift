@@ -309,17 +309,20 @@ public enum PinkhaPDFExport {
         let id: String
         let cells: [ParagraphLayout?]
         let isHeader: Bool
+        /// Paints the first cell on the right. Cells, frames and tags keep the stored order.
+        let isRightToLeft: Bool
         private let padding: CGFloat = 6
         private let fragment: Fragment?
 
-        init(tableID: String, id: String, cells: [ParagraphLayout?], isHeader: Bool) {
+        init(tableID: String, id: String, cells: [ParagraphLayout?], isHeader: Bool, isRightToLeft: Bool) {
             self.tableID = tableID; self.id = id; self.cells = cells; self.isHeader = isHeader
+            self.isRightToLeft = isRightToLeft
             fragment = nil
         }
 
         private init(original: TableRowLayout, fragment: Fragment) {
             tableID = original.tableID; id = original.id; cells = original.cells
-            isHeader = original.isHeader; self.fragment = fragment
+            isHeader = original.isHeader; isRightToLeft = original.isRightToLeft; self.fragment = fragment
         }
 
         func height(width: CGFloat) throws -> CGFloat {
@@ -406,7 +409,8 @@ public enum PinkhaPDFExport {
                 guard let cell else { cellFrames.append(start..<start); continue }
                 let range = fragment?.ranges[column] ?? (0..<cell.text.length)
                 guard !range.isEmpty else { cellFrames.append(start..<start); continue }
-                let inner = CGRect(x: box.minX + CGFloat(column) * width + padding,
+                let position = isRightToLeft ? cells.count - 1 - column : column
+                let inner = CGRect(x: box.minX + CGFloat(position) * width + padding,
                     y: box.minY + padding, width: width - padding * 2, height: box.height - padding * 2)
                 let page = try cell.makePage(from: range.lowerBound, in: inner)
                 guard page.range.location == range.lowerBound, page.range.length == range.count else {
@@ -1609,7 +1613,8 @@ public enum PinkhaPDFExport {
                     }
                     cells.append(try ParagraphLayout(cellText, pageHeight: page.height, paragraphSpacing: footnote ? 5 : 8))
                 }
-                let layout = TableRowLayout(tableID: block.id, id: row.id, cells: cells, isHeader: row.isHeader)
+                let layout = TableRowLayout(tableID: block.id, id: row.id, cells: cells, isHeader: row.isHeader,
+                                            isRightToLeft: table.isRightToLeft)
                 let fragments = try layout.fragments(width: content.width - CGFloat(indentation), maximumHeight: content.height)
                 for fragment in fragments {
                     for item in rowReferences where fragment.containsReference(at: item.reference.offset, column: item.column) {

@@ -25,6 +25,7 @@ final class DynamicCollectionView: EditorCollectionView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        (collectionViewLayout as? SpreadsheetLayout)?.keepRightToLeftPosition()
 
         if !bounds.size.equalTo(intrinsicContentSize) {
             invalidateIntrinsicContentSize()

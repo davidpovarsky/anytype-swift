@@ -231,6 +231,33 @@ final class PinkhaPDFTableExportTests: XCTestCase {
         }
     }
 
+    /// Without this a learner reads a Hebrew table from its last column to its first.
+    func testRightToLeftTablePaintsTheFirstColumnOnTheRight() throws {
+        let cells = try [("a", "FirstCell"), ("b", "MiddleCell"), ("c", "LastCell")].map {
+            try PinkhaAuthoringBlock(id: $0.0, text: .init(text: $0.1), direction: .leftToRight)
+        }
+        for rightToLeft in [false, true] {
+            let table = PinkhaAuthoringTable(columnIDs: ["1", "2", "3"], rows: [
+                .init(id: "row", isHeader: false, cellBlockIDs: ["a", "b", "c"])
+            ], isRightToLeft: rightToLeft)
+            for legacy in [false, true] {
+                let data = try PinkhaPDFExport.data(for: snapshot([try root(table)] + cells), legacyTags: legacy)
+                let pdf = try XCTUnwrap(PDFDocument(data: data))
+                let first = try selected("FirstCell", in: pdf).bounds
+                let middle = try selected("MiddleCell", in: pdf).bounds
+                let last = try selected("LastCell", in: pdf).bounds
+                let (left, right) = rightToLeft ? (last, first) : (first, last)
+                XCTAssertLessThan(left.maxX, middle.minX)
+                XCTAssertLessThan(middle.maxX, right.minX)
+                let logical = try actualText(data)
+                let positions = try ["FirstCell", "MiddleCell", "LastCell"].map {
+                    try XCTUnwrap(logical.range(of: $0)).lowerBound
+                }
+                XCTAssertEqual(positions, positions.sorted(), "Copying and VoiceOver keep the stored order")
+            }
+        }
+    }
+
     private func snapshot(_ blocks: [PinkhaAuthoringBlock]) -> PinkhaDocumentExportSnapshot {
         .init(spaceID: "table-space", objectID: "table-document", title: "",
               localeIdentifier: "he_IL", blocks: blocks)

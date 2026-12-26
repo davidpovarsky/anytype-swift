@@ -253,14 +253,18 @@ public enum PinkhaDOCXExport {
                 prefix = try paragraph(block, isFootnote: isFootnote, noteMarker: noteMarker,
                                        indentationRoot: indentationRoot)
             }
-            // Keep physical columns in original order. A logical RTL leading inset
-            // leaves space on the right; bidi belongs to each original cell paragraph.
-            let leftInset = block.direction.isRightToLeft(locale: snapshot.locale) ? 0 : Int(inset)
-            let tableIndent = leftInset == 0 ? "" : "<w:tblInd w:w=\"\(leftInset)\" w:type=\"dxa\"/>"
+            // Columns stay in their stored order; `bidiVisual` alone makes Word paint the
+            // first one on the right. Word then measures `tblInd` from the right edge too, so
+            // it is written only when the block's own indentation is on the table's first side.
+            // bidi of the text belongs to each original cell paragraph.
+            let blockIsRightToLeft = block.direction.isRightToLeft(locale: snapshot.locale)
+            let leadingInset = blockIsRightToLeft == table.isRightToLeft ? Int(inset) : 0
+            let tableIndent = leadingInset == 0 ? "" : "<w:tblInd w:w=\"\(leadingInset)\" w:type=\"dxa\"/>"
+            let visualOrder = table.isRightToLeft ? "<w:bidiVisual/>" : ""
             let borders = ["top", "left", "bottom", "right", "insideH", "insideV"].map {
                 "<w:\($0) w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/>"
             }.joined()
-            let properties = "<w:tblPr><w:tblW w:w=\"\(width)\" w:type=\"dxa\"/>" +
+            let properties = "<w:tblPr>\(visualOrder)<w:tblW w:w=\"\(width)\" w:type=\"dxa\"/>" +
                 "<w:jc w:val=\"left\"/>\(tableIndent)<w:tblBorders>\(borders)</w:tblBorders>" +
                 "<w:tblLayout w:type=\"fixed\"/><w:tblCellMar>" +
                 "<w:top w:w=\"80\" w:type=\"dxa\"/><w:left w:w=\"\(padding)\" w:type=\"dxa\"/>" +

@@ -70,7 +70,7 @@ final class SimpleTableSelectionOptionHandler {
 
         await fillSelectedRows()
 
-        switch action {
+        switch action.inStoredOrder(isRightToLeft: table.isRightToLeft()) {
         case .insertLeft:
             await uniqueColumns.asyncForEach {
                 try? await tableService.insertColumn(contextId: document.objectId, targetId: $0, position: .left)

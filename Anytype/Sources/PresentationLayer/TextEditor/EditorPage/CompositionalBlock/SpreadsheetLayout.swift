@@ -10,6 +10,19 @@ final class SpreadsheetLayout: UICollectionViewLayout {
         }
     }
 
+    /// The first column is on the right. Index paths keep the stored column order.
+    /// UIKit's own mirroring is not used: it follows the application's language rather
+    /// than the table's, and would leave the selection outline on the unmirrored side.
+    var isRightToLeft = false {
+        didSet {
+            guard isRightToLeft != oldValue else { return }
+            scrollAnchor = nil
+            prepare()
+            invalidateLayout()
+        }
+    }
+    private var scrollAnchor: ScrollAnchor?
+
     private var cachedSectionHeights = [Int: CGFloat]()
     private var attributes: [UICollectionViewLayoutAttributes] = []
     private var contentSize = CGSize.zero
@@ -30,6 +43,12 @@ final class SpreadsheetLayout: UICollectionViewLayout {
         invalidateCachedHeights()
         contentSize = .zero
         lastSelectedAttributes.removeAll()
+        scrollAnchor = nil
+    }
+
+    /// A right-to-left table narrower than the page rests against its right edge.
+    override func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool {
+        isRightToLeft && newBounds.width != collectionView?.bounds.width
     }
 
     override func invalidateLayout() {
@@ -126,6 +145,8 @@ final class SpreadsheetLayout: UICollectionViewLayout {
             return
         }
 
+        let columnsWidth = itemWidths.reduce(0, +) + 4
+        let contentWidth = isRightToLeft ? max(columnsWidth, visibleWidth) : columnsWidth
         var fullHeight: CGFloat = 0
         var originY: CGFloat = 2
         for sectionIndex in 0..<dataSource.allModels.count {
@@ -134,12 +155,14 @@ final class SpreadsheetLayout: UICollectionViewLayout {
                         return
                     }
 
-            var originX: CGFloat = 2
+            var originX: CGFloat = isRightToLeft ? contentWidth - 2 : 2
             fullHeight = fullHeight + maxSectionHeight
 
             for row in 0..<dataSource.allModels[sectionIndex].count {
                 guard let rowWidth = itemWidths[safe: row] else { continue }
                 let indexPath = IndexPath(row: row, section: sectionIndex)
+
+                if isRightToLeft { originX = originX - rowWidth }
 
                 let rowLayoutAttributes = UICollectionViewLayoutAttributes(forCellWith: indexPath)
                 rowLayoutAttributes.frame = .init(
@@ -149,18 +172,55 @@ final class SpreadsheetLayout: UICollectionViewLayout {
 
                 attributes.append(rowLayoutAttributes)
 
-                originX = originX + rowWidth
+                if !isRightToLeft { originX = originX + rowWidth }
             }
 
             originY = originY + maxSectionHeight
         }
 
+        // Before the outline, which has to cover the columns as they are now.
+        contentSize = .init(width: contentWidth, height: fullHeight + 10 + 2)
         selectionAttributes.frame = .init(origin: .zero, size: contentSize)
         selectionAttributes.zIndex = 14
 
         reselectSelectedCells()
+    }
 
-        contentSize = .init(width: itemWidths.reduce(0, +) + 4, height: fullHeight + 10 + 2)
+    private var visibleWidth: CGFloat {
+        guard let collectionView else { return 0 }
+        let inset = collectionView.adjustedContentInset
+        return max(0, collectionView.bounds.width - inset.left - inset.right)
+    }
+}
+
+// MARK: - Opening a wide right-to-left table at its first column
+
+extension SpreadsheetLayout {
+    private struct ScrollAnchor {
+        let contentWidth: CGFloat
+        let viewportWidth: CGFloat
+        /// How far the reader has scrolled from the first column.
+        let distance: CGFloat
+    }
+
+    /// UIKit measures scrolling from the left, so a wide table would open at its last
+    /// column, and a new column or a rotation would move the text being read. Called on
+    /// every layout pass, because UIKit clamps the offset before a resize reaches here.
+    func keepRightToLeftPosition() {
+        guard isRightToLeft, let collectionView, collectionView.bounds.width > 0,
+              !itemWidths.isEmpty else { return }
+        let inset = collectionView.adjustedContentInset
+        let viewportWidth = collectionView.bounds.width
+        let start = max(-inset.left, contentSize.width + inset.right - viewportWidth)
+        if let scrollAnchor, scrollAnchor.contentWidth == contentSize.width,
+           scrollAnchor.viewportWidth == viewportWidth {
+            self.scrollAnchor = .init(contentWidth: contentSize.width, viewportWidth: viewportWidth,
+                                      distance: start - collectionView.contentOffset.x)
+            return
+        }
+        let distance = min(max(0, scrollAnchor?.distance ?? 0), start + inset.left)
+        scrollAnchor = .init(contentWidth: contentSize.width, viewportWidth: viewportWidth, distance: distance)
+        collectionView.contentOffset.x = start - distance
     }
 }
 

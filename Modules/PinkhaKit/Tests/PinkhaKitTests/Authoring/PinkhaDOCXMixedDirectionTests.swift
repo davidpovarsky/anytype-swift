@@ -205,6 +205,28 @@ final class PinkhaDOCXMixedDirectionTests: XCTestCase {
         XCTAssertTrue(provenance.children.allSatisfy { $0.children.isEmpty && $0.characters.isEmpty })
     }
 
+    /// Without `bidiVisual` Word opens a Hebrew table with its first column on the left.
+    func testRightToLeftTableIsMirroredByWordAndKeepsTheStoredCellOrder() throws {
+        for rightToLeft in [false, true] {
+            let table = PinkhaAuthoringTable(columnIDs: ["one", "two"],
+                rows: [.init(id: "row", isHeader: false, cellBlockIDs: ["first", "second"])],
+                isRightToLeft: rightToLeft)
+            let blocks: [PinkhaAuthoringBlock] = [
+                .init(id: "table", text: try .init(text: ""), children: table.materializedCellBlockIDs,
+                      direction: .rightToLeft, table: table),
+                .init(id: "first", text: try .init(text: "שיטה"), direction: .rightToLeft),
+                .init(id: "second", text: try .init(text: "ראיה"), direction: .rightToLeft)
+            ]
+            let document = try parse(part("word/document.xml", PinkhaDOCXExport.parts(for: snapshot(blocks, title: ""))))
+            let actual = try only(document.descendants("w:tbl"))
+            let properties = try child("w:tblPr", actual).children.map(\.name)
+            // The schema requires this position; Word reports a damaged file otherwise.
+            XCTAssertEqual(properties.first, rightToLeft ? "w:bidiVisual" : "w:tblW")
+            XCTAssertEqual(properties.filter { $0 == "w:bidiVisual" }.count, rightToLeft ? 1 : 0)
+            XCTAssertEqual(actual.descendants("w:tc").map(\.visibleText), ["שיטה", "ראיה"])
+        }
+    }
+
     func testTitleTableAndCalloutKeepOriginalDirectionGeometryAndBlockOrder() throws {
         let title = "Title כותרת"
         let left = "Left מקור"

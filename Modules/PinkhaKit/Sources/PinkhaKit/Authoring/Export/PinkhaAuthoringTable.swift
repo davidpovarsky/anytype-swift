@@ -19,10 +19,13 @@ public struct PinkhaAuthoringTable: Sendable, Equatable {
     /// Preserve the original column order independently of each cell's bidi text.
     public let columnIDs: [String]
     public let rows: [Row]
+    /// The first column is painted on the right. `columnIDs` and `rows` keep the stored order.
+    public let isRightToLeft: Bool
 
-    public init(columnIDs: [String], rows: [Row]) {
+    public init(columnIDs: [String], rows: [Row], isRightToLeft: Bool = false) {
         self.columnIDs = columnIDs
         self.rows = rows
+        self.isRightToLeft = isRightToLeft
     }
 
     var materializedCellBlockIDs: [String] {

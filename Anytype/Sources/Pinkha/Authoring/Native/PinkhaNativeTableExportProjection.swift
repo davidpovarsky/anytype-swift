@@ -46,7 +46,8 @@ enum PinkhaNativeTableExportProjection {
         }
     }
 
-    static func build(blocks: [Anytype_Model_Block], container: any InfoContainerProtocol) throws -> Projection {
+    static func build(blocks: [Anytype_Model_Block], container: any InfoContainerProtocol,
+                      locale: Locale = .current) throws -> Projection {
         guard blocks.contains(where: { if case .some(.table) = $0.content { return true }; return false }) else {
             return Projection()
         }
@@ -173,7 +174,8 @@ enum PinkhaNativeTableExportProjection {
                     }
                 }
             }
-            projection.tables[block.id] = .init(columnIDs: columns.childrenIds, rows: projectedRows)
+            projection.tables[block.id] = .init(columnIDs: columns.childrenIds, rows: projectedRows,
+                                                 isRightToLeft: computed.isRightToLeft(locale: locale))
         }
         return projection
     }

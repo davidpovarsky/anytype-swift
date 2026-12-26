@@ -143,6 +143,55 @@ final class SimpleTableSubscriptionLifetimeTests: XCTestCase {
         XCTAssertEqual(fixture.view.spreadsheetLayout.itemWidths, [170, 170])
         fixture.assertOriginalModelsUnchanged()
     }
+
+    /// Without this the first column of a Hebrew table is its left one.
+    func testHebrewTableStartsOnTheRightAndEnglishTableIsUnchanged() async throws {
+        let fixture = try TableSubscriptionLifetimeFixture()
+        defer { fixture.close() }
+        let collection = try fixture.collection()
+        func frame(_ column: Int) throws -> CGRect {
+            try XCTUnwrap(collection.layoutAttributesForItem(at: IndexPath(item: column, section: 0))).frame
+        }
+
+        _ = try await fixture.bind(table: "a")
+        XCTAssertEqual(try frame(0).minX, 2)
+        XCTAssertEqual(try frame(1).minX, 172)
+        XCTAssertEqual(collection.contentSize.width, 344)
+
+        _ = try await fixture.bind(table: "hebrew")
+        XCTAssertEqual(try frame(1).maxX, try frame(0).minX)
+        XCTAssertEqual(try frame(0).maxX, collection.contentSize.width - 2)
+        let right = collection.convert(try frame(0), to: fixture.view).maxX
+        XCTAssertEqual(right, fixture.view.bounds.width - 22, accuracy: 1, "It rests against the right edge")
+
+        // Wider than the screen: it opens at the first column and stays with the reader.
+        let width = fixture.view.frame.width
+        fixture.view.frame.size.width = 240
+        fixture.layout()
+        XCTAssertEqual(collection.convert(try frame(0), to: fixture.view).maxX, 218, accuracy: 1)
+        collection.contentOffset.x -= 60
+        fixture.layout()
+        fixture.view.frame.size.width = 260
+        fixture.layout()
+        XCTAssertEqual(collection.convert(try frame(0), to: fixture.view).maxX, 298, accuracy: 1)
+        fixture.view.frame.size.width = width
+        fixture.layout()
+
+        _ = try await fixture.bind(table: "a")
+        XCTAssertEqual(try frame(0).minX, 2)
+        XCTAssertEqual(collection.contentOffset.x, -20, accuracy: 1)
+        fixture.assertOriginalModelsUnchanged()
+    }
+
+    func testColumnMenuNamesTheSidesOfTheScreen() {
+        let sides: [SimpleTableColumnMenuItem] = [.insertLeft, .insertRight, .moveLeft, .moveRight]
+        XCTAssertEqual(sides.map { $0.inStoredOrder(isRightToLeft: false) }, sides)
+        XCTAssertEqual(sides.map { $0.inStoredOrder(isRightToLeft: true) },
+                       [.insertRight, .insertLeft, .moveRight, .moveLeft])
+        for item in SimpleTableColumnMenuItem.allCases where !sides.contains(item) {
+            XCTAssertEqual(item.inStoredOrder(isRightToLeft: true), item)
+        }
+    }
 }
 
 @MainActor
@@ -171,6 +220,7 @@ private final class TableSubscriptionLifetimeFixture {
         let view = SimpleTableBlockView(frame: .zero)
         let container = InfoContainer()
         let models = Self.models(table: "a") + Self.models(table: "b")
+            + Self.models(table: "hebrew", text: "שיטת רש״י")
         models.forEach { container.add($0) }
 
         let document = MockBaseDocument(
@@ -178,7 +228,7 @@ private final class TableSubscriptionLifetimeFixture {
             details: ObjectDetails(id: "table-subscription-document", values: [:]))
         document.mockSpaceId = "table-subscription-space"
         document.mockInfoContainer = container
-        document.mockChildren = models.filter { $0.id == "table-a" || $0.id == "table-b" }
+        document.mockChildren = models.filter { ["table-a", "table-b", "table-hebrew"].contains($0.id) }
         document.mockPermissions.canEditBlocks = true
         document.mockPermissions.editBlocks = .edit
 
@@ -246,6 +296,14 @@ private final class TableSubscriptionLifetimeFixture {
         throw TableSubscriptionLifetimeFailure.originalTableNotMounted
     }
 
+    func layout() {
+        view.setNeedsLayout()
+        for _ in 0..<3 {
+            view.layoutIfNeeded()
+            (try? collection())?.layoutIfNeeded()
+        }
+    }
+
     func collection() throws -> EditorCollectionView {
         try XCTUnwrap(descendant(EditorCollectionView.self, in: view))
     }
@@ -293,7 +351,7 @@ private final class TableSubscriptionLifetimeFixture {
         "table-\(table)-row-\(row)-table-\(table)-column-\(column)"
     }
 
-    private static func models(table: String) -> [BlockInformation] {
+    private static func models(table: String, text: String? = nil) -> [BlockInformation] {
         let tableID = "table-\(table)"
         let columnsID = "\(tableID)-columns"
         let rowsID = "\(tableID)-rows"
@@ -310,7 +368,7 @@ private final class TableSubscriptionLifetimeFixture {
             result.append(block(rowIDs[row], .tableRow(.init(isHeader: row == 0)), children: cellIDs))
             for (column, id) in cellIDs.enumerated() {
                 result.append(block(id, .text(.plain(
-                    "\(tableID) \(row)/\(column) מָקוֹר English 👩🏽‍💻", contentType: .text))))
+                    text ?? "\(tableID) \(row)/\(column) מָקוֹר English 👩🏽‍💻", contentType: .text))))
             }
         }
         return result

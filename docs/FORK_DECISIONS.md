@@ -69,3 +69,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Icon:** `PinkhaMiniAppsHostStrings.symbol`. Anytype's own `extension-puzzle` was compared and ruled out for now: it is a filled glyph and looks heavy beside the bar's thin outlines. The grid was replaced because Anytype uses it for the gallery view.
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
+
+## 2026-12-26 — A Hebrew table starts from the right
+
+- **Problem:** Anytype paints the first column on the left in every language, so a Hebrew table was read backwards, in the editor and in Word and PDF.
+- **Decision (owner approved):** the table's own text decides. Every cell votes by its letters (`PinkhaTableDirectionPolicy`); a table without a majority follows the application's language. English tables are unchanged.
+- **How:** presentation only. The stored column order, copied text and PDF tags do not change, so other Anytype clients see the same table. `SpreadsheetLayout` places the columns, Word gets `bidiVisual`, and the PDF places the cells itself.
+- **Column menu:** "left" and "right" mean the sides of the screen, so they are swapped before they reach Heart, which means before and after.
+- **Rejected:** reversing the stored columns (every other client would then show the table backwards); UIKit's `flipsHorizontallyInOppositeLayoutDirection` (it follows the application's language, so an English table would turn too, and the selection outline is drawn from unmirrored frames); a saved setting per table (nothing in Heart holds it).
+- **Guard:** `PinkhaTableDirectionPolicyTests`, `SimpleTableSubscriptionLifetimeTests`, and the right-to-left cases in the PDF and DOCX table tests.

@@ -18,6 +18,7 @@ final class PinkhaNativeTableExportSnapshotTests: XCTestCase {
         let result = try PinkhaNativeTableExportProjection.build(blocks: raw, container: container)
         let table = try XCTUnwrap(result.tables["table"])
         XCTAssertEqual(table.columnIDs, ["column-b", "column-a"])
+        XCTAssertTrue(table.isRightToLeft, "Two of its three cells are Hebrew")
         XCTAssertEqual(table.rows.map(\.id), ["row-1", "row-2"])
         XCTAssertTrue(table.rows[0].isHeader)
         XCTAssertEqual(table.rows[0].cellBlockIDs, ["row-1-column-b", "row-1-column-a"])

@@ -17,6 +17,7 @@ final class SimpleTableViewModel {
     private var tableBlockInfoProvider: BlockModelInfomationProvider
 
     @Published var widths = [CGFloat]()
+    @Published private(set) var isRightToLeft = false
 
     private var cancellables = [AnyCancellable]()
 
@@ -83,6 +84,10 @@ final class SimpleTableViewModel {
 
         let widths = [CGFloat](repeating: 170, count: numberOfColumns)
 
+        // Before the widths, which make the layout place the columns at once.
+        let isRightToLeft = ComputedTable(blockInformation: tableBlockInfoProvider.info,
+                                          infoContainer: document.infoContainer)?.isRightToLeft() ?? false
+        if self.isRightToLeft != isRightToLeft { self.isRightToLeft = isRightToLeft }
         if self.widths != widths { self.widths = widths }
 
         dataSource?.update(

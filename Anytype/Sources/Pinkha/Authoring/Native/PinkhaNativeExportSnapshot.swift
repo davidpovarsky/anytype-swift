@@ -354,7 +354,8 @@ enum PinkhaNativeExportSnapshot {
         let indentations = exportIndentations(in: nativeInfos)
         var tableProjection = PinkhaNativeTableExportProjection.Projection()
         if !forNavigation {
-            tableProjection = try PinkhaNativeTableExportProjection.build(blocks: ordered, container: container)
+            tableProjection = try PinkhaNativeTableExportProjection.build(blocks: ordered, container: container,
+                                                                             locale: locale)
             for id in tableProjection.structuralIDs where citations[id]?.isEmpty == false {
                 throw Failure.unsupportedContent("source citation attached to native table structure")
             }
