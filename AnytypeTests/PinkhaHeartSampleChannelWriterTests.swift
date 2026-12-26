@@ -18,12 +18,38 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
         try XCTSkipUnless(environment["PINKHA_DISPOSABLE_HEART"] == "1", "Needs a disposable simulator")
         try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
         let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSampleChannelPilot.json")
+            .appendingPathComponent("Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSampleChannel.json")
         let channel = try PinkhaSampleChannel.decode(Data(contentsOf: fixture))
-        let (spaceID, manifest) = try await makeDisposableSpace(name: channel.title)
-
-        let ids = try await PinkhaHeartSampleChannelWriter().write(channel, spaceID: spaceID, manifest: manifest)
-        XCTAssertEqual(Set(ids.keys), Set(channel.documents.map(\.key)))
+        try await makeDisposableAccount()
+        // As in the app: the account's first space is open while the channel is written beside it.
+        let clock = ContinuousClock(), started = clock.now
+        let spaceID = try await PinkhaSampleChannelInstaller.shared.add(channel)
+        print("SAMPLE_CHANNEL_WRITTEN in \(clock.now - started)")
+        _ = try await Container.shared.activeSpaceManager().setActiveSpace(spaceId: spaceID)
+        let manifest = try await Container.shared.pinkhaBootstrapStateManager().awaitReadiness(
+            spaceId: spaceID, timeoutSeconds: 60)
+        let created = try await Container.shared.searchMiddleService().search(
+            spaceId: spaceID, filters: [], keys: [BundledPropertyKey.id.rawValue, BundledPropertyKey.name.rawValue,
+                BundledPropertyKey.type.rawValue, BundledPropertyKey.setOf.rawValue, manifest.parentPropertyKey], limit: 0)
+        var ids: [String: String] = [:]
+        for document in channel.documents {
+            ids[document.key] = try XCTUnwrap(created.first { $0.name == document.title }?.id, document.key)
+        }
+        for list in channel.lists ?? [] {
+            let details = try XCTUnwrap(created.first { $0.name == list.title }, list.key)
+            XCTAssertEqual(details.stringArrayValue(for: BundledPropertyKey.setOf.rawValue),
+                           [manifest.registeredDocumentTypes[list.kind.rawValue] ?? ""])
+            ids[list.key] = details.id
+        }
+        let folders = created.filter { $0.type == manifest.folderTypeId }
+        XCTAssertEqual(Set(folders.map(\.name)), Set((channel.folders ?? []).map(\.title)))
+        for (key, folder) in channel.documents.map({ ($0.key, $0.folder) }) + (channel.lists ?? []).map({ ($0.key, $0.folder) }) {
+            let title = channel.folders?.first { $0.key == folder }?.title
+            XCTAssertEqual(created.first { $0.id == ids[key] }?.stringArrayValue(for: manifest.parentPropertyKey) ?? [],
+                           folders.filter { $0.name == title }.map(\.id), key)
+        }
+        let view = Container.shared.spaceViewsStorage().spaceView(spaceId: spaceID)
+        XCTAssertEqual(view?.homepage, channel.home.flatMap { ids[$0] }.map { .object(objectId: $0) })
         Container.shared.documentsProvider.reset()
         Container.shared.openedDocumentProvider.reset()
 
@@ -50,13 +76,17 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
             let wantedNotes = document.blocks.flatMap { $0.notes ?? [] }
             XCTAssertEqual(notes.issues, [])
             XCTAssertEqual(notes.entries.map { $0.bodyBlocks.map(\.text.text) }, wantedNotes.map { [$0.body] })
-            let wantedTexts = document.blocks.map(\.text)
+            let wantedTexts = document.blocks.filter { $0.style != .table }.map(\.text)
             XCTAssertEqual(snapshot.blocks.map(\.text.text).filter(Set(wantedTexts).contains), wantedTexts)
 
             // Links, from this document and back from the documents it names.
             let native = try await ClientCommands.objectShow(.with {
                 $0.contextID = id; $0.objectID = id; $0.spaceID = spaceID
             }).invoke().objectView
+            let cells = Dictionary(native.blocks.map { ($0.id, $0.text.text) }, uniquingKeysWith: { first, _ in first })
+            let tables = native.blocks.filter { if case .table = $0.content { true } else { false } }
+            XCTAssertEqual(tables.count, document.blocks.filter { $0.style == .table }.count)
+            for text in document.blocks.flatMap({ $0.rows ?? [] }).joined() { XCTAssertTrue(cells.values.contains(text), text) }
             let linked = native.blocks.flatMap { $0.text.marks.marks }.filter { $0.type == .object }.map(\.param)
             XCTAssertEqual(linked, document.blocks.flatMap { $0.links ?? [] }.map { ids[$0.document] ?? "" })
             let wantedBacklinks = Set(channel.documents.filter { other in
@@ -92,20 +122,13 @@ final class PinkhaHeartSampleChannelWriterTests: XCTestCase {
         }
     }
 
-    private func makeDisposableSpace(name: String) async throws -> (String, PinkhaSpaceManifest) {
+    private func makeDisposableAccount() async throws {
         Container.shared.serverConfigurationStorage().setupCurrentConfiguration(config: .localOnly)
         let auth = Container.shared.authService()
         let mnemonic = try await auth.createWallet()
         try Container.shared.seedService().saveSeed(mnemonic)
-        _ = try await auth.createAccount(name: "Sample channel", iconOption: 1, imagePath: "")
-        let spaceID = try await Container.shared.workspaceService().createSpace(
-            name: name, iconOption: 1, accessType: .private,
-            useCase: .none, withChat: false, spaceType: .regular).spaceID
-        _ = try await Container.shared.activeSpaceManager().setActiveSpace(spaceId: spaceID)
-        PinkhaBootstrapHook.handleSpaceActivated(spaceId: spaceID)
-        let manifest = try await Container.shared.pinkhaBootstrapStateManager().awaitReadiness(
-            spaceId: spaceID, timeoutSeconds: 60)
-        return (spaceID, manifest)
+        let account = try await auth.createAccount(name: "Sample channel", iconOption: 1, imagePath: "")
+        _ = try await Container.shared.activeSpaceManager().setActiveSpace(spaceId: account.info.accountSpaceId)
     }
 
     private func wait(_ label: String, _ condition: () -> Bool) async throws {

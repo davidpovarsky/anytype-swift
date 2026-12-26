@@ -56,6 +56,7 @@ public enum PinkhaBootstrapHook {
                     return manifest
                 }
                 stateManager.setState(.ready(manifest), for: spaceId, claim: claim)
+                await PinkhaSampleChannelInstaller.shared.resumeIfNeeded()
             } catch PinkhaBootstrapAdmissionError.accountClosed {
                 stateManager.setState(.uninitialized, for: spaceId, claim: claim)
             } catch {

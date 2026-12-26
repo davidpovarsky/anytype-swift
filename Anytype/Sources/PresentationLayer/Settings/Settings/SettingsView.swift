@@ -90,6 +90,8 @@ struct SettingsView: View {
                         imageAsset: .Settings.spaces,
                         onTap: { model.onSpacesTap() }
                     )
+
+                    PinkhaSampleChannelSettingsRow()
                     
                     SettingsSectionItemView(
                         name: Loc.FileStorage.Local.title,

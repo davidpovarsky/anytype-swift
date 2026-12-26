@@ -8,6 +8,10 @@ public extension PinkhaSampleChannel {
         var notes: [String] = []
         var questions: [String] = []
         for block in document.blocks {
+            if block.style == .table {
+                parts.append(Self.table(block.rows ?? []))
+                continue
+            }
             let whole = block.text as NSString
             var line = ""
             var position = 0
@@ -32,6 +36,7 @@ public extension PinkhaSampleChannel {
                 parts.append("> " + line + label)
             case .bullet: parts.append("- " + line)
             case .checkbox: parts.append("- [ ] " + line)
+            case .table: break
             }
             if let question = block.question {
                 let answer = question.resolution.isEmpty ? "" : " תשובה: " + question.resolution
@@ -50,9 +55,21 @@ public extension PinkhaSampleChannel {
         return parts.joined(separator: "\n\n") + "\n"
     }
 
+    /// Any has no list that fills itself, so a list becomes links to the documents it shows.
+    func markdown(for list: List, link: (_ documentKey: String) throws -> String) throws -> String {
+        try documents.filter { $0.kind == list.kind }
+            .map { "- [\(Self.escape($0.title))](\(try link($0.key)))" }.joined(separator: "\n\n") + "\n"
+    }
+
+    private static func table(_ rows: [[String]]) -> String {
+        var lines = rows.map { "| " + $0.map(escape).joined(separator: " | ") + " |" }
+        lines.insert("|" + String(repeating: " --- |", count: rows.first?.count ?? 0), at: min(1, lines.count))
+        return lines.joined(separator: "\n")
+    }
+
     private static func escape(_ text: String) -> String {
         text.reduce(into: "") { result, character in
-            if "\\`*_[]<>#".contains(character) { result.append("\\") }
+            if "\\`*_[]<>#|".contains(character) { result.append("\\") }
             result.append(character)
         }
     }

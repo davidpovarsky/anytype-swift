@@ -9,6 +9,7 @@ import PinkhaAnyHost
 import PinkhaAnyEngine
 import PinkhaSharing
 import PinkhaManagedIdentity
+import PinkhaKit
 
 /// An observation of the currently selected destination, never a native lease.
 /// Account and Space IDs stay explicit even when cached display metadata is absent.
@@ -550,6 +551,13 @@ public struct AnyNativeRootView: View {
                         .accessibilityIdentifier("any-native-space-create")
                         .disabled(model.newSpaceName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .padding(16)
+                }
+                if let channel = PinkhaSampleChannel.bundled {
+                    Button { model.createSampleChannel(channel) } label: {
+                        AnyNativeRow(AnyDocumentPresentation.text("Add a sample channel"), icon: .system(name: "text.book.closed"))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("pinkha.sampleChannel.add")
                 }
                 Button { model.showingJoin = true } label: {
                     AnyNativeRow(AnyUIErrorText.text("Join a Space"), icon: .X24.addMembers)
@@ -1518,6 +1526,14 @@ fileprivate final class AnyNativeRootModel {
             let id = try await self.application.createSpace(name: name)
             try Task.checkCancellation()
             self.newSpaceName = ""
+            try await self.openSpaceOwned(id: id)
+        }
+    }
+
+    func createSampleChannel(_ channel: PinkhaSampleChannel) {
+        execute {
+            let id = try await self.application.createSampleChannel(channel)
+            try Task.checkCancellation()
             try await self.openSpaceOwned(id: id)
         }
     }

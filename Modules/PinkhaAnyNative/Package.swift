@@ -60,7 +60,7 @@ let package = Package(
     ] : []),
     targets: [
         .target(name: "PinkhaAnyNative", dependencies: ["PinkhaManagedIdentity", "PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
-            "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
+            "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaKit",
             .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin"),
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS])),
             .product(name: "Assets", package: "Assets", condition: .when(platforms: [.iOS]))],

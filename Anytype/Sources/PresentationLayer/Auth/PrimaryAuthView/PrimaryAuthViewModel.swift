@@ -121,6 +121,7 @@ final class PrimaryAuthViewModel {
             }
             try seedService.verifyEnrollmentSeed(state.mnemonic)
             
+            PinkhaSampleChannelInstaller.shared.addForNewAccount()
             onSuccess()
         } catch {
             createAccountError(error)

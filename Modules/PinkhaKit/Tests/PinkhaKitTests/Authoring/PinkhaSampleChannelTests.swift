@@ -4,8 +4,8 @@ import Testing
 
 @Suite("Sample channel content")
 struct PinkhaSampleChannelTests {
-    private func pilot() throws -> PinkhaSampleChannel {
-        let url = try #require(Bundle.module.url(forResource: "PinkhaSampleChannelPilot", withExtension: "json"))
+    private func full() throws -> PinkhaSampleChannel {
+        let url = try #require(Bundle.module.url(forResource: "PinkhaSampleChannel", withExtension: "json"))
         return try .decode(Data(contentsOf: url))
     }
 
@@ -16,13 +16,13 @@ struct PinkhaSampleChannelTests {
         """.utf8))
     }
 
-    @Test func pilotIsValidAndEveryDocumentIsLinkedBothWays() throws {
-        let channel = try pilot()
-        #expect(channel.documents.map(\.key) == ["summary", "chiddush", "research"])
+    @Test func everyDocumentIsLinkedAndHasOneThingToTry() throws {
+        let channel = try full()
+        let home = try #require(channel.home)
         for document in channel.documents {
-            let outgoing = document.blocks.flatMap { $0.links ?? [] }
-            #expect(!outgoing.isEmpty)
-            #expect(channel.documents.contains { other in
+            #expect(document.blocks.contains { !($0.links ?? []).isEmpty }, "\(document.key)")
+            #expect(document.blocks.filter { $0.text.hasPrefix("נסה בעצמך") }.count == 1, "\(document.key)")
+            #expect(document.key == home || channel.documents.contains { other in
                 other.key != document.key
                     && other.blocks.contains { ($0.links ?? []).contains { $0.document == document.key } }
             })
@@ -48,19 +48,35 @@ struct PinkhaSampleChannelTests {
         }
     }
 
+    @Test func refusesABrokenTable() {
+        #expect(throws: PinkhaSampleChannel.Failure.unevenTable(document: "a")) {
+            try channel(#"{"style":"table","text":"","rows":[["א","ב"],["ג"]]}"#)
+        }
+    }
+
     @Test func markdownKeepsEveryNoteAndQuestion() throws {
-        let channel = try pilot()
+        let channel = try full()
         for document in channel.documents {
             let text = try channel.markdown(for: document) { "any://\($0)" }
             for link in document.blocks.flatMap({ $0.links ?? [] }) { #expect(text.contains("](any://\(link.document))")) }
             for note in document.blocks.flatMap({ $0.notes ?? [] }) { #expect(text.contains(note.body)) }
             for question in document.blocks.compactMap(\.question) { #expect(text.contains(question.text)) }
         }
+        for list in channel.lists ?? [] {
+            let text = try channel.markdown(for: list) { "any://\($0)" }
+            for document in channel.documents {
+                #expect(text.contains("(any://\(document.key))") == (document.kind == list.kind))
+            }
+        }
         // Read by the check against the real Any server.
         if let folder = ProcessInfo.processInfo.environment["PINKHA_SAMPLE_MARKDOWN_OUT"] {
             for document in channel.documents {
                 try channel.markdown(for: document) { "any://{{\($0)}}" }
                     .write(toFile: folder + "/\(document.key).md", atomically: true, encoding: .utf8)
+            }
+            for list in channel.lists ?? [] {
+                try channel.markdown(for: list) { "any://{{\($0)}}" }
+                    .write(toFile: folder + "/\(list.key).md", atomically: true, encoding: .utf8)
             }
         }
     }

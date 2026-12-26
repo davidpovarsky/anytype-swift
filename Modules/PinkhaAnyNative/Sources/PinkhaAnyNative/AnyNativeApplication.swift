@@ -2,6 +2,7 @@ import Foundation
 import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyIntegration
+import PinkhaKit
 import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaHanlinCore
@@ -603,6 +604,47 @@ public actor AnyNativeApplication {
             }
             return id
         }
+    }
+
+    /// Writes the sample channel into a new Space. If anything fails the new Space is removed,
+    /// so half a channel is never left behind.
+    public func createSampleChannel(_ channel: PinkhaSampleChannel) async throws -> String {
+        try channel.validate()
+        let space = try await createSpace(name: channel.title)
+        do {
+            try await transition {
+                let client = try await self.accountClient(requireBackup: true)
+                let objects = ["v1", "spaces", space, "objects"]
+                // All objects exist before any text: links point both backwards and forwards.
+                var ids: [String: String] = [:]
+                for (key, title) in channel.documents.map({ ($0.key, $0.title) })
+                    + (channel.lists ?? []).map({ ($0.key, $0.title) }) {
+                    let value = try await client.requestJSON(method: "POST", path: objects, body: .object([
+                        "type": .string("page"),
+                        "initialProperties": .object(["any": .object(["name": .string(title)])])]))
+                    guard let id = (value["objectId"] ?? value["id"])?.string, AnyEditorBlock.validID(id) else {
+                        throw AnyNativeApplicationError.malformedResponse
+                    }
+                    ids[key] = id
+                }
+                let link: (String) throws -> String = { key in
+                    guard let id = ids[key] else { throw PinkhaSampleChannel.Failure.unknownKey(key) }
+                    return "any://" + id
+                }
+                var bodies = try channel.documents.map { ($0.key, try channel.markdown(for: $0, link: link)) }
+                bodies += try (channel.lists ?? []).map { ($0.key, try channel.markdown(for: $0, link: link)) }
+                for (key, body) in bodies {
+                    guard let id = ids[key] else { throw PinkhaSampleChannel.Failure.unknownKey(key) }
+                    _ = try await client.requestJSON(method: "PUT",
+                        path: objects + [id, "editor", "editor_blocks", "markdown"],
+                        body: .object(["content": .string(body)]))
+                }
+            }
+        } catch {
+            try? await deleteSpace(id: space)
+            throw error
+        }
+        return space
     }
 
     /// Joining uses the native coordinator protocol; a pending HTTP 202 never
