@@ -170,7 +170,7 @@ final class PinkhaHeartSampleChannelWriter {
             $0.position = .bottom
             $0.rows = UInt32(rows.count)
             $0.columns = UInt32(rows.first?.count ?? 0)
-            $0.withHeaderRow = true
+            $0.withHeaderRow = false
         }).invoke().blockID
         let blocks = try await ClientCommands.objectShow(.with {
             $0.contextID = objectID
@@ -189,10 +189,15 @@ final class PinkhaHeartSampleChannelWriter {
         }).invoke()
         for (rowID, row) in zip(rowIDs, rows) {
             for (columnID, text) in zip(columnIDs, row) {
+                // Bold instead of Heart's header row: that one has a background colour, which the
+                // Word and PDF export refuses.
+                let bold = rowID == rowIDs.first
+                    ? [Self.mark(.bold, "", NSRange(location: 0, length: text.utf16.count))] : []
                 try await ClientCommands.blockTextSetText(.with {
                     $0.contextID = objectID
                     $0.blockID = rowID + "-" + columnID
                     $0.text = text
+                    $0.marks = .with { $0.marks = bold }
                 }).invoke()
             }
         }
