@@ -554,7 +554,7 @@ public struct AnyNativeRootView: View {
                 }
                 if let channel = PinkhaSampleChannel.bundled {
                     Button { model.createSampleChannel(channel) } label: {
-                        AnyNativeRow(AnyDocumentPresentation.text("Add a sample channel"), icon: .system(name: "text.book.closed"))
+                        AnyNativeRow(AnyUIErrorText.text("Add a sample channel" as PinkhaText), icon: .system(name: "text.book.closed"))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("pinkha.sampleChannel.add")
