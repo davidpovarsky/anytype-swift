@@ -69,3 +69,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Icon:** `PinkhaMiniAppsHostStrings.symbol`. Anytype's own `extension-puzzle` was compared and ruled out for now: it is a filled glyph and looks heavy beside the bar's thin outlines. The grid was replaced because Anytype uses it for the gallery view.
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
+
+## 2026-12-26 — Repeated question saves
+
+- **Before:** the ordinary Heart test exercises 25 saves alongside typing and footnotes without presenting the question editor. The authoring UI test exercises one save in a different document.
+- **Change:** build the UI test target with `PINKHA_QUESTION_SAVE_STRESS` and select only `testFiftyHebrewQuestionSavesWithKeyboard`. Set `PINKHA_QUESTION_SAVE_STRESS_PAGE` to the freshly prepared disposable Heart Page ID. Ordinary builds omit the method.
+- **Why:** one freeze in 24 saves was reported on a Hebrew iPad simulator running iOS 27.2. The question reportedly survived. The sampled waits during keyboard layout and asynchronous rendering are consistent with lock inversion, but do not establish a cycle or its trigger.
+- **Preserve:** the test is designed to observe the typed draft, enabled Save and visible keyboard together before a single tap, then sheet disappearance, a newly observed matching row and a responsive Add menu. It has not yet run in the app. It does not check cold persistence. The separate in-memory test checks the full collection after every write.
