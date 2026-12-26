@@ -175,6 +175,11 @@ struct PinkhaAuthoringLibraryNavigation {
         pendingSearch = nil
     }
 
+    var isDetached: Bool {
+        pending == nil && pendingSearch == nil && activeOverlayID == nil
+            && completedOverlayID == nil && consumedScope == nil
+    }
+
     mutating func detach() {
         pending = nil
         pendingSearch = nil
@@ -956,7 +961,9 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private func detach() {
         libraryRequestContext = nil
         sourceOverlay = PinkhaAuthoringCompactSidebar()
-        libraryNavigation.detach()
+        // A covered editor detaches on every window observation. Publishing without a change
+        // re-renders the host, which observes again: an endless loop at full CPU.
+        if !libraryNavigation.isDetached { libraryNavigation.detach() }
         navigationTask?.cancel(); navigationTask = nil; navigationEpoch &+= 1
         pendingNavigation = nil
         pendingAssociation = nil

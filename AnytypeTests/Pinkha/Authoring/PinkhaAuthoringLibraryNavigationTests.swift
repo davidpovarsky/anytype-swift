@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import XCTest
 @testable import Anytype
@@ -296,6 +297,24 @@ final class PinkhaAuthoringLibraryNavigationTests: XCTestCase {
         XCTAssertEqual(state.pending?.id, request.id)
         XCTAssertNotNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))
         withExtendedLifetime(ids) {}
+    }
+
+    func testDetachingAnIdleHostPublishesNothing() throws {
+        let model = PinkhaAuthoringNativeHostModel()
+        var changes = 0
+        let subscription = model.objectWillChange.sink { _ in changes += 1 }
+        model.disappear()
+        model.disappear()
+        XCTAssertEqual(changes, 0)
+
+        let ids = LibraryNavigationIdentities()
+        var state = PinkhaAuthoringLibraryNavigation()
+        XCTAssertTrue(state.isDetached)
+        _ = try XCTUnwrap(state.begin(destination: .library, scope: ids.scope(), requiresOverlay: false))
+        XCTAssertFalse(state.isDetached)
+        state.detach()
+        XCTAssertTrue(state.isDetached)
+        withExtendedLifetime((ids, subscription)) {}
     }
 }
 
