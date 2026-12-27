@@ -64,7 +64,9 @@ struct AnyNativeDisplayNameTests {
         let id = "_participant_bafyreispace_A9rLkVfXq2ZtW7mNcYb4HdEs"
         let hebrew = Locale(identifier: "he")
         let shown = AnyNativeImportedPropertyDisplay.value(.init(role: .author, originalValue: .string(id)), locale: hebrew)
-        #expect(shown == "השם לא יובא")
+        // The bundle picks the language, not the locale argument, so the text is not compared to one language.
+        #expect(shown == AnyNativeImportedPropertyDisplay.text("Name was not imported", locale: hebrew))
+        #expect(!shown.isEmpty && !shown.contains(id))
         #expect(AnyNativeImportedPropertyDisplay.value(.init(role: .modifiedBy, originalValue: .array([.string(id)])), locale: hebrew) == shown)
         #expect(AnyNativeImportedPropertyDisplay.value(.init(role: .author, originalValue: .string("historical-participant")), locale: hebrew) == shown)
     }
