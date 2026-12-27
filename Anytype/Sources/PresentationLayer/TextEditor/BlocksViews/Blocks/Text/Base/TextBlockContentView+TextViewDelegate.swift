@@ -122,6 +122,6 @@ extension TextBlockContentView: CustomTextViewDelegate {
                   text[letter...].contains(where: \.isWhitespace) else { return }
             titleReplacement = .placed
         }
-        PinkhaTextDirectionUIKitAdapter.refreshAfterAttachment(in: input)
+        PinkhaTextDirectionUIKitAdapter.placeReplacedTitle(in: input)
     }
 }

@@ -922,6 +922,23 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         withExtendedLifetime(host) {}
     }
 
+    @Test("A replaced title does not keep the old paragraph direction, which misplaces the caret")
+    func replacedTitleFollowsItsOwnDirection() throws {
+        let (row, host) = titleRow("English title", interface: .forceRightToLeft)
+        let input = row.textView.textView
+        let old = NSMutableParagraphStyle()
+        old.baseWritingDirection = .leftToRight
+        input.textStorage.addAttribute(.paragraphStyle, value: old, range: NSRange(location: 0, length: input.textStorage.length))
+        input.typingAttributes[.paragraphStyle] = old
+        try replaceAll(in: input, with: "כותרת")
+        let stored = input.textStorage.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle
+        let typing = input.typingAttributes[.paragraphStyle] as? NSParagraphStyle
+        #expect(input.text == "כותרת" && input.textAlignment == .right)
+        #expect((stored?.baseWritingDirection ?? .natural) == .natural)
+        #expect((typing?.baseWritingDirection ?? .natural) == .natural)
+        withExtendedLifetime(host) {}
+    }
+
     @Test("Clearing a title and typing again also moves it")
     func clearedTitleMovesToItsSide() throws {
         let (row, host) = titleRow("English title", interface: .forceLeftToRight)
