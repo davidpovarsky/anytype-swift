@@ -67,6 +67,7 @@ LANES = {
             "testBasketAndAnchoredQuestionSurviveColdRelaunch",
             "testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent",
             "testFootnoteNavigationAndNativeUndo",
+            "testQuestionAfterFootnoteTapKeepsItsRow",
             "testOriginalQuickCaptureDraftSurvivesColdRelaunch",
             "testNativeExportFilesAndShareControls",
             "testNativeLockDisablesResearchWrites",

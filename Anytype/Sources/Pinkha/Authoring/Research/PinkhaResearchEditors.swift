@@ -100,7 +100,7 @@ struct PinkhaResearchQuestionEditor: View {
         var draft: PinkhaOpenQuestion
         if let existing = submitted ?? expected { draft = existing }
         else {
-            guard let blockID = model.selectedBlockID() else { throw PinkhaResearchError.missingBlock }
+            guard let blockID = model.questionBlockID() else { throw PinkhaResearchError.missingBlock }
             draft = try PinkhaOpenQuestion(spaceID: model.repository.spaceID, objectID: model.repository.objectID,
                 blockID: blockID, anchor: model.selectedAnchor(), text: text, kind: kind,
                 state: state, resolution: resolution)

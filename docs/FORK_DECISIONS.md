@@ -124,3 +124,11 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - The wait belongs outside both queues in `TextBlockActionHandler`. The direct `KeyboardActionHandler` probe deliberately holds the upper save until it sees Merge. Waiting there would deadlock that probe. It remains a diagnostic of the unguarded call.
 - This covers live rows in one editor. Another device, another window, direct formatting writes and a released upper row are outside the check. Heart has no atomic text precondition here.
 - Guards include `PinkhaRowMergeWaitTests`, `EditorRowMergeTests` and the disposable Heart test `testQueuedUpperTextSurvivesBackspaceReopenUndoAndRedo` for pointed Hebrew across reopen, Undo and Redo.
+
+## 2026-12-27 — A question can be added right after opening a footnote
+
+- **Was:** tapping a word with a footnote opens the note without focusing the row. The study board then had no row, so "New question" was disabled.
+- **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
+- **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
+- **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
+- **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`.

@@ -38,7 +38,8 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
         textView.pinkhaSemanticAnchorOpenURL = { [weak self, weak textView, weak model] url in
             guard let self, let textView, let model,
                   self.ownsDisplayedInput(textView, model: model) else { return }
-            do { openMarker(try PinkhaSemanticTextAnchor(markerURL: url)) }
+            let blockID = textContentView(containing: textView)?.pinkhaSemanticAnchorContext?.blockID
+            do { openMarker(try PinkhaSemanticTextAnchor(markerURL: url), sourceBlockID: blockID) }
             catch { presentMessage(PinkhaSemanticAnchorStrings.message(for: error)) }
         }
     }
@@ -156,7 +157,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
 
     /// The original link tap first gives a qualified native footnote its route.
     /// Explicit Sources actions continue to use the existing Inspector directly.
-    private func openMarker(_ anchor: PinkhaSemanticTextAnchor) {
+    private func openMarker(_ anchor: PinkhaSemanticTextAnchor, sourceBlockID: String?) {
         guard activeID == nil, let editor, let model = editor.viewModel,
               editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
               model.document.mode.isHandling, model.document.isOpened else { return }
@@ -165,6 +166,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
             return
         }
         cancelMarkerNavigation()
+        if let sourceBlockID { editor.markerTapped(blockID: sourceBlockID) }
         let id = UUID(), capturedEpoch = epoch
         let document = model.document
         markerNavigationID = id
@@ -179,7 +181,9 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
                 try Task.checkCancellation()
                 guard ownsMarkerNavigation(id, epoch: capturedEpoch, model: model,
                                            document: document, owner: owner) else { return }
-                if !handled {
+                if handled {
+                    if let sourceBlockID { editor.tappedMarkerDidOpenNote(blockID: sourceBlockID) }
+                } else {
                     finishMarkerNavigation(id)
                     openSources(anchor)
                 }

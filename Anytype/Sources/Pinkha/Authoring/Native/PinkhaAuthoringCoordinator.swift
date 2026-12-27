@@ -209,6 +209,7 @@ final class PinkhaAuthoringController: ObservableObject {
     private let windowID: String
     private let excerpt: SelectedExcerpt?
     private let blockIDAtEntry: String?
+    private let tappedBlockIDAtEntry: String?
     private let explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock?
     private var exportText: (blockID: String, text: String)?
     private let associations = AnytypeTorahAssociationRepository()
@@ -240,6 +241,8 @@ final class PinkhaAuthoringController: ObservableObject {
                 return block.blockId
             }
         blockIDAtEntry = blockID
+        // A block-menu entry owns its block; a tapped footnote must not replace it.
+        tappedBlockIDAtEntry = explicitBlockSelection == nil ? editor.pinkhaTappedMarkerBlockID : nil
         if let input, let blockID, let block = model.document.infoContainer.get(id: blockID) {
             excerpt = try? SelectedExcerpt(input: input, block: block,
                 spaceID: model.document.spaceId, objectID: model.document.objectId)
@@ -253,6 +256,16 @@ final class PinkhaAuthoringController: ObservableObject {
         guard (try? authorizeRead()) != nil, let blockIDAtEntry,
               document.infoContainer.get(id: blockIDAtEntry) != nil else { return nil }
         return blockIDAtEntry
+    }
+
+    /// Tapping a word with a footnote jumps to the note without focusing the row, so the
+    /// board had no row for a new question. Only the board uses this fallback: inserting
+    /// and searching keep their own target.
+    var questionBlockID: String? {
+        if let selectedBlockID { return selectedBlockID }
+        guard blockIDAtEntry == nil, (try? authorizeRead()) != nil, let tappedBlockIDAtEntry,
+              document.infoContainer.get(id: tappedBlockIDAtEntry) != nil else { return nil }
+        return tappedBlockIDAtEntry
     }
 
     var canEdit: Bool {
@@ -419,6 +432,7 @@ final class PinkhaAuthoringController: ObservableObject {
                 var ids = Set<String>()
                 return (session?.associationRecords.map(\.item) ?? []).filter { ids.insert($0.id).inserted }
             }, selectedBlockID: { [weak self] in self?.selectedBlockID },
+            questionBlockID: { [weak self] in self?.questionBlockID },
             selectedAnchor: { [weak self] in self?.selectedAnchor() },
             openSource: { [weak self] in self?.openSource($0, related: false) },
             openRelated: { [weak self] in self?.openSource($0, related: true) },
