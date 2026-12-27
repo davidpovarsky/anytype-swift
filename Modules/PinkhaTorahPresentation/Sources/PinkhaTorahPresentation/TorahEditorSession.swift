@@ -310,9 +310,11 @@ public final class TorahEditorSession {
 
     /// Opening sources is read-only. A later Link resolves again and performs
     /// the repository's final dispatch authorization and canonical readback.
-    public func presentSemanticAnchorSources(_ anchor: PinkhaSemanticTextAnchor) async throws {
+    public func presentSemanticAnchorSources(_ anchor: PinkhaSemanticTextAnchor,
+                                             validate: @MainActor () throws -> Void = {}) async throws {
         let context = TorahAssociationContext(spaceId: spaceId, objectId: objectId, scope: .semantic(anchor))
         try await requireResolvedSemanticAnchor(for: context)
+        try validate()
         presentSearch(scope: context.scope)
     }
 

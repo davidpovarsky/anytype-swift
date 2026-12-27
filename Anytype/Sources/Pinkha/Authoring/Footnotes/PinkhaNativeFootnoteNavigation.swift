@@ -50,6 +50,13 @@ enum PinkhaNativeFootnoteNavigation {
     static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool {
         let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
         let jump = editor.beginPinkhaJump()
+        return try await editor.whileLatestPinkhaJump(jump) {
+            try await openLatest(anchor: anchor, from: editor, context: context, jump: jump)
+        }
+    }
+
+    private static func openLatest(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController,
+                                   context: PinkhaNativeBlockNavigation.Context, jump: UInt64) async throws -> Bool {
         let model = try mountedModel(editor)
         guard let owner = model.pinkhaOriginalWriteOwner else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)

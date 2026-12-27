@@ -194,6 +194,13 @@ enum PinkhaNativeBlockNavigation {
     static func reveal(blockID: String, from editor: EditorPageController, jump: UInt64? = nil,
                        validateTarget: @escaping @MainActor () throws -> Void = {}) async throws {
         let jump = jump ?? editor.beginPinkhaJump()
+        try await editor.whileLatestPinkhaJump(jump) {
+            try await revealLatest(blockID: blockID, from: editor, jump: jump, validateTarget: validateTarget)
+        }
+    }
+
+    private static func revealLatest(blockID: String, from editor: EditorPageController, jump: UInt64,
+                                     validateTarget: @escaping @MainActor () throws -> Void) async throws {
         let context = try Context(editor: editor, presentation: .uncovered) { [weak editor] in
             try editor?.checkPinkhaJump(jump)
             try validateTarget()

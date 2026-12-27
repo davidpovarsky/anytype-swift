@@ -237,6 +237,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
         let capturedEpoch = epoch
         let document = model.document
         let id = UUID()
+        let jump = editor.pinkhaJump
         markerNavigationID = id
         markerNavigation = Task { @MainActor [weak self, weak editor, weak model, weak document, weak session] in
             guard let self else { return }
@@ -250,7 +251,8 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
 #if DEBUG && targetEnvironment(simulator)
                 observeSourceEntry("shared-source-session-enter")
 #endif
-                try await session.presentSemanticAnchorSources(anchor)
+                // Finding the marked words takes a moment; a jump made meanwhile is the newer request.
+                try await session.presentSemanticAnchorSources(anchor) { try editor.checkPinkhaJump(jump) }
 #if DEBUG && targetEnvironment(simulator)
                 observeSourceEntry("shared-source-session-return")
 #endif
@@ -259,7 +261,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
 #if DEBUG && targetEnvironment(simulator)
                 observeSourceEntry("shared-source-session-error", error: error)
 #endif
-                guard !Task.isCancelled, markerNavigationID == id, epoch == capturedEpoch,
+                guard !Task.isCancelled, markerNavigationID == id, epoch == capturedEpoch, editor.pinkhaJump == jump,
                       editor.viewModel === model, model.document === document, model.torahSession === session,
                       document.mode.isHandling, document.isOpened, editor.viewIfLoaded?.window != nil else { return }
                 presentMessage(PinkhaSemanticAnchorStrings.message(for: error))

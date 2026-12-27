@@ -25,6 +25,10 @@ final class EditorPageController: UIViewController {
     func checkPinkhaJump(_ jump: UInt64) throws {
         guard pinkhaJump == jump else { throw CancellationError() }
     }
+    /// An older jump that fails after a newer one began must end silently, not show its error.
+    func whileLatestPinkhaJump<T>(_ jump: UInt64, _ body: @MainActor () async throws -> T) async throws -> T {
+        do { return try await body() } catch { try checkPinkhaJump(jump); throw error }
+    }
     private weak var pinkhaHanlinRouteOwner: SpaceHubCoordinatorViewModel?
     // A later Chat or a detached/rebound editor cannot complete an earlier native return.
     var pinkhaHanlinPresentationID: UUID?
