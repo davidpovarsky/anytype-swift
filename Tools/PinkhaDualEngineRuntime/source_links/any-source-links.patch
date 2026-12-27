@@ -131,6 +131,130 @@ index 0000000..d04e5b3
 +	}
 +	return blocks, true, nil
 +}
+diff --git a/any/.runtime-artifacts/sdk-source/internal/spaceimpl/document_class.go b/any/.runtime-artifacts/sdk-source/internal/spaceimpl/document_class.go
+new file mode 100644
+index 0000000..5e021a9
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/internal/spaceimpl/document_class.go
+@@ -0,0 +1,10 @@
++package spaceimpl
++
++import "context"
++
++func (o *objectService) IsManagedDocument(ctx context.Context, id string) (bool, error) {
++	if _, err := o.Get(ctx, id); err != nil {
++		return false, err
++	}
++	return o.parent.store.IsManagedDocument(ctx, id)
++}
+diff --git a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class.go b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class.go
+new file mode 100644
+index 0000000..e006837
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class.go
+@@ -0,0 +1,69 @@
++package spaceobjects
++
++import (
++	"context"
++	"errors"
++	"fmt"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
++)
++
++const ordinaryDocumentChangeType = "object"
++
++// Root classes minted by runtimes that support managed documents. This runtime
++// never creates or edits them, but a synced space can carry one.
++var managedDocumentChangeTypes = map[string]struct{}{
++	"itorah-managed-document-v1":        {},
++	"itorah-managed-source-document-v1": {},
++}
++
++// managedDocumentRoot classifies the immutable root. An unknown class is an
++// error, never an ordinary document.
++func managedDocumentRoot(root *treechangeproto.RootChange, spaceID string) (bool, error) {
++	if root.SpaceId != spaceID {
++		return false, errors.New("spaceobjects: document root belongs to another space")
++	}
++	if _, managed := managedDocumentChangeTypes[root.ChangeType]; managed {
++		return true, nil
++	}
++	if root.ChangeType != ordinaryDocumentChangeType {
++		return false, fmt.Errorf("spaceobjects: root class %q is not a document", root.ChangeType)
++	}
++	return false, nil
++}
++
++// IsManagedDocument reads the verified native root, not an editable property.
++func (s *Store) IsManagedDocument(ctx context.Context, id string) (bool, error) {
++	entry, err := s.TreeEntry(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	if entry.Deleted {
++		return false, space.ErrObjectDeleted
++	}
++	if !entry.Present {
++		return false, space.ErrObjectNotFound
++	}
++	handle, err := s.app.GetSpace(ctx, s.spaceId)
++	if err != nil {
++		return false, err
++	}
++	storage := handle.Inner().Storage()
++	if storage == nil {
++		return false, errors.New("spaceobjects: space storage unavailable")
++	}
++	tree, err := storage.TreeStorage(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	change, err := tree.Root(ctx)
++	if err != nil {
++		return false, err
++	}
++	root, err := parseVerifiedRoot(change.RawTreeChangeWithId())
++	if err != nil {
++		return false, err
++	}
++	return managedDocumentRoot(root, s.spaceId)
++}
+diff --git a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class_test.go b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class_test.go
+new file mode 100644
+index 0000000..aede139
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/document_class_test.go
+@@ -0,0 +1,27 @@
++package spaceobjects
++
++import (
++	"testing"
++
++	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
++)
++
++func TestManagedDocumentRootNeverGuessesOrdinary(t *testing.T) {
++	for class, want := range map[string]bool{
++		"object": false, "itorah-managed-document-v1": true, "itorah-managed-source-document-v1": true,
++	} {
++		managed, err := managedDocumentRoot(&treechangeproto.RootChange{SpaceId: "space", ChangeType: class}, "space")
++		if err != nil || managed != want {
++			t.Fatalf("%s: managed=%v err=%v", class, managed, err)
++		}
++	}
++	for _, root := range []*treechangeproto.RootChange{
++		{SpaceId: "space", ChangeType: "itorah-managed-document-v9"},
++		{SpaceId: "space", ChangeType: "payloads"},
++		{SpaceId: "other", ChangeType: "object"},
++	} {
++		if _, err := managedDocumentRoot(root, "space"); err == nil {
++			t.Fatalf("classified %+v", root)
++		}
++	}
++}
 diff --git a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go
 index 11e17d6..30ed85e 100644
 --- a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go
@@ -183,6 +307,37 @@ index 11e17d6..30ed85e 100644
  }
  
  // Only the native read scope can see arbitrary object rows, all from the same
+diff --git a/any/.runtime-artifacts/sdk-source/space/document_class.go b/any/.runtime-artifacts/sdk-source/space/document_class.go
+new file mode 100644
+index 0000000..27e1b01
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/space/document_class.go
+@@ -0,0 +1,25 @@
++package space
++
++import (
++	"context"
++	"errors"
++)
++
++var ErrDocumentClassUnavailable = errors.New("space: document classification unavailable")
++
++type managedDocumentReader interface {
++	IsManagedDocument(context.Context, string) (bool, error)
++}
++
++// IsManagedDocument reports the signed root class. It fails when the space
++// cannot classify, so a caller never takes a managed document for an ordinary one.
++func IsManagedDocument(ctx context.Context, sp Space, objectID string) (bool, error) {
++	if sp == nil {
++		return false, ErrDocumentClassUnavailable
++	}
++	reader, ok := sp.Objects().(managedDocumentReader)
++	if !ok {
++		return false, ErrDocumentClassUnavailable
++	}
++	return reader.IsManagedDocument(ctx, objectID)
++}
 diff --git a/any/internal/pinkha/claims/module.go b/any/internal/pinkha/claims/module.go
 index 83694f9..26cc69f 100644
 --- a/any/internal/pinkha/claims/module.go
@@ -962,6 +1117,96 @@ index 0000000..d705806
 +	require.NoError(t, err)
 +	input := f.returnInput(f.blockID, "one two", "one", "carry-unreadable-split")
 +	require.ErrorIs(t, claims.StructuralCarryReady(f.ctx, f.sp, input.Group, f.objectID), claims.ErrStructuralCarryUnreadable)
++}
+diff --git a/any/internal/server/engine_binding.go b/any/internal/server/engine_binding.go
+index adce5e4..9636180 100644
+--- a/any/internal/server/engine_binding.go
++++ b/any/internal/server/engine_binding.go
+@@ -57,6 +57,7 @@ func engineBindingRoute(path string) bool {
+ 	case "/v1/auth/engine-binding",
+ 		"/v1/pinkha/bound/spaces/:spaceId/settings",
+ 		"/v1/pinkha/bound/spaces/:spaceId/properties/:objectId/set/:typeId",
++		"/v1" + documentClassRoute,
+ 		"/v1/spaces/:spaceId/pinkha/migration/rendition/capabilities",
+ 		"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/prepare",
+ 		"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition",
+@@ -173,6 +174,7 @@ func registerEngineBindingRoutes(g *echo.Group, d *deps) {
+ 	g.GET("/auth/engine-binding", d.engineBindingStatus)
+ 	g.PATCH("/pinkha/bound/spaces/:spaceId/settings", d.boundSpaceSettingsPatch)
+ 	g.POST("/pinkha/bound/spaces/:spaceId/properties/:objectId/set/:typeId", d.boundLocalPropertiesSet)
++	g.GET(documentClassRoute, d.boundDocumentClass)
+ }
+ 
+ func (d *deps) engineBindingStatus(c echo.Context) error {
+diff --git a/any/internal/server/handlers_pinkha_document_class.go b/any/internal/server/handlers_pinkha_document_class.go
+new file mode 100644
+index 0000000..7bbe517
+--- /dev/null
++++ b/any/internal/server/handlers_pinkha_document_class.go
+@@ -0,0 +1,28 @@
++package server
++
++import (
++	"net/http"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/labstack/echo/v4"
++)
++
++const documentClassRoute = "/pinkha/bound/spaces/:spaceId/managed-documents/:objectId"
++
++// boundDocumentClass tells the app whether a document is ordinary before it
++// reads or saves a source. It is the only managed-documents route here: this
++// runtime neither creates nor edits managed documents.
++func (d *deps) boundDocumentClass(c echo.Context) error {
++	if _, response, done := d.prepareBoundSpace(c); done {
++		return response
++	}
++	sp, objectID, response, done := d.resolveSpaceObject(c)
++	if done {
++		return response
++	}
++	managed, err := space.IsManagedDocument(c.Request().Context(), sp, objectID)
++	if err != nil {
++		return sdkOpError(c, err, map[string]any{"spaceId": sp.Id(), "objectId": objectID})
++	}
++	return c.JSON(http.StatusOK, map[string]any{"objectId": objectID, "spaceId": sp.Id(), "managedPlaintext": managed})
++}
+diff --git a/any/internal/server/handlers_pinkha_document_class_test.go b/any/internal/server/handlers_pinkha_document_class_test.go
+new file mode 100644
+index 0000000..0c6585a
+--- /dev/null
++++ b/any/internal/server/handlers_pinkha_document_class_test.go
+@@ -0,0 +1,30 @@
++package server
++
++import (
++	"encoding/json"
++	"net/http"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/anyproto/any/internal/api"
++)
++
++// The app asks this before it reads or saves a source. Without the route the
++// answer was 404 and the save stopped.
++func TestBoundDocumentClassAnswersBeforeASourceIsSaved(t *testing.T) {
++	d, router, _, spaceID, objectID, _ := structuralHTTPNativeFixture(t)
++	headers := map[string]string{api.ExpectedAccountHeader: d.eng.account, api.ExpectedRunHeader: d.eng.runID}
++	base := "/v1/pinkha/bound/spaces/" + spaceID + "/managed-documents/"
++
++	response := doJSONH(t, router, http.MethodGet, base+objectID, "", headers)
++	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
++	require.Equal(t, d.eng.runID, response.Header().Get(api.BoundRunHeader))
++	var got map[string]any
++	require.NoError(t, json.Unmarshal(response.Body.Bytes(), &got))
++	require.Equal(t, map[string]any{"objectId": objectID, "spaceId": spaceID, "managedPlaintext": false}, got)
++
++	require.Equal(t, http.StatusBadRequest, doJSON(t, router, http.MethodGet, base+objectID, "").Code)
++	headers[api.ExpectedRunHeader] = inlineHTTPHash([]byte("another run"))
++	require.Equal(t, http.StatusConflict, doJSONH(t, router, http.MethodGet, base+objectID, "", headers).Code)
 +}
 diff --git a/any/internal/server/handlers_pinkha_structural.go b/any/internal/server/handlers_pinkha_structural.go
 index aa063d3..f5660b0 100644
