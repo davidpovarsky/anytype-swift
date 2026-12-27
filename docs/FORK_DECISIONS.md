@@ -69,3 +69,11 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Icon:** `PinkhaMiniAppsHostStrings.symbol`. Anytype's own `extension-puzzle` was compared and ruled out for now: it is a filled glyph and looks heavy beside the bar's thin outlines. The grid was replaced because Anytype uses it for the gallery view.
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
+
+## 2026-12-27 — A question can be added right after opening a footnote
+
+- **Was:** tapping a word with a footnote opens the note without focusing the row. The study board then had no row, so "New question" was disabled.
+- **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
+- **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
+- **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
+- **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`.

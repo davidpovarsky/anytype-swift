@@ -139,7 +139,7 @@ struct PinkhaResearchWorkspaceView: View {
                         Button(tr("New question")) {
                             startNewQuestion()
                         }
-                        .disabled(model.selectedBlockID() == nil)
+                        .disabled(model.questionBlockID() == nil)
                         .accessibilityIdentifier("pinkha-research-new-question")
                     } label: { PinkhaStudyHeaderGlyph(asset: .X24.plus) }
                     .disabled(!model.canEdit() || model.isSaving)
@@ -926,7 +926,7 @@ struct PinkhaResearchWorkspaceView: View {
                     title: tr("No questions here yet"),
                     subtitle: !model.canEdit() ? viewOnlyText : tr("Place the cursor on a line in the document and write a question about it. You can add an answer later."),
                     style: .plain,
-                    buttonData: model.canEdit() && model.selectedBlockID() != nil
+                    buttonData: model.canEdit() && model.questionBlockID() != nil
                         ? .init(title: tr("New question")) { startNewQuestion() } : nil)
             } else if model.filteredQuestions.isEmpty && !model.questions.isEmpty
                         && (model.questionTopicFilter == nil || model.activeQuestionTopics != nil) {
