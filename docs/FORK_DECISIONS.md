@@ -239,3 +239,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not break:** the raw values and `expandedStorageId` of `HomeSection`. An unknown section is skipped, so it cannot erase the rest of the choice.
 - **Questions:** they stay on the blocks of their documents. The home screen only reads them, and only while a section that shows them is visible.
 - **Guard:** `HomeSectionsStorageTests`, `WritingTypesProviderTests`, `HomeColumnsMetricsTests`.
+
+## 2026-12-27 — The app is called Ktavim (כתבים)
+
+- **Was:** the name Pinkha stood under the icon, in the opening, in exported files without a title, in the PDF details and in the name given to add-ons and paired devices. Two Hebrew texts said פנחס.
+- **Choice:** the owner chose כתבים, written Ktavim in English and in code.
+- **How:** `PinkhaName.app` in `PinkhaNames.xcstrings` is the only place in code. iOS reads the name under the icon by itself, so `Info.plist` and the English and Hebrew `InfoPlist.strings` repeat it.
+- **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
+- **Next:** module, file and type names are renamed separately, after the open branches are merged.
+- **Guard:** `PinkhaNamingTests`.

@@ -48,7 +48,7 @@ final class PinkhaDocumentExportFileNameTests: XCTestCase {
         for title in ["", " \t\n\u{00A0}", ".", "..", "...", "  ....  "] {
             for format in formats {
                 XCTAssertEqual(PinkhaDocumentExportFileName.name(for: title, format: format),
-                               "Pinkha." + format.rawValue)
+                               PinkhaName.app.text + "." + format.rawValue)
             }
         }
         XCTAssertEqual(PinkhaDocumentExportFileName.name(for: ".notes", format: .pdf), ".notes.pdf")
@@ -108,7 +108,7 @@ final class PinkhaDocumentExportFileNameTests: XCTestCase {
         let title = "a" + String(repeating: "\u{0301}", count: 300) + "tail"
         for format in formats {
             XCTAssertEqual(PinkhaDocumentExportFileName.name(for: title, format: format),
-                           "Pinkha." + format.rawValue,
+                           PinkhaName.app.text + "." + format.rawValue,
                            "Do not skip an oversized first grapheme or retain a partial one.")
         }
     }
@@ -117,7 +117,7 @@ final class PinkhaDocumentExportFileNameTests: XCTestCase {
         let title = String(repeating: ".", count: 240) + "chapter"
         for format in formats {
             XCTAssertEqual(PinkhaDocumentExportFileName.name(for: title, format: format),
-                           "Pinkha." + format.rawValue)
+                           PinkhaName.app.text + "." + format.rawValue)
         }
     }
 

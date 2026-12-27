@@ -2075,9 +2075,9 @@ public enum Loc {
       public static let moveUp = Loc.tr("Workspace", "Pinkha.Hierarchy.moveUp", fallback: "Move Up")
     }
     public enum Home {
-      public static let failed = Loc.tr("Workspace", "Pinkha.Home.failed", fallback: "Pinkha initialization failed")
+      public static let failed = Loc.tr("Workspace", "Pinkha.Home.failed", fallback: "Ktavim could not start")
       public static let folders = Loc.tr("Workspace", "Pinkha.Home.folders", fallback: "Folders")
-      public static let loading = Loc.tr("Workspace", "Pinkha.Home.loading", fallback: "Loading Pinkha...")
+      public static let loading = Loc.tr("Workspace", "Pinkha.Home.loading", fallback: "Loading Ktavim...")
       public static let retry = Loc.tr("Workspace", "Pinkha.Home.retry", fallback: "Retry")
       public static let writing = Loc.tr("Workspace", "Pinkha.Home.writing", fallback: "Writing")
     }

@@ -34,6 +34,17 @@ final class PinkhaNamingTests: XCTestCase {
         }
     }
 
+    /// The name under the icon is read by iOS from the same place.
+    func testAppIconShowsTheAppName() throws {
+        XCTAssertEqual(Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String, PinkhaName.app.text(hebrew: false))
+        for (language, hebrew) in [("he", true), ("en", false)] {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: "InfoPlist", ofType: "strings",
+                                                      inDirectory: nil, forLocalization: language))
+            let table = try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
+            XCTAssertEqual(table["CFBundleDisplayName"], PinkhaName.app.text(hebrew: hebrew))
+        }
+    }
+
     func testNoTableStillShowsAReplacedName() throws {
         let root = Bundle.main.bundleURL
         let files = try XCTUnwrap(FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil))
@@ -43,7 +54,7 @@ final class PinkhaNamingTests: XCTestCase {
         for file in files {
             let table = try XCTUnwrap(NSDictionary(contentsOf: file) as? [String: Any], file.path)
             for (key, value) in table {
-                for old in ["Hanlin", "MiniApp", "mini app", "מיני־אפליקצי"] {
+                for old in ["Pinkha", "פינקה", "פנחס", "Hanlin", "MiniApp", "mini app", "מיני־אפליקצי"] {
                     XCTAssertFalse("\(value)".localizedCaseInsensitiveContains(old), "\(file.lastPathComponent) \(key)")
                 }
             }

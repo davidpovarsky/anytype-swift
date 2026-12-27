@@ -1983,8 +1983,8 @@ final class NativeLaunchTests: XCTestCase {
             func folder(_ name: String) -> XCUIElementQuery {
                 root.cells.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ","))
             }
-            let pinkha = try ready(folder("Pinkha"), stage: "pinkha_folder")
-            guard pinkha.identifier == "Pinkha, Container" else {
+            let pinkha = try ready(folder("Ktavim"), stage: "pinkha_folder")
+            guard pinkha.identifier == "Ktavim, Container" else {
                 try fail("pinkha_container_identity_changed")
             }
             // The original failed Files AX contains this single Image inside
@@ -2023,7 +2023,7 @@ final class NativeLaunchTests: XCTestCase {
             icon.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             _ = try remaining("after_pinkha_folder")
             _ = try ready(app.buttons.matching(NSPredicate(
-                format: "label == %@ OR label BEGINSWITH %@", "Pinkha", "Pinkha,")),
+                format: "label == %@ OR label BEGINSWITH %@", "Ktavim", "Ktavim,")),
                 stage: "pinkha_breadcrumb")
             let exports = try ready(folder("Exports"), stage: "exports_folder")
             _ = try remaining("before_exports_folder_tap")
