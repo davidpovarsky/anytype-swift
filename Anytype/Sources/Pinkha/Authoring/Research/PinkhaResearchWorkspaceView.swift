@@ -664,11 +664,14 @@ struct PinkhaResearchWorkspaceView: View {
     @ViewBuilder
     private var linkedSourcesSection: some View {
         let linked = linkedSources
+        // Numbered among all of the document's sources, so that a number stays with its source after another is added.
+        let names = TorahAssociationDisplayFormatter.screenLabels(
+            for: model.availableSources().filter { $0.kind == .ref }, locale: locale)
         if !linked.isEmpty && !model.hasSearchQuery && model.canEdit() && !(model.isLoading && model.sources.isEmpty) {
             PinkhaStudySection {
                 if let error = sourcePickerError, !showsSourcePicker { researchError(error) }
                 ForEach(linked) { source in
-                    PinkhaStudyActionRow(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale),
+                    PinkhaStudyActionRow(names[source.id] ?? "",
                                          icon: .X24.plus, opensScreen: false) { collectSource(source) }
                         .disabled(model.isLoading || model.isSaving || sourcePickerSaving)
                         .accessibilityHint(tr("Add to study board"))
@@ -1171,11 +1174,13 @@ struct PinkhaResearchWorkspaceView: View {
                 if let error = sourcePickerError {
                     PinkhaStudySection { researchError(error) }
                 }
-                ForEach(model.availableSources().filter { $0.kind == .ref }) { source in
+                let choices = model.availableSources().filter { $0.kind == .ref }
+                let names = TorahAssociationDisplayFormatter.screenLabels(for: choices, locale: locale)
+                ForEach(choices) { source in
                     Button {
                         collectSource(source)
                     } label: {
-                        PinkhaStudyRowText(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale))
+                        PinkhaStudyRowText(names[source.id] ?? "")
                             .pinkhaStudyCell()
                     }
                     .buttonStyle(.plain)

@@ -167,7 +167,8 @@ final class TextBlockViewModel: BlockViewModelProtocol {
     func didSelectRowInTableView(editorEditingState: EditorEditingState) {}
     
     func textBlockContentConfiguration(
-        attributedString: NSAttributedString? = nil
+        attributedString: NSAttributedString? = nil,
+        takesFocus: Bool = true
     ) -> TextBlockContentConfiguration {
         guard let info = document.infoContainer.get(id: blockInformationProvider.info.id),
               case let .text(content) = info.content else {
@@ -191,7 +192,7 @@ final class TextBlockViewModel: BlockViewModelProtocol {
             .foregroundColor: UIColor.Text.tertiary,
         ]
         
-        let initialFocus = cursorManager.consumeBlockFocus(for: info.id)
+        let initialFocus = takesFocus ? cursorManager.consumeBlockFocus(for: info.id) : nil
         
         let contentConfiguration = TextBlockContentConfiguration(
             blockId: info.id,
@@ -217,12 +218,12 @@ final class TextBlockViewModel: BlockViewModelProtocol {
             initialBlockFocusPosition: initialFocus?.position,
             initialFocusRequestId: initialFocus?.requestId,
             focusContext: cursorManager,
-            focusPublisher: actionHandler.focusSubject.eraseToAnyPublisher(),
-            resetPublisher: actionHandler.resetSubject
+            focusPublisher: takesFocus ? actionHandler.focusSubject.eraseToAnyPublisher() : .empty(),
+            resetPublisher: takesFocus ? actionHandler.resetSubject
                 .map { [weak self] attributedString in
                     self?.textBlockContentConfiguration(attributedString: attributedString)
                 }
-                .eraseToAnyPublisher(),
+                .eraseToAnyPublisher() : .empty(),
             actions: actionHandler.textBlockActions(),
             hasPendingLocalTextChanges: { [weak actionHandler] in
                 actionHandler?.hasPendingTextChanges ?? false
@@ -260,13 +261,23 @@ final class TextBlockViewModel: BlockViewModelProtocol {
     }
     
     func makeSpreadsheetConfiguration() -> any UIContentConfiguration {
+        spreadsheetConfiguration(takesFocus: true)
+    }
+
+    /// The table measures its rows before it shows them. The measured cell must leave the caret
+    /// request for the real one.
+    func makeSpreadsheetMeasuringConfiguration() -> any UIContentConfiguration {
+        spreadsheetConfiguration(takesFocus: false)
+    }
+
+    private func spreadsheetConfiguration(takesFocus: Bool) -> any UIContentConfiguration {
         let info = blockInformationProvider.info
         
         let color: UIColor = info.configurationData.backgroundColor.map { UIColor.VeryLight.uiColor(from: $0) }
         ?? customBackgroundColor
         ?? .Background.primary
         
-        return textBlockContentConfiguration()
+        return textBlockContentConfiguration(takesFocus: takesFocus)
             .spreadsheetConfiguration(
                 dragConfiguration: .init(id: info.id),
                 styleConfiguration: CellStyleConfiguration(backgroundColor: color)

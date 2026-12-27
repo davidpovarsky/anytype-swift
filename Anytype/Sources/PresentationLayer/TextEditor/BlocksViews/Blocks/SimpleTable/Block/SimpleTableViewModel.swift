@@ -90,11 +90,14 @@ final class SimpleTableViewModel {
             allModels: cells
         )
 
-        if shouldApplyFocus {
+        // Only for a cell of this table that the update already had. A cell that is still on its way takes its
+        // request when it appears, and sending it earlier would throw it away.
+        if shouldApplyFocus, let focus = cursorManager.blockFocus,
+           cells.contains(where: { $0.contains { $0.blockId == focus.id } }) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
-                self?.cursorManager.applyCurrentFocus()
+                guard let self, cursorManager.blockFocus?.requestId == focus.requestId else { return }
+                cursorManager.applyCurrentFocus()
             }
         }
     }
 }
-

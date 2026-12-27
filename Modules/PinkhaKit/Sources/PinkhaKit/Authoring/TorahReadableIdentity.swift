@@ -36,10 +36,21 @@ extension TorahAssociationDisplayFormatter {
     /// same get a number in list order, so that the learner can tell which one is about to go.
     public static func screenLabel(for item: TorahAssociationItem, among items: [TorahAssociationItem],
                                    locale: Locale) -> String {
-        let label = screenLabel(for: item, locale: locale)
-        let same = items.filter { screenLabel(for: $0, locale: locale) == label }
-        guard same.count > 1, let index = same.firstIndex(where: { $0.id == item.id }) else { return label }
-        return label + " · \(index + 1)"
+        screenLabels(for: items, locale: locale)[item.id] ?? screenLabel(for: item, locale: locale)
+    }
+
+    /// The numbered names of a whole list, by item id. Each name is worked out once.
+    public static func screenLabels(for items: [TorahAssociationItem], locale: Locale) -> [String: String] {
+        let named = items.map { (id: $0.id, label: screenLabel(for: $0, locale: locale)) }
+        let counts = Dictionary(named.map { ($0.label, 1) }, uniquingKeysWith: +)
+        var numbers: [String: Int] = [:]
+        var result: [String: String] = [:]
+        for row in named where result[row.id] == nil {
+            guard counts[row.label, default: 0] > 1 else { result[row.id] = row.label; continue }
+            numbers[row.label, default: 0] += 1
+            result[row.id] = row.label + " · \(numbers[row.label, default: 1])"
+        }
+        return result
     }
 }
 

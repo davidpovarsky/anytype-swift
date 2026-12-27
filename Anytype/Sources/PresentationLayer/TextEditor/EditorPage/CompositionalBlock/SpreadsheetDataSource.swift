@@ -117,7 +117,13 @@ final class SpreadsheetViewDataSource {
         item: some ContentConfigurationProvider,
         template: Bool
     ) {
-        cell.contentConfiguration = item.makeSpreadsheetConfiguration()
+        if template {
+            cell.contentConfiguration = item.makeSpreadsheetMeasuringConfiguration()
+        } else {
+            // The state comes first, as on the page: a cell that still looks locked refuses the caret.
+            cell.setContentConfiguration(item.makeSpreadsheetConfiguration(), in: collectionView,
+                                         isMoving: cell.isMoving, isLocked: collectionView.isLocked)
+        }
         cell.contentView.isUserInteractionEnabled = true
 
         cell.backgroundConfiguration = UIBackgroundConfiguration.clear()

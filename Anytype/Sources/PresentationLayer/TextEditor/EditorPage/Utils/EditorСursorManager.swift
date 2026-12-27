@@ -83,6 +83,23 @@ final class EditorCursorManager {
         focusSubject.send(blockFocus.position)
     }
 
+    /// Asks for the caret in a row that `create` is about to add. The row can be on the screen before
+    /// `create` returns, so the request has to be waiting for it already.
+    func focusNewRow(_ blockId: String, create: @MainActor () async throws -> Void) async throws {
+        let focus = BlockFocus(id: blockId, position: .beginning)
+        blockFocus = focus
+        do {
+            try await create()
+        } catch {
+            // The new row may have taken the request already; this stops it there too.
+            if focusRequestId == focus.requestId {
+                pendingBlockFocus = nil
+                focusRequestId = nil
+            }
+            throw error
+        }
+    }
+
     /// Transfers ownership to a row configuration without cancelling its deferred focus.
     func consumeBlockFocus(for blockId: String) -> BlockFocus? {
         guard let focus = pendingBlockFocus, focus.id == blockId else { return nil }

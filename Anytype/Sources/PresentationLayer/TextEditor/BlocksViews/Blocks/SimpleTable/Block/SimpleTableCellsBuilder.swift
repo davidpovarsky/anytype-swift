@@ -199,12 +199,12 @@ final class SimpleTableCellsBuilder {
             cursorManager.focus(at: blockInformation.id, position: position)
         } else {
             Task { @MainActor in
-                try await blockTableService.rowListFill(
-                    contextId: document.objectId,
-                    targetIds: [cell.rowId]
-                )
-                
-                cursorManager.blockFocus = BlockFocus(id: "\(cell.rowId)-\(cell.columnId)", position: .beginning)
+                try await cursorManager.focusNewRow(cell.blockId) {
+                    try await blockTableService.rowListFill(
+                        contextId: document.objectId,
+                        targetIds: [cell.rowId]
+                    )
+                }
             }
         }
     }

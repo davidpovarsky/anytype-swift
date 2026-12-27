@@ -62,16 +62,20 @@ final class SimpleTableBlockViewModel: BlockViewModelProtocol {
             return
         }
         
+        let cellId = "\(firstRowId)-\(firstColumnId)"
+        let cursorManager = dependenciesBuilder.cursorManager
+        guard infoContainer.get(id: cellId) == nil else {
+            cursorManager.focus(at: cellId, position: .beginning)
+            return
+        }
+
         Task { @MainActor in
-            try await tableService.rowListFill(
-                contextId: document.objectId,
-                targetIds: [firstRowId]
-            )
-            
-            dependenciesBuilder.cursorManager.blockFocus = BlockFocus(
-                id: "\(firstRowId)-\(firstColumnId)",
-                position: .beginning
-            )
+            try await cursorManager.focusNewRow(cellId) {
+                try await tableService.rowListFill(
+                    contextId: document.objectId,
+                    targetIds: [firstRowId]
+                )
+            }
         }
     }
 }

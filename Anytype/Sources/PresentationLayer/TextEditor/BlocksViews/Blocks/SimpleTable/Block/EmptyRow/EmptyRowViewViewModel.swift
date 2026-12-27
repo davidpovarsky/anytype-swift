@@ -56,12 +56,12 @@ struct EmptyRowViewViewModel: SystemContentConfiguationProvider {
 
     private func fillAndSetFocus() {
         Task { @MainActor in
-            try await tablesService.rowListFill(
-                contextId: contextId,
-                targetIds: [rowId]
-            )
-            
-            cursorManager.blockFocus = BlockFocus(id: "\(rowId)-\(columnId)", position: .beginning)
+            try await cursorManager.focusNewRow("\(rowId)-\(columnId)") {
+                try await tablesService.rowListFill(
+                    contextId: contextId,
+                    targetIds: [rowId]
+                )
+            }
         }
     }
 }

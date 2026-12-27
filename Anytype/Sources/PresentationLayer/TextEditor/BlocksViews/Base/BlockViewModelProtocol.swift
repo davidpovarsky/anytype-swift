@@ -27,9 +27,17 @@ protocol ContentConfigurationProvider: BlockFocusing {
     func makeContentConfiguration(maxWidth: CGFloat) -> any UIContentConfiguration
     @MainActor
     func makeSpreadsheetConfiguration() -> any UIContentConfiguration
+    /// The same content for a cell that is only measured and never shown.
+    @MainActor
+    func makeSpreadsheetMeasuringConfiguration() -> any UIContentConfiguration
 }
 
 extension ContentConfigurationProvider {
+    @MainActor
+    func makeSpreadsheetMeasuringConfiguration() -> any UIContentConfiguration {
+        makeSpreadsheetConfiguration()
+    }
+
     @MainActor
     func makeSpreadsheetConfiguration() -> any UIContentConfiguration {
         anytypeAssertionFailure(

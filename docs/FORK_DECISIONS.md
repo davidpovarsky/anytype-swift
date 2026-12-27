@@ -260,3 +260,16 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Deleted property:** shown only after the properties have loaded.
 - **Storage row:** the usage bar is hidden when there is no remote limit to show.
 - **Search tip:** hides the results until it is dismissed.
+
+## 2026-12-27 — The first tap on an empty table row
+
+- **Was:** the first tap only filled the row. The caret came with the second tap. The request was made after the engine had answered, when the new cell could already be on the screen. The table also measures every cell before showing it, and the measured cell took the request.
+- **Now:** the request is made before the row is filled, measuring leaves it alone, and a table update does not drop it while the cell is still missing. A new cell gets the table's editing state before its content. Return into an empty row and entering a table from the page use the same way.
+- **Guard:** `SimpleTableNewCellFocusTests`.
+- **Open:** with the caret inside a table cell, "New question" is still greyed. A table keeps its own caret owner, so a tap on the page text during the short time a row is being filled does not cancel the table's request.
+
+## 2026-12-27 — Same names on the study board, and types in the home page picker
+
+- **Study board:** the document sources offered for collecting are numbered like the lists with an unlink button.
+- **Home page picker:** built-in types use the shared Hebrew names. Searching there still uses the stored names, because the engine does the search.
+- **Rejected:** moving the caret of an empty name field to the right in Hebrew. A plain SwiftUI text field does the same with every alignment, so it is the system and not our code.

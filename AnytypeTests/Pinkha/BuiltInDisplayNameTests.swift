@@ -56,6 +56,10 @@ struct BuiltInDisplayNameTests {
         #expect(model.displayName == PinkhaBuiltInName.type("page", stored: "Page"))
         #expect(type.displayTitle == PinkhaBuiltInName.type("page", stored: "Page"))
         #expect(model.pluralDisplayName == PinkhaBuiltInName.type("page", stored: "Pages", form: .many))
+        #expect(type.homePickerTitle == PinkhaBuiltInName.type("page", stored: "Pages", form: .many))
+        let page = ObjectDetails(id: "page", values: [BundledPropertyKey.name.rawValue: "Pages".protobufValue])
+        #expect(page.homePickerTitle == "Pages")
+        #expect(ObjectDetails(id: "empty", values: [:]).homePickerTitle == Loc.untitled)
     }
 
     @Test("A list can be searched by the shown name and by the stored one", arguments: ["תאריך", "Creation"])
