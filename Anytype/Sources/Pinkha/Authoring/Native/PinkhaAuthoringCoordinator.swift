@@ -632,8 +632,10 @@ final class PinkhaAuthoringController: ObservableObject {
     private func reveal(_ blockID: String, generation: UInt64, reference: ReferenceTarget?) {
         performAfterDismiss(forNavigation: generation) { [self] in
             guard generation == navigationGeneration, let editor else { return }
-            navigationTask = Task { @MainActor [weak self, weak editor] in
-                guard let self, let editor else { return }
+            // Only the closing sheet owns this controller. Held weakly, it could be gone before
+            // the task starts, and the jump was dropped without a message. Ends within seconds.
+            navigationTask = Task { @MainActor [self, weak editor] in
+                guard let editor else { return }
                 defer {
                     if generation == self.navigationGeneration {
                         self.navigationTask = nil

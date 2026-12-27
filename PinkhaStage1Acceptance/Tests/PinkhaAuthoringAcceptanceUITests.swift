@@ -206,6 +206,11 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         // visible together and returning from the question has to scroll back.
         body(anchorID).typeText(String(repeating: "\n", count: 40))
         for _ in 0..<12 where !body(anchorID).isHittable { app.swipeDown() }
+        // A row that stops right under the navigation bar does not get the double tap.
+        for _ in 0..<4 where body(anchorID).frame.minY < 200 {
+            let middle = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: 160)))
+        }
         body(anchorID).doubleTap()
         try openTool("footnotes")
         let editor = app.textViews["pinkha.footnotes.body"]
@@ -227,8 +232,15 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try require(focused.count == 0, "The tap focused a row, so this run does not test the reported case")
 
         try openTool("research")
-        try tap("pinkha-research-add")
-        try tap("pinkha-research-new-question")
+        // The board's own identifier hides the ones of its header, so its menu is found by label.
+        for label in ["Add to study board", "New question"] {
+            let control = app.descendants(matching: .any).matching(NSPredicate(
+                format: "label == %@ AND elementType IN %@", label,
+                [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue])).firstMatch
+            try waitHittable(control, "The study board does not offer: " + label)
+            try require(control.isEnabled, "Disabled, so the row was not kept: " + label)
+            control.tap()
+        }
         let question = app.textViews["pinkha-question-text"]
         try require(question.waitForExistence(timeout: 20) && question.isHittable, "The question editor did not open")
         let questionText = "Question " + UUID().uuidString
@@ -503,7 +515,11 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
     }
 
     private func createBody(_ text: String, inCapture: Bool = false) throws -> String {
-        let empty = bodyRows("").allElementsBoundByIndex.first(where: \.isHittable)
+        // An empty row without focus has no accessibility value, so the app's own marker finds it.
+        let emptyRows = app.textViews.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@ AND label CONTAINS %@",
+            bodyPrefix, bodyPrefix + "description", "text-empty-true"))
+        let empty = emptyRows.allElementsBoundByIndex.first(where: \.isHittable)
         if let empty { empty.tap() }
         else {
             let editors = inCapture ? app.collectionViews : app.collectionViews.containing(.button, identifier: "torah-document-sources-add")
