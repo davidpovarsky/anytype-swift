@@ -195,7 +195,7 @@ enum PinkhaNativeBlockNavigation {
                        validateTarget: @escaping @MainActor () throws -> Void = {}) async throws {
         let jump = jump ?? editor.beginPinkhaJump()
         let context = try Context(editor: editor, presentation: .uncovered) { [weak editor] in
-            guard editor?.pinkhaJump == jump else { throw CancellationError() }
+            try editor?.checkPinkhaJump(jump)
             try validateTarget()
         }
         let deadline = ContinuousClock().now.advanced(by: .seconds(3))

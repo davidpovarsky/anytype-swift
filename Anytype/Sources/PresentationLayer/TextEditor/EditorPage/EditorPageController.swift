@@ -22,6 +22,9 @@ final class EditorPageController: UIViewController {
     /// older jump, so without one shared number an older jump could finish last and scroll away.
     private(set) var pinkhaJump: UInt64 = 0
     func beginPinkhaJump() -> UInt64 { pinkhaJump &+= 1; return pinkhaJump }
+    func checkPinkhaJump(_ jump: UInt64) throws {
+        guard pinkhaJump == jump else { throw CancellationError() }
+    }
     private weak var pinkhaHanlinRouteOwner: SpaceHubCoordinatorViewModel?
     // A later Chat or a detached/rebound editor cannot complete an earlier native return.
     var pinkhaHanlinPresentationID: UUID?

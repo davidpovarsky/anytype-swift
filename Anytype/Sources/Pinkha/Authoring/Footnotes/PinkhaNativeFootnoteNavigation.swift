@@ -60,6 +60,8 @@ enum PinkhaNativeFootnoteNavigation {
         try Task.checkCancellation()
         try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
+        // Also before `false`, which opens the Sources screen.
+        try editor.checkPinkhaJump(jump)
         guard let proof else { return false }
         guard let body = proof.note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
         let document = model.document
@@ -74,6 +76,7 @@ enum PinkhaNativeFootnoteNavigation {
         try proof.completeSource.validate(in: document)
         try proof.source.validate(in: document)
         try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
+        try editor.checkPinkhaJump(jump)
         // A short document does not scroll, so without this the tap looks like it did nothing.
         if let item = editor.dataSourceItem(for: body.id),
            let index = editor.dataSource.indexPath(for: item),

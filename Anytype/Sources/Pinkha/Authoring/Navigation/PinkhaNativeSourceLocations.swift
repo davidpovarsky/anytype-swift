@@ -94,6 +94,7 @@ enum PinkhaNativeSourceLocations {
             try validateOriginal()
             let editor = try context.validate()
             guard editor === expectedEditor else { throw Failure.changed }
+            let jump = editor.beginPinkhaJump()
             let uncovered = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered) {
                 try validateAction()
                 try validateSession(self.original.session, in: self.context)
@@ -109,7 +110,7 @@ enum PinkhaNativeSourceLocations {
             _ = try uncovered.validate()
             // The original helper expands actual ancestors and waits for its
             // real row/layout publications. This action does not select a range.
-            try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor) {
+            try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor, jump: jump) {
                 _ = try uncovered.validate()
                 try source.validate(in: document)
                 try current.fields.validate(in: document)

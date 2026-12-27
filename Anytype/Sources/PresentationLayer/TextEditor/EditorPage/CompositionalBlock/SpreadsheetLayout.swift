@@ -48,7 +48,12 @@ final class SpreadsheetLayout: UICollectionViewLayout {
 
         return attributes
     }
-    
+
+    // Without this UIKit gets nil for every single cell, and a jump into a table never finds its cell.
+    override func layoutAttributesForItem(at indexPath: IndexPath) -> UICollectionViewLayoutAttributes? {
+        attributes.first { $0.indexPath == indexPath }
+    }
+
     func reselectSelectedCells() {
         guard let collectionView = collectionView else { return }
         let selectedIndexPaths = collectionView.indexPathsForSelectedItems ?? []

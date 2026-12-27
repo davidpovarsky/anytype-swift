@@ -239,6 +239,8 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Was:** questions, footnotes and the outline cancelled only their own older jump, so an older one of another kind could finish last and scroll away.
 - **Now:** every jump takes a number from the editor when the learner asks for it, and stops silently once a newer number exists.
 - **Also:** a table cell and the current chapter are measured without the part of the page behind the title bar.
+- **Tables:** the original table layout did not answer for a single cell, so a jump into a table timed out. It does now, and the jump shows the first line of the cell.
+- **Tests:** the header screenshots were blank, because `layer.render` leaves hosted SwiftUI content out. They now draw the real hierarchy.
 
 ## 2026-12-27 — Small screen fixes
 
