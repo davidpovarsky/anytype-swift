@@ -85,3 +85,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** `PropertyItemModel.featuredPlaceholderName` shows the existing translation (`Loc.tag(1)`) for the built-in key while the name is still "Tag". A renamed property keeps its name; stored data is unchanged. Languages that have only a counted form keep "Tag".
 - **Not covered:** other built-in properties, and the name in the property list, still come from Heart in English.
 - **Guard:** `PropertyFeaturedPlaceholderNameTests`.
+
+## 2026-12-27 — A replaced title moves to its new side while it is typed
+
+- **Was:** alignment was applied only when the row was displayed again, so an English title replaced by a Hebrew one stayed on the left until the page was reopened.
+- **Now:** after the whole title is replaced, cut or cleared, a Hebrew first letter moves it at once. Other text moves after its first word, and the side is settled when editing ends.
+- **Price:** a one-word title that does not start in Hebrew moves only when editing ends.
+- **Do not break:** ordinary typing never decides again, a chosen alignment wins, and text that the keyboard is still composing is left alone.
+- **Rejected:** deciding on every key (the title jumps while typing); deciding from one Latin letter (detection only guesses).
+- **Guard:** the four title replacement tests in `PinkhaTextDirectionUIKitAdapterTests`.

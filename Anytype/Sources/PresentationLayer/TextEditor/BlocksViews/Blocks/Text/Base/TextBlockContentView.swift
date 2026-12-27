@@ -40,6 +40,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     private var configuredInputOwnerIdentity: ObjectIdentifier?
     private var keyboardInputLifetimeId = UUID()
     private var originalCellLocked = false
+    var titleReplacement = TitleReplacement.none
     private var rowTextReadOnly = false
 
     /// A suspended keyboard action belongs to this native input binding. A
@@ -95,6 +96,10 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
         actions = configuration.actions
         applyNewConfiguration(configuration: configuration)
     }
+
+    /// A replaced title is shown on its new side while it is being typed, without
+    /// deciding again on every key.
+    enum TitleReplacement { case none, cutting, waiting, placed }
 
     func refreshParagraphDirection() {
         textContainerView.refreshDirection()
@@ -388,6 +393,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
         if configuredBlockId != configuration.blockId || focusContext !== configuration.focusContext {
             cancelPendingFocus()
         }
+        if configuredBlockId != configuration.blockId { titleReplacement = .none }
         configuredBlockId = configuration.blockId
         configuredInputOwnerIdentity = configuration.inputOwnerIdentity
         pinkhaFootnoteDisplay.configure(context: configuration.pinkhaFootnoteContext,
@@ -469,6 +475,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     private func applyTextStorage(_ incoming: NSAttributedString, hasPendingLocalChanges: Bool, forceReplacement: Bool) {
         let liveTextView = textView.textView
         if forceReplacement {
+            if incoming.length > 0 { titleReplacement = .none }
             // A reused row's marked text belongs to its previous handler. An
             // explicit user reset also supersedes composition. Disconnect the
             // custom delegate while ending it so no old buffer is delivered to
@@ -489,6 +496,9 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
         case .preserve:
             return
         case .replace:
+            // Undo or another device brought a different title, which is aligned as displayed.
+            // An empty one is the result of cutting; the next typing still replaces the title.
+            if incoming.length > 0 { titleReplacement = .none }
             setAttributedTextKeepingCaret(incoming, in: liveTextView)
         case .updateAttributes:
             guard !liveText.isEqual(to: incoming) else { return }
