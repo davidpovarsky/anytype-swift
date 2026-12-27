@@ -8,20 +8,42 @@ import _PhotosUI_SwiftUI
 @MainActor
 final class ChatAttachmentState {
 
-    @Injected(\.fileActionsService)
-    private var fileActionsService: any FileActionsServiceProtocol
+    private let preloadFile: @MainActor @Sendable (FileData) async throws -> String
+    private let discardFile: @Sendable (String) async throws -> Void
+
+    private struct Preload {
+        let requestID: UUID
+        let data: FileData
+        let task: Task<Void, Never>
+    }
     
     private let linkedObjectsSubject = CurrentValueSubject<[ChatLinkedObject], Never>([])
     private let attachmentsDownloadingSubject = CurrentValueSubject<Bool, Never>(false)
     private let photosItemsTaskSubject = CurrentValueSubject<UUID, Never>(UUID())
     private var linkPreviewTasks: [URL: AnyCancellable] = [:]
-    private var preloadTasks: [Int: Task<Void, Never>] = [:]
+    private var preloadTasks: [Int: Preload] = [:]
     private var photosItems: [PhotosPickerItem] = []
     
     let spaceId: String
 
-    nonisolated init(spaceId: String) {
+    nonisolated convenience init(spaceId: String) {
+        let service = Container.shared.fileActionsService()
+        self.init(spaceId: spaceId, preloadFile: { data in
+            // ChatActionService supplies the actual context on final upload.
+            try await service.preloadFileObject(spaceId: spaceId, data: data, origin: .none)
+        }, discardFile: { fileId in
+            try await service.discardPreloadFile(fileId: fileId, spaceId: spaceId)
+        })
+    }
+
+    nonisolated init(
+        spaceId: String,
+        preloadFile: @escaping @MainActor @Sendable (FileData) async throws -> String,
+        discardFile: @escaping @Sendable (String) async throws -> Void
+    ) {
         self.spaceId = spaceId
+        self.preloadFile = preloadFile
+        self.discardFile = discardFile
     }
     
     var linkedObjectsPublisher: AnyPublisher<[ChatLinkedObject], Never> {
@@ -39,9 +61,30 @@ final class ChatAttachmentState {
     var linkedObjects: [ChatLinkedObject] {
         linkedObjectsSubject.value
     }
+
+    func preloadTask(for id: Int) -> Task<Void, Never>? {
+        preloadTasks[id]?.task
+    }
     
     func setLinkedObjects(_ objects: [ChatLinkedObject]) {
+        publish(objects, preloading: nil)
+    }
+
+    private func publish(_ objects: [ChatLinkedObject], preloading object: ChatLinkedObject?) {
+        let retired = preloadTasks.filter { id, request in
+            id == object?.id || attachmentIndex(in: objects, id: id, data: request.data) == nil
+        }
+        for id in retired.keys {
+            preloadTasks[id] = nil
+        }
+        if let object, let data = object.fileData,
+           attachmentIndex(in: objects, id: object.id, data: data) != nil {
+            startPreload(id: object.id, data: data)
+        }
+
+        // Subscribers can replace the same attachment synchronously during send.
         linkedObjectsSubject.send(objects)
+        retired.values.forEach { $0.task.cancel() }
     }
     
     func setAttachmentsDownloading(_ downloading: Bool) {
@@ -77,13 +120,9 @@ final class ChatAttachmentState {
     }
     
     func clearState() {
-        preloadTasks.values.forEach { $0.cancel() }
-        preloadTasks.removeAll()
-        
         discardPreloadedFiles(linkedObjects.compactMap { $0.preloadFileId })
-        
-        linkedObjectsSubject.send([])
-        
+        setLinkedObjects([])
+
         linkPreviewTasks.values.forEach { $0.cancel() }
         linkPreviewTasks.removeAll()
         
@@ -93,59 +132,49 @@ final class ChatAttachmentState {
     }
 
     func addLinkedObject(_ linkedObject: ChatLinkedObject) {
-        storeLinkedObject(linkedObject)
-        startPreload(linkedObject: linkedObject)
+        publish(linkedObjects + [linkedObject], preloading: linkedObject)
     }
 
     func updateLinkedObject(at index: Int, with linkedObject: ChatLinkedObject) {
-        updateLinkedObjectStorage(at: index, with: linkedObject)
-        startPreload(linkedObject: linkedObject)
+        var current = linkedObjects
+        guard current.indices.contains(index) else { return }
+        current[index] = linkedObject
+        publish(current, preloading: linkedObject)
     }
 
     func removeLinkedObject(with id: Int) {
         if let objectToRemove = linkedObjects.first(where: { $0.id == id }) {
             discardPreloadedFile(from: objectToRemove)
         }
-        removeLinkedObjectFromStorage(with: id)
+        setLinkedObjects(linkedObjects.filter { $0.id != id })
     }
 
-    private func storeLinkedObject(_ object: ChatLinkedObject) {
-        var current = linkedObjectsSubject.value
-        current.append(object)
-        linkedObjectsSubject.send(current)
+    private func attachmentIndex(in objects: [ChatLinkedObject], id: Int, data: FileData) -> Int? {
+        // IDs are hashes. Swift string equality also folds distinct path spellings.
+        let matches = objects.indices.filter { objects[$0].id == id }
+        guard matches.count == 1, let index = matches.first,
+              objects[index].preloadFileId == nil,
+              let current = objects[index].fileData, current == data,
+              current.path.utf8.elementsEqual(data.path.utf8) else { return nil }
+        return index
     }
 
-    private func updateLinkedObjectStorage(at index: Int, with object: ChatLinkedObject) {
-        var current = linkedObjectsSubject.value
-        guard index < current.count else { return }
-        current[index] = object
-        linkedObjectsSubject.send(current)
-    }
-
-    private func removeLinkedObjectFromStorage(with id: Int) {
-        var current = linkedObjectsSubject.value
-        current.removeAll { $0.id == id }
-        linkedObjectsSubject.send(current)
-    }
-
-    // createdInContext is intentionally empty: middleware ignores it during preload (preloadOnly=true),
-    // and the actual createdInContext is set during final upload in ChatActionService.
-    private func startPreload(linkedObject: ChatLinkedObject) {
-        guard let data = linkedObject.fileData else { return }
-
-        let task = Task { [weak self, fileActionsService, spaceId] in
-            if let preloadFileId = try? await fileActionsService.preloadFileObject(spaceId: spaceId, data: data, origin: .none, createdInContext: "", createdInContextRef: "") {
-                self?.updatePreloadFileId(for: linkedObject.id, preloadFileId: preloadFileId)
-            }
-            self?.removePreloadTask(objectId: linkedObject.id)
+    private func startPreload(id: Int, data: FileData) {
+        let requestID = UUID()
+        let task = Task { [weak self, preloadFile] in
+            guard self?.preloadTasks[id]?.requestID == requestID else { return }
+            let fileId = try? await preloadFile(data)
+            self?.finishPreload(id: id, requestID: requestID, fileId: fileId)
         }
-
-        addPreloadTask(objectId: linkedObject.id, task: task)
+        preloadTasks[id] = Preload(requestID: requestID, data: data, task: task)
     }
-    
-    private func updatePreloadFileId(for objectId: Int, preloadFileId: String) {
+
+    private func finishPreload(id: Int, requestID: UUID, fileId: String?) {
+        guard let request = preloadTasks[id], request.requestID == requestID else { return }
+        preloadTasks[id] = nil
         var linkedObjects = linkedObjectsSubject.value
-        guard let index = linkedObjects.firstIndex(where: { $0.id == objectId }) else { return }
+        guard let preloadFileId = fileId,
+              let index = attachmentIndex(in: linkedObjects, id: id, data: request.data) else { return }
 
         switch linkedObjects[index] {
         case .localPhotosFile(var file):
@@ -161,16 +190,6 @@ final class ChatAttachmentState {
         linkedObjectsSubject.send(linkedObjects)
     }
     
-    private func addPreloadTask(objectId: Int, task: Task<Void, Never>) {
-        removePreloadTask(objectId: objectId)
-        preloadTasks[objectId] = task
-    }
-    
-    private func removePreloadTask(objectId: Int) {
-        preloadTasks[objectId]?.cancel()
-        preloadTasks[objectId] = nil
-    }
-
     private func discardPreloadedFile(from linkedObject: ChatLinkedObject) {
         guard let preloadFileId = linkedObject.preloadFileId else { return }
         discardPreloadedFiles([preloadFileId])
@@ -179,7 +198,7 @@ final class ChatAttachmentState {
     private func discardPreloadedFiles(_ preloadFileIds: [String]) {
         for preloadFileId in preloadFileIds {
             Task {
-                try await fileActionsService.discardPreloadFile(fileId: preloadFileId, spaceId: spaceId)
+                try await discardFile(preloadFileId)
             }
         }
     }

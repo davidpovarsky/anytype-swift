@@ -236,3 +236,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — Only the current chat preload can update an attachment
+
+An old success could overwrite a newer file’s preload ID. Any late completion could cancel the replacement because cleanup used only the attachment hash.
+
+Adapted `070e5b2fec` to give each request its own ID. Retire requests before publishing list changes and cancel only the captured tasks. Keep a preload across list updates only for one matching attachment with the same file metadata and exact path bytes. Cancellation alone cannot prevent a late result.
+
+`ChatAttachmentStateTests` guards late success, failure and cancellation, immediate re-addition, identical file retries and equivalent path spellings. The current request must stay usable and keep its own result.
+
+**Open:** a retired request that still succeeds leaves its preloaded file in Heart, because nothing discards that ID. This was so before the change as well. The note unlink permission from `354d66492c` is still missing: the pinned TorahInspectorKit `7f1e3a7` has no `canDelete` on a note, so it needs `0ab744a` or a compatible successor first.
