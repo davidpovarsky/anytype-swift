@@ -189,6 +189,27 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** they use the existing texts for search, create object and the current sync state. Nothing visible changed.
 - **Guard:** `SyncStatusAccessibilityTests` for the sync button.
 
+## 2026-12-27 — Object property tests retain the first selection until requested
+
+- **Was:** the search and review tests sent the selection as soon as the reader subscribed. A `PassthroughSubject` could drop it before the reader asked for a value.
+- **Now:** the test publisher keeps the latest selection like the app’s `@Published`. Only `nil` means the snapshot is pending. An empty list counts.
+- **Rejected:** waiting longer cannot recover a dropped value.
+- **Guard:** `testDeferredSelectionReplaysLatestSnapshotOnFirstDemand` withholds demand. Search and review must still wait for the first snapshot.
+
+## 2026-12-27 — Keep older unit tests aligned with the app
+
+- **Was:** English literals, incomplete document and provider fixtures, and updates sent before demand obscured real failures.
+- **Now:** Check localized output and inherited layout direction, supply the original inputs and observe the actual operation boundaries.
+- **Rejected:** longer waits, skipped checks and changing the app to match a stand-in.
+- **Guard:** Keep exact titles, identities, cancellation, ordering and recovery checks. A repeated MiniApps journal open must still succeed.
+
+## 2026-12-27 — Check inherited direction and completed document opens
+
+- **Was:** Tests read direction before UIKit propagated the change and could cancel a successful open while its readback was in flight.
+- **Now:** Mount the rows, update traits synchronously and track the open task through its final session checks.
+- **Rejected:** Forcing descendant views or extending the deadline would hide regressions.
+- **Guard:** Check mirrored columns, marker reuse, zero writes after cancellation and exactly one verified write on remount.
+
 ## 2026-12-27 — A darker purple for the opening in dark mode
 
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.

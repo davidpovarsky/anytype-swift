@@ -653,7 +653,8 @@ final class TemplateWorkflowFixture {
 
     func template(_ suffix: String, title: String? = nil) -> ObjectDetails {
         ObjectDetails(id: "template-" + suffix, values: [
-            BundledPropertyKey.name.rawValue: (title ?? "מקור " + suffix + " e\u{0301}").protobufValue,
+            // Note previews take their title from the snippet.
+            BundledPropertyKey.snippet.rawValue: (title ?? "מקור " + suffix + " e\u{0301}").protobufValue,
             BundledPropertyKey.spaceId.rawValue: document.spaceId.protobufValue,
             BundledPropertyKey.resolvedLayout.rawValue: DetailsLayout.note.rawValue.protobufValue,
             BundledPropertyKey.targetObjectType.rawValue: document.objectId.protobufValue

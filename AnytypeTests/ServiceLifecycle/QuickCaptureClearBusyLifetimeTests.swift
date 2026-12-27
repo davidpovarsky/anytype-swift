@@ -1057,6 +1057,7 @@ private final class CaptureClearBusyDocuments: OpenedDocumentsProviderProtocol, 
             details: CaptureClearBusyService.details(spaceId: spaceId, objectId: objectId, name: name)
         )
         document.mockSpaceId = spaceId
+        document.stubEmptyCaptureBody()
         documents.append(document)
         return document
     }

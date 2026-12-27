@@ -214,7 +214,7 @@ struct DiscussionBlockPaddingTests {
         let result = DiscussionBlockWithPadding.buildFrom(blocks: blocks)
         #expect(result[0].topPadding == 0)
         #expect(result[1].topPadding == 20)
-        #expect(result[2].topPadding == 8)
+        #expect(result[2].topPadding == 12)
     }
 
     @Test

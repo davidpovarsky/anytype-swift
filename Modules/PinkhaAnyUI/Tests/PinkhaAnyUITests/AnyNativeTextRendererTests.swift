@@ -956,7 +956,12 @@ private final class MountedNavigationContainer: UIViewController {
 }
 
 private enum MountedNavigationTaskContext {
-    @TaskLocal static var personalOpenOwnerID: UUID? = nil
+    final class Open: Sendable {
+        let ownerID: UUID
+        init(ownerID: UUID) { self.ownerID = ownerID }
+    }
+
+    @TaskLocal static var personalOpen: Open? = nil
 }
 
 /// A finite, deliberately noncooperative pause after a real completed read.
@@ -1086,11 +1091,15 @@ private final class MountedNavigationContext {
         presentation.mount(surface: controller)
     }
 
+    private(set) weak var activeOpen: MountedNavigationTaskContext.Open?
+
     func activateOpen() {
         container.attachEditor()
         // Only the original actual-open Task created inside this synchronous
         // public hook inherits the marker; setup/read/cleanup are outside it.
-        MountedNavigationTaskContext.$personalOpenOwnerID.withValue(presentation.mountedOwnerID) {
+        let open = MountedNavigationTaskContext.Open(ownerID: presentation.mountedOwnerID)
+        activeOpen = open
+        MountedNavigationTaskContext.$personalOpen.withValue(open) {
             presentation.didBecomeActive()
         }
     }
@@ -1254,9 +1263,14 @@ extension AnyNativeTextRendererTests {
             await model.load()
             try await self.requireNavigationRead(context, expected: "XafterY")
             context.activateOpen()
+            XCTAssertNotNil(context.activeOpen)
+            // The server counts a GET before sending the reply. Let this successful
+            // open finish its session checks before unmount cancels its task.
             try await self.waitForMountedRefresh(fixture) {
                 fixture.navigationWriteCount == 1 && fixture.navigationReadbacks >= 1
+                    && context.activeOpen == nil
             }
+            XCTAssertNil(model.message)
             context.retireMountedEditor()
             await model.drain()
             try fixture.requireNavigationEffects(expected: 1)
@@ -1278,8 +1292,7 @@ extension AnyNativeTextRendererTests {
             try await self.waitForMountedRefresh(fixture) { context.runGate.isHeld }
             XCTAssertEqual(fixture.navigationWriteCount, 1)
             context.runGate.release(rejectFurtherReads: true)
-            let acceptedWarning = AnyUIErrorText.text(
-                "The last-opened date was updated, but the current value could not be checked.")
+            let acceptedWarning = AnyHostCopy.text("Last-opened date was updated but could not be verified.")
             try await self.waitForMountedRefresh(fixture) { model.message == acceptedWarning }
             XCTAssertFalse(model.canWrite)
             XCTAssertFalse(model.hasPendingEdits)
@@ -1380,7 +1393,7 @@ extension AnyNativeTextRendererTests {
             let workspace = try AnyTorahWorkspace(accountID: fixture.accountID, spaceID: fixture.spaceID)
             let client = try AnyHTTPClient(baseURL: baseURL, expectedAccountID: workspace.accountID)
             let readRun: @Sendable () async throws -> String = {
-                let actualOpenOwnerID = MountedNavigationTaskContext.personalOpenOwnerID
+                let actualOpenOwnerID = MountedNavigationTaskContext.personalOpen?.ownerID
                 if let actualOpenOwnerID { try runGate.recordEntry(for: actualOpenOwnerID) }
                 let health = try await client.requestJSON(method: "GET", path: ["v1", "health"])
                 guard health["status"]?.string == "ok",
