@@ -111,6 +111,8 @@ def main():
         record = materialize_application(ROOT, options.source, options.application_contract,
                                          options.application_cache, check=options.check)
         print("Verified original HanlinApplication " + record["revision"] + " at " + str(DESTINATION))
+        from prepare_external_bridge import prepare
+        prepare(ROOT, options.source or ROOT.parent / "hanlin-ai", record, check=options.check)
         return
     if options.check:
         verify(DESTINATION)

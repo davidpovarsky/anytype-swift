@@ -42,7 +42,7 @@ let package = Package(
     dependencies: [
         .package(path: "../PinkhaSharing"),
         .package(path: "../PinkhaManagedIdentity"),
-        .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
+        .package(name: "HanlinSDK", path: "../../Dependencies/Agents/Hanlin"),
         .package(path: "../PinkhaAnyRuntime"),
         .package(path: "../PinkhaAnyUI"),
         .package(path: "../PinkhaAnyHost"),

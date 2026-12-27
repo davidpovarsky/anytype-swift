@@ -19,7 +19,7 @@ let package = Package(
     platforms: [.iOS("27.0"), .macOS(.v26)],
     products: [.library(name: "PinkhaAnyUI", targets: ["PinkhaAnyUI"])],
     dependencies: [
-        .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
+        .package(name: "HanlinSDK", path: "../../Dependencies/Agents/Hanlin"),
         .package(path: "../PinkhaSharing"),
         .package(path: "../PinkhaTorahPresentation"),
         .package(path: "../PinkhaAnyHost"),

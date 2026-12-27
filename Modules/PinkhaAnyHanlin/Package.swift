@@ -7,7 +7,7 @@ let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "ve
 
 // Same package identity and exact revision used by PinkhaTorahPresentation and
 // the canonical HanlinSDK export. The existing source materializer must provide
-// Dependencies/Hanlin at the reviewed revision in Tools/Hanlin/application-source.json.
+// Dependencies/Agents/Hanlin from the verified original host and external engine.
 let inspectorDependency: Package.Dependency
 if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
     guard inspectorRoot.hasPrefix("/"), FileManager.default.fileExists(atPath: inspectorRoot + "/Package.swift") else {
@@ -30,7 +30,7 @@ let package = Package(
         .executable(name: "PinkhaAnyHanlinProbe", targets: ["PinkhaAnyHanlinProbe"])
     ],
     dependencies: [
-        .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
+        .package(name: "HanlinSDK", path: "../../Dependencies/Agents/Hanlin"),
         inspectorDependency,
         .package(path: "../PinkhaAnyHost"),
         .package(path: "../PinkhaKit"),

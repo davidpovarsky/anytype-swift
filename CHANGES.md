@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-27 · Preserve the כתבים host when staging the external bridge
+
+Installing the whole bridge SDK revision conflicted with the app's streaming Markdown revision and used an older inspector that lacks host components. It also omitted the existing MiniApp picker host APIs. Restore the reviewed application receipt at 9828bc009c6bd3d1de4ddbec4f30b329d64e1bf8. After all original checks pass, prepare_sdk.py in application-v1 mode stages a separate ignored Dependencies/Agents/Hanlin tree with only the non-UI HanlinExternalBridge Swift sources from c1e953e679d2ddfccf1612c713bb90f27c55651a. The app and its three local Hanlin consumers now use that single derived package. Preserve the original install, native artifact inventory, picker, inspector and Markdown pins. Both trees are verified on --check.
+
+Run from a fresh checkout before package resolution with both Hanlin revisions present in the sibling clone.
+
+```sh
+python3 Tools/Hanlin/prepare_sdk.py --mode application-v1 --application-cache "$PWD/.reports/ktavim-sdk-cache" --source "$PWD/../hanlin-ai"
+```
+
 ## 2026-12-27 · Shared account session for כתבים
 
 The external bridge used a partial local session model that could accept incomplete records. Pin iTorahAccountKit at 93b94d5e8bfc8f7f72095384255ea3820eef64f6 in the app and package lock, and decode its full ITorahAccountSession on every credential lookup. Keep the explicit shared Keychain access group and the user's linked subject. Never select the first saved account after sign-out or accept an ambiguous, malformed or switched session. No signing, entitlement or screen changes.

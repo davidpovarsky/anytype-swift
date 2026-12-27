@@ -229,6 +229,11 @@ def installed_inventory(checkout: Path) -> dict[str, dict]:
                 "Tracked source cannot be excluded as installation metadata")
         tracked[name] = {"mode": mode, "gitBlob": blob}
 
+    return physical_inventory(checkout, tracked)
+
+
+def physical_inventory(checkout: Path, tracked: dict) -> dict[str, dict]:
+    """Use the same byte, mode and symlink checks on installed and derived trees."""
     rows = {}
     def walk(directory: Path) -> None:
         before_directory = identity(directory)
