@@ -37,8 +37,8 @@ final class PinkhaNativeDocumentExportFileNameTests: XCTestCase {
             Case(title: "Shared\\Title", expectedStem: "Shared-Title"),
             Case(title: "Shared/Title", expectedStem: "Shared-Title"),
             Case(title: "literal%2Fname.docx", expectedStem: "literal%2Fname.docx"),
-            Case(title: ".", expectedStem: "Pinkha"),
-            Case(title: "", expectedStem: "Pinkha")
+            Case(title: ".", expectedStem: PinkhaName.app.text),
+            Case(title: "", expectedStem: PinkhaName.app.text)
         ]
         let fileManager = FileManager.default
         let temporaryRoot = fileManager.temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL

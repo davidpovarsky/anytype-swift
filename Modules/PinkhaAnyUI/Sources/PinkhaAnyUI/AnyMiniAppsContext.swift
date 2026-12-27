@@ -6,6 +6,7 @@ import PinkhaAnyHost
 import PinkhaAnyIntegration
 import PinkhaHanlinCore
 import PinkhaHanlinUI
+import PinkhaKit
 import HanlinMiniAppsBridge
 
 struct AnyMiniAppsBlockMetadata: Codable, Equatable, Sendable {
@@ -300,7 +301,7 @@ struct AnyMiniAppsCapturedContext: Sendable {
             "anytype.nativeVersion": current.nativeVersion,
             "anytype.insertionAnchor": selected.last ?? origin.focusedBlockID ?? current.snapshot.depthFirstIDs.last ?? ""
         ]
-        let source = MiniAppSourceContext(appID: appID, displayName: "Pinkha",
+        let source = MiniAppSourceContext(appID: appID, displayName: PinkhaName.app.text,
             documentID: document.objectID, documentTitle: current.snapshot.title,
             revision: current.snapshot.revision, selection: selection,
             documentText: snapshots.map(\.text).joined(separator: "\n"),

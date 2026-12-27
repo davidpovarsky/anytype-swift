@@ -238,4 +238,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Do not break:** operation IDs come from the signed change, so a repeated commit adds nothing and does not bring back a source that was removed since. Sources of a merged paragraph are not deleted, because Undo restores from them. `runtimeQualified` and `keyboardActivated` stay false.
 - **Limits:** pasting into a code block carries no sources. A source this version cannot read stops Return and Backspace on its paragraph in the new engine, before anything is saved. If another device's edit later cancels a merge, the upper paragraph may keep an extra source. `AnyHTTPTorahTargetAccess.requireReachableBlock` still reads `editor_blocks` and has to change before split and merge are switched on.
 - **Where:** `Tools/PinkhaDualEngineRuntime/source_links`. The app gets the fix only with a framework built from it, and the pinned runtime identity must change in the same commit.
-- **Guard:** the Go tests named in that folder's README. They fail without the fix.
+- **Guard:** the Go tests named in that folder's README, which fail without the fix, and `testSourceFollowsItsQuoteThroughSplitMergeAndPaste` in the app.
+
+## 2026-12-27 — The app is called Ktavim (כתבים)
+
+- **Was:** the name Pinkha stood under the icon, in the opening, in exported files without a title, in the PDF details and in the name given to add-ons and paired devices. Two Hebrew texts said פנחס.
+- **Choice:** the owner chose כתבים, written Ktavim in English and in code.
+- **How:** `PinkhaName.app` in `PinkhaNames.xcstrings` is the only place in code. iOS reads the name under the icon by itself, so `Info.plist` and the English and Hebrew `InfoPlist.strings` repeat it.
+- **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
+- **Next:** module, file and type names are renamed separately, after the open branches are merged.
+- **Guard:** `PinkhaNamingTests`.

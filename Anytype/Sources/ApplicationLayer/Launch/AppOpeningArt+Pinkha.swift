@@ -1,11 +1,12 @@
 #if os(iOS)
+import PinkhaKit
 import UIKit
 
 extension AppOpeningArt {
     /// The pulsing circle of the launch opens into a page. Two more pages slide out behind it, the corners fold and
     /// the lines appear.
     static var pinkha: Self {
-        .init(name: "Pinkha", launch: UIColor(named: "LaunchColors/opening") ?? .init(opening: 0x884ee1),
+        .init(name: PinkhaName.app.text, launch: UIColor(named: "LaunchColors/opening") ?? .init(opening: 0x884ee1),
               paper: [purple(0xa670f7, dark: 0x4d2b8a), purple(0x6a2dcb, dark: 0x22104a)], seconds: 1) { canvas in
             @MainActor func fold(_ t: Double) -> Double { openingEase(openingPart(t, 0.5, 0.68)) }
             @MainActor func behind(_ box: CGRect, from: Double, _ over: Double, _ fill: [UIColor], _ corner: UIColor) {

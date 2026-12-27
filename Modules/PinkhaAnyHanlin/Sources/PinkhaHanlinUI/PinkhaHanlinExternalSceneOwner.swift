@@ -3,6 +3,7 @@ import Foundation
 import HanlinExternalBridgeUI
 import Observation
 import PinkhaHanlinCore
+import PinkhaKit
 
 /// Native window/editor identity and attachment/configuration generations, never
 /// an SDK session or grant. Reusing an owner does not reuse its retired source.
@@ -45,7 +46,7 @@ public final class PinkhaHanlinExternalSceneOwner: PinkhaHanlinOwnedExternalLife
 
     public init(deviceDisplayName: String) {
         self.deviceDisplayName = deviceDisplayName
-        scene = .init(appDisplayName: "Pinkha", deviceDisplayName: deviceDisplayName)
+        scene = .init(appDisplayName: PinkhaName.app.text, deviceDisplayName: deviceDisplayName)
     }
 
     @discardableResult
@@ -74,7 +75,7 @@ public final class PinkhaHanlinExternalSceneOwner: PinkhaHanlinOwnedExternalLife
             catch { retirementFailed = true; throw error }
             try Task.checkCancellation()
             guard requested == key, epoch == ticket, !disposed else { throw CancellationError() }
-            scene = .init(appDisplayName: "Pinkha", deviceDisplayName: deviceDisplayName,
+            scene = .init(appDisplayName: PinkhaName.app.text, deviceDisplayName: deviceDisplayName,
                           makeInstallation: makeInstallation)
             mounted = key
             transition = nil
