@@ -34,7 +34,7 @@ struct PinkhaSourceComparisonChoiceView: View {
                             dismiss()
                         } label: {
                             HStack(spacing: 12) {
-                                PinkhaStudyRowText(choice.referenceTitle, details: [
+                                PinkhaStudyRowText(choice.screenTitle(locale: locale), details: [
                                     choice.versionTitle ?? tr("Edition title unavailable"),
                                     choice.providerID, choice.license, choice.group
                                 ], snippet: choice.excerpt)

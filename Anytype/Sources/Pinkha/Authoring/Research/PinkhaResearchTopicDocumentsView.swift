@@ -616,7 +616,7 @@ struct PinkhaResearchTopicDocumentsView: View {
 
     private func sourceTitle(_ source: PinkhaCollectedSource) -> String {
         let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
-        return choice.referenceTitle + " · " + choice.providerID
+        return choice.screenTitle(locale: locale) + " · " + choice.providerID
             + (choice.versionTitle.map { " · " + $0 } ?? "")
     }
 

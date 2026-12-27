@@ -778,7 +778,7 @@ struct PinkhaSourceComparisonView: View {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     AnytypeText(label, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
-                    AnytypeText(choice?.referenceTitle ?? tr("Choose a source (instruction)"), style: .previewTitle2Medium)
+                    AnytypeText(choice?.screenTitle(locale: locale) ?? tr("Choose a source (instruction)"), style: .previewTitle2Medium)
                         .foregroundStyle(Color.Text.primary)
                         .lineLimit(2)
                     if let choice {
@@ -804,7 +804,7 @@ struct PinkhaSourceComparisonView: View {
         .disabled(anyInsertionInFlight)
         .accessibilityLabel(label)
         .accessibilityValue(choice.map {
-            [$0.referenceTitle, $0.versionTitle ?? tr("Edition title unavailable"),
+            [$0.screenTitle(locale: locale), $0.versionTitle ?? tr("Edition title unavailable"),
              $0.providerID].joined(separator: ", ")
         } ?? "")
         .accessibilityIdentifier("pinkha-comparison-\(pane.rawValue)-choose")
@@ -1161,7 +1161,7 @@ struct PinkhaSourceComparisonView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let source {
             VStack(spacing: 12) {
-                AnytypeText(source.title(prefersHebrew: he), style: .uxTitle2Semibold)
+                AnytypeText(source.screenTitle(prefersHebrew: he), style: .uxTitle2Semibold)
                 if !state.matches(source) || state.isLoading {
                     PinkhaStudyLoading(tr("Loading source"))
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-loading")
@@ -1169,7 +1169,7 @@ struct PinkhaSourceComparisonView: View {
                     AnytypeText(comparisonErrorMessage(error), style: .uxBodyRegular)
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-error")
                     PinkhaStudyButton(tr("Retry"), action: retry)
-                        .accessibilityLabel("\(tr("Retry")): \(source.title(prefersHebrew: he))")
+                        .accessibilityLabel("\(tr("Retry")): \(source.screenTitle(prefersHebrew: he))")
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-retry")
                 }
             }
