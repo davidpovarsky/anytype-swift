@@ -43,7 +43,8 @@ public enum PinkhaMiniAppsPresentation {
                 try authorize()
             }, embeddedCatalog: {
                 _ = try PinkhaHanlinApplicationCatalog.shared.context()
-                return try await HanlinExternalMiniAppView.embeddedCatalog().map(PinkhaMiniAppsHostNames.named)
+                let items = try await HanlinExternalMiniAppView.embeddedCatalog()
+                return PinkhaMiniAppsHostNames.pickerCatalog(items)
             },
             onManagePackages: { _ = onOpen(nil) },
             onInvoke: { onOpen($0) })
@@ -53,7 +54,7 @@ public enum PinkhaMiniAppsPresentation {
     }
 
     public static func catalog(appearance: PinkhaHanlinAppearance? = nil) -> some View {
-        PinkhaMiniAppsCatalogPresentation(appearance: appearance ?? .system)
+        PinkhaMiniAppsCatalogPresentation(appearance: appearance ?? .system, host: PinkhaMiniAppsHostNames.catalogHost)
     }
 
     public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
@@ -79,9 +80,11 @@ public enum PinkhaMiniAppsPresentation {
             configureWindow(controller)
         } else {
             controller.modalPresentationStyle = .fullScreen
-            controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(appearance: appearance ?? .system, onDismiss: { [weak controller] in
-                controller?.dismiss(animated: true)
-            }))
+            // Manage must include packages that are no longer listed for this app.
+            controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(
+                appearance: appearance ?? .system, host: nil, onDismiss: { [weak controller] in
+                    controller?.dismiss(animated: true)
+                }))
         }
         return controller
     }
@@ -132,6 +135,7 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
     @State private var content: AnyView?
     @State private var loadFailed = false
     let appearance: PinkhaHanlinAppearance
+    let host: MiniAppCatalogHost?
     var onDismiss: (() -> Void)?
 
     var body: some View {
@@ -171,7 +175,9 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
             // Retain only the dismissal handles, not this view's content state.
             let dismissSheet = dismiss
             let dismissHost = onDismiss
-            content = HanlinExternalMiniAppView.embeddedPackageManagement {
+            // Manage lists every package, but imports still belong to Anytype in standalone builds.
+            content = HanlinExternalMiniAppView.embeddedPackageManagement(host: host,
+                importHost: PinkhaMiniAppsHostNames.catalogHost) {
                 if let dismissHost { dismissHost() }
                 else { dismissSheet() }
             }

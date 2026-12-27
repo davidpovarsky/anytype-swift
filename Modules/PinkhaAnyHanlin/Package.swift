@@ -87,6 +87,8 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
+            .product(name: "PinkhaKit", package: "PinkhaKit", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "HanlinExternalBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),

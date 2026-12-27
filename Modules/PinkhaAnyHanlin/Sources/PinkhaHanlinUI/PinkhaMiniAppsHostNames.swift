@@ -1,4 +1,4 @@
-#if canImport(UIKit)
+#if canImport(HanlinMiniAppsBridge)
 import Foundation
 import HanlinMiniAppsBridge
 import PinkhaKit
@@ -6,6 +6,13 @@ import PinkhaKit
 /// The add-ons windows are drawn by the shared SDK, which has names of its own.
 /// This gives them the names of this app, so a window is called what its button is.
 public enum PinkhaMiniAppsHostNames {
+    static let catalogHost: MiniAppCatalogHost = .anytype
+
+    // Both adapters keep their real bundle IDs for callbacks, including standalone builds.
+    static func pickerCatalog(_ items: [MiniAppCatalogItem]) -> [MiniAppCatalogItem] {
+        items.filter { MiniAppCatalogHost.lists($0.hosts, in: catalogHost) }.map(named)
+    }
+
     @MainActor
     static func install() {
         MiniAppHostText.resolve = { text($0, hebrew: isHebrew) }
@@ -55,7 +62,7 @@ public enum PinkhaMiniAppsHostNames {
             localizedTitles: item.localizedTitles, iconData: item.iconData,
             localizedSubtitles: item.localizedSubtitles.map { values in
                 Dictionary(uniqueKeysWithValues: values.map { ($0.key, replaced($0.value, $0.key.hasPrefix("he"))) })
-            }, developerOnly: item.developerOnly)
+            }, developerOnly: item.developerOnly, hosts: item.hosts)
     }
 
     private static var isHebrew: Bool {
