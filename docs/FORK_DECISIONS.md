@@ -124,6 +124,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - The wait belongs outside both queues in `TextBlockActionHandler`. The direct `KeyboardActionHandler` probe deliberately holds the upper save until it sees Merge. Waiting there would deadlock that probe. It remains a diagnostic of the unguarded call.
 - This covers live rows in one editor. Another device, another window, direct formatting writes and a released upper row are outside the check. Heart has no atomic text precondition here.
 - Guards include `PinkhaRowMergeWaitTests`, `EditorRowMergeTests` and the disposable Heart test `testQueuedUpperTextSurvivesBackspaceReopenUndoAndRedo` for pointed Hebrew across reopen, Undo and Redo.
+- **Checked** on an iPad simulator (iOS 27.2): the Heart test passed, and so did the screen test `testMiddleSplitMergeUndoRedoAndColdReopen` (split, merge, Undo, Redo, cold reopen). Not checked on a real device.
 
 ## 2026-12-27 — A question can be added right after opening a footnote
 
