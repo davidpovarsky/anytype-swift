@@ -44,9 +44,12 @@ final class PinkhaKeyboardCloser: NSObject {
     private func waitUntilHidden() async {
         let timeout = Task { [weak self, limit] in
             guard (try? await limit()) != nil else { return }
-            // A late or lost event must not delay the next save as well.
-            self?.isKeyboardUp = false
-            self?.finish()
+            // Only while this wait is still open: a limit that fires late must
+            // not hide a keyboard that has come back up since.
+            guard let self, !Task.isCancelled, waiting != nil else { return }
+            // A lost event must not delay the next save as well.
+            isKeyboardUp = false
+            finish()
         }
         defer { timeout.cancel() }
         await withTaskCancellationHandler {

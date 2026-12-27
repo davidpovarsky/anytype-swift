@@ -13,9 +13,12 @@ final class PinkhaKeyboardCloserTests: XCTestCase {
     private let begin = UITextView.textDidBeginEditingNotification
     private let foreign = [UIResponder.keyboardIsLocalUserInfoKey: false]
 
-    /// The limit never expires here, so no test can pass by timing out.
+    /// Reaching the limit is a failure here, so no test can pass by timing out.
     private func makeCloser(_ resign: @escaping @MainActor () -> Void = {}) -> PinkhaKeyboardCloser {
-        PinkhaKeyboardCloser(center: center, limit: { try await Task.sleep(for: .seconds(3600)) }, resign: resign)
+        PinkhaKeyboardCloser(center: center, limit: {
+            try await Task.sleep(for: .seconds(20))
+            XCTFail("No event ended the wait")
+        }, resign: resign)
     }
 
     private func waitingTask(_ closer: PinkhaKeyboardCloser) async -> Task<Bool, Never> {
@@ -70,6 +73,16 @@ final class PinkhaKeyboardCloserTests: XCTestCase {
         center.post(name: begin, object: nil)
         let closed = await task.value
         XCTAssertFalse(closed)
+    }
+
+    func testTypingBeforeSaveDoesNotStopIt() async {
+        let closer = makeCloser()
+        center.post(name: begin, object: nil)
+        center.post(name: show, object: nil)
+        let task = await waitingTask(closer)
+        center.post(name: didHide, object: nil)
+        let closed = await task.value
+        XCTAssertTrue(closed)
     }
 
     func testReturningToTypingInsideResignStopsTheSave() async {
