@@ -939,11 +939,8 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         let collection = editor.collectionView
         let feed = footnoteDisplayFeed
         for cell in collection.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: feed) }
-        let inset = collection.adjustedContentInset
-        let visible = CGRect(x: collection.contentOffset.x + inset.left,
-            y: collection.contentOffset.y + inset.top,
-            width: max(0, collection.bounds.width - inset.left - inset.right),
-            height: max(0, collection.bounds.height - inset.top - inset.bottom))
+        // A jump stops just below the title bar. Counting the rows behind the bar marked the chapter before.
+        let visible = editor.uncoveredRect
         let first = collection.indexPathsForVisibleItems.compactMap { index -> (String, CGFloat)? in
             guard let item = editor.dataSource.itemIdentifier(for: index), case .block(let block) = item,
                   let frame = collection.layoutAttributesForItem(at: index)?.frame,

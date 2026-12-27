@@ -31,6 +31,16 @@ extension TorahAssociationDisplayFormatter {
     public static func screenLabel(for item: TorahAssociationItem, locale: Locale) -> String {
         TorahReadableIdentity.shown(label(for: item, locale: locale), locale: locale)
     }
+
+    /// `screenLabel` for a list whose rows have an action such as Unlink. Rows that would look the
+    /// same get a number in list order, so that the learner can tell which one is about to go.
+    public static func screenLabel(for item: TorahAssociationItem, among items: [TorahAssociationItem],
+                                   locale: Locale) -> String {
+        let label = screenLabel(for: item, locale: locale)
+        let same = items.filter { screenLabel(for: $0, locale: locale) == label }
+        guard same.count > 1, let index = same.firstIndex(where: { $0.id == item.id }) else { return label }
+        return label + " · \(index + 1)"
+    }
 }
 
 // The study board filters, sorts, copies and exports by the names below without "screen",

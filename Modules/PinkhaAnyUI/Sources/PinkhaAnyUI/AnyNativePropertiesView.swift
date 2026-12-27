@@ -390,7 +390,7 @@ public struct AnyNativePropertiesView: View {
                                               items: [TorahAssociationItem]) -> some View {
         AnyNativeSection(scope.title) {
             ForEach(items) { item in
-                AnyNativeRow(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)) {
+                AnyNativeRow(TorahAssociationDisplayFormatter.screenLabel(for: item, among: items, locale: locale)) {
                     Menu {
                         if presentation.torah.canOpenAssociation(item) {
                             Button(AnyNativeDocumentCopy.text("Open source")) {
@@ -424,7 +424,7 @@ public struct AnyNativePropertiesView: View {
                     } label: { AnyNativeMoreIcon() }
                         .accessibilityIdentifier("any-native-derived-actions-\(item.id)")
                         .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
-                            "Actions for \(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale))")))
+                            "Actions for \(TorahAssociationDisplayFormatter.screenLabel(for: item, among: items, locale: locale))")))
                 }
             }
             Button {

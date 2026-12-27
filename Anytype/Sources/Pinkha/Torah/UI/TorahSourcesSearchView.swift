@@ -323,7 +323,7 @@ struct TorahAssociationPreviewStrip: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Loc.Pinkha.Torah.removeLink)
+            .accessibilityLabel(Loc.Pinkha.Torah.removeLink + ", " + label)
             .disabled(!canUnlink)
         }
         .frame(height: 44)
@@ -349,7 +349,7 @@ struct TorahAssociationPreviewStrip: View {
     }
 
     private func displayLabel(_ item: TorahAssociationItem) -> String {
-        TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)
+        TorahAssociationDisplayFormatter.screenLabel(for: item, among: items, locale: locale)
     }
 
     private func kindAsset(_ kind: TorahAssociationKind) -> ImageAsset {

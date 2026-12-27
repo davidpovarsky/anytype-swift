@@ -349,8 +349,12 @@ struct SpaceSettingsView: View {
                     .frame(height: 48)
                     .padding(.horizontal, 16)
 
-                    RemoteStorageSegment(model: model.storageInfo, showLegend: false).padding(.horizontal, 16)
-                    Spacer.fixedHeight(16)
+                    // Without a remote limit (local only, or not loaded yet) the bar has nothing to
+                    // draw and used to leave an empty gap under the name.
+                    if model.storageInfo.free?.isFinite == true {
+                        RemoteStorageSegment(model: model.storageInfo, showLegend: false).padding(.horizontal, 16)
+                        Spacer.fixedHeight(16)
+                    }
                 }
                 .background(Color.Background.widget)
                 .clipShape(RoundedRectangle(cornerRadius: 24))

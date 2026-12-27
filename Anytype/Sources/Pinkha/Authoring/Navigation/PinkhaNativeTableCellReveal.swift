@@ -57,7 +57,8 @@ enum PinkhaNativeTableCellReveal {
                     let tablePart = current.frame.intersection(visibleRect(current.collection))
                     if PinkhaTableCellVisibility.hasFinitePositiveArea(tablePart) {
                         let inEditor = current.collection.convert(tablePart, to: editor.collectionView)
-                        let viewport = visibleRect(editor.collectionView)
+                        // Without the title bar: a cell behind it is inside the list, but cannot be read.
+                        let viewport = editor.uncoveredRect
                         guard PinkhaTableCellVisibility.hasFinitePositiveArea(inEditor) else {
                             throw PinkhaNativeBlockNavigationError.rowUnavailable
                         }
@@ -67,16 +68,14 @@ enum PinkhaNativeTableCellReveal {
                             width: viewport.width, height: inEditor.height)
                         _ = try validate(blockID: blockID, tableID: tableID, path: path,
                                          context: context, deadline: deadline)
-                        UIView.performWithoutAnimation {
-                            editor.collectionView.scrollRectToVisible(verticalTarget, animated: false)
-                        }
+                        editor.revealRect(verticalTarget)
                         _ = try validate(blockID: blockID, tableID: tableID, path: path,
                                          context: context, deadline: deadline)
 
                         if let displayed = liveTarget(blockID: blockID, tableID: tableID,
                                                       editor: editor, requireRenderedCell: true) {
                             let editorInTable = displayed.collection.convert(
-                                visibleRect(editor.collectionView), from: editor.collectionView)
+                                editor.uncoveredRect, from: editor.collectionView)
                             if PinkhaTableCellVisibility.visibleIntersection(cell: displayed.frame,
                                 tableViewport: visibleRect(displayed.collection),
                                 editorViewport: editorInTable) != nil {

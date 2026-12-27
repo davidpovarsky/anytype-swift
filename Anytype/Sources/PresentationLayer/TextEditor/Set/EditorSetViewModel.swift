@@ -162,7 +162,9 @@ final class EditorSetViewModel: ObservableObject {
 
     private var groupRelationDisplayName: String {
         let relationDetails = try? propertyDetailsStorage.relationsDetails(key: activeView.groupRelationKey, spaceId: setDocument.spaceId)
-        return relationDetails?.displayName ?? Loc.Relation.deleted
+        if let relationDetails { return relationDetails.displayName }
+        // Before the properties of the space arrive nothing is known to be deleted.
+        return propertyDetailsStorage.relationsDetails(spaceId: setDocument.spaceId).isEmpty ? "" : Loc.Relation.deleted
     }
 
     // Live options first (rename/recolor arrive there), then per-column dependency

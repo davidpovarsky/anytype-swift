@@ -189,9 +189,15 @@ enum PinkhaNativeBlockNavigation {
         }
     }
 
-    static func reveal(blockID: String, from editor: EditorPageController,
+    /// `jump` comes from `beginPinkhaJump()`. A caller that works before it gets here takes it when
+    /// the learner asks, so that the order of the requests decides and not which one is ready first.
+    static func reveal(blockID: String, from editor: EditorPageController, jump: UInt64? = nil,
                        validateTarget: @escaping @MainActor () throws -> Void = {}) async throws {
-        let context = try Context(editor: editor, presentation: .uncovered, validateTarget: validateTarget)
+        let jump = jump ?? editor.beginPinkhaJump()
+        let context = try Context(editor: editor, presentation: .uncovered) { [weak editor] in
+            guard editor?.pinkhaJump == jump else { throw CancellationError() }
+            try validateTarget()
+        }
         let deadline = ContinuousClock().now.advanced(by: .seconds(3))
         let path = try nativePath(blockID: blockID, context: context)
         let tableID = try PinkhaNativeTableCellReveal.tableID(

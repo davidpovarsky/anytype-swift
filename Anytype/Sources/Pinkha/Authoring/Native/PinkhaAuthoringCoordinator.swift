@@ -642,10 +642,11 @@ final class PinkhaAuthoringController: ObservableObject {
                         self.dismissalHandoffGeneration = nil
                     }
                 }
+                let jump = editor.beginPinkhaJump()
                 do {
                     try self.authorizeRead()
                     let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)
-                    try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor,
+                    try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor, jump: jump,
                         validateTarget: {
                             try self.authorizeRead()
                             guard generation == self.navigationGeneration else { throw CancellationError() }
@@ -662,7 +663,7 @@ final class PinkhaAuthoringController: ObservableObject {
                     // Actor resumption follows the helper's final check. A new
                     // presentation may have reserved the editor in between.
                     try context.validate()
-                    guard generation == self.navigationGeneration else { throw CancellationError() }
+                    guard generation == self.navigationGeneration, editor.pinkhaJump == jump else { throw CancellationError() }
                     guard let reference else { return }
                     // One whole-source check after the layout wait also rejects
                     // a newly duplicated anchor outside the small target witness.

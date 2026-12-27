@@ -49,6 +49,7 @@ enum PinkhaNativeFootnoteNavigation {
 
     static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool {
         let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
+        let jump = editor.beginPinkhaJump()
         let model = try mountedModel(editor)
         guard let owner = model.pinkhaOriginalWriteOwner else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
@@ -62,7 +63,7 @@ enum PinkhaNativeFootnoteNavigation {
         guard let proof else { return false }
         guard let body = proof.note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
         let document = model.document
-        try await PinkhaNativeBlockNavigation.reveal(blockID: body.id, from: editor) {
+        try await PinkhaNativeBlockNavigation.reveal(blockID: body.id, from: editor, jump: jump) {
             try proof.source.validate(in: document)
             try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
         }

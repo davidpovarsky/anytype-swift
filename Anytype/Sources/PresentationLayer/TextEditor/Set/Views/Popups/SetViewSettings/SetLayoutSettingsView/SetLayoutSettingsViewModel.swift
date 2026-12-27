@@ -168,9 +168,10 @@ final class SetLayoutSettingsViewModel {
     }
     
     private func groupByValue(with key: String) -> String {
-        setDocument.dataViewRelationsDetails.first { relation in
-            relation.key == key
-        }?.displayName ?? (key.isEmpty ? key : Loc.Relation.deleted)
+        let properties = setDocument.dataViewRelationsDetails
+        if let property = properties.first(where: { $0.key == key }) { return property.displayName }
+        // An empty list means that the properties have not arrived yet, not that this one was deleted.
+        return key.isEmpty || properties.isEmpty ? "" : Loc.Relation.deleted
     }
     
     private func imagePreviewValue() -> String {
