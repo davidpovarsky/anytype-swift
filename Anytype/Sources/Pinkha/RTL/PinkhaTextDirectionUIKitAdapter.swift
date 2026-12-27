@@ -302,6 +302,10 @@ enum PinkhaTextDirectionUIKitAdapter {
         apply(context: context, to: textView)
     }
 
+    static func isTitle(_ textView: UITextView) -> Bool {
+        writingContexts.object(forKey: textView)?.context.isTitle == true
+    }
+
     /// Read-only evidence, deferred until UIKit has finished focus/selection restoration.
     /// This never applies styles, changes selection or participates in editing delegates.
     static func recordEditingDiagnostics(in textView: UITextView) {

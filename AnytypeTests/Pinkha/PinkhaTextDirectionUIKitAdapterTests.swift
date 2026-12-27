@@ -904,6 +904,128 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         #expect(textView.text == character)
     }
 
+    @Test("A replaced title moves to its new side while it is typed")
+    func replacedTitleMovesToItsSide() throws {
+        let (row, host) = titleRow("English title", interface: .forceLeftToRight)
+        let input = row.textView.textView
+        #expect(input.textAlignment == .left)
+        try replaceAll(in: input, with: "כ")
+        #expect(input.textAlignment == .right)
+
+        // One Latin letter is not enough to decide; a whole word is.
+        try replaceAll(in: input, with: "H")
+        #expect(input.textAlignment == .right)
+        enter("Hello world ", in: input)
+        #expect(input.textAlignment == .left)
+        enter("כHello world ", in: input)
+        #expect(input.textAlignment == .left, "Later typing must not decide again")
+        withExtendedLifetime(host) {}
+    }
+
+    @Test("Clearing a title and typing again also moves it")
+    func clearedTitleMovesToItsSide() throws {
+        let (row, host) = titleRow("English title", interface: .forceLeftToRight)
+        let input = row.textView.textView
+        try replaceAll(in: input, with: "")
+        try replaceAll(in: input, with: "כ")
+        #expect(input.textAlignment == .right)
+    }
+
+    @Test("Cutting a title and typing again also moves it")
+    func cutTitleMovesToItsSide() throws {
+        let (row, host) = titleRow("English title", interface: .forceLeftToRight)
+        let input = row.textView.textView
+        row.cut(range: NSRange(location: 0, length: input.textStorage.length))
+        row.update(with: titleConfiguration(""))
+        #expect(input.textStorage.length == 0)
+        try replaceAll(in: input, with: "כ")
+        #expect(input.textAlignment == .right)
+
+        // A cut the engine refused leaves the title, so typing in it is ordinary typing.
+        let (kept, keptHost) = titleRow("English title", interface: .forceLeftToRight)
+        let keptInput = kept.textView.textView
+        kept.cut(range: NSRange(location: 0, length: keptInput.textStorage.length))
+        let accepted = keptInput.delegate?.textView?(
+            keptInput, shouldChangeTextIn: NSRange(location: 0, length: 0), replacementText: "כ") ?? false
+        try #require(accepted)
+        enter("כEnglish title", in: keptInput)
+        #expect(keptInput.textAlignment == .left)
+        withExtendedLifetime((host, keptHost)) {}
+        withExtendedLifetime(host) {}
+    }
+
+    @Test("Ordinary typing and a chosen alignment do not move a title")
+    func titleStaysWithoutReplacement() throws {
+        let (row, host) = titleRow("English title", interface: .forceLeftToRight)
+        let input = row.textView.textView
+        let accepted = input.delegate?.textView?(
+            input, shouldChangeTextIn: NSRange(location: 0, length: 0), replacementText: "כ") ?? false
+        try #require(accepted)
+        enter("כEnglish title", in: input)
+        #expect(input.textAlignment == .left)
+
+        let (explicitRow, explicitHost) = titleRow("English title", interface: .forceLeftToRight, explicit: true)
+        try replaceAll(in: explicitRow.textView.textView, with: "כותרת")
+        #expect(explicitRow.textView.textView.textAlignment == .left)
+        withExtendedLifetime((host, explicitHost)) {}
+    }
+
+    private func titleRow(_ text: String, interface: UISemanticContentAttribute,
+                          explicit: Bool = false) -> (TextBlockContentView, UIView) {
+        let host = UIView(frame: CGRect(x: 0, y: 0, width: 390, height: 200))
+        host.semanticContentAttribute = interface
+        let row = TextBlockContentView(frame: CGRect(x: 20, y: 20, width: 320, height: 100))
+        host.addSubview(row)
+        row.update(with: titleConfiguration(text, explicit: explicit))
+        return (row, host)
+    }
+
+    private func titleConfiguration(_ text: String, explicit: Bool = false) -> TextBlockContentConfiguration {
+        let defaults = TextBlockContentConfiguration.empty
+        let original = defaults.actions
+        let actions = TextBlockContentConfiguration.Actions(
+            shouldPaste: original.shouldPaste, copy: original.copy, cut: original.cut,
+            createEmptyBlock: original.createEmptyBlock, showObject: original.showObject,
+            openURL: original.openURL, handleKeyboardAction: original.handleKeyboardAction,
+            becomeFirstResponder: original.becomeFirstResponder, resignFirstResponder: original.resignFirstResponder,
+            textBlockSetNeedsLayout: original.textBlockSetNeedsLayout,
+            textViewDidChangeText: original.textViewDidChangeText,
+            textViewWillBeginEditing: original.textViewWillBeginEditing,
+            textViewDidBeginEditing: original.textViewDidBeginEditing,
+            textViewDidEndEditing: original.textViewDidEndEditing,
+            textViewDidChangeCaretPosition: original.textViewDidChangeCaretPosition,
+            textViewShouldReplaceText: { _, _, _ in true },
+            toggleCheckBox: original.toggleCheckBox, toggleDropDown: original.toggleDropDown,
+            tapOnCalloutIcon: original.tapOnCalloutIcon, escalateToBlockSelection: original.escalateToBlockSelection
+        )
+        return TextBlockContentConfiguration(
+            blockId: "replaced-title", content: .empty(contentType: .title),
+            attributedString: NSAttributedString(string: text, attributes: [.font: UIFont.systemFont(ofSize: 28)]),
+            placeholderAttributes: [:], typingAttributes: { _ in [.font: UIFont.systemFont(ofSize: 28)] },
+            textContainerInsets: .zero, alignment: .left,
+            pinkhaWritingContext: PinkhaTextBlockWritingContext(
+                origin: .existingParagraph, persistedAlignment: .left, alignmentWasExplicit: explicit,
+                blockId: "replaced-title", isTitle: true),
+            isCheckable: false, isToggled: false, isChecked: false, shouldDisplayPlaceholder: false,
+            initialBlockFocusPosition: nil, focusPublisher: defaults.focusPublisher,
+            resetPublisher: defaults.resetPublisher, actions: actions
+        )
+    }
+
+    /// The native delegate contract, called directly: programmatic input skips should-change.
+    private func replaceAll(in input: UITextView, with text: String) throws {
+        let accepted = input.delegate?.textView?(
+            input, shouldChangeTextIn: NSRange(location: 0, length: input.textStorage.length),
+            replacementText: text) ?? false
+        try #require(accepted)
+        enter(text, in: input)
+    }
+
+    private func enter(_ text: String, in input: UITextView) {
+        input.textStorage.replaceCharacters(in: NSRange(location: 0, length: input.textStorage.length), with: text)
+        input.delegate?.textViewDidChange?(input)
+    }
+
     private var automaticContext: PinkhaTextBlockWritingContext {
         PinkhaTextBlockWritingContext(
             origin: .ambiguousLegacyParagraph,

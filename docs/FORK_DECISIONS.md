@@ -132,3 +132,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
 - **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
 - **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`.
+
+## 2026-12-27 — A replaced title moves to its new side while it is typed
+
+- **Was:** alignment was applied only when the row was displayed again, so an English title replaced by a Hebrew one stayed on the left until the page was reopened.
+- **Now:** after the whole title is replaced, cut or cleared, a Hebrew first letter moves it at once. Other text moves after its first word, and the side is settled when editing ends.
+- **Price:** a one-word title that does not start in Hebrew moves only when editing ends.
+- **Do not break:** ordinary typing never decides again, a chosen alignment wins, and text that the keyboard is still composing is left alone.
+- **Rejected:** deciding on every key (the title jumps while typing); deciding from one Latin letter (detection only guesses).
+- **Guard:** the four title replacement tests in `PinkhaTextDirectionUIKitAdapterTests`.
