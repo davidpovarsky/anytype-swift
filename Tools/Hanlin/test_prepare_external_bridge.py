@@ -15,6 +15,35 @@ PICKER = Path("Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAp
 
 @unittest.skipUnless(REPO.is_dir(), "Requires the original Hanlin repository")
 class KtavimDerivedSDKTests(unittest.TestCase):
+    def test_single_sdk_definition(self):
+        from check_hanlin_graph import fixture, check, CORE, SUPPORT
+        repo = REPO
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work).resolve()
+            base, target = root / "Dependencies/Hanlin", root / "Dependencies/Agents/Hanlin"
+            fixture(repo, HOST, base)
+            prepare(root, repo, {"revision": HOST, "inventory": physical_inventory(base, {})}, check=False)
+            check(base, target)
+            # An app may discover headers through either spelling of the original package.
+            for path in (*base.rglob("*.modulemap"), base / SUPPORT / "HanlinNativeScriptCompatibility.m",
+                         base / CORE / "HanlinBridgeOAuthClient.swift", base / "Package.swift"):
+                self.assertTrue(path.samefile(target / path.relative_to(base)), path)
+            changed = {p.name for p in (target / CORE).glob("*.swift") if not p.is_symlink()}
+            self.assertEqual(changed, {"HanlinBridgeHTTPTransport.swift", "HanlinBridgeWire.swift",
+                                       "HanlinExternalBridgeClient.swift", "HanlinExternalHostBridge.swift"})
+            # Each bridge filename occurs exactly once in the only active source directory.
+            self.assertEqual({p.name for p in (target / CORE).iterdir()}, {p.name for p in (base / CORE).iterdir()})
+            duplicate = target / "duplicate.modulemap"
+            duplicate.write_text("module NativeScriptEmbedder {}")
+            with self.assertRaisesRegex(ValueError, "module NativeScriptEmbedder"):
+                check(base, target)
+            duplicate.unlink()
+            extra = root / "extra"
+            extra.mkdir()
+            (extra / "Package.swift").write_text('        .target(name: "HanlinExternalBridge", dependencies: [])')
+            with self.assertRaisesRegex(ValueError, "target HanlinExternalBridge"):
+                check(base, target, extra)
+
     def test_project_and_original_sdk_share_both_revisions(self):
         contract = json.loads(Path(__file__).with_name("application-source.json").read_text())
         self.assertEqual(contract["revision"], HOST)
@@ -25,7 +54,7 @@ class KtavimDerivedSDKTests(unittest.TestCase):
         for dep in ("hanlin-streaming-markdown", "torahinspectorkit"):
             self.assertIn(pins[dep], sdk)
             self.assertIn(pins[dep], consumer)
-        for path in ["Anytype.xcodeproj/project.pbxproj", "Modules/PinkhaAnyNative/Package.swift",
+        for path in ["Anytype.xcodeproj/project.pbxproj", "NativeApp/AnyNative.xcodeproj/project.pbxproj", "Modules/PinkhaAnyNative/Package.swift",
                      "Modules/PinkhaAnyUI/Package.swift", "Modules/PinkhaAnyHanlin/Package.swift"]:
             text = (ROOT / path).read_text()
             self.assertIn("Dependencies/Agents/Hanlin", text)
@@ -49,7 +78,12 @@ class KtavimDerivedSDKTests(unittest.TestCase):
                 path = SOURCES / name
                 self.assertEqual((target / path).read_bytes(), git(REPO, "show", f"{BRIDGE}:{path}"))
             self.assertIn("HanlinAccountBridgeCredentials", (target / SOURCES / "HanlinBridgeHTTPTransport.swift").read_text())
-            (target / PICKER).write_text("unexpected")
+            self.assertTrue((target / PICKER).samefile(base / PICKER))
+            # Replace the alias itself. Writing through it would edit the installed host.
+            picker = target / PICKER.parts[0] / PICKER.parts[1]
+            self.assertTrue(picker.is_symlink())
+            picker.unlink()
+            picker.mkdir()
             with self.assertRaisesRegex(ValueError, "Unexpected changes"):
                 prepare(root, REPO, record, check=True)
             self.assertEqual(physical_inventory(base, {}), record["inventory"])

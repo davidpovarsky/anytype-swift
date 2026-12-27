@@ -27,3 +27,7 @@ Reused the approved visible name from 583383ebac and read continuity with its re
 ## 2026-12-27 • Signed device enrollment
 
 The account bridge previously supplied an installation label without proof of possession. Use AccountKit 920a9883c9b71efe6d5afc109edfbb921946eb99 to sign the issuer's challenge for the exact live namespace and scene. The same device digest must reach gateway registration. Preserve the app's own active-account checks, consent, dispatcher and unrelated transports. No screen or entitlement changes.
+
+## 2026-12-27 • Use one physical Hanlin definition across Ktavim targets
+
+The Ktavim bridge copied all native modules and the standalone project still selected the original package directly. Project four bridge source replacements over the verified 9828bc009 installation, link unchanged targets and resources to that installation and validate the original inventory and projected links. Both Xcode projects and all three local consumers select the same root. Rerun prepare_sdk.py in application-v1 mode before Xcode resolution. Never edit files through the generated links. Keep the host revision and each package product and module unique. Run `python3 -B Tools/Hanlin/test_prepare_external_bridge.py` with the locked Hanlin Git objects in a sibling clone. An unsigned simulator build remains pending.

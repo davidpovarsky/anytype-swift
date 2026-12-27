@@ -1,11 +1,8 @@
 """Stage the external engine without replacing Ktavim's verified Hanlin host or UI."""
 from pathlib import Path
-import shutil
-import subprocess
-import sys
 import tempfile
 
-from application_source import CACHE_NAMES, digest, git, physical_inventory, regular_bytes, require
+from application_source import digest, git, physical_inventory, regular_bytes, require
 
 HOST = "9828bc009c6bd3d1de4ddbec4f30b329d64e1bf8"
 BRIDGE = "c1e953e679d2ddfccf1612c713bb90f27c55651a"
@@ -26,18 +23,43 @@ def inputs(repo: Path, revision: str, tree: str) -> dict[str, bytes]:
     return result
 
 
-def clone_host(base: Path, target: Path) -> None:
-    target.mkdir()
-    for item in base.iterdir():
-        if item.name in CACHE_NAMES or item.name in (".git", ".hanlin-sdk"):
-            continue
-        # Copy-on-write keeps Apple's native artifacts isolated without duplicating their storage.
-        if sys.platform == "darwin":
-            subprocess.run(["cp", "-cpR", item, target], check=True)
-        elif item.is_symlink() or not item.is_dir():
-            shutil.copy2(item, target, follow_symlinks=False)
+def project(base: Path, target: Path, changes: dict[str, bytes], *, check=False) -> None:
+    """Keep exactly one physical definition of every shared module, including nested packages."""
+    base = base.resolve(strict=True)
+    source, folder = base, target
+    for child in (*SOURCES.parts, None):
+        if not check:
+            folder.mkdir()
+        if folder.is_symlink() or not folder.is_dir():
+            raise ValueError("Unexpected changes in the bridge projection")
+        names = set()
+        for original in source.iterdir():
+            name = original.name
+            if source == base and name not in {"Package.swift", "Packages", "AI_HLY", "Vendor"}:
+                continue
+            names.add(name)
+            if name == child:
+                continue
+            path = folder / name
+            if child is None and name in changes:
+                if not check:
+                    path.write_bytes(changes[name])
+                if path.is_symlink() or path.read_bytes() != changes[name]:
+                    raise ValueError("Unexpected changes to the pinned bridge")
+            else:
+                if not check:
+                    path.symlink_to(original, target_is_directory=original.is_dir())
+                if not path.is_symlink() or path.readlink() != original:
+                    raise ValueError("Unexpected changes to shared Hanlin modules")
+        if source == base and check:
+            names.add(MARKER)
+        if check and names != {entry.name for entry in folder.iterdir()}:
+            raise ValueError("Unexpected changes in the bridge projection")
+        if child is None:
+            if not changes.keys() <= names:
+                raise ValueError("Missing original bridge source")
         else:
-            shutil.copytree(item, target / item.name, symlinks=True)
+            source, folder = source / child, folder / child
 
 
 def prepare(root: Path, repo: Path, record: dict, *, check: bool) -> None:
@@ -49,18 +71,22 @@ def prepare(root: Path, repo: Path, record: dict, *, check: bool) -> None:
     original = inputs(repo, HOST, HOST_TREE)
     engine = inputs(repo, BRIDGE, BRIDGE_TREE)
     require(original.keys() == engine.keys(), "The reviewed engine source set changed")
-    expected = {name: {k: v for k, v in row.items() if k != "originalSource"}
-                for name, row in record["inventory"].items()}
+    changes = {}
     for name, body in engine.items():
-        row = expected[(SOURCES / name).as_posix()]
-        require(row["kind"] == "file" and row["sha256"] == digest(original[name]),
+        row = record["inventory"][(SOURCES / name).as_posix()]
+        require(row["kind"] == "file" and row["sha256"] == digest(original[name])
+                and regular_bytes(base / SOURCES / name) == original[name],
                 "Installed external bridge differs from the original host")
-        row.update(bytes=len(body), sha256=digest(body))
+        if original[name] != body:
+            changes[name] = body
 
     def verify(path: Path) -> None:
-        actual = physical_inventory(path, {})
-        actual.pop(MARKER)
-        require(actual == expected, "Unexpected changes outside the verified engine replacement")
+        require(regular_bytes(path / MARKER) == STAMP, "Unmanaged derived SDK")
+        project(base, path, changes, check=True)
+        tracked = {name: row["originalSource"] for name, row in record["inventory"].items()
+                   if "originalSource" in row}
+        require(physical_inventory(base, tracked) == record["inventory"],
+                "Unexpected changes to the original application SDK")
 
     if target.exists():
         require(regular_bytes(target / MARKER) == STAMP, "Unmanaged derived SDK")
@@ -71,13 +97,7 @@ def prepare(root: Path, repo: Path, record: dict, *, check: bool) -> None:
         target.parent.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
             stage = Path(tmp) / "Hanlin"
-            clone_host(base, stage)
-            folder = stage / SOURCES
-            require(folder.resolve() == folder, "Invalid staged engine path")
-            for name, body in engine.items():
-                path = folder / name
-                require(regular_bytes(path) == original[name], "Unexpected staged engine source")
-                path.write_bytes(body)
+            project(base, stage, changes)
             with (stage / MARKER).open("xb") as marker:
                 marker.write(STAMP)
             verify(stage)
