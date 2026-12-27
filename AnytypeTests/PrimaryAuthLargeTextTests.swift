@@ -14,7 +14,7 @@ struct PrimaryAuthLargeTextTests {
         }
     }
 
-    /// Whole, the headline takes several lines. Cut, it was one line about 75 points high.
+    /// Whole, the headline takes several lines at a large size. Cut, it was one line about 75 points high.
     @Test func theHeadlineWrapsAtTheLargestSize() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
@@ -32,7 +32,8 @@ struct PrimaryAuthLargeTextTests {
         }
         // Between the header and the buttons there is only the headline, light on black.
         let rows = try lightRows(of: #require(picture.cgImage), from: 120, to: 500)
-        #expect((rows.last ?? 0) - (rows.first ?? 0) > 150)
+        let height = (rows.last ?? 0) - (rows.first ?? 0)
+        #expect(height > 130, "it is \(height) points high")
     }
 
     private func lightRows(of image: CGImage, from top: Int, to bottom: Int) throws -> [Int] {

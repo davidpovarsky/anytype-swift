@@ -240,7 +240,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 ## 2026-12-27 — The welcome headline at the largest text sizes
 
 - **Was:** in Hebrew at the largest accessibility text size the headline was cut to one word, "מוצפן…", and the pulsing circle lay over its letters.
-- **Now:** in `PrimaryAuthView` the headline takes its height before the spacers and wraps. It shrinks only when the screen is too short for it, and the terms below keep all their lines. `AuthOverlayCircle` hides the circle at the accessibility text sizes.
+- **Now:** in `PrimaryAuthView` the headline always gets the height of all its lines, wraps, and stops growing at the first accessibility size (about 66 points), where its longest word still fits a small iPhone. The terms below keep all their lines. `AuthOverlayCircle` hides the circle at the accessibility text sizes.
 - **Unchanged:** the original components, and everything at the ordinary text sizes, the circle included.
-- **Rejected:** scrolling the whole screen, which pushed the two buttons out of sight. Also drawing the circle behind the text: the navigation stack's background would cover it.
+- **Rejected:** `minimumScaleFactor`, which shrinks before it wraps and made the largest sizes smaller than the middle ones. Scrolling the whole screen, which pushed the two buttons out of sight. Also drawing the circle behind the text: the navigation stack's background would cover it.
 - **Guard:** `PrimaryAuthLargeTextTests`.

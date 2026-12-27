@@ -59,10 +59,11 @@ struct PrimaryAuthView: View {
                     .anytypeFontStyle(.riccioneTitle)
              )
             .multilineTextAlignment(.center)
-            // At the largest text sizes the headline takes the room it needs before the spacers, and shrinks only when
-            // the screen is too short. An equal share of the height left one line of it: "Encrypted…".
-            .minimumScaleFactor(0.35)
+            // All its lines, whatever height the spacers leave: an equal share left one line of it, "Encrypted…".
+            .fixedSize(horizontal: false, vertical: true)
         }
+        // Any larger, and its longest word is wider than a small iPhone and breaks in the middle.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .layoutPriority(1)
         .onTapGesture(count: 10) {
             AudioServicesPlaySystemSound(1109)
