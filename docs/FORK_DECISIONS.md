@@ -76,5 +76,6 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
 - **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
 - **Going back:** opening a question from the board now returns to its row. Only the closing board owned the object that performs the jump, so the jump could be dropped without a message; the jump now keeps that object until it ends.
+- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it.
 - **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
 - **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`.
