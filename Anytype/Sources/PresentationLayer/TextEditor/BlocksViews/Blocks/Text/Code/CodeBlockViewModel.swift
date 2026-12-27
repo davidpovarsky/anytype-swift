@@ -1,11 +1,19 @@
 import Combine
 import UIKit
 import Services
+import PinkhaKit
 
 struct CodeBlockViewModel: BlockViewModelProtocol {    
     let className = "CodeBlockViewModel"
     nonisolated var info: BlockInformation { infoProvider.info }
     
+    @MainActor
+    final class TextEdits {
+        let queue = PinkhaSerialTextEditQueue()
+        weak var accepted: NSAttributedString?
+    }
+
+    let edits: TextEdits
     let infoProvider: BlockModelInfomationProvider
     let document: any BaseDocumentProtocol
     
@@ -30,8 +38,11 @@ struct CodeBlockViewModel: BlockViewModelProtocol {
             actions: CodeBlockContentConfiguration.Actions(
                 becomeFirstResponder: { becomeFirstResponder(info) },
                 textDidChange: { textView in
-                    Task {
-                        try await handler.changeText(textView.attributedText.sendable(), blockId: info.id)
+                    let text = textView.attributedText.sendable()
+                    edits.accepted = text.value
+                    edits.queue.enqueue(mode: .mandatory) {
+                        try await handler.changeText(text, blockId: info.id)
+                        return true
                     }
                 },
                 showCodeSelection: { showCodeSelection(info) }, 

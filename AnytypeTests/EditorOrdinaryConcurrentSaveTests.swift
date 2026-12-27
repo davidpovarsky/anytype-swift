@@ -272,6 +272,91 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         return MergeCheck(schedule: schedule, a: a, b: b, expected: expected)
     }
 
+    func testQueuedUpperTextSurvivesBackspaceReopenUndoAndRedo() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_DISPOSABLE_HEART"] == "1",
+                          "Needs a disposable simulator")
+        try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
+        let page = try await makeDisposablePage(registerCleanup: true)
+        let state = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        let document = state.model.document
+        addTeardownBlock { try await document.close() }
+        state.model.viewDidLoad()
+        try await wait("open") { document.isOpened && document.permissions.canEditBlocks }
+        let latest = "עִבְרִית", right = "שָׁלוֹם"
+        let a = try await addBlock("A", to: page)
+        let b = try await addBlock(right, to: page, after: a)
+        let next = try await addBlock("next", to: page, after: b)
+        let container = document.infoContainer
+        try await wait("rows") { [a, b, next].allSatisfy { container.get(id: $0) != nil } }
+        let rows = try MergeRows(document: document, upper: XCTUnwrap(container.get(id: a)),
+                                 lower: XCTUnwrap(container.get(id: b)), nativeMerge: true)
+        let queue = try EditorFastTypingTests().pendingQueue(rows.a)
+        addTeardownBlock {
+            await rows.gate.release()
+            try await queue.drain()
+            await rows.close()
+        }
+        var writes = [String]()
+        rows.service.onSetText = { [unowned rows] context, id, value in
+            XCTAssertEqual(id, a)
+            XCTAssertNotNil(container.get(id: b), "Upper save after Merge")
+            writes.append(value.text)
+            try await rows.native.setText(contextId: context, blockId: id, middlewareString: value)
+            if writes.count == 1 { try await rows.gate.accept(value.text) }
+        }
+        rows.typeUpper("prefix")
+        try await rows.gate.wait { rows.gate.isPaused }
+        rows.typeUpper(latest)
+        rows.backspace()
+        try await Task.sleep(for: .milliseconds(80))
+        let held = try await nativeBlocks(page)
+        XCTAssertNotNil(held[b])
+        XCTAssertTrue(queue.hasPendingChanges)
+        rows.gate.release()
+        try await rows.settle()
+        try await queue.drain()
+        XCTAssertEqual(writes, ["prefix", latest])
+        XCTAssertFalse(queue.hasPendingChanges)
+        try await rows.gate.wait { container.get(id: b) == nil }
+        rows.close()
+        try await document.close()
+        Container.shared.documentsProvider.reset()
+        Container.shared.openedDocumentProvider.reset()
+        let reopened = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        let fresh = reopened.model.document
+        addTeardownBlock { try await fresh.close() }
+        XCTAssertFalse(fresh === document)
+        reopened.model.viewDidLoad()
+        try await wait("fresh rows") { fresh.isOpened && fresh.infoContainer.get(id: a) != nil }
+
+        func check(joined: Bool, line: UInt = #line) async throws {
+            let native = try await nativeBlocks(page)
+            let expected = Array((joined ? latest + right : latest).unicodeScalars)
+            let saved = try XCTUnwrap(native[a]?.text.text, line: line)
+            let loaded = try XCTUnwrap(fresh.infoContainer.get(id: a)?.textContent?.text, line: line)
+            XCTAssertEqual(Array(saved.unicodeScalars), expected, line: line)
+            XCTAssertEqual(Array(loaded.unicodeScalars), expected, line: line)
+            if joined {
+                XCTAssertNil(native[b], line: line)
+                XCTAssertNil(fresh.infoContainer.get(id: b), line: line)
+            } else {
+                let split = try XCTUnwrap(native[b]?.text.text, line: line)
+                let restored = try XCTUnwrap(fresh.infoContainer.get(id: b)?.textContent?.text, line: line)
+                XCTAssertEqual(Array(split.unicodeScalars), Array(right.unicodeScalars), line: line)
+                XCTAssertEqual(Array(restored.unicodeScalars), Array(right.unicodeScalars), line: line)
+            }
+        }
+        try await check(joined: true)
+        _ = try await ClientCommands.objectUndo(.with { $0.contextID = page.objectId }).invoke()
+        try await wait("undo split") { fresh.infoContainer.get(id: b) != nil }
+        try await check(joined: false)
+        _ = try await ClientCommands.objectRedo(.with { $0.contextID = page.objectId }).invoke()
+        try await wait("redo merge") { fresh.infoContainer.get(id: b) == nil }
+        try await check(joined: true)
+    }
+
     // MARK: - Steps
 
     /// An export started right after typing, or during it, holds a whole saved text or is refused.
