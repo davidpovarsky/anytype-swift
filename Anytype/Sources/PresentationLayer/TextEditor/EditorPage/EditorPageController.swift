@@ -658,7 +658,10 @@ extension EditorPageController: EditorPageViewInput {
             collectionView.layoutIfNeeded()
             guard let cellFrame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else { return }
             let insets = collectionView.adjustedContentInset
-            let visibleMinY = collectionView.contentOffset.y + insets.top
+            // The list runs under the title bar without an inset for it, so a jump up the
+            // page used to stop with its row hidden behind the bar.
+            let coveredTop = max(insets.top, showHeader ? navigationBarView.frame.maxY : 0)
+            let visibleMinY = collectionView.contentOffset.y + coveredTop
             let visibleMaxY = collectionView.contentOffset.y + collectionView.bounds.height - insets.bottom
             var offsetY = collectionView.contentOffset.y
             if cellFrame.maxY > visibleMaxY {
