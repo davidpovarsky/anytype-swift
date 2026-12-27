@@ -1396,7 +1396,7 @@ public final class AnyDocumentPresentation: Sendable {
                 return (rows, final.readiness.complete)
             }
             return .init(documents: output.0,
-                title: TorahAssociationDisplayFormatter.label(for: item, locale: .autoupdatingCurrent),
+                title: TorahAssociationDisplayFormatter.screenLabel(for: item, locale: .autoupdatingCurrent),
                 complete: output.1)
         }, isOwnerCurrent: { [weak self] in
             self?.ownsSourceDocumentsPresentation(requestEpoch) == true

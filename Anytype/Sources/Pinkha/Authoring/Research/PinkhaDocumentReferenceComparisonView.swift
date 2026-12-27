@@ -287,7 +287,7 @@ struct PinkhaDocumentReferenceComparisonView: View {
                             }
                             ForEach(visibleRows) { row in
                                 VStack(alignment: .leading, spacing: 8) {
-                                    PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale),
+                                    PinkhaStudyRowText(TorahAssociationDisplayFormatter.screenLabel(for: row.record.item, locale: locale),
                                         details: [
                                             locationTitle(row) + " · " + tr("Occurrence ") + "\(row.id + 1)",
                                             row.record.item.providerID,
@@ -354,7 +354,7 @@ struct PinkhaDocumentReferenceComparisonView: View {
                         style: .caption1Medium)
                 .foregroundStyle(Color.Text.secondary)
             if let id, let row = review.rows.first(where: { $0.id == id }) {
-                PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale), details: [
+                PinkhaStudyRowText(TorahAssociationDisplayFormatter.screenLabel(for: row.record.item, locale: locale), details: [
                     locationTitle(row) + " · " + tr("Occurrence ") + "\(row.id + 1)",
                     row.record.item.providerID,
                     row.source?.sourceContext.map { tr("Recorded edition: ") + $0.editionID },

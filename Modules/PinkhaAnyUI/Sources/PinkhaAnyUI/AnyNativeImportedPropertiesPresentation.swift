@@ -133,6 +133,16 @@ enum AnyNativeImportedPropertyDisplay {
         }
     }
 
+    /// An imported author is a participant id of the old Space. Its name was not captured, so it cannot be shown.
+    static func value(_ property: AnyNativeImportedPropertyValue, locale: Locale) -> String {
+        let captured = property.originalValue.map { $0.array ?? [$0] } ?? []
+        if [.author, .modifiedBy].contains(property.role),
+           captured.contains(where: { $0.string?.isEmpty == false }) {
+            return text("Name was not imported", locale: locale)
+        }
+        return value(property.originalValue, locale: locale)
+    }
+
     static func value(_ value: AnyJSON?, locale: Locale) -> String {
         guard let value else { return text("Absent in original", locale: locale) }
         if case .null = value { return text("Empty value", locale: locale) }

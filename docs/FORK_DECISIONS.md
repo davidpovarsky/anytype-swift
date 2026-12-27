@@ -151,3 +151,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Limits:** a found built-in name is shown without the search highlight, which marks the stored text. A user who renames something back to exactly the engine's name sees the translation. If the engine changes a name, it is shown in English until the catalog is updated.
 - **Rejected:** writing Hebrew names into the space, because they would sync to other devices and languages.
 - **Guard:** `BuiltInDisplayNameTests`.
+
+## 2026-12-27 — Screens show a name or a plain text, never an id
+
+- **Problem:** where the engine has no name, its id is kept in the name field, and the screens printed it: properties, types, collections, chosen options, linked documents, authors, imported documents and sources without a label. In a Set, a removed grouping property showed its key.
+- **Choice:** the change is only in what is drawn. `AnyNativeDisplayName` takes the option's name from the property's own definition, and otherwise shows a plain text such as "Property without a name". Imported documents are numbered, because the import record holds only ids.
+- **Sources:** `TorahReadableIdentity` keeps a reference that can be read ("Genesis 1:1") and hides only a machine id. Rows on the screen use `screenLabel`; exports, search and comparison keep `label`, where sources without a name must stay different from each other.
+- **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
+- **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
+- **Guard:** `AnyNativeDisplayNameTests`.

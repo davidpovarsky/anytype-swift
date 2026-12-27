@@ -660,7 +660,7 @@ struct PinkhaResearchWorkspaceView: View {
             PinkhaStudySection {
                 if let error = sourcePickerError, !showsSourcePicker { researchError(error) }
                 ForEach(linked) { source in
-                    PinkhaStudyActionRow(TorahAssociationDisplayFormatter.label(for: source, locale: locale),
+                    PinkhaStudyActionRow(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale),
                                          icon: .X24.plus, opensScreen: false) { collectSource(source) }
                         .disabled(model.isLoading || model.isSaving || sourcePickerSaving)
                         .accessibilityHint(tr("Add to study board"))
@@ -1169,7 +1169,7 @@ struct PinkhaResearchWorkspaceView: View {
                     Button {
                         collectSource(source)
                     } label: {
-                        PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: source, locale: locale))
+                        PinkhaStudyRowText(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale))
                             .pinkhaStudyCell()
                     }
                     .buttonStyle(.plain)
