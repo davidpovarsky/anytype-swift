@@ -1684,6 +1684,9 @@ extension PinkhaStage1AcceptanceUITests {
             let check = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition() }, object: nil)
             let remaining = deadline - process.systemUptime
             guard remaining > 0, XCTWaiter.wait(for: [check], timeout: remaining) == .completed else {
+                let tree = XCTAttachment(string: self.app.debugDescription)
+                tree.name = "Question save controls at timeout"
+                self.add(tree)
                 throw NSError(domain: "QuestionSaveStress", code: 1, userInfo: [NSLocalizedDescriptionKey: failure()])
             }
         }
@@ -1721,8 +1724,16 @@ extension PinkhaStage1AcceptanceUITests {
         }
         research.tap()
 
-        let add = app.buttons["pinkha-research-add"]
-        let newQuestion = app.buttons["pinkha-research-new-question"]
+        // SwiftUI menus may be exposed as menu items instead of buttons on iPad.
+        func menuControl(_ id: String, label: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(
+                format: "identifier == %@ OR (label == %@ AND elementType IN %@)",
+                id, label, [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue,
+                            XCUIElement.ElementType.menuButton.rawValue]
+            )).firstMatch
+        }
+        let add = menuControl("pinkha-research-add", label: "הוספה ללוח")
+        let newQuestion = menuControl("pinkha-research-new-question", label: "קושיה חדשה")
         let editor = app.textViews["pinkha-question-text"]
         let keyboard = app.keyboards.firstMatch
         let save = app.buttons["pinkha-question-save"]
@@ -1764,7 +1775,8 @@ extension PinkhaStage1AcceptanceUITests {
             let id = rows.firstMatch.identifier
             try mutationRequire(savedIDs.insert(id).inserted, "Reused question ID at \(index)")
             add.tap()
-            try wait(until: returnDeadline, "Add did not expose New question after save \(index)") { ready(newQuestion) }
+            // XCTest can block inside tap() waiting for animation notifications even with the menu open.
+            try wait(until: deadline(), "Add did not expose New question after save \(index)") { ready(newQuestion) }
             mark(index, "board-interactive")
         }
         XCTAssertEqual(savedIDs.count, 50)
