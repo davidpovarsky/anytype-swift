@@ -42,7 +42,7 @@ struct PinkhaResearchSourceQuestionsView: View {
         NavigationStack {
             PinkhaStudyList {
                 PinkhaStudySection {
-                    PinkhaStudyRowText(source.title(prefersHebrew: he), details: [source.association.providerID])
+                    PinkhaStudyRowText(source.screenTitle(prefersHebrew: he), details: [source.association.providerID])
                         .textSelection(.enabled)
                 }
                 filterControls
