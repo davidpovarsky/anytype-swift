@@ -164,3 +164,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
 - **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
 - **Guard:** `AnyNativeDisplayNameTests`.
+
+## 2026-12-27 — Object property tests retain the first selection until requested
+
+- **Was:** the search and review tests sent the selection as soon as the reader subscribed. A `PassthroughSubject` could drop it before the reader asked for a value.
+- **Now:** the test publisher keeps the latest selection like the app’s `@Published`. Only `nil` means the snapshot is pending. An empty list counts.
+- **Rejected:** waiting longer cannot recover a dropped value.
+- **Guard:** `testDeferredSelectionReplaysLatestSnapshotOnFirstDemand` withholds demand. Search and review must still wait for the first snapshot.
