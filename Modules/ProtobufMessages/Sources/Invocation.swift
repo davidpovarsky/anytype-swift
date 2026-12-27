@@ -38,6 +38,7 @@ public struct Invocation<Request, Response>: Sendable where Request: Message & S
             // Ignore some specific errors
             throw error
         } catch {
+            guard !InvocationSettings.privateRead else { throw error }
             InvocationSettings.handler?.assertationHandler(message: error.localizedDescription, domain: "Middle.\(messageName)", info: [:], file: file, function: function, line: line)
             throw error
         }
@@ -54,7 +55,7 @@ public struct Invocation<Request, Response>: Sendable where Request: Message & S
         
         let result: Response
         
-        let logEnabled = InvocationSettings.handler?.isLogEnabled ?? false
+        let logEnabled = !InvocationSettings.privateRead && InvocationSettings.handler?.isLogEnabled == true
         let requestId = logEnabled ? await RequestIdStorage.shared.createId() : 0
 
         if logEnabled {
@@ -91,14 +92,14 @@ public struct Invocation<Request, Response>: Sendable where Request: Message & S
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
             await PinkhaNativeReadLifetime.shared.failedInvocation(readLifetimeTransition)
 #endif
-            log(message: messageName, requestId: requestId, data: nil, error: error)
+            if logEnabled { log(message: messageName, requestId: requestId, data: nil, error: error) }
             throw error
         }
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
         await PinkhaNativeReadLifetime.shared.completedInvocation(readLifetimeTransition, response: result)
 #endif
         
-        if logEnabled {
+        if logEnabled, !InvocationSettings.containsPrivateDetails(result.event.messages) {
             var resultForLog = result
             responseMask?(&resultForLog)
             let errorForLog = result.error.isNull ? nil : result.error

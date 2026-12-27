@@ -93,6 +93,7 @@ fileprivate final class ServiceMessageHandler: NSObject, Sendable, ServiceMessag
     private static func log(event: Anytype_Event) {
         guard let handler = InvocationSettings.handler, handler.isLogEnabled else { return }
 
+        guard !InvocationSettings.containsPrivateDetails(event.messages) else { return }
         let responseJsonData = try? event.jsonUTF8Data()
         let messageNames = responseJsonData?.parseMessages() ?? ""
 

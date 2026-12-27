@@ -1,4 +1,5 @@
 import Foundation
+import PinkhaKit
 import ProtobufMessages
 import AnytypeCore
 import Services
@@ -350,6 +351,7 @@ actor LoginStateService: LoginStateServiceProtocol, Sendable {
         spaceFileUploadService.cancelAllUploads()
         await MainActor.run {
             Container.shared.chatActivityStore().clearAll()
+            Container.shared.spaceStudyIndex().clearAll()
         }
         userDefaults.cleanStateAfterLogout()
     }
@@ -377,5 +379,6 @@ actor LoginStateService: LoginStateServiceProtocol, Sendable {
         await thermalProfilerTrigger.stopSubscriptionAndClean()
         await memoryPressureProfilerTrigger.stopSubscriptionAndClean()
         await debugProfileEventHandler.stopSubscriptionAndClean()
+        await Container.shared.spaceStudyIndex().stopAndClear()
     }
 }

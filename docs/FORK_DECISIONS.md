@@ -227,3 +227,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.
 - **How:** the launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
 - **Limit:** both follow the system appearance, not a theme chosen in the app, because iOS draws the launch screen before the app runs.
+
+## 2026-12-27 — Open questions across a space
+
+- **Was:** the study board could read only the open document.
+- **Now:** the index shares one live list per space and two read slots across spaces. One validated Object.Show supplies both board reads. Heart dates have second precision. Reads continue during typing. A read that starts within a second of the latest edit leaves one more read due a second after that edit.
+- **Rejected:** opening documents changes recents. Bootstrapping a missing manifest can write schema. The snapshot refuses writes and uses a separate association coordinator so reads cannot hold up the editor.
+- **Keep:** cache only open questions and counts in memory. Clear on account change. Keep private reads, errors and subscribed details out of diagnostics. A failed read must remain distinguishable from an empty board.
+- **Guard:** PinkhaSpaceStudyIndexTests and PinkhaSpaceStudyReadTests cover scheduling, scope and partial results. SpaceStudyIndexTests covers the app adapters.
+- **Limits:** edits with no observable date change can escape detection. The app adapters still need Mac and live Heart verification.
