@@ -50,6 +50,14 @@ class OriginalReceiptTests(unittest.TestCase):
                 raw = source.git(self.repo, "show", self.contract["revision"] + ":" + name)
                 self.assertEqual(source.digest(raw), expected)
 
+    def test_every_host_source_matches_the_selected_commit(self):
+        # A producer pin change can leave the manifest graph intact while the host APIs change.
+        for name, row in self.contract["requiredOriginalSource"].items():
+            with self.subTest(path=name):
+                ref = self.contract["revision"] + ":" + name
+                source.verify_blob(source.git(self.repo, "show", ref), row, name)
+                self.assertEqual(source.git(self.repo, "rev-parse", ref).decode().strip(), row["gitBlob"])
+
     def test_rejects_omitted_original_input(self):
         value = copy.deepcopy(self.contract)
         del value["manifestInputs"]["Packages/HanlinTorahTools/Package.swift"]

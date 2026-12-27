@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27 · Verify the selected Hanlin host files
+
+The app's original source lock advanced to 9828bc009 while two file records still described the parent of 3130afd44, before the approved host naming changes. This stopped installation after the SDK verifier passed. Match HanlinExternalMiniAppSession.swift and MiniAppPicker.swift to the Git blob, byte count and SHA-256 at the already selected commit. Check every required original source against that commit in the receipt suite. Keep the original SDK, generated manifest, host UI and all installation checks unchanged.
+
 ## 2026-12-27 · Preserve the כתבים host when staging the external bridge
 
 Installing the whole bridge SDK revision conflicted with the app's streaming Markdown revision and used an older inspector that lacks host components. It also omitted the existing MiniApp picker host APIs. Restore the reviewed application receipt at 9828bc009c6bd3d1de4ddbec4f30b329d64e1bf8. After all original checks pass, prepare_sdk.py in application-v1 mode stages a separate ignored Dependencies/Agents/Hanlin tree with only the non-UI HanlinExternalBridge Swift sources from c1e953e679d2ddfccf1612c713bb90f27c55651a. The app and its three local Hanlin consumers now use that single derived package. Preserve the original install, native artifact inventory, picker, inspector and Markdown pins. Both trees are verified on --check.
