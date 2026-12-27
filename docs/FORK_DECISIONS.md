@@ -210,6 +210,18 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Rejected:** Forcing descendant views or extending the deadline would hide regressions.
 - **Guard:** Check mirrored columns, marker reuse, zero writes after cancellation and exactly one verified write on remount.
 
+## 2026-12-27 — More than one add-on result per document
+
+- **Was:** an existing receipt folder blocked later requests. Two identical results at one caret could also be acknowledged after a single insertion.
+- **Now:** reuse the document’s folder. The check rejects a link or file at that folder itself. It does not cover parent paths or the receipt file.
+- **Replay:** matching text and marks count only after this request recorded dispatch. Otherwise, if the original changed, keep it and insert the result separately. Previously accepted blocks stay accepted.
+- **Rejected:** using the folder as a lock. The coordinator serializes edits and retries waiting windows when the document is free.
+- **Text saves:** Heart buffers ordinary text for three seconds and sends the text event only to other sessions (`core/block/editor/stext/text.go:27,264–321`). `ObjectShow` reads without flushing (`core/block/service.go:374–386`). Before a fresh write, wait for the open and native text and marks to agree. After dispatch, recheck only while the exact old row remains. Each wait backs off for up to ten seconds. The document listener applies the confirmed text and reloads the row only if its text and marks still match the original at delivery.
+- **Rejected:** forcing a flush by opening the object again or issuing an empty field edit. Opening can change layout and session state. A field edit runs mutation hooks.
+- **Recovery:** an uncertain write is reread once per page opening or scene activation; a failure before any write is retried by the next sync. Rereading works without ending editing, asking for confirmation or showing an alert. Exact readback can settle the request. An uncertain write stays pending. An interactive failure can show an existing message without a file path if the editor is still current. A first alert is not guaranteed.
+- **Guard:** `PinkhaMiniAppsHeartDispatchTests` covers buffered drafts, delayed and conflicting reads, local event delivery, replay and the coordinator’s recovery decision. The waiting-window test checks the set of editor identifiers returned on completion. It does not mount windows. `PinkhaMiniAppsNativePreparationTests` exercises the open document and native writes.
+- **Limits:** the final read and Heart write are separate. The delivery check only sees drafts already in the document. If the app dies after recording dispatch but before writing, a second request with identical text at the same caret can look like proof of the first write. Inserting inside a footnote link can split its mark.
+
 ## 2026-12-27 — A darker purple for the opening in dark mode
 
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.

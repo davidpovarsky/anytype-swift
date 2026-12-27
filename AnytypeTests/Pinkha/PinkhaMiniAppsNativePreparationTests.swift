@@ -240,8 +240,7 @@ struct PinkhaMiniAppsNativePreparationTests {
                 $0.range = NSRange(location: (prefix + selected).utf16.count, length: suffix.utf16.count).asMiddleware
             }
             let marks = Anytype_Model_Block.Content.Text.Marks.with { $0.marks = [prefixMark, suffixMark] }
-            try await state.model.blockActionService.setText(contextId: object.id, blockId: blockID,
-                middlewareString: .init(text: original, marks: marks))
+            try await prepareText(.init(text: original, marks: marks), blockID: blockID, model: state.model)
             let before = try await Container.shared.objectLifecycleService().openForPreview(
                 contextId: object.id, spaceId: spaceID)
             let originalBlock = try #require(before.blocks.first { $0.id == blockID })
@@ -264,6 +263,8 @@ struct PinkhaMiniAppsNativePreparationTests {
             shiftedSuffix.range = NSRange(location: (prefix + replacement).utf16.count, length: suffix.utf16.count).asMiddleware
             let expectedMarks = Anytype_Model_Block.Content.Text.Marks.with { $0.marks = [prefixMark, shiftedSuffix] }
             try #require(replacementBlock.text.text == expected && replacementBlock.text.marks == expectedMarks)
+            let live = try #require(document.infoContainer.get(id: blockID)?.textContent)
+            try #require(live.text == expected && live.marks == expectedMarks)
             try #require(replacementBlock.text.style == originalBlock.text.style)
             try #require(Dictionary(uniqueKeysWithValues: replaced.blocks.map { ($0.id, $0.childrenIds) }) == tree)
             try #require(replaced.blocks.first(where: { $0.id == childID })?.text.text == "Unchanged child")
@@ -272,8 +273,7 @@ struct PinkhaMiniAppsNativePreparationTests {
             let conflictRequest = try await selectionRequest(editor: state.viewController, store: store,
                 blockID: blockID, expectedText: expected, selectedText: replacement)
             let newerText = expected + " — subsequent native edit"
-            try await state.model.blockActionService.setText(contextId: object.id, blockId: blockID,
-                middlewareString: .init(text: newerText, marks: expectedMarks))
+            try await prepareText(.init(text: newerText, marks: expectedMarks), blockID: blockID, model: state.model)
             let replayed = try await PinkhaMiniAppsResultApplier.apply(
                 request: request, result: result, editor: state.viewController, store: store)
             try #require(!replayed)
@@ -390,6 +390,7 @@ struct PinkhaMiniAppsNativePreparationTests {
             try #require(try store.pendingResults(sourceAppID: PinkhaMiniAppsContext.sourceAppID).isEmpty)
             let selectionProof = try await verifyNestedTableSelection(editor: state.viewController,
                 store: store, previousBlockID: siblingID, previousText: "Unchanged sibling")
+            try await verifyPendingInsertions(editor: state.viewController, store: store, source: fileContext.source)
             var proof: [String: Any] = ["status": "NATIVE_MINIAPPS_ADAPTER_PASS",
                 "sourceSHA": try #require(environment["PINKHA_MINIAPPS_SOURCE_SHA"]),
                 "runID": try #require(environment["PINKHA_MINIAPPS_EXECUTION_ID"]), "objectID": object.id,
@@ -414,6 +415,54 @@ struct PinkhaMiniAppsNativePreparationTests {
         } catch {
             try? await document.close()
             throw error
+        }
+    }
+
+    // Fixture edits use the same buffered RPC as typing. Seed both the open row and native state.
+    private func prepareText(_ value: MiddlewareString, blockID: String, model: EditorPageViewModel) async throws {
+        let document = model.document
+        let blocks = try await PinkhaMiniAppsContext.nativeBlocks(document: document)
+        let old = try #require(blocks.first(where: { $0.id == blockID })?.textContent)
+        await OriginalEditorLocalEventPublisher().send(contextId: document.objectId,
+            localEvents: [.setText(blockId: blockID, text: value), .reload(blockId: blockID)])
+        try await model.blockActionService.setText(contextId: document.objectId, blockId: blockID,
+            middlewareString: value)
+        try await PinkhaMiniAppsResultApplier.confirmText(
+            before: .init(id: blockID, text: old.text, marks: try old.marks.serializedData()),
+            expected: .init(id: blockID, text: value.text, marks: try value.marks.serializedData()),
+            nativeBlocks: { try await PinkhaMiniAppsContext.nativeBlocks(document: document) },
+            validate: { try Task.checkCancellation() }, wait: { try await Task.sleep(for: $0) })
+    }
+
+    private func verifyPendingInsertions(editor: EditorPageController, store: MiniAppBridgeStore,
+                                         source: MiniAppSourceContext) async throws {
+        let document = editor.viewModel.document
+        let requests = (0..<2).map { _ in
+            MiniAppInvocation(appID: "nativeapp.textstudio", source: source, operation: .insert)
+        }
+        for request in requests {
+            _ = try store.enqueue(request)
+            try store.complete(.init(requestID: request.id, operation: .insert,
+                items: [.init(kind: .text, text: "Insertion " + request.id.uuidString)]))
+        }
+        // Both callbacks are pending together. The coordinator admits one document edit at a time.
+        for (index, request) in requests.enumerated() {
+            let result = try #require(try store.result(id: request.id))
+            _ = try await PinkhaMiniAppsResultApplier.apply(request: request, result: result, editor: editor, store: store)
+            _ = try await PinkhaMiniAppsResultApplier.apply(request: request, result: result, editor: editor, store: store)
+            let pending = try store.pendingResults(sourceAppID: source.appID)
+            let remaining = requests.dropFirst(index + 1).map(\.id)
+            try #require(pending.map(\.requestID) == remaining)
+            try await document.close()
+            try await document.open()
+        }
+        let blocks = try await PinkhaMiniAppsContext.nativeBlocks(document: document)
+        for request in requests {
+            let key = request.id.uuidString.lowercased() + ":0"
+            let matches = blocks.filter { $0.fields[PinkhaMiniAppsResultApplier.receiptField]?.stringValue == key }
+            try #require(matches.count == 1)
+            guard case .text(let text) = matches[0].content else { throw PinkhaMiniAppsError.resultNotSaved }
+            try #require(text.text == "Insertion " + request.id.uuidString)
         }
     }
 
@@ -446,8 +495,7 @@ struct PinkhaMiniAppsNativePreparationTests {
         let original = prefix + selected + suffix
         let returned = "נבחר 🙂"
         let expected = prefix + returned + suffix
-        try await model.blockActionService.setText(contextId: document.objectId, blockId: cellID,
-            middlewareString: .init(text: original, marks: .init()))
+        try await prepareText(.init(text: original), blockID: cellID, model: model)
 
         editor.loadViewIfNeeded()
         let previous = TextBlockContentView(frame: .zero)
@@ -777,6 +825,365 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
                                                attributes: [.posixPermissions: 0o700])
         return directory
+    }
+
+    @MainActor
+    private final class CaretDocument {
+        let support: URL
+        let store: MiniAppBridgeStore
+        let source: MiniAppSourceContext
+        var blocks = [BlockInformation.empty(id: "row", content: .text(.plain("ab", contentType: .text)))]
+        var writes = 0
+        var readbacks: [String] = []
+        var published: [String] = []
+        var queuedEvent: LocalEvent?
+        var waits = 0
+        var waited = Duration.zero
+        var openRow: BlockInformation?
+        var flushDraftOnWait = false
+        var cancelWait = false
+
+        init(_ support: URL, replaceSelection: Bool = false) throws {
+            self.support = support
+            store = try MiniAppBridgeStore(containerURL: support)
+            let row = Anytype.PinkhaMiniAppsBlockSnapshot(id: "row", text: "ab", marks: Data())
+            source = .init(appID: "source", displayName: "Test", documentID: "document",
+                selection: .init(location: 1, length: replaceSelection ? 1 : 0,
+                    text: replaceSelection ? "b" : "", blockIDs: ["row"]),
+                documentText: "ab", metadata: [
+                    "anytype.accountID": "account", "anytype.spaceID": "space",
+                    "anytype.blocks": String(decoding: try JSONEncoder().encode([row]), as: UTF8.self)
+                ])
+        }
+
+        func enqueue() throws -> UUID {
+            let operation: MiniAppOperation = source.selection?.length == 1 ? .replaceSelection : .insert
+            let request = MiniAppInvocation(appID: "test", source: source, operation: operation)
+            _ = try store.enqueue(request)
+            try store.complete(.init(requestID: request.id, operation: operation,
+                items: [.init(kind: .text, text: "X")]))
+            return request.id
+        }
+
+        @discardableResult
+        func deliver(_ id: UUID, loseReply: Bool = false) async throws -> Bool {
+            let request = try XCTUnwrap(store.request(id: id))
+            let result = try XCTUnwrap(store.result(id: id))
+            let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
+            return try await PinkhaMiniAppsResultApplier.apply(request: request, result: result,
+                store: store, journal: journal, documentID: "document", validateContext: {},
+                openBlock: { _ in self.openRow ?? self.blocks.first },
+                nativeBlocks: {
+                    if self.writes > 0, !self.readbacks.isEmpty {
+                        return [.empty(id: "row", content: .text(.plain(self.readbacks.removeFirst(), contentType: .text)))]
+                    }
+                    return self.blocks
+                }, setText: { blockID, value in
+                    self.writes += 1
+                    self.blocks[0] = .empty(id: blockID, content: .text(.plain(value.text, contentType: .text)))
+                    if loseReply { throw ProbeFailure.lostReply }
+                }, insert: { info, _ in
+                    self.writes += 1
+                    self.blocks.append(info)
+                    return info.id
+                }, uploadFile: { _, _ in XCTFail("Unexpected file upload") },
+                publishText: { event in
+                    self.queuedEvent = event
+                    guard case let .setTextIfUnchanged(id, _, _, value) = event else {
+                        return XCTFail("Expected a guarded text update")
+                    }
+                    XCTAssertEqual(id, "row")
+                    self.published.append(value.text)
+                }, waitForReadback: { interval in
+                    self.waits += 1
+                    self.waited += interval
+                    if self.flushDraftOnWait, let draft = self.openRow { self.blocks[0] = draft }
+                    if self.cancelWait { throw CancellationError() }
+                })
+        }
+
+        func pending() throws -> [UUID] {
+            try store.pendingResults(sourceAppID: source.appID).map(\.requestID)
+        }
+
+        var texts: [String] {
+            blocks.compactMap {
+                guard case .text(let text) = $0.content else { return nil }
+                return text.text
+            }
+        }
+    }
+
+    func testConfirmedTextChecksDraftAtEventDelivery() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let rows = InfoContainer()
+        let converter = LocalEventConverter(infoContainer: rows)
+        let original = doc.blocks[0]
+        rows.add(original)
+        try await doc.deliver(doc.enqueue())
+        let queued = try XCTUnwrap(doc.queuedEvent)
+        _ = converter.convert(.setText(blockId: "row", text: .init(text: "typing", marks: .init())))
+        XCTAssertTrue(converter.convert(queued).isEmpty)
+        XCTAssertEqual(rows.get(id: "row")?.textContent?.text, "typing")
+        rows.add(original)
+        XCTAssertEqual(converter.convert(queued), [.block(blockId: "row")])
+        XCTAssertEqual(rows.get(id: "row")?.textContent?.text, "aX")
+    }
+
+    func testBufferedDraftSettlesBeforePreservingItAndInsertingSeparately() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.openRow = .empty(id: "row", content: .text(.plain("typing", contentType: .text)))
+        doc.flushDraftOnWait = true
+        let preserved = try await doc.deliver(id)
+        XCTAssertTrue(preserved)
+        XCTAssertEqual(doc.waits, 1)
+        XCTAssertEqual(doc.texts, ["typing", "X"])
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testUnsettledDraftTimesOutWithoutDispatch() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.openRow = .empty(id: "row", content: .text(.plain("typing", contentType: .text)))
+        do {
+            try await doc.deliver(id)
+            XCTFail("An unflushed draft must block the write")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waited, .seconds(10))
+        XCTAssertEqual(doc.writes, 0)
+        XCTAssertEqual(try doc.pending(), [id])
+        doc.flushDraftOnWait = true
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.texts, ["typing", "X"])
+    }
+
+    func testCoordinatorChecksPendingDispatchQuietlyOncePerOpeningOrActivation() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let id = try doc.enqueue()
+        var checks = PinkhaMiniAppsCoordinator.ResultChecks()
+        XCTAssertEqual(checks.mode(id, prior: nil), .interactive)
+        // Nothing was written yet, so a failure such as missing permission is retried.
+        XCTAssertEqual(checks.mode(id, prior: nil), .interactive)
+        doc.openRow = doc.blocks.first
+        do {
+            try await doc.deliver(id, loseReply: true)
+            XCTFail("Expected lost reply")
+        } catch ProbeFailure.lostReply { }
+        let request = try XCTUnwrap(doc.store.request(id: id))
+        let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
+        let prior = try XCTUnwrap(journal.load())
+        XCTAssertEqual(checks.mode(id, prior: prior), .recovery)
+        checks.didFindUncertainWrite(id)
+        XCTAssertEqual(checks.mode(id, prior: prior), .skip)
+        XCTAssertEqual(checks.mode(UUID(), prior: nil), .interactive)
+        checks.didActivate()
+        XCTAssertEqual(checks.mode(id, prior: prior), .recovery)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.waits, 0)
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testLateSelectionWritePublishesOnlyAfterExactReadback() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = Array(repeating: "ab", count: 10)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.waits, 10)
+        XCTAssertEqual(doc.waited, .seconds(8))
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(doc.published, ["aX"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testNeverVisibleSelectionStaysPendingAndReopensQuietly() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = Array(repeating: "ab", count: 40)
+        do {
+            try await doc.deliver(id)
+            XCTFail("Unconfirmed write acknowledged")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waits, 12)
+        XCTAssertEqual(doc.waited, .seconds(10))
+        do {
+            try await doc.deliver(id)
+            XCTFail("A pending write must not be resent")
+        } catch is PinkhaMiniAppsResultApplier.UnconfirmedPriorWrite { }
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [id])
+    }
+
+    func testForeignEditStopsReadbackEvenIfExpectedTextAppearsLater() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = ["ab", "different", "aX"]
+        do {
+            try await doc.deliver(id)
+            XCTFail("Foreign text cannot confirm a write")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waits, 1)
+        XCTAssertEqual(doc.readbacks, ["aX"])
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [id])
+    }
+
+    func testStrandedSelectionConfirmsAfterReopenWithoutWritingAgain() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = ["ab"]
+        doc.cancelWait = true
+        do {
+            try await doc.deliver(id)
+            XCTFail("Cancelled readback acknowledged")
+        } catch is CancellationError { }
+        XCTAssertEqual(try doc.pending(), [id])
+        XCTAssertTrue(doc.published.isEmpty)
+        try await doc.deliver(id)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(doc.published, ["aX"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testReceiptFileErrorsUseOnlyTheAddOnMessage() {
+        let error = NSError(domain: NSCocoaErrorDomain, code: CocoaError.fileWriteFileExists.rawValue,
+            userInfo: [NSLocalizedDescriptionKey: "receipt.json already exists"])
+        XCTAssertEqual(PinkhaMiniAppsCoordinator.errorMessage(error), PinkhaMiniAppsStrings.resultNotSaved)
+    }
+
+    func testIdenticalCaretResultsHaveSeparateWritesAndAcknowledgements() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let first = try doc.enqueue(), second = try doc.enqueue()
+        try await doc.deliver(first)
+        XCTAssertEqual(try doc.pending(), [second])
+        let preserved = try await doc.deliver(second)
+        XCTAssertTrue(preserved)
+        try await doc.deliver(first)
+        try await doc.deliver(second)
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(doc.writes, 2)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testLostCaretReplyReopensOnceWhileIdenticalResultIsPending() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let first = try doc.enqueue()
+        do {
+            try await doc.deliver(first, loseReply: true)
+            XCTFail("The first native reply was lost")
+        } catch ProbeFailure.lostReply { }
+        XCTAssertEqual(doc.texts, ["aXb"])
+        XCTAssertEqual(doc.writes, 1)
+        let second = try doc.enqueue()
+        XCTAssertEqual(Set(try doc.pending()), [first, second])
+        try await doc.deliver(second)
+        XCTAssertEqual(try doc.pending(), [first])
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(doc.writes, 2)
+        try await doc.deliver(first)
+        XCTAssertEqual(doc.writes, 2)
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testBusyDocumentRetriesBothWindowsOnce() {
+        let a = NSObject(), b = NSObject()
+        defer { withExtendedLifetime((a, b)) {} }
+        let first = ObjectIdentifier(a), second = ObjectIdentifier(b)
+        var applications = PinkhaMiniAppsCoordinator.DocumentApplications()
+        let document = PinkhaMiniAppsCoordinator.DocumentIdentity(account: "a", space: "s", object: "doc")
+        XCTAssertTrue(applications.begin(document, editor: first))
+        XCTAssertFalse(applications.begin(document, editor: second))
+        XCTAssertFalse(applications.begin(document, editor: second))
+        XCTAssertEqual(applications.finish(document), [first, second])
+        XCTAssertTrue(applications.begin(document, editor: second))
+        XCTAssertEqual(applications.finish(document), [second])
+    }
+
+    func testTwoInsertionsShareDocumentAndReplayOnlyTheirOwnReceipts() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let first = try request(), second = try request()
+        var writes: [String] = []
+        for invocation in [first, second, first, second] {
+            let returned = result(invocation, operation: .insert, text: invocation.id.uuidString)
+            let journal = try PinkhaMiniAppsJournal(request: invocation, testingSupportDirectory: support)
+            var plan = try PinkhaMiniAppsResultApplier.resumePlan(request: invocation, result: returned, journal: journal)
+            let key = invocation.id.uuidString.lowercased() + ":0"
+            if plan.completed {
+                XCTAssertEqual(plan.insertedBlocks[key], invocation.id.uuidString)
+                continue
+            }
+            try journal.save(plan)
+            let text = try XCTUnwrap(plan.additions.first?.text)
+            let blockID = try await PinkhaMiniAppsResultApplier.dispatch(.insertion, key: key,
+                plan: &plan, journal: journal, validate: {}) {
+                writes.append(text)
+                return invocation.id.uuidString
+            }
+            plan.insertedBlocks[key] = blockID
+            plan.completed = true
+            try journal.save(plan)
+        }
+        XCTAssertEqual(writes, [first.id.uuidString, second.id.uuidString])
+    }
+
+    func testConcurrentJournalOpensShareOnlyTheDirectory() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let first = try request(), second = try request()
+        async let a = PinkhaMiniAppsJournal(request: first, testingSupportDirectory: support)
+        async let b = PinkhaMiniAppsJournal(request: second, testingSupportDirectory: support)
+        let (one, two) = try await (a, b)
+        XCTAssertEqual(one.url.deletingLastPathComponent(), two.url.deletingLastPathComponent())
+        XCTAssertNotEqual(one.url, two.url)
+    }
+
+    func testDocumentDirectoryRefusesSymlinkAndRegularFile() throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let invocation = try request()
+        func openJournal() throws -> PinkhaMiniAppsJournal {
+            try PinkhaMiniAppsJournal(request: invocation, testingSupportDirectory: support)
+        }
+        let root = try openJournal().url.deletingLastPathComponent()
+        let target = support.appendingPathComponent("target", isDirectory: true)
+        let manager = FileManager.default
+        try manager.moveItem(at: root, to: target)
+        try manager.createSymbolicLink(atPath: root.path, withDestinationPath: target.path)
+        XCTAssertThrowsError(try openJournal())
+        try manager.removeItem(atPath: root.path)
+        try Data([0x01]).write(to: URL(fileURLWithPath: root.path, isDirectory: false))
+        XCTAssertThrowsError(try openJournal())
+        try manager.removeItem(atPath: root.path)
+        try manager.moveItem(at: target, to: root)
+        XCTAssertNoThrow(try openJournal())
     }
 
     func testLostTextReplyRemainsFencedAfterOriginalJournalReopen() async throws {
