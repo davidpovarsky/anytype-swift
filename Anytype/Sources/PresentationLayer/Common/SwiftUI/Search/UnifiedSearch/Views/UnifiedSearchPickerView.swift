@@ -6,6 +6,8 @@ struct UnifiedSearchPickerRow: Identifiable, Hashable {
     let title: String
     let icon: Icon
     var subtitle: String? = nil
+    // The engine's own name when `title` is its translation: both can be searched
+    var storedTitle: String? = nil
 }
 
 // The full browse behind a picker chip (People, Types) - pick one row to add
@@ -30,7 +32,10 @@ struct UnifiedSearchPickerView: View {
 
     private var filteredRows: [UnifiedSearchPickerRow] {
         guard searchText.isNotEmpty else { return rows }
-        return rows.filter { $0.title.localizedStandardContains(searchText) }
+        return rows.filter {
+            $0.title.localizedStandardContains(searchText)
+                || $0.storedTitle?.localizedStandardContains(searchText) == true
+        }
     }
 
     @ViewBuilder

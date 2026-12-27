@@ -23,7 +23,7 @@ struct SetTableViewHeader: View, Equatable {
                             .tint(.Control.secondary)
                         Spacer.fixedWidth(4)
                     }
-                    AnytypeText(data.name, style: .relation2Regular)
+                    AnytypeText(data.displayName, style: .relation2Regular)
                 .foregroundStyle(Color.Text.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)

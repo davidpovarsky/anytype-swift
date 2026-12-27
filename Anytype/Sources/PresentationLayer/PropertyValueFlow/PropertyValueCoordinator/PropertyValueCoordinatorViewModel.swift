@@ -79,7 +79,7 @@ final class PropertyValueCoordinatorViewModel:
             return dateModule(date: date)
         case .status(let status):
             let configuration = PropertyModuleConfiguration(
-                title: status.name,
+                title: relation.displayName,
                 isEditable: relation.isEditable,
                 relationKey: status.key,
                 objectId: objectDetails.id,
@@ -101,7 +101,7 @@ final class PropertyValueCoordinatorViewModel:
             ).eraseToAnyView()
         case .tag(let tag):
             let configuration = PropertyModuleConfiguration(
-                title: tag.name,
+                title: relation.displayName,
                 isEditable: relation.isEditable,
                 relationKey: tag.key,
                 objectId: objectDetails.id,
@@ -123,7 +123,7 @@ final class PropertyValueCoordinatorViewModel:
             ).eraseToAnyView()
         case .object(let object):
             let configuration = PropertyModuleConfiguration(
-                title: object.name,
+                title: relation.displayName,
                 isEditable: relation.isEditable,
                 relationKey: object.key,
                 objectId: objectDetails.id,
@@ -151,7 +151,7 @@ final class PropertyValueCoordinatorViewModel:
             ).eraseToAnyView()
         case .file(let file):
             let configuration = PropertyModuleConfiguration(
-                title: file.name,
+                title: relation.displayName,
                 isEditable: relation.isEditable,
                 relationKey: file.key,
                 objectId: objectDetails.id,
@@ -176,35 +176,35 @@ final class PropertyValueCoordinatorViewModel:
         case .text(let text):
             return textPropertyEditingModule(
                 value: text.value,
-                name: text.name,
+                name: relation.displayName,
                 relationKey: text.key,
                 type: .text
             )
         case .number(let number):
             return textPropertyEditingModule(
                 value: number.value,
-                name: number.name,
+                name: relation.displayName,
                 relationKey: number.key,
                 type: .number
             )
         case .url(let url):
             return textPropertyEditingModule(
                 value: url.value,
-                name: url.name,
+                name: relation.displayName,
                 relationKey: url.key,
                 type: .url
             )
         case .email(let email):
             return textPropertyEditingModule(
                 value: email.value,
-                name: email.name,
+                name: relation.displayName,
                 relationKey: email.key,
                 type: .email
             )
         case .phone(let phone):
             return textPropertyEditingModule(
                 value: phone.value,
-                name: phone.name,
+                name: relation.displayName,
                 relationKey: phone.key,
                 type: .phone
             )
@@ -218,7 +218,7 @@ final class PropertyValueCoordinatorViewModel:
         if date.isEditable {
             let dateValue = date.value?.date
             let configuration = PropertyModuleConfiguration(
-                title: date.name,
+                title: relation.displayName,
                 isEditable: relation.isEditable,
                 relationKey: date.key,
                 objectId: objectDetails.id,

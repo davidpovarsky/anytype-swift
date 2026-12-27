@@ -92,6 +92,9 @@ public extension BundledPropertyKey {
             // Complex keys
             BundledPropertyKey.objectIconImageKeys
             BundledPropertyKey.titleKeys
+            // A built-in type or property is recognized by its key, and shown in the app's language
+            BundledPropertyKey.uniqueKey
+            BundledPropertyKey.relationKey
             // Open bookmark in whole app
             BundledPropertyKey.source
             // Open Chat

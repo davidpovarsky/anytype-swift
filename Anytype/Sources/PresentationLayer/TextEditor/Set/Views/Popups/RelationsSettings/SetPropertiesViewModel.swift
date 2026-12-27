@@ -145,7 +145,7 @@ final class SetPropertiesViewModel {
                 return SetViewSettingsProperty(
                     id: relation.id,
                     image: relation.relationDetails.format.iconAsset,
-                    title: relation.relationDetails.name,
+                    title: relation.relationDetails.displayName,
                     isOn: relation.option.isVisible,
                     canBeRemoved: canBeRemoved,
                     onChange: { [weak self] isVisible in

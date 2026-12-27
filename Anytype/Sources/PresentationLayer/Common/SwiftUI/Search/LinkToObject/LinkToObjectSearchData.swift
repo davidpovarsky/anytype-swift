@@ -12,7 +12,7 @@ struct LinkToObjectSearchData: SearchDataProtocol {
     let mode: SerchDataPresentationMode
 
     init(details: ObjectDetails, searchKind: LinkToObjectSearchViewModel.SearchKind? = nil) {
-        self.title = details.pluralTitle
+        self.title = details.pluralDisplayTitle
         self.iconImage = details.objectIconImage
         
         

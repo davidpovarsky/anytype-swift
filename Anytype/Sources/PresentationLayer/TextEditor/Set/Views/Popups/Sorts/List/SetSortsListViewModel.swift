@@ -132,7 +132,7 @@ extension SetSortsListViewModel {
         rows = activeSorts.enumerated().map { index, sort in
             SetSortRowConfiguration(
                 id: sort.sort.id,
-                title: sort.relationDetails.name,
+                title: sort.relationDetails.displayName,
                 subtitle: sort.typeTitle() ?? "",
                 iconAsset: sort.relationDetails.format.iconAsset,
                 onTap: { [weak self] in

@@ -59,7 +59,7 @@ struct TypePropertiesView: View {
             Spacer.fixedWidth(8)
             IconView(icon: model.document.details?.objectIconImage).frame(width: 18, height: 18)
             Spacer.fixedWidth(5)
-            AnytypeText(model.document.details?.title ?? "", style: .caption1Medium)
+            AnytypeText(model.document.details?.displayTitle ?? "", style: .caption1Medium)
             Spacer()
         }
         .padding(.vertical, 8)
@@ -130,7 +130,7 @@ struct TypePropertiesView: View {
                 Image(asset: data.relation.iconAsset)
                     .foregroundStyle(Color.Control.secondary)
                 Spacer.fixedWidth(10)
-                AnytypeText(data.relation.name, style: .uxBodyRegular)
+                AnytypeText(data.relation.displayName, style: .uxBodyRegular)
                 
                 Spacer()
             }.disabled(!model.canInspectRelation(data))
@@ -213,7 +213,7 @@ struct TypePropertiesView: View {
                 Image(asset: data.format.iconAsset)
                     .foregroundStyle(Color.Control.secondary)
                 Spacer.fixedWidth(10)
-                AnytypeText(data.name, style: .uxBodyRegular)
+                AnytypeText(data.displayName, style: .uxBodyRegular)
                 
                 Spacer()
         

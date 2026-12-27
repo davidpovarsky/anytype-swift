@@ -100,15 +100,6 @@ enum PropertyItemModel: Hashable {
         }
     }
 
-    /// Heart names its built-in Tag property in English. Translate it for display only, and
-    /// only while it still has that name, so a name the user chose is never replaced.
-    var featuredPlaceholderName: String {
-        guard key == BundledPropertyKey.tag.rawValue, name == "Tag" else { return name }
-        let translated = Loc.tag(1)
-        // Some languages have only a counted form ("1 Тэг"), which is not a name.
-        return translated.contains(where: \.isNumber) ? name : translated
-    }
-
     var key: String {
         switch self {
         case .text(let text): return text.key

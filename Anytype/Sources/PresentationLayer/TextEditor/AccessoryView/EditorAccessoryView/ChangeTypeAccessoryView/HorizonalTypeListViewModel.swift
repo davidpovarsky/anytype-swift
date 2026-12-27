@@ -66,7 +66,7 @@ extension HorizontalListItem {
     init(from details: ObjectDetails, isSuggested: Bool = false, handler: @escaping () -> Void) {
         self.init(
             id: details.id,
-            title: details.name,
+            title: details.uniqueKeyValue.displayName(stored: details.name),
             icon: details.objectIconImage,
             isSuggested: isSuggested,
             action: handler

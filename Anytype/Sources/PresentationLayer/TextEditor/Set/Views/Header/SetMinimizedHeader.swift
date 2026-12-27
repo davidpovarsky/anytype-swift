@@ -41,7 +41,7 @@ struct SetMinimizedHeader: View {
                         .frame(width: 18, height: 18)
                 }
                 model.details.flatMap {
-                    AnytypeText($0.pluralTitle, style: .uxTitle1Semibold)
+                    AnytypeText($0.pluralDisplayTitle, style: .uxTitle1Semibold)
                         .foregroundStyle(Color.Text.primary)
                         .lineLimit(1)
                 }

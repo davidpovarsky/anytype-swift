@@ -888,6 +888,7 @@ final class ObjectPropertyListViewModel {
             guard let option = row.option else { return true }
             return option.title.localizedStandardContains(query)
                 || option.type.localizedStandardContains(query)
+                || option.storedType?.localizedStandardContains(query) == true
         }
         let membership = selectionReviewIDs.map { Array($0.utf8) }
         let currentMembership = selectedOptionsIds.map { Array($0.utf8) }

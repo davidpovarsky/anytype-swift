@@ -42,7 +42,7 @@ struct PropertyNameValueView: View {
     private var nameWidth: CGFloat { width * 0.4 }
 
     private var name: some View {
-        AnytypeText(viewModel.property.name, style: .relation1Regular)
+        AnytypeText(viewModel.property.displayName, style: .relation1Regular)
                 .foregroundStyle(Color.Text.secondary).lineLimit(1)
     }
 

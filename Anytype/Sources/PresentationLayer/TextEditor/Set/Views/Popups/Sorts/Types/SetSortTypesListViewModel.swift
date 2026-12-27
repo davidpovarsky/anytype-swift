@@ -22,7 +22,7 @@ final class SetSortTypesListViewModel {
     // MARK: - Initializer
 
     init(data: SetSortTypesData) {
-        self.title = data.setSort.relationDetails.name
+        self.title = data.setSort.relationDetails.displayName
         self.sort = data.setSort
         self.selectedSort = data.setSort.sort
         self.completion = data.completion

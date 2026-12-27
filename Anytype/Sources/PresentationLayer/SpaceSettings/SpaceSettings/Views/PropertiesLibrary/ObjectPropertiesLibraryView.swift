@@ -95,7 +95,7 @@ struct ObjectPropertiesLibraryView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Spacer()
 
-                AnytypeText(data.title, style: data.isMinimal ? .uxBodyRegular : .previewTitle2Medium)
+                AnytypeText(data.displayName, style: data.isMinimal ? .uxBodyRegular : .previewTitle2Medium)
                     .foregroundStyle(Color.Text.primary)
                     .lineLimit(1)
                     .frame(height: 20)

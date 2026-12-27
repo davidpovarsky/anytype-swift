@@ -55,7 +55,7 @@ final class LinkWidgetViewModel {
         // Avoid a frame of empty row before `widgetTargetDetailsPublisher` first ticks.
         if let details = data.prefetchedDetails {
             self.linkedObjectDetails = details
-            self.name = details.pluralTitle
+            self.name = details.pluralDisplayTitle
             self.icon = details.objectIconImage
         }
     }
@@ -84,7 +84,7 @@ final class LinkWidgetViewModel {
     private func startDetailsSubscriptions() async {
         for await details in widgetObject.widgetTargetDetailsPublisher(widgetBlockId: widgetBlockId).values {
             linkedObjectDetails = details
-            name = details.pluralTitle
+            name = details.pluralDisplayTitle
             icon = details.objectIconImage
             updateBadges()
         }

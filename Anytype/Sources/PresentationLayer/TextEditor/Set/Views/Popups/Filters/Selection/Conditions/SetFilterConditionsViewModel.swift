@@ -13,7 +13,7 @@ final class SetFilterConditionsViewModel: CheckPopupViewViewModelProtocol {
     // MARK: - Initializer
 
     init(data: SetFilterConditions) {
-        self.title = data.filter.relationDetails.name
+        self.title = data.filter.relationDetails.displayName
         self.filter = data.filter
         self.selectedCondition = data.filter.filter.condition
         self.onSelect = data.completion

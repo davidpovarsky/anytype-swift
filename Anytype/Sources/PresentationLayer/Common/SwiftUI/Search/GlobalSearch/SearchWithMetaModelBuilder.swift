@@ -25,7 +25,10 @@ final class SearchWithMetaModelBuilder: SearchWithMetaModelBuilderProtocol {
         let details = searchResult.objectDetails
         let meta = searchResult.meta
         
-        let title = buildHighlightedTitle(from: meta) ?? AttributedString(details.pluralTitle)
+        // The highlight marks the stored name, so a translated name is shown without it
+        let isTranslated = details.pluralDisplayTitle != details.pluralTitle
+        let title = isTranslated ? AttributedString(details.pluralDisplayTitle)
+            : buildHighlightedTitle(from: meta) ?? AttributedString(details.pluralTitle)
         
         let highlights = buildHighlightsData(with: meta, spaceId: spaceId)
         
@@ -39,6 +42,7 @@ final class SearchWithMetaModelBuilder: SearchWithMetaModelBuilderProtocol {
             id: details.id,
             iconImage: details.objectIconImage,
             title: title,
+            storedTitle: details.pluralTitle,
             highlights: highlights,
             objectTypeName: details.objectType.displayName,
             editorScreenData: ScreenData(details: details, blockId: meta.first?.blockID),
@@ -54,7 +58,8 @@ final class SearchWithMetaModelBuilder: SearchWithMetaModelBuilderProtocol {
         SearchWithMetaModel(
             id: details.id,
             iconImage: details.objectIconImage,
-            title: AttributedString(details.pluralTitle),
+            title: AttributedString(details.pluralDisplayTitle),
+            storedTitle: details.pluralTitle,
             highlights: [],
             objectTypeName: typeName,
             editorScreenData: ScreenData(details: details, blockId: nil),
@@ -105,12 +110,12 @@ final class SearchWithMetaModelBuilder: SearchWithMetaModelBuilderProtocol {
             guard let details = meta.relationDetails.asDetails else { return nil }
             let option = PropertyOption(details: details)
             let relationStatusOption = Property.Status.Option(option: option)
-            return .status(name: relationDetails.name, option: relationStatusOption)
+            return .status(name: relationDetails.displayName, option: relationStatusOption)
         case .tag:
             guard let details = meta.relationDetails.asDetails else { return nil }
             let option = PropertyOption(details: details)
             let relationTagOption = Property.Tag.Option(option: option)
-            return .tag(name: relationDetails.name, option: relationTagOption)
+            return .tag(name: relationDetails.displayName, option: relationTagOption)
         default:
             return nil
         }
@@ -123,7 +128,7 @@ final class SearchWithMetaModelBuilder: SearchWithMetaModelBuilderProtocol {
     
     private func textHighlightsData(with relationDetails: PropertyDetails, meta: SearchMeta) -> HighlightsData? {
         guard let attributedString = attributedString(for: meta) else { return nil }
-        let result = AttributedString(relationDetails.name + ":") + attributedString
+        let result = AttributedString(relationDetails.displayName + ":") + attributedString
         return .text(result)
     }
     

@@ -163,13 +163,19 @@ extension SetFullHeader {
         }
     }
 
+    // `titleString` is what editing saves, so only the shown text is translated
+    private var typeTitle: String {
+        guard let details = model.details, model.titleString == details.pluralTitle else { return model.titleString }
+        return details.pluralDisplayTitle
+    }
+
     @ViewBuilder
     private var titleView: some View {
         if model.details?.isObjectType ?? false {
             Button {
                 model.onTypeTitleTap()
             } label: {
-                AnytypeText(model.titleString.isNotEmpty ? model.titleString : Loc.untitled, style: .title)
+                AnytypeText(typeTitle.isNotEmpty ? typeTitle : Loc.untitled, style: .title)
                     .padding([.trailing], 20)
             }.disabled(!model.setDocument.setPermissions.canEditTitle)
         } else {

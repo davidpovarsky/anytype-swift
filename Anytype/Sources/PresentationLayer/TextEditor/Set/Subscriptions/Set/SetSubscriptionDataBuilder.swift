@@ -54,6 +54,8 @@ final class SetSubscriptionDataBuilder: SetSubscriptionDataBuilderProtocol, Send
             BundledPropertyKey.id
             BundledPropertyKey.name
             BundledPropertyKey.pluralName
+            BundledPropertyKey.uniqueKey
+            BundledPropertyKey.relationKey
             BundledPropertyKey.snippet
             BundledPropertyKey.description
             BundledPropertyKey.type
