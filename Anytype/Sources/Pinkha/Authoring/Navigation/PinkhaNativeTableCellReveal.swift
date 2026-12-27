@@ -7,6 +7,8 @@ import PinkhaKit
 /// cell/configuration, changes focus, fills an empty cell, or owns a document.
 @MainActor
 enum PinkhaNativeTableCellReveal {
+    private static let firstLineHeight: CGFloat = 44
+
     /// The caller supplies the original, already validated native edge path.
     /// ComputedTable remains the authority for which real blocks are table cells.
     static func tableID(blockID: String, path: [String],
@@ -57,27 +59,29 @@ enum PinkhaNativeTableCellReveal {
                     let tablePart = current.frame.intersection(visibleRect(current.collection))
                     if PinkhaTableCellVisibility.hasFinitePositiveArea(tablePart) {
                         let inEditor = current.collection.convert(tablePart, to: editor.collectionView)
-                        let viewport = visibleRect(editor.collectionView)
+                        // Without the title bar: a cell behind it is inside the list, but cannot be read.
+                        let viewport = editor.uncoveredRect
                         guard PinkhaTableCellVisibility.hasFinitePositiveArea(inEditor) else {
                             throw PinkhaNativeBlockNavigationError.rowUnavailable
                         }
                         // The outer native editor scrolls vertically. Keep its
                         // current horizontal viewport, including physical RTL offsets.
+                        // All cells in a row are as tall as the tallest one, and the text is at the top.
                         let verticalTarget = CGRect(x: viewport.minX, y: inEditor.minY,
-                            width: viewport.width, height: inEditor.height)
+                            width: viewport.width, height: min(inEditor.height, firstLineHeight))
                         _ = try validate(blockID: blockID, tableID: tableID, path: path,
                                          context: context, deadline: deadline)
-                        UIView.performWithoutAnimation {
-                            editor.collectionView.scrollRectToVisible(verticalTarget, animated: false)
-                        }
+                        editor.revealRect(verticalTarget)
                         _ = try validate(blockID: blockID, tableID: tableID, path: path,
                                          context: context, deadline: deadline)
 
                         if let displayed = liveTarget(blockID: blockID, tableID: tableID,
                                                       editor: editor, requireRenderedCell: true) {
                             let editorInTable = displayed.collection.convert(
-                                visibleRect(editor.collectionView), from: editor.collectionView)
-                            if PinkhaTableCellVisibility.visibleIntersection(cell: displayed.frame,
+                                editor.uncoveredRect, from: editor.collectionView)
+                            var firstLine = displayed.frame
+                            firstLine.size.height = min(firstLine.height, firstLineHeight)
+                            if PinkhaTableCellVisibility.visibleIntersection(cell: firstLine,
                                 tableViewport: visibleRect(displayed.collection),
                                 editorViewport: editorInTable) != nil {
                                 _ = try validate(blockID: blockID, tableID: tableID, path: path,

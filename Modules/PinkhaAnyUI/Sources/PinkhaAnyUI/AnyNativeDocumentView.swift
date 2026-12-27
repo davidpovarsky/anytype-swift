@@ -747,7 +747,7 @@ public struct AnyNativeSourceSearchView: View {
                         ForEach(presenter.visibleAssociations) { item in
                             HStack(spacing: 0) {
                                 Button { presenter.openAssociation(item) } label: {
-                                    AnyNativeTextRow(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale))
+                                    AnyNativeTextRow(TorahAssociationDisplayFormatter.screenLabel(for: item, among: presenter.visibleAssociations, locale: locale))
                                 }.disabled(!presenter.canOpenAssociation(item))
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("any-native-linked-source-\(item.id)")
@@ -767,7 +767,7 @@ public struct AnyNativeSourceSearchView: View {
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("any-native-source-unlink-\(item.id)")
                                     .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
-                                        "Unlink \(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale))")))
+                                        "Unlink \(TorahAssociationDisplayFormatter.screenLabel(for: item, among: presenter.visibleAssociations, locale: locale))")))
                             }
                             .anyNativeDivider()
                             .padding(.horizontal, 16)

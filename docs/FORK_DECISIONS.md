@@ -236,3 +236,26 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — One Hebrew word for a space
+
+- **Choice:** the owner chose "מרחב". "ערוץ" is no longer used for it. Keys, English texts and names saved inside a space are unchanged.
+- **How:** each of the 32 sentences was rewritten by hand, because gender, construct forms and prefixes differ.
+- **Guard:** `PinkhaSidebarWordingTests.aSpaceHasOneName` fails if an upstream text brings the other word back.
+
+## 2026-12-27 — The latest jump on a page wins
+
+- **Was:** questions, footnotes and the outline cancelled only their own older jump, so an older one of another kind could finish last and scroll away.
+- **Now:** every jump takes a number from the editor when the learner asks for it, and stops silently once a newer number exists.
+- **Also:** a table cell and the current chapter are measured without the part of the page behind the title bar.
+- **Tables:** the original table layout did not answer for a single cell, so a jump into a table timed out. It does now, and the jump shows the first line of the cell.
+- **Tests:** the header screenshots were blank, because `layer.render` leaves hosted SwiftUI content out. They now draw the real hierarchy.
+
+## 2026-12-27 — Small screen fixes
+
+- **Home page pictures:** "Tasks" and "Idea" were drawn into the artwork. They were removed from the PDF files and are now text in the language of the app, on mirrored pictures in Hebrew. **Rejected:** separate Hebrew artwork, which would need new drawings for each language.
+- **Greyed buttons:** "New question" and "Collect a source" say what is missing.
+- **Unlink:** sources that look the same on screen are numbered in lists with an unlink button. Stored names do not change.
+- **Deleted property:** shown only after the properties have loaded.
+- **Storage row:** the usage bar is hidden when there is no remote limit to show.
+- **Search tip:** hides the results until it is dismissed.

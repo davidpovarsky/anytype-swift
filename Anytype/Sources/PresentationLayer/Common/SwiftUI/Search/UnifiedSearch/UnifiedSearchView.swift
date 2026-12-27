@@ -339,10 +339,12 @@ struct UnifiedSearchView: View {
             .padding(.top, 4)
         }
         .padding(24)
-        .background(Color.Background.secondary.opacity(0.97))
+        .background(Color.Shape.transparentSecondary)
         .clipShape(.rect(cornerRadius: 16))
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Hides the results until the tip is dismissed: rows showing around and through it could not be read.
+        .background(Color.Background.secondary)
         .contentShape(Rectangle())
         // A tap anywhere over the results counts as seen
         .onTapGesture {

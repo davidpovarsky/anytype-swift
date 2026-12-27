@@ -399,8 +399,9 @@ final class TorahSearchLayoutScreenshotTests: XCTestCase {
             XCTAssertEqual(document.children, originalTree)
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
-            let image = UIGraphicsImageRenderer(bounds: collection.bounds, format: format).image { canvas in
-                collection.layer.render(in: canvas.cgContext)
+            // layer.render leaves hosted SwiftUI content out on current systems: every picture was blank.
+            let image = UIGraphicsImageRenderer(bounds: collection.bounds, format: format).image { _ in
+                collection.drawHierarchy(in: collection.bounds, afterScreenUpdates: true)
             }
             let data = try XCTUnwrap(image.pngData())
             if count > 0, let empty = images[0] { XCTAssertNotEqual(data, empty) }

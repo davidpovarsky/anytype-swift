@@ -37,6 +37,14 @@ final class PinkhaBoardScreenNameTests: XCTestCase {
         XCTAssertEqual(choice(item("shabbat")).screenLabel(locale: hebrew), "shabbat")
     }
 
+    func testRowsWithAnUnlinkButtonCanBeToldApart() {
+        let items = [item(id), item("shabbat", labelled: true), item(String(id.reversed()))]
+        XCTAssertEqual(items.map { TorahAssociationDisplayFormatter.screenLabel(for: $0, among: items, locale: hebrew) },
+                       ["מקור ללא שם · 1", "שבת", "מקור ללא שם · 2"])
+        XCTAssertEqual(TorahAssociationDisplayFormatter.screenLabel(for: items[0], among: [items[0]], locale: hebrew),
+                       "מקור ללא שם")
+    }
+
     func testTopicsWithoutANameCanBeToldApart() {
         let other = String(id.reversed())
         let choices = [choice(item(id)), choice(item("shabbat", labelled: true)), choice(item(other)),

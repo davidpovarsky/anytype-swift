@@ -129,17 +129,25 @@ struct PinkhaResearchWorkspaceView: View {
                     .accessibilityLabel(tr("Study tools"))
                     .accessibilityIdentifier("pinkha-research-tools")
                     Menu {
-                        Button(tr("Collect a source")) {
+                        let hasSources = model.availableSources().contains { $0.kind == .ref }
+                        Button {
                             sourcePickerError = nil
                             retireDocumentReferenceComparison()
                             showsSourcePicker = true
+                        } label: {
+                            Text(tr("Collect a source"))
+                            if !hasSources { Text(tr("Link a source in the document first.")) }
                         }
-                        .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
+                        .disabled(!hasSources)
                         .accessibilityIdentifier("pinkha-research-collect")
-                        Button(tr("New question")) {
+                        let hasLine = model.questionBlockID() != nil
+                        Button {
                             startNewQuestion()
+                        } label: {
+                            Text(tr("New question"))
+                            if !hasLine { Text(tr("Place the cursor on a line in the document first.")) }
                         }
-                        .disabled(model.questionBlockID() == nil)
+                        .disabled(!hasLine)
                         .accessibilityIdentifier("pinkha-research-new-question")
                     } label: { PinkhaStudyHeaderGlyph(asset: .X24.plus) }
                     .disabled(!model.canEdit() || model.isSaving)

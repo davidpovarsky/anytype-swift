@@ -18,6 +18,13 @@ final class EditorPageController: UIViewController {
     private var pinkhaTappedMarkerOpened = false
     private var pinkhaTappedMarkerEditing: AnyCancellable?
     weak var pinkhaAuthoringHost: PinkhaAuthoringNativeHostModel?
+    /// The latest jump on this page. Questions, footnotes and the outline each cancel only their own
+    /// older jump, so without one shared number an older jump could finish last and scroll away.
+    private(set) var pinkhaJump: UInt64 = 0
+    func beginPinkhaJump() -> UInt64 { pinkhaJump &+= 1; return pinkhaJump }
+    func checkPinkhaJump(_ jump: UInt64) throws {
+        guard pinkhaJump == jump else { throw CancellationError() }
+    }
     private weak var pinkhaHanlinRouteOwner: SpaceHubCoordinatorViewModel?
     // A later Chat or a detached/rebound editor cannot complete an earlier native return.
     var pinkhaHanlinPresentationID: UUID?
@@ -673,12 +680,30 @@ extension EditorPageController: EditorPageViewInput {
         UIView.performWithoutAnimation {
             collectionView.layoutIfNeeded()
             guard let cellFrame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else { return }
+            revealRect(cellFrame)
+        }
+    }
+
+    // The list runs under the title bar without an inset for it, so a jump up the
+    // page used to stop with its row hidden behind the bar.
+    private var coveredTop: CGFloat {
+        max(collectionView.adjustedContentInset.top, showHeader ? navigationBarView.frame.maxY : 0)
+    }
+
+    /// The part of the page that no bar covers, in the list's coordinates.
+    var uncoveredRect: CGRect {
+        let insets = collectionView.adjustedContentInset
+        return CGRect(x: collectionView.contentOffset.x + insets.left, y: collectionView.contentOffset.y + coveredTop,
+            width: max(0, collectionView.bounds.width - insets.left - insets.right),
+            height: max(0, collectionView.bounds.height - coveredTop - insets.bottom))
+    }
+
+    /// Scrolls up or down only, to a row or to a part of one, such as a table cell.
+    func revealRect(_ rect: CGRect) {
+        UIView.performWithoutAnimation {
             let insets = collectionView.adjustedContentInset
-            // The list runs under the title bar without an inset for it, so a jump up the
-            // page used to stop with its row hidden behind the bar.
-            let coveredTop = max(insets.top, showHeader ? navigationBarView.frame.maxY : 0)
             var offsetY = Self.revealOffset(
-                row: cellFrame, offset: collectionView.contentOffset.y,
+                row: rect, offset: collectionView.contentOffset.y,
                 height: collectionView.bounds.height, coveredTop: coveredTop, coveredBottom: insets.bottom
             )
             // setContentOffset does not clamp: revealing a row near the document end would
