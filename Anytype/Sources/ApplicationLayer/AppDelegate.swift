@@ -56,6 +56,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         
         appSessionTracker.startReportSession()
         
+        AppOpening.shared.install(.pinkha)
         configurator.configure()
         
         return true
@@ -69,6 +70,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
         
+        AppOpening.shared.sceneConnects(options)
+
         // Handle for launch
         if let shortcutItem = options.shortcutItem,
             let action = quickActionShortcutBuilder.buildAction(shortcutItem: shortcutItem) {
