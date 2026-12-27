@@ -134,7 +134,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Going back:** opening a question from the board now returns to its row. Only the closing board owned the object that performs the jump, so the jump could be dropped without a message; the jump now keeps that object until it ends.
 - **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it.
 - **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
-- **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`.
+- **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`. It passed on an iPad simulator (iOS 27.2); it failed there without the jump fix and again without the title bar fix.
 
 ## 2026-12-27 — A replaced title moves to its new side while it is typed
 
