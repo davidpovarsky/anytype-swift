@@ -302,6 +302,32 @@ enum PinkhaTextDirectionUIKitAdapter {
         apply(context: context, to: textView)
     }
 
+    /// Aligns a replaced title as `refreshAfterAttachment` does. The new letters also take over the
+    /// old title's left-to-right paragraph, which draws the caret of a Hebrew title before its first
+    /// word, so the paragraph goes back to following its own text, as it does when displayed again.
+    static func placeReplacedTitle(in textView: UITextView) {
+        refreshAfterAttachment(in: textView)
+        guard let context = writingContexts.object(forKey: textView)?.context, !context.alignmentWasExplicit,
+              textView.textStorage.length > 0, textView.markedTextRange == nil else { return }
+        func followingText(_ value: Any?) -> NSParagraphStyle? {
+            guard let style = value as? NSParagraphStyle, style.baseWritingDirection != .natural,
+                  let changed = style.mutableCopy() as? NSMutableParagraphStyle else { return nil }
+            changed.baseWritingDirection = .natural
+            return changed
+        }
+        var typing = textView.typingAttributes
+        let storage = textView.textStorage
+        storage.beginEditing()
+        storage.enumerateAttribute(.paragraphStyle, in: NSRange(location: 0, length: storage.length)) { value, range, _ in
+            if let style = followingText(value) { storage.addAttribute(.paragraphStyle, value: style, range: range) }
+        }
+        storage.endEditing()
+        if let style = followingText(typing[.paragraphStyle]) {
+            typing[.paragraphStyle] = style
+            textView.typingAttributes = typing
+        }
+    }
+
     static func isTitle(_ textView: UITextView) -> Bool {
         writingContexts.object(forKey: textView)?.context.isTitle == true
     }

@@ -140,6 +140,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Price:** a one-word title that does not start in Hebrew moves only when editing ends.
 - **Do not break:** ordinary typing never decides again, a chosen alignment wins, and text that the keyboard is still composing is left alone.
 - **Rejected:** deciding on every key (the title jumps while typing); deciding from one Latin letter (detection only guesses).
+- **Caret:** the new letters take over the old title's left-to-right paragraph, so the caret of a Hebrew title stood before its first word. The paragraph now follows its own text again, as after reopening. Only display attributes change; they are not saved.
 - **Guard:** the four title replacement tests in `PinkhaTextDirectionUIKitAdapterTests`.
 
 ## 2026-12-27 — Built-in types and properties are shown in Hebrew
