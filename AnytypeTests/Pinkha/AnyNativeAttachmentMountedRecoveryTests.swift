@@ -16,6 +16,19 @@ import PinkhaAnyIntegration
 /// or qualify physical-device data protection. No opaque token is constructed.
 @MainActor
 final class AnyNativeAttachmentMountedRecoveryTests: XCTestCase {
+    func testMountedHTTPBudgetBoundsAccountChecksAndRequestsIndependently() async throws {
+        var budget = MountedAttachmentRequestBudget()
+        for _ in 0..<512 {
+            try budget.record(method: "GET", target: "/v1/health")
+        }
+        XCTAssertThrowsError(try budget.record(method: "GET", target: "/v1/health"))
+        for _ in 0..<1_024 {
+            try budget.record(method: "GET", target: "/v1/auth")
+        }
+        XCTAssertThrowsError(try budget.record(method: "GET", target: "/v1/auth"))
+        XCTAssertEqual(MountedAttachmentRequestBudget.connectionLimit, 1_536)
+    }
+
     func testMountedCheckRecoversOriginalACKAfterProtectedJournalFailureAndOwnerDrain() async throws {
         executionTimeAllowance = 120
         let fixture = try MountedAttachmentHTTPFixture()
@@ -298,6 +311,29 @@ private enum MountedAttachmentFixtureFailure: Error, Sendable {
     case invalid(String)
 }
 
+private struct MountedAttachmentRequestBudget: Sendable {
+    // AnyHTTPClient brackets JSON requests (including lease checks) with two separate account reads.
+    private static let requestLimit = 512
+    private static let accountCheckLimit = 2 * requestLimit
+    static let connectionLimit = requestLimit + accountCheckLimit
+    private var requests = 0
+    private var accountChecks = 0
+
+    mutating func record(method: String, target: String) throws {
+        if method == "GET", target == "/v1/auth" {
+            guard accountChecks < Self.accountCheckLimit else {
+                throw MountedAttachmentFixtureFailure.invalid("account check budget exceeded")
+            }
+            accountChecks += 1
+        } else {
+            guard requests < Self.requestLimit else {
+                throw MountedAttachmentFixtureFailure.invalid("request budget exceeded")
+            }
+            requests += 1
+        }
+    }
+}
+
 private final class MountedAttachmentHTTPFixture: @unchecked Sendable {
     static let payload = Data("example".utf8)
     let accountID: String
@@ -337,7 +373,7 @@ private final class MountedAttachmentHTTPFixture: @unchecked Sendable {
     private var stopping = false
     private var phase = 0
     private var failures: [String] = []
-    private var requests = 0
+    private var budget = MountedAttachmentRequestBudget()
     private var requestTrace: [[String: String]] = []
     private var readsByPhase = [0, 0]
     private var completedPropertiesByPhase = [0, 0]
@@ -403,9 +439,8 @@ private final class MountedAttachmentHTTPFixture: @unchecked Sendable {
         let parameters = NWParameters.tcp
         parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: parameters, on: .any)
-        // Network decrements this cumulative acceptance allowance for every
-        // connection. The independent tracked simultaneous-connection cap is16.
-        listener.newConnectionLimit = 512
+        // One request per connection, including the two held subscriptions per owner.
+        listener.newConnectionLimit = MountedAttachmentRequestBudget.connectionLimit
         initializationFinished = true
     }
 
@@ -769,10 +804,10 @@ private final class MountedAttachmentHTTPFixture: @unchecked Sendable {
     }
 
     private func route(_ connection: NWConnection, method: String, target: String, headers: [String: String], body: Data) throws {
-        requests += 1
-        guard !stopping, requests <= 512, target.hasPrefix("/"),
+        try budget.record(method: method, target: target)
+        guard !stopping, target.hasPrefix("/"),
               let url = URLComponents(string: "http://127.0.0.1" + target), url.fragment == nil else {
-            throw MountedAttachmentFixtureFailure.invalid("request scope or count")
+            throw MountedAttachmentFixtureFailure.invalid("request scope")
         }
         let parts = url.percentEncodedPath.split(separator: "/").map { String($0).removingPercentEncoding ?? "" }
         requestTrace.append(["method": method, "target": target, "sourcePhase": String(phase)])

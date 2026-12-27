@@ -236,3 +236,9 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — Account checks in mounted attachment recovery
+
+- The loopback fixture counted the two account checks around each JSON request against the same 512 connections. Each owner needs at least 24 requests for setup, 78 for the editor, 15 for properties, 78 for the file list and 66 for recovery state. That totals 522 for both owners, before counting the upload or Check. By reading, the limit runs out while the second owner mounts its editor, after the upload. It cannot explain a timeout of the first owner, and the original run has no trace that shows which owner waited.
+- Keep 512 requests for other routes and bound account checks separately at 1,024. Longer waits cannot restore exhausted listener capacity. Keep the deadline, 16 concurrent connections, journal fault, owner drain and single verified upload.
+- `testMountedHTTPBudgetBoundsAccountChecksAndRequestsIndependently` guards both limits. `testMountedCheckRecoversOriginalACKAfterProtectedJournalFailureAndOwnerDrain` covers the whole recovery. Not run with this change yet.
