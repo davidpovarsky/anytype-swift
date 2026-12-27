@@ -187,3 +187,12 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.
 - **How:** the launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
 - **Limit:** both follow the system appearance, not a theme chosen in the app, because iOS draws the launch screen before the app runs.
+
+## 2026-12-27 — The app is called Ktavim (כתבים)
+
+- **Was:** the name Pinkha stood under the icon, in the opening, in exported files without a title, in the PDF details and in the name given to add-ons and paired devices. Two Hebrew texts said פנחס.
+- **Choice:** the owner chose כתבים, written Ktavim in English and in code.
+- **How:** `PinkhaName.app` in `PinkhaNames.xcstrings` is the only place in code. iOS reads the name under the icon by itself, so `Info.plist` and the English and Hebrew `InfoPlist.strings` repeat it.
+- **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
+- **Next:** module, file and type names are renamed separately, after the open branches are merged.
+- **Guard:** `PinkhaNamingTests`.

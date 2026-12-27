@@ -1399,7 +1399,7 @@ public enum PinkhaPDFExport {
             let canonicalSources = snapshot.blocks.flatMap(\.citations).map { "\($0.providerID):\($0.canonicalKey)" }.joined(separator: "; ")
             let metadata: [CFString: Any] = [
                 kCGPDFContextTitle: snapshot.title,
-                kCGPDFContextCreator: "Pinkha",
+                kCGPDFContextCreator: PinkhaName.app.text,
                 kCGPDFContextSubject: "Native document export",
                 kCGPDFContextKeywords: canonicalSources
             ]
