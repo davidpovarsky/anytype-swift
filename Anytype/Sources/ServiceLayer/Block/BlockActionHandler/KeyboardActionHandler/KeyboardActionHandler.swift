@@ -6,6 +6,7 @@ import ProtobufMessages
 
 @MainActor
 protocol KeyboardActionHandlerProtocol {
+    func mergeRows(for info: BlockInformation) -> EditorRowMerge.Rows?
     func handle(
         info: BlockInformation,
         textView: UITextView,
@@ -123,26 +124,39 @@ final class KeyboardActionHandler: KeyboardActionHandlerProtocol {
         }
     }
     
-    private func onDelete(text: BlockText, info: BlockInformation, parent: BlockInformation, textView: UITextView) async throws {
+    private enum DeleteAction { case plainText, focusPrevious, outdent, join }
+
+    private func deleteAction(_ info: BlockInformation, text: BlockText, parent: BlockInformation) -> DeleteAction {
         if text.contentType.isList || text.contentType == .quote || text.contentType == .callout {
+            return .plainText
+        }
+        guard isBlockDelitable(info: info, text: text, parent: parent) else { return .focusPrevious }
+        return isLastChildOfBlock(info: info, container: container, parent: parent) ? .outdent : .join
+    }
+
+    func mergeRows(for info: BlockInformation) -> EditorRowMerge.Rows? {
+        guard case let .text(text) = info.content, let parentId = info.configurationData.parentId,
+              let parent = container.get(id: parentId),
+              deleteAction(info, text: text, parent: parent) == .join else { return nil }
+        return (modelsHolder?.contentProvider(for: info.id) as? TextBlockViewModel,
+                modelsHolder?.findModel(beforeBlockId: info.id, acceptingTypes: BlockContentType.allTextTypes))
+    }
+
+    private func onDelete(text: BlockText, info: BlockInformation, parent: BlockInformation, textView: UITextView) async throws {
+        switch deleteAction(info, text: text, parent: parent) {
+        case .plainText:
             try await service.turnInto(.text, blockId: info.id)
             logChangeBlockTextStyle()
             return
-        }
-        
-        guard isBlockDelitable(info: info, text: text, parent: parent) else {
-
+        case .focusPrevious:
             let model = modelsHolder?.findModel(beforeBlockId: info.id, acceptingTypes: BlockContentType.allTextTypes)
-
             model?.set(focus: .end)
             return
-        }
-        
-        if isLastChildOfBlock(info: info, container: container, parent: parent)
-        {
-            // on delete of last child of block - move child to parent level
+        case .outdent:
             try? await blockService.move(objectId: documentId, blockId: info.id, targetId: parent.id, position: .bottom)
             return
+        case .join:
+            break
         }
         defer {
             editorCollectionController.scrollToTextViewIfNotVisible(textView: textView)

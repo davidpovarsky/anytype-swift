@@ -46,12 +46,14 @@ final class BlockActionServiceMock: BlockActionServiceProtocol, @unchecked Senda
         }
     }
     
+    var onReplaceBlock: (@MainActor (BlockInformation, String) async throws -> String)?
     var replaceBlockStub = false
     var replaceBlockNumberOfCalls = 0
     var replaceBlockInfo: BlockInformation?
     var replaceBlockTargetId: String?
     var replaceBlockReturnId = ""
     func replaceBlock(info: BlockInformation, blockId: String) async throws -> String {
+        if let onReplaceBlock { return try await onReplaceBlock(info, blockId) }
         if replaceBlockStub {
             replaceBlockNumberOfCalls += 1
             replaceBlockInfo = info

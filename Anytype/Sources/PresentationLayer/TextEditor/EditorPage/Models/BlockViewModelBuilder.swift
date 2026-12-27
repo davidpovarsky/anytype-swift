@@ -322,6 +322,7 @@ final class BlockViewModelBuilder {
             switch content.contentType {
             case .code:
                 return CodeBlockViewModel(
+                    edits: .init(),
                     infoProvider: blockInformationProvider,
                     document: document,
                     becomeFirstResponder: { _ in },

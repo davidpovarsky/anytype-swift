@@ -17,31 +17,61 @@ final class EditorTypeAhead {
     private var keys: [Key] = []
     private var command = UUID()
     private var isCommandRunning = false
+    private enum MergePhase { case waiting, ready, dispatched }
+    private var merge: MergePhase?
     private weak var source: UITextView?
     private weak var focused: UITextView?
 
     private let focusTimeout: TimeInterval
     private let commandTimeout: TimeInterval
+    private let mergeTimeout: TimeInterval
 
-    init(focusTimeout: TimeInterval = 1, commandTimeout: TimeInterval = 3) {
+    init(focusTimeout: TimeInterval = 1, commandTimeout: TimeInterval = 3, mergeTimeout: TimeInterval = 10) {
         self.focusTimeout = focusTimeout
         self.commandTimeout = commandTimeout
+        self.mergeTimeout = mergeTimeout
     }
 
-    func begin(in textView: UITextView) -> UUID {
+    func begin(in textView: UITextView, merging: Bool = false, waitingForRows: Bool = false) -> UUID {
+        merge = merging ? (waitingForRows ? .waiting : .ready) : nil
+        if merging { consumeBackspaceRepeats() }
         command = UUID()
         source = textView
         focused = textView
         isCommandRunning = true
         isHolding = true
-        // A command that never returns must not swallow the keyboard.
         release(command, after: commandTimeout)
         return command
+    }
+
+    func beginMergeDispatch(_ id: UUID, joinsText: Bool = true) -> Bool {
+        guard isHolding, isCommandRunning, command == id, merge != .dispatched else { return false }
+        if merge == nil { consumeBackspaceRepeats() }
+        merge = joinsText ? .dispatched : .ready
+        if joinsText { release(id, after: mergeTimeout, mergeDeadline: true) }
+        return true
+    }
+
+    private func consumeBackspaceRepeats() {
+        // Enter replay or a materializing row may already have buffered repeats.
+        while case .deleteBackward? = keys.first { keys.removeFirst() }
     }
 
     /// True when the key was taken and UIKit must not apply it.
     func hold(_ text: String, range: NSRange, in textView: UITextView) -> Bool {
         guard isHolding, !Self.composes(textView) else { return false }
+        if merge != nil, text.isEmpty, range == NSRange(location: 0, length: 0) {
+            // The visible caret has not moved yet. A delete after a held letter belongs to that letter.
+            let count = keys.reduce(0) { count, key in
+                switch key {
+                case .insert(let value): count + value.count
+                case .deleteBackward: max(0, count - 1)
+                }
+            }
+            if count > 0 { keys.append(.deleteBackward) }
+            return true
+        }
+        guard merge != .waiting else { return false }
         if text.isEmpty {
             keys.append(.deleteBackward)
         } else if range.length == 0 || range == textView.selectedRange {
@@ -67,10 +97,14 @@ final class EditorTypeAhead {
         release(command, after: 0)
     }
 
-    private func release(_ id: UUID, after delay: TimeInterval) {
+    private func release(_ id: UUID, after delay: TimeInterval, mergeDeadline: Bool = false) {
         // Even without a delay this waits for the next turn: the caret is placed after focus arrives.
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             guard let self, isHolding, command == id else { return }
+            // Replaying into the upper row before Merge returns could save its unjoined text.
+            if mergeDeadline {
+                guard isCommandRunning else { return }
+            } else if isCommandRunning, merge == .dispatched { return }
             replay()
         }
     }
@@ -96,6 +130,7 @@ final class EditorTypeAhead {
             textView.insertText(text)
         case .deleteBackward:
             var range = textView.selectedRange
+            if merge != nil, range == NSRange(location: 0, length: 0) { return }
             if range.length == 0, range.location > 0 {
                 range = (textView.text as NSString).rangeOfComposedCharacterSequence(at: range.location - 1)
             }

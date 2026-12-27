@@ -91,7 +91,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // block): their resumed continuation must not act on the forked (deleted) id.
     private var emptyBlockFork: Task<Void, any Error>?
     private var forkGeneration = 0
-    private let textEditQueue = PinkhaSerialTextEditQueue()
+    let textEditQueue = PinkhaSerialTextEditQueue()
+    private(set) weak var queuedText: NSAttributedString?
+    private var merging = false
     var hasPendingTextChanges: Bool { textEditQueue.hasPendingChanges }
 
     init(
@@ -463,10 +465,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             .textChangeType(changeTextRange: range, replacementText: replacementText)
         
         if mentionDetecter.removeMentionIfNeeded(textView: textView, replacementText: replacementText) {
-            Task { @MainActor in
-                if try await carryOrSync(textView.attributedText, focusAt: nil) { return }
-                try await actionHandler.changeText(textView.attributedText.sendable(), blockId: info.id)
-            }
+            changeText(attributedString: textView.attributedText.sendable())
             return false
         }
 
@@ -811,6 +810,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         }
         let heldKey = if case .delete = action { "" } else { "\n" }
         if typeAhead?.hold(heldKey, range: textView.selectedRange, in: textView) == true { return }
+        if case .delete = action, merging { return }
         var ancestor: UIView? = textView
         while ancestor != nil, !(ancestor is TextBlockContentView) {
             ancestor = ancestor?.superview
@@ -826,7 +826,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // Compare the original native markup, not theme/font-size decoration.
         // The converter enumerates a dictionary of range sets, so mark order
         // is not meaningful. Capturing now also freezes semantic-anchor links.
-        let marks = Set(AttributedTextConverter.asMiddleware(attributedText: text).marks.marks)
+        let middleware = AttributedTextConverter.asMiddleware(attributedText: text)
+        let marks = Set(middleware.marks.marks)
         let selection = textView.selectedRange
         let generation = forkGeneration
         let capturedAction: CustomTextView.KeyboardAction
@@ -843,7 +844,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             // Marked text was rejected above, so this cannot force an IME commit.
             enqueueTextChange(textView: textView, allowDeferral: false)
         }
-        let held = typeAhead?.begin(in: textView)
+        let merge = EditorRowMerge(action: action, keyboard: keyboardHandler, source: self,
+                                   text: middleware.text, virtual: isVirtualUnmaterialized, document: document)
+        if merge != nil {
+            guard selection == NSRange(location: 0, length: 0) else { return }
+            merging = true
+        }
+        let held = typeAhead?.begin(in: textView, merging: merge != nil, waitingForRows: merge?.saves.isReady == false)
         let enterMovesFocus = keyboardActionMovesFocus(capturedAction)
         // Backspace may also remove the empty row above and leave the caret here, which is known
         // only afterwards; waiting for a move that never comes would delay the held letters.
@@ -853,8 +860,10 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             return request == cursorManager.focusRequestId
         }
         Task { @MainActor [weak self, weak row, weak textView, typeAhead] in
+            var merge = merge
             var completed = false
             defer {
+                if merge != nil { self?.merging = false }
                 if let held { typeAhead?.finish(held, movesFocus: completed && movesFocus()) }
             }
             guard let self, let row, let textView else { return }
@@ -872,7 +881,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                 Set(AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).marks.marks) == marks
             }
             guard hasCurrentCommand() else { return }
-            try await textEditQueue.drain()
+            if let merge {
+                guard await merge.saves.wait() else { return }
+            } else {
+                try await textEditQueue.drain()
+            }
             guard hasCurrentCommand() else { return }
             if isVirtualUnmaterialized {
                 if case .delete = capturedAction {
@@ -888,6 +901,20 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             // set their own focus afterwards (split/merge) simply overwrite it.
             try await forkEmptyBlockIfNeeded(carrying: text, focusAt: endOfTextFocus(text))
             guard hasCurrentCommand() else { return }
+            if case .delete = capturedAction {
+                let rows = keyboardHandler.mergeRows(for: info)
+                // The trailing row may have materialized during the drain. Never start a second wait.
+                if merge == nil, rows != nil {
+                    guard !merging, selection == NSRange(location: 0, length: 0) else { return }
+                    merge = EditorRowMerge(action: capturedAction, keyboard: keyboardHandler, source: self,
+                                           text: middleware.text, virtual: isVirtualUnmaterialized, document: document)
+                    merging = merge != nil
+                }
+                if let merge {
+                    guard let rows, merge.isCurrent(rows, in: document) else { return }
+                    if let held, typeAhead?.beginMergeDispatch(held, joinsText: merge.joinsText) != true { return }
+                } else if rows != nil { return }
+            }
             try await keyboardHandler.handle(
                 info: info,
                 textView: textView,
@@ -944,6 +971,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// can suspend. Legacy Heart rows retain their existing identity-fork flow.
     /// A failed admission remains a dirty queued error; it never dispatches.
     private func captureTextDraft(_ text: SafeNSAttributedString) -> Result<String?, any Error> {
+        queuedText = text.value
         guard let localTextDrafts else { return .success(nil) }
         return Result {
             let blockID = info.id
