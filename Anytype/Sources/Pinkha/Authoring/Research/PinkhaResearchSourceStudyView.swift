@@ -802,7 +802,7 @@ struct PinkhaResearchSourceStudyView: View {
             PinkhaStudyList {
                 if let handoff = flow.handoff {
                     PinkhaStudySection {
-                        PinkhaStudyRowText(handoff.origin.source.title(prefersHebrew: he))
+                        PinkhaStudyRowText(handoff.origin.source.screenTitle(prefersHebrew: he))
                     }
                     if handoff.isLoading {
                         PinkhaStudyLoading(handoff.child == nil
@@ -838,7 +838,7 @@ struct PinkhaResearchSourceStudyView: View {
             PinkhaStudyList {
                 if let handoff = flow.handoff {
                     PinkhaStudySection {
-                        PinkhaStudyRowText(handoff.origin.source.title(prefersHebrew: he))
+                        PinkhaStudyRowText(handoff.origin.source.screenTitle(prefersHebrew: he))
                     }
                     if handoff.isLoading {
                         PinkhaStudyLoading(handoff.child == nil
@@ -963,7 +963,7 @@ struct PinkhaResearchSourceStudyView: View {
 
     private func indexRow(_ source: PinkhaCollectedSource, savedIndex: Int?, isOrigin: Bool) -> some View {
         HStack(spacing: 12) {
-            PinkhaStudyRowText(source.title(prefersHebrew: he), details: [
+            PinkhaStudyRowText(source.screenTitle(prefersHebrew: he), details: [
                 savedIndex.map { tr("Saved excerpt \($0 + 1)") }
                     ?? tr("Link without saved text"),
                 savedIndex == nil ? nil : source.excerpt?.versionTitle
@@ -1082,7 +1082,7 @@ private struct PinkhaResearchSourceStudyComparisonChooser: View {
                 PinkhaStudyList {
                     PinkhaStudySection {
                         if let origin = session.state.originSource {
-                            AnytypeText(origin.title(prefersHebrew: he), style: .bodyRegular)
+                            AnytypeText(origin.screenTitle(prefersHebrew: he), style: .bodyRegular)
                             AnytypeText(session.positionText(hebrew: he), style: .uxBodyRegular)
                                 .accessibilityIdentifier("pinkha-source-study-comparison-origin")
                         }
@@ -1116,7 +1116,7 @@ private struct PinkhaResearchSourceStudyComparisonChooser: View {
                                 session.select(partnerID: source.id)
                             } label: {
                                 HStack(spacing: 12) {
-                                    PinkhaStudyRowText(source.title(prefersHebrew: he), details: [
+                                    PinkhaStudyRowText(source.screenTitle(prefersHebrew: he), details: [
                                         session.partnerDetail(source, hebrew: he),
                                         source.collectedAt.formatted(
                                             Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))

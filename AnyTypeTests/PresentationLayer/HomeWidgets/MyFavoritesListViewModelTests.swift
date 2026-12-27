@@ -99,11 +99,12 @@ struct MyFavoritesListViewModelTests {
         let model = makeModel(personalDoc: doc)
         #expect(model.rows.count == 1)
 
+        doc.onFirstDemand = { doc in
+            install(target: .object(id: "obj-b", layout: .basic), in: doc, suffix: "1")
+            doc.simulateUpdate([.general])
+        }
         let task = Task { await model.startSubscriptions() }
         defer { task.cancel() }
-
-        install(target: .object(id: "obj-b", layout: .basic), in: doc, suffix: "1")
-        doc.simulateUpdate([.general])
         try await waitForRows(count: 2, on: model)
 
         #expect(model.rows.map(\.details.id) == ["obj-a", "obj-b"])
@@ -154,8 +155,8 @@ struct MyFavoritesListViewModelTests {
         )
     }
 
-    private func makeDoc(targets: [WidgetTarget]) -> MockBaseDocument {
-        let doc = MockBaseDocument(objectId: "personal-widgets-doc")
+    private func makeDoc(targets: [WidgetTarget]) -> WidgetSubscriptionDocument {
+        let doc = WidgetSubscriptionDocument(objectId: "personal-widgets-doc")
         for (index, target) in targets.enumerated() {
             install(target: target, in: doc, suffix: "\(index)")
         }

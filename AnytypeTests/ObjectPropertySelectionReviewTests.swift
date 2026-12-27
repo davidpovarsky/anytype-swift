@@ -8,19 +8,21 @@ import AnytypeCore
 @MainActor
 final class ObjectPropertySelectionReviewTests: XCTestCase {
     func testReviewWaitsForTheActualFullSelectionPublisher() async throws {
-        try await withObjectSelectionReviewHarness(ObjectRelationHarness(passthrough: true)) { h in
+        try await withObjectSelectionReviewHarness(ObjectRelationHarness(deferInitialSnapshot: true)) { h in
             h.appear()
             h.startReader()
             await objectRelationWait { h.selected.subscriptions.active == 1 }
             h.model.setReviewMode(.selected)
+            XCTAssertFalse(h.model.searchKey.mayRead)
             await h.model.searchTextChanged(h.model.searchKey)
             XCTAssertTrue(h.search.calls.isEmpty)
+            XCTAssertFalse(h.model.hasSelectionSnapshot)
             XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)
             h.selected.emit(["b", "a"])
             await objectRelationWait { h.model.hasSelectionSnapshot }
             await h.model.searchTextChanged(h.model.searchKey)
             XCTAssertEqual(h.search.calls.count, 1)
-            XCTAssertEqual(h.search.calls[0].ids, ["b", "a"])
+            XCTAssertEqual(h.search.calls.first?.ids, ["b", "a"])
             XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\.id), ["b", "a"])
         }
     }

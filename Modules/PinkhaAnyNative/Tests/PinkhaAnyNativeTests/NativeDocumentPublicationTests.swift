@@ -452,7 +452,8 @@ final class NativeDocumentPublicationTests: XCTestCase {
             let owner = fixture.owner
             let library = AnyLibraryPresentation(client: owner.client, session: owner.session,
                 objects: owner.objects, blocks: owner.blocks, capabilities: owner.capabilities,
-                lifetime: fixture.lifetime, recovery: AnyNativeLibraryRecovery(workspace: owner.workspace))
+                lifetime: fixture.lifetime, recovery: AnyNativeLibraryRecovery(workspace: owner.workspace),
+                personalNavigation: try XCTUnwrap(owner.personalNavigation))
             await library.open()
             if library.requiresSetup { await library.installWorkspace() }
             XCTAssertTrue(library.isReady)

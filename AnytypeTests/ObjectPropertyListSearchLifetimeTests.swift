@@ -9,7 +9,7 @@ import ProtobufMessages
 @MainActor
 final class ObjectPropertyListSearchLifetimeTests: XCTestCase {
     func testFirstSearchWaitsForActualSelectionSnapshot() async {
-        let h = ObjectRelationHarness(passthrough: true)
+        let h = ObjectRelationHarness(initialIDs: ["b"], deferInitialSnapshot: true)
         h.appear()
         h.startReader()
         await objectRelationWait { h.selected.subscriptions.active == 1 }
@@ -20,6 +20,27 @@ final class ObjectPropertyListSearchLifetimeTests: XCTestCase {
         await objectRelationWait { h.model.hasSelectionSnapshot }
         await h.model.searchTextChanged(h.model.searchKey)
         XCTAssertEqual(h.search.calls.map(\.ids), [["a"], ["a"]])
+        XCTAssertEqual(h.search.calls.map(\.selected), [true, false])
+        await h.stopAndAssert()
+    }
+
+    func testDeferredSelectionReplaysLatestSnapshotOnFirstDemand() async {
+        let h = ObjectRelationHarness(deferInitialSnapshot: true)
+        var subscription: (any Subscription)?
+        var snapshots: [[String]] = []
+        h.selected.selectedOptionsIdsPublisher.subscribe(AnySubscriber<[String], Never>(
+            receiveSubscription: { subscription = $0 },
+            receiveValue: { snapshots.append($0); return .none },
+            receiveCompletion: { _ in }
+        ))
+        await objectRelationWait { subscription != nil }
+        h.selected.emit(["b"])
+        h.selected.emit([])
+        XCTAssertTrue(snapshots.isEmpty)
+        subscription?.request(.max(1))
+        await objectRelationWait { !snapshots.isEmpty }
+        XCTAssertEqual(snapshots, [[]])
+        subscription?.cancel()
         await h.stopAndAssert()
     }
 
@@ -384,36 +405,38 @@ final class ObjectRelationSelectedProbe: PropertySelectedOptionsModelProtocol {
     let config: PropertyModuleConfiguration
     let subscriptions = ObjectRelationSubscriptionCounter()
     let writes = ObjectRelationServiceGate()
-    private let current: CurrentValueSubject<[String], Never>
-    private let passthrough = PassthroughSubject<[String], Never>()
-    private let usePassthrough: Bool
+    private let current: CurrentValueSubject<[String]?, Never>
     private(set) var ids: [String]
     private(set) var calls: [String] = []
 
-    init(config: PropertyModuleConfiguration, ids: [String], passthrough: Bool) {
+    init(config: PropertyModuleConfiguration, ids: [String], deferInitialSnapshot: Bool) {
         self.config = config
         self.ids = ids
-        current = CurrentValueSubject(ids)
-        usePassthrough = passthrough
+        // nil withholds the first snapshot. An empty selection is a real snapshot.
+        current = CurrentValueSubject(deferInitialSnapshot ? nil : ids)
     }
 
     var selectedOptionsIdsPublisher: AnyPublisher<[String], Never> {
-        let source = usePassthrough ? passthrough.eraseToAnyPublisher() : current.eraseToAnyPublisher()
+        let source = current.compactMap { $0 }
         let counter = subscriptions
-        return Deferred {
+        let tracked = Deferred {
             let id = UUID()
             return source.handleEvents(
                 receiveSubscription: { _ in counter.begin(id) },
                 receiveCompletion: { _ in counter.end(id) },
                 receiveCancel: { counter.end(id) }
             )
-        }.eraseToAnyPublisher()
+        }
+        // Serialize demand with emit so filtering the initial nil cannot race the first send.
+        if current.value == nil {
+            return tracked.subscribe(on: DispatchQueue.main).eraseToAnyPublisher()
+        }
+        return tracked.eraseToAnyPublisher()
     }
 
     func emit(_ value: [String]) {
         ids = value
         current.send(value)
-        passthrough.send(value)
     }
 
     func onClear() async throws {
@@ -584,13 +607,13 @@ final class ObjectRelationHarness {
     init(
         editable: Bool = true, mode: PropertySelectionOptionsMode = .multi,
         initialIDs: [String] = ["a"], preloaded: [ObjectPropertyOption]? = nil,
-        passthrough: Bool = false, producerSpace: String? = nil,
+        deferInitialSnapshot: Bool = false, producerSpace: String? = nil,
         coordinated: Bool = false, rows: [ObjectPropertyOption]? = nil
     ) {
         configuration = objectRelationConfiguration(editable: editable, mode: mode)
         selected = ObjectRelationSelectedProbe(
             config: objectRelationConfiguration(editable: editable, mode: mode, space: producerSpace ?? "space"),
-            ids: initialIDs, passthrough: passthrough
+            ids: initialIDs, deferInitialSnapshot: deferInitialSnapshot
         )
         a = objectRelationOption("a")
         b = objectRelationOption("b")

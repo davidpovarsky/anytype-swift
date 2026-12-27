@@ -129,10 +129,10 @@ struct PinkhaResearchCitationReviewView: View {
                                 get: { selectedIDs(in: review).contains(row.id) },
                                 set: { setSelected($0, rowID: row.id, reviewID: review.id) }
                             )) {
-                                PinkhaStudyRowText(row.label, details: [locationTitle(row), row.record.item.providerID])
+                                PinkhaStudyRowText(TorahReadableIdentity.shown(row.label, locale: locale), details: [locationTitle(row), row.record.item.providerID])
                             }
                             .disabled(isBusy)
-                            .accessibilityLabel(tr("Select reference: ") + row.label)
+                            .accessibilityLabel(tr("Select reference: ") + TorahReadableIdentity.shown(row.label, locale: locale))
                             .accessibilityIdentifier("pinkha-citation-select-\(row.id)")
                             Button { copy(.row(row.id), reviewID: review.id) } label: {
                                 Image(asset: .X24.copy)

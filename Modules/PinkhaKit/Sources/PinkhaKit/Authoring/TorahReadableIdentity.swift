@@ -32,3 +32,50 @@ extension TorahAssociationDisplayFormatter {
         TorahReadableIdentity.shown(label(for: item, locale: locale), locale: locale)
     }
 }
+
+// The study board filters, sorts, copies and exports by the names below without "screen",
+// so only the text that is drawn may be replaced.
+extension PinkhaCollectedSource {
+    public func screenTitle(prefersHebrew: Bool) -> String {
+        TorahReadableIdentity.shown(title(prefersHebrew: prefersHebrew),
+                                    locale: Locale(identifier: prefersHebrew ? "he" : "en"))
+    }
+}
+
+extension PinkhaSourceComparisonChoice {
+    public func screenTitle(locale: Locale) -> String {
+        TorahReadableIdentity.shown(referenceTitle, locale: locale)
+    }
+}
+
+extension PinkhaResearchQuestionSources.Row {
+    public func screenLabel(locale: Locale) -> String {
+        TorahReadableIdentity.shown(label(locale: locale), locale: locale)
+    }
+}
+
+extension PinkhaResearchQuestionTopics.Choice {
+    public func screenLabel(locale: Locale) -> String {
+        let label = self.label(locale: locale)
+        guard TorahReadableIdentity.isOpaque(label) || label.isEmpty else { return label }
+        return PinkhaText.string("Topic without a name", hebrew: TorahAssociationDisplayFormatter.prefersHebrew(locale))
+    }
+
+    /// Menu names, in the order of `choices`. Topics that share a name get their provider, and
+    /// those that still look the same get a number, so that every one can be told apart.
+    public static func menuLabels(for choices: [Self], locale: Locale) -> [String] {
+        func repeated(_ names: [String]) -> Set<String> {
+            Set(Dictionary(grouping: names, by: { $0 }).filter { $0.value.count > 1 }.keys)
+        }
+        let labels = choices.map { $0.screenLabel(locale: locale) }
+        let shared = repeated(labels)
+        let named = zip(choices, labels).map { shared.contains($1) ? $1 + " · " + $0.id.providerID : $1 }
+        let same = repeated(named)
+        var numbers: [String: Int] = [:]
+        return named.map {
+            guard same.contains($0) else { return $0 }
+            numbers[$0, default: 0] += 1
+            return $0 + " · \(numbers[$0]!)"
+        }
+    }
+}

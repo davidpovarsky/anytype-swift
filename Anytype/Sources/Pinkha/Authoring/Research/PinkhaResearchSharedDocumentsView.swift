@@ -122,12 +122,12 @@ struct PinkhaResearchSharedDocumentsView: View {
     private func sourcePicker(_ side: PinkhaResearchSharedDocuments.Side,
                               selection: Binding<UUID?>) -> some View {
         PinkhaStudyPicker(sideTitle(side), value: selection.wrappedValue.flatMap { id in model.sources.first { $0.id == id } }
-            .map { PinkhaSourceComparisonChoice(source: $0, locale: locale).referenceTitle }
+            .map { PinkhaSourceComparisonChoice(source: $0, locale: locale).screenTitle(locale: locale) }
             ?? tr("Choose a source"), selection: selection) {
             Text(tr("Choose a source")).tag(UUID?.none)
             ForEach(model.sources) { source in
                 let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
-                Text(choice.referenceTitle + " · " + choice.providerID
+                Text(choice.screenTitle(locale: locale) + " · " + choice.providerID
                      + (choice.versionTitle.map { " · " + $0 } ?? ""))
                     .tag(Optional(source.id))
             }
@@ -141,7 +141,7 @@ struct PinkhaResearchSharedDocumentsView: View {
                               input: PinkhaResearchSharedDocuments.Input) -> some View {
         PinkhaStudySection {
             let source = input.source(for: side)
-            AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
+            AnytypeText(source.screenTitle(prefersHebrew: he), style: .bodyRegular)
             if load.isLoading(side) { PinkhaStudyLoading() }
             if let error = load.failure(for: side) {
                 errorRow(error)

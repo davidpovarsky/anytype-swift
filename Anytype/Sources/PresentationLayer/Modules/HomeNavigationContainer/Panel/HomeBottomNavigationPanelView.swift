@@ -97,6 +97,8 @@ private struct HomeBottomNavigationPanelViewInternal: View {
             Image(asset: .X32.Island.search)
                 .renderingMode(.template)
                 .foregroundStyle(Color.Control.primary)
+                // Without a label VoiceOver reads the asset's file name.
+                .accessibilityLabel(Loc.search)
         }
         .frame(width: HomeBottomBarMetrics.controlHeight, height: HomeBottomBarMetrics.controlHeight)
         .glassEffectInteractiveIOS26(in: Circle())
@@ -188,6 +190,7 @@ private struct HomeBottomNavigationPanelViewInternal: View {
                 Image(asset: .X32.Island.create)
                     .renderingMode(.template)
                     .foregroundStyle(Color.Control.primary)
+                    .accessibilityLabel(Loc.createObject)
             }
             .frame(width: HomeBottomBarMetrics.controlHeight, height: HomeBottomBarMetrics.controlHeight)
             .glassEffectInteractiveIOS26(in: Circle())
@@ -199,6 +202,8 @@ private struct HomeBottomNavigationPanelViewInternal: View {
                 .frame(width: HomeBottomBarMetrics.controlHeight, height: HomeBottomBarMetrics.controlHeight)
                 .contentShape(Circle())
                 .glassEffectInteractiveIOS26(in: Circle())
+                .accessibilityLabel(Loc.createObject)
+                .accessibilityAddTraits(.isButton)
                 .onTapGesture {
                     model.onTapNewObject()
                 }

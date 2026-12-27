@@ -95,21 +95,21 @@ struct PinnedSectionViewModelTests {
         let model = PinnedSectionViewModel(spaceId: "space-1", channelWidgetsObject: doc)
         #expect(model.widgetBlocks.count == 1)
 
+        doc.onFirstDemand = { doc in
+            let (newWidget, newLink) = makeWidgetAndLink(targetId: AnytypeWidgetId.recent.rawValue, suffix: "2")
+            doc.mockChildren.append(newWidget)
+            (doc.mockInfoContainer as! InfoContainerMock).getReturnInfo[newLink.id] = newLink
+            doc.simulateUpdate([.general])
+        }
         let task = Task { await model.startSubscriptions() }
         defer { task.cancel() }
-
-        let (newWidget, newLink) = makeWidgetAndLink(targetId: AnytypeWidgetId.recent.rawValue, suffix: "2")
-        doc.mockChildren.append(newWidget)
-        (doc.mockInfoContainer as! InfoContainerMock).getReturnInfo[newLink.id] = newLink
-
-        doc.simulateUpdate([.general])
         try await waitForBlocks(count: 2, on: model)
     }
 
     // MARK: - Helpers
 
-    private func makeDoc(widgetTargets: [String]) -> MockBaseDocument {
-        let doc = MockBaseDocument(objectId: "channel-widgets-doc")
+    private func makeDoc(widgetTargets: [String]) -> WidgetSubscriptionDocument {
+        let doc = WidgetSubscriptionDocument(objectId: "channel-widgets-doc")
         let infoContainer = doc.mockInfoContainer as! InfoContainerMock
 
         for (index, target) in widgetTargets.enumerated() {

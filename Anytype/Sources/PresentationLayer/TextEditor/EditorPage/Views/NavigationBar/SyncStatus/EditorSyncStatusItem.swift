@@ -52,6 +52,8 @@ final class EditorSyncStatusItem: UIView {
 
     private func updateButtonState() {
         isHidden = statusData?.isHidden ?? true
+        // The icon is drawn at runtime, so VoiceOver would otherwise read a random image identifier.
+        button.accessibilityLabel = statusData?.accessibilityTitle
         button.layer.removeAllAnimations()
         
         switch statusData?.icon {

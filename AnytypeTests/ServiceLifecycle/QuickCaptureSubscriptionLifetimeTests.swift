@@ -553,12 +553,14 @@ final class QuickCaptureSubscriptionLifetimeTests: XCTestCase {
     func testFailedOriginalMoveKeepsTheSourceObservedAfterItsNewGeneration() async throws {
         try await withFixture { fixture in
             let document = try await fixture.open("source")
+            let originalKey = try XCTUnwrap(fixture.model.draftSubscriptionKey)
             let selecting = fixture.select("target")
             let inspection = try await fixture.waitForRequest(.inspect)
-            let inspectedKey = fixture.model.draftSubscriptionKey
+            let inspectedKey = try XCTUnwrap(fixture.model.draftSubscriptionKey)
+            XCTAssertNotEqual(inspectedKey, originalKey)
             try fixture.service.completeInspection(inspection.index, hasContent: false)
             let move = try await fixture.waitForRequest(.move, after: inspection.index)
-            XCTAssertNotEqual(fixture.model.draftSubscriptionKey, inspectedKey)
+            XCTAssertEqual(fixture.model.draftSubscriptionKey, inspectedKey)
             let observer = fixture.observeCurrent()
             try await fixture.waitForPair(document)
             try fixture.service.failMove(move.index)
@@ -777,6 +779,7 @@ private final class CaptureSubscriptionDocument: MockBaseDocument, @unchecked Se
             details: CaptureSubscriptionService.details(spaceId: spaceId, objectId: objectId, name: name)
         )
         mockSpaceId = spaceId
+        stubEmptyCaptureBody()
         mockIsOpened = opened
         mockSyncStatus = status
         let events = self.events

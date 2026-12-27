@@ -623,7 +623,7 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                         if let source = session.state.result.context.input.source(for: match.id.sourceID) {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack(alignment: .top, spacing: 8) {
-                                    PinkhaStudyRowText(source.title(prefersHebrew: he), details: [
+                                    PinkhaStudyRowText(source.screenTitle(prefersHebrew: he), details: [
                                         tr("Source \(match.sourceIndex + 1), occurrence \(match.id.occurrence + 1)"),
                                         source.excerpt?.versionTitle
                                             ?? tr("Edition title not recorded")
