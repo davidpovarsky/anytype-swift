@@ -57,18 +57,17 @@ struct PinkhaResearchQuestionEditor: View {
                 }.disabled(isSubmitting)
             } trailing: {
                 PinkhaStudyHeaderTextButton(tr("Save")) { save() }
-                .disabled(isSubmitting || !canSave)
+                .disabled(isTextBlank || isSubmitting || model.isSaving || !model.canEdit())
                 .accessibilityIdentifier("pinkha-question-save")
             }
         }
-        .interactiveDismissDisabled(isSubmitting)
+        // From the tap on, so a swipe cannot hide the result of a save.
+        .interactiveDismissDisabled(isSubmitting || closingKeyboard != nil)
         .presentationDetents([.medium, .large])
         .onDisappear { closingKeyboard?.cancel() }
     }
 
-    private var canSave: Bool {
-        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !model.isSaving && model.canEdit()
-    }
+    private var isTextBlank: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     /// The keyboard must be fully closed before the form locks and the sheet
     /// closes. Doing both at once froze the app (docs/FORK_DECISIONS.md).
@@ -77,7 +76,7 @@ struct PinkhaResearchQuestionEditor: View {
         closingKeyboard = Task {
             let closed = await keyboard.close()
             closingKeyboard = nil
-            guard closed, canSave else { return }
+            guard closed, !isTextBlank else { return }
             await submit()
         }
     }
