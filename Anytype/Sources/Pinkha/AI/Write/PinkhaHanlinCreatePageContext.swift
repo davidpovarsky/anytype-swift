@@ -10,7 +10,7 @@ import UIKit
 import HanlinHostContracts
 import HanlinPlatformContracts
 
-/// In-memory, one-use approval. Only this file's real mounted native confirmation may issue it.
+/// In-memory, one-use approval. Issued after mounted native confirmation or validation of the active connection grant.
 /// It grants no SDK authority and cannot be decoded, persisted or constructed from model arguments.
 @MainActor
 final class PinkhaHanlinCreateApproval {
@@ -51,14 +51,23 @@ final class PinkhaHanlinCreatePageContext {
     private let types = Container.shared.objectTypeProvider()
     private var subscriptions: [AnyCancellable] = []
     private var invalidated = false
+    private let validateExternalWrite: (@MainActor () throws -> Void)?
+    var hasExternalApproval: Bool {
+        guard let validateExternalWrite else { return false }
+        return (try? validateExternalWrite()) != nil
+    }
     private var alert: PinkhaHanlinConsentController?
     private var decision: PinkhaHanlinReadConsentDecision?
     private var pendingIdentity: PinkhaHanlinWriteIdentity?
 
     init(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
-         conversationID: UUID, locale: Locale) throws {
+         conversationID: UUID, locale: Locale,
+         externalMount: PinkhaHanlinNativeAccess.ExternalReadMount? = nil,
+         validateExternalWrite: (@MainActor () throws -> Void)? = nil) throws {
+        guard (externalMount == nil) == (validateExternalWrite == nil) else { throw HanlinHostError.denied }
+        self.validateExternalWrite = validateExternalWrite
         let authority = try PinkhaHanlinNativeAccess(presenter: presenter, routeOwner: routeOwner,
-            conversationID: conversationID, locale: locale)
+            conversationID: conversationID, locale: locale, externalReadMount: externalMount)
         self.authority = authority; self.session = authority.session; self.presenter = presenter
         let recheck: @Sendable () -> Void = { [weak self] in
             Task { @MainActor in
@@ -158,6 +167,7 @@ final class PinkhaHanlinCreatePageContext {
         guard !invalidated else { throw HanlinHostError.staleContext }
         guard InvocationSettings.handler?.isLogEnabled == false else { throw HanlinHostError.denied }
         try authority.validate(session.context)
+        try validateExternalWrite?()
         guard let member = members.participantSpaceView(spaceId: session.context.namespace.space),
               member.canEdit, member.spaceView.isActive,
               member.spaceView.targetSpaceId.utf8.elementsEqual(session.context.namespace.space.utf8),
@@ -182,12 +192,17 @@ final class PinkhaHanlinCreatePageContext {
 
     func validateConfirmationAvailability() throws {
         _ = try validateCreationAvailability()
+        if hasExternalApproval { return }
         guard decision == nil, let presenter, presenter.presentedViewController == nil,
               presenter.viewIfLoaded?.window != nil, !presenter.isBeingDismissed else { throw HanlinHostError.denied }
     }
 
     func requestConfirmation(for plan: PinkhaHanlinCreatePagePlan) async throws -> PinkhaHanlinCreateApproval {
         let type = try validate(plan)
+        if let validateExternalWrite {
+            try validateExternalWrite()
+            return .init(identity: plan.identity, typeID: type.id)
+        }
         return try await requestConfirmation(identity: plan.identity, title: plan.title, markdown: nil, type: type)
     }
 

@@ -368,6 +368,15 @@ final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
         XCTAssertNil(second.scene.settingsActions.connect)
     }
 
+    func testCreationRequiresTheExistingSDKGrantAndExactTool() {
+        let create = PinkhaHanlinCreatePagePlan.alias
+        XCTAssertFalse(PinkhaHanlinExternalSessionOwner.permits(create, guarantee: .independentObjectCreation, creation: false))
+        XCTAssertTrue(PinkhaHanlinExternalSessionOwner.permits(create, guarantee: .independentObjectCreation, creation: true))
+        XCTAssertFalse(PinkhaHanlinExternalSessionOwner.permits(create, guarantee: .atomicRevisionMutation, creation: true))
+        XCTAssertFalse(PinkhaHanlinExternalSessionOwner.permits("anytype_save_message", guarantee: .independentObjectCreation, creation: true))
+        XCTAssertTrue(PinkhaHanlinExternalSessionOwner.permits("anytype_read_context_text", guarantee: .readOnly, creation: false))
+    }
+
     func testReconnectCreatesFreshOriginalRouterSessionAndRejectsOldSession() async throws {
         let conversation = UUID()
         var created: [ExternalOwnershipNativeSession] = []
@@ -395,7 +404,15 @@ final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
         XCTAssertEqual(context, second.session.context)
         XCTAssertFalse(second.access.allowsWrites)
         XCTAssertEqual(second.access.allowedAliases, ["anytype_read_context_text"])
+        do {
+            _ = try await owner.runIntent(alias: "anytype_create_page", arguments: "{}")
+            XCTFail("An intent bypassed the active read-only catalog")
+        } catch { }
         try await owner.retire().value
+        do {
+            _ = try await owner.runIntent(alias: "anytype_read_context_text", arguments: "{}")
+            XCTFail("A retired session admitted a shortcut")
+        } catch { }
         XCTAssertEqual(created[1].drains, 1)
     }
 

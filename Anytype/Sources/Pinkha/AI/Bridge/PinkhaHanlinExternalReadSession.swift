@@ -37,10 +37,11 @@ enum PinkhaHanlinExternalReadExclusion {
 }
 
 /// Concrete ORIGINAL Heart host, original shared Torah registry and actual
-/// native read decision. The external mode never installs a write/save binding.
+/// native read decision. Page creation requires the SDK connection’s explicit grant.
 @MainActor
 final class PinkhaHanlinExternalReadSession: PinkhaHanlinExternalNativeSession {
     let host: PinkhaHanlinReadWriteHost
+    let permitsCreation: Bool
     var session: HanlinHostSession { host.session }
     var integration: any HanlinHostIntegration { host }
     private let validateScope: @MainActor () throws -> Void
@@ -51,10 +52,11 @@ final class PinkhaHanlinExternalReadSession: PinkhaHanlinExternalNativeSession {
     private var drain: Task<Void, any Error>?
     private var released = false
 
-    init(host: PinkhaHanlinReadWriteHost, providers: Set<String>, allowNetwork: Bool,
+    init(host: PinkhaHanlinReadWriteHost, permitsCreation: Bool = false, providers: Set<String>, allowNetwork: Bool,
          validateScope: @escaping @MainActor () throws -> Void,
          releaseSource: @escaping @MainActor () -> Void) {
         self.host = host
+        self.permitsCreation = permitsCreation
         self.providers = providers
         self.allowNetwork = allowNetwork
         self.validateScope = validateScope

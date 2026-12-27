@@ -2,6 +2,7 @@ import Foundation
 import HanlinExternalBridge
 import Observation
 import PinkhaHanlinCore
+import PinkhaKit
 import UIKit
 
 /// Deployment/authentication supplies the exact issuer, gateway resource and
@@ -12,12 +13,45 @@ final class PinkhaHanlinBridgeConfiguration {
     let generation: UUID
     let nativeAccountID: String
     let device: HanlinBridgeDeviceIdentity
-    let credentials: HanlinBridgeOAuthClient
-    let transport: HanlinBridgeHTTPTransport
+    let credentials: HanlinBridgeOAuthClient?
+    let transport: HanlinBridgeHTTPTransport?
+    let selection: String?
     let torahProviderIDs: Set<String>
     let allowTorahNetwork: Bool
     let authorizationSession: @MainActor @Sendable (UIWindow, URL, URL) async throws -> URL
     let validateAuthenticatedAccount: @MainActor @Sendable () throws -> Void
+
+    init(nativeAccountID: String, selection: String) throws {
+        guard !nativeAccountID.isEmpty, Bundle.main.bundleIdentifier == "io.anytype.app.NA6HPWARQ2",
+              let deviceID = UIDevice.current.identifierForVendor else {
+            throw HanlinBridgeOAuthError.invalidConfiguration
+        }
+        self.generation = UUID()
+        self.nativeAccountID = nativeAccountID
+        self.selection = selection
+        self.device = try .init(deviceID: deviceID.uuidString.lowercased(),
+                                 deviceName: UIDevice.current.name, appName: PinkhaName.app.text)
+        credentials = nil
+        transport = nil
+        torahProviderIDs = ["otzaria", "zayit"]
+        allowTorahNetwork = false
+        authorizationSession = { _, _, _ in throw HanlinBridgeOAuthError.invalidConfiguration }
+        validateAuthenticatedAccount = { _ = try ITorahHostBinding.activeToken(matching: selection) }
+        try validateAuthenticatedAccount()
+    }
+
+    // The context binding belongs to a single window. A second editor must not replace it.
+    func connection() throws -> (HanlinBridgeHTTPTransport, HanlinAccountBridgeCredentials?) {
+        if let transport { return (transport, nil) }
+        guard let selection, let bundle = Bundle.main.bundleIdentifier,
+              let url = URL(string: "https://mcp.itorah.pp.ua") else {
+            throw HanlinBridgeOAuthError.invalidConfiguration
+        }
+        let provider = HanlinAccountBridgeCredentials(service: "pinkha", appID: bundle, deviceID: device.deviceID) {
+            try await MainActor.run { try ITorahHostBinding.activeToken(matching: selection) }
+        }
+        return (try HanlinBridgeHTTPTransport(gatewayURL: url, credentials: provider), provider)
+    }
 
     init(generation: UUID, nativeAccountID: String, gatewayURL: URL,
          credentials: HanlinBridgeOAuthClient,
@@ -37,6 +71,7 @@ final class PinkhaHanlinBridgeConfiguration {
         self.device = device
         self.torahProviderIDs = torahProviderIDs
         self.allowTorahNetwork = allowTorahNetwork
+        selection = nil
         self.credentials = credentials
         transport = try HanlinBridgeHTTPTransport(gatewayURL: gatewayURL, credentials: credentials)
         self.authorizationSession = authorizationSession
@@ -61,6 +96,22 @@ final class PinkhaHanlinBridgeConfigurationOwner: PinkhaHanlinOwnedExternalLifet
     @ObservationIgnored private var retirement: Task<Void, any Error>?
 
     private init() { }
+
+    func synchronizeLinkedAccount(_ account: String) {
+        let selected = ITorahHostBinding.selectedFingerprint
+        let existing = pendingConfiguration ?? configuration
+        if let existing {
+            guard let selection = existing.selection else { return } // Existing OAuth installation.
+            if selection == selected, existing.nativeAccountID == account,
+               (try? existing.validateAuthenticatedAccount()) != nil { return }
+        }
+        guard !selected.isEmpty,
+              let next = try? PinkhaHanlinBridgeConfiguration(nativeAccountID: account, selection: selected) else {
+            if existing != nil { removeAuthenticatedConfiguration() }
+            return
+        }
+        _ = try? installAuthenticated(next)
+    }
 
     /// Call from the authenticated configuration producer, then await the
     /// returned task before treating this generation as installed. Revocation
@@ -156,7 +207,7 @@ final class PinkhaHanlinBridgeConfigurationOwner: PinkhaHanlinOwnedExternalLifet
             // Use the original OAuth revocation and Keychain CAS semantics.
             // revoke() does not promise a joined refresh worker; this completion
             // is not labelled an additional OAuth-worker handoff proof.
-            do { try await original.credentials.revoke() } catch { failure = failure ?? error }
+            do { try await original.credentials?.revoke() } catch { failure = failure ?? error }
             if let failure { throw failure }
         }
         retirement = task // Retain before observation or native callbacks reenter.

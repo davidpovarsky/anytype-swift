@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import Foundation
 import HanlinAgentCore
+import PinkhaHanlinCore
 import HanlinExternalBridge
 import HanlinHostContracts
 import HanlinPlatformContracts
@@ -15,12 +16,17 @@ public enum PinkhaHanlinExternalSessionError: Error, Sendable {
 public protocol PinkhaHanlinExternalNativeSession: AnyObject, Sendable {
     var session: HanlinHostSession { get }
     var integration: any HanlinHostIntegration { get }
+    var permitsCreation: Bool { get }
     func validate() throws
     func prepareRead() async throws
     func observeInvalidation(_ callback: @escaping @MainActor @Sendable () -> Void)
     func revoke()
     func drainForHandoff() async throws
     func releaseAfterCheckedHandoff()
+}
+
+public extension PinkhaHanlinExternalNativeSession {
+    var permitsCreation: Bool { false }
 }
 
 /// Captures the original native source before awaiting a predecessor. This
@@ -128,16 +134,18 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
                     throw HanlinHostError.staleContext
                 }
                 try catalog.validate()
-                let readAliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
+                let readAliases = Set(catalog.tools.filter {
+                    Self.permits($0.route.alias, guarantee: $0.writeGuarantee, creation: native.permitsCreation)
+                }.map(\.route.alias))
                 guard !readAliases.isEmpty else { throw HanlinHostError.denied }
                 current = original
                 candidate = nil
-                // Additional short-lived external restriction AFTER native
-                // consent; it never authorizes a native read by itself.
+                // Access ends with this native session. The SDK renews its separate server lease.
                 return .init(session: native.session, access: .init(session: native.session,
                     allowedAliases: readAliases,
                     allowsSelection: !native.session.context.selectionReferences.isEmpty,
-                    allowsWrites: false, expiresAt: .now.addingTimeInterval(300)))
+                    allowsWrites: native.permitsCreation && readAliases.contains(PinkhaHanlinCreatePagePlan.alias),
+                    expiresAt: .distantFuture))
             } catch {
                 if error is PinkhaHanlinExternalSessionError { sourceDrainFailed = true }
                 if let created {
@@ -196,10 +204,36 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
         return result
     }
 
+    static func permits(_ alias: String, guarantee: HanlinHostWriteGuarantee, creation: Bool) -> Bool {
+        guarantee == .readOnly || (creation && guarantee == .independentObjectCreation
+            && alias == PinkhaHanlinCreatePagePlan.alias)
+    }
+
+    public func runIntent(alias: String, arguments: String) async throws -> String {
+        guard let original = current, let dispatcher else { throw HanlinHostError.staleContext }
+        let session = original.native.session
+        let tools = try await catalog(for: session.context)
+        _ = try owned(session, matching: original)
+        let result = try await dispatcher.dispatch(alias: alias, argumentsJSON: arguments,
+            providerCallID: UUID().uuidString, runID: UUID(), step: 0, session: session, catalog: tools,
+            limits: .init(timeoutMilliseconds: 25_000, maximumOutputBytes: 65_536))
+        _ = try owned(session, matching: original)
+        guard case .completed(let values) = result.result.outcome else { throw HanlinHostError.denied }
+        return try values.map { value -> String in
+            switch value {
+            case .text(let text): return text
+            case .structured(let data): return String(decoding: try data.canonicalJSONData(), as: UTF8.self)
+            case .resourceLink(let uri, _): return uri
+            case .attachment: throw HanlinHostError.invalidRecord
+            }
+        }.joined(separator: "\n")
+    }
+
     public func execute(_ invocation: HanlinHostInvocation,
                         progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         let original = try owned(invocation.session)
-        guard invocation.writeGuarantee == .readOnly else { throw HanlinHostError.denied }
+        guard Self.permits(invocation.request.aliasUsed, guarantee: invocation.writeGuarantee,
+                           creation: original.native.permitsCreation) else { throw HanlinHostError.denied }
         original.runs.insert(invocation.runID)
         invocationOwners[invocation.request.id] = original
         // The original router preserves its own exact receipt before delivery.

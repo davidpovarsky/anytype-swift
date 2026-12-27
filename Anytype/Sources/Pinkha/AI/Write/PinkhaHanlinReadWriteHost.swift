@@ -48,6 +48,17 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
         } catch { access.invalidate(); throw error }
     }
 
+    static func makeForExternalWrites(presenter: EditorPageController,
+        routeOwner: SpaceHubCoordinatorViewModel, conversationID: UUID,
+        mount: PinkhaHanlinNativeAccess.ExternalReadMount,
+        validateGrant: @escaping @MainActor () throws -> Void) throws -> PinkhaHanlinReadWriteHost {
+        try validateGrant()
+        let context = try PinkhaHanlinCreatePageContext(presenter: presenter, routeOwner: routeOwner,
+            conversationID: conversationID, locale: .autoupdatingCurrent,
+            externalMount: mount, validateExternalWrite: validateGrant)
+        return try make(context: context, includeSaveMessage: false)
+    }
+
     private static func make(context: PinkhaHanlinCreatePageContext,
                              includeSaveMessage: Bool) throws -> PinkhaHanlinReadWriteHost {
         let installation = PinkhaHanlinHeartWriteInstallation(context: context)
@@ -196,6 +207,7 @@ private final class PinkhaHanlinHeartWriteInstallation {
     init(context: PinkhaHanlinCreatePageContext) { self.context = context }
 
     var missingInstallation: [PinkhaHanlinWriteInstallationRequirement] {
+        if context.hasExternalApproval { return [] }
         guard let owner, (try? owner.validateInstallation(for: context.session)) != nil else {
             return PinkhaHanlinWriteInstallationRequirement.missing
         }

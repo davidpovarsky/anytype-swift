@@ -3,6 +3,7 @@ import Assets
 import DesignKit
 import UIKit
 import Observation
+import PinkhaKit
 import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaAnyHost
@@ -469,13 +470,13 @@ public struct AnyNativeRootView: View {
                         .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("Pinkha")
+            .navigationTitle(PinkhaName.app.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Image(asset: .logo)
                         .foregroundStyle(Color.Control.primary)
-                        .accessibilityLabel("Pinkha")
+                        .accessibilityLabel(PinkhaName.app.text)
                 }
                 hostSettingsItem
             }

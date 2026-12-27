@@ -43,11 +43,37 @@ enum ITorahHostBinding {
         return digest == selection ? .linked(identity) : .candidate(identity)
     }
 
+    static func linkedToken(_ data: Data, selection: String) -> String? {
+        guard !selection.isEmpty, case .linked = resolve(data, selection: selection),
+              let snapshot = try? JSONDecoder().decode(Snapshot.self, from: data) else { return nil }
+        return snapshot.sessions.first { $0.account.subject == snapshot.activeSubject }?.sessionToken
+    }
+
+    static var selectedFingerprint: String {
+        UserDefaults.standard.string(forKey: "itorah.host.selectedSubjectHash.v1") ?? ""
+    }
+
+    static func activeToken(matching selection: String) throws -> String {
+        guard selection == selectedFingerprint, case .success(let data) = snapshotData(),
+              let token = linkedToken(data, selection: selection) else { throw SnapshotError.unavailable }
+        return token
+    }
+
+    private enum SnapshotError: Error { case signedOut, unavailable }
+
     static func read(selection: String) -> State {
+        switch snapshotData() {
+        case .success(let data): return resolve(data, selection: selection)
+        case .failure(.signedOut): return .signedOut
+        case .failure(.unavailable): return .unavailable
+        }
+    }
+
+    private static func snapshotData() -> Result<Data, SnapshotError> {
         guard Bundle.main.bundleIdentifier == AppDescriptor.pinkha.bundleIdentifier,
               let group = Bundle.main.object(forInfoDictionaryKey: "SharedKeychainAccessGroup") as? String,
               group == "NA6HPWARQ2.com.itorah.shared.credentials",
-              SharedPreferencesStore.shared.appGroupStatus == .available else { return .unavailable }
+              SharedPreferencesStore.shared.appGroupStatus == .available else { return .failure(.unavailable) }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccessGroup as String: group,
@@ -58,9 +84,9 @@ enum ITorahHostBinding {
         ]
         var result: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &result)
-        if status == errSecItemNotFound { return .signedOut }
-        guard status == errSecSuccess, let data = result as? Data else { return .unavailable }
-        return resolve(data, selection: selection)
+        if status == errSecItemNotFound { return .failure(.signedOut) }
+        guard status == errSecSuccess, let data = result as? Data else { return .failure(.unavailable) }
+        return .success(data)
     }
 
     static func connect(_ requested: Identity) -> State {

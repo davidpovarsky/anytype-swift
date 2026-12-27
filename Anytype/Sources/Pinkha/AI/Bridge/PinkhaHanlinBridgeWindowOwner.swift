@@ -5,6 +5,7 @@ import HanlinAgentCore
 import HanlinExternalBridge
 import HanlinExternalBridgeUI
 import HanlinHostContracts
+import HanlinPlatformContracts
 import Observation
 import PinkhaHanlinCore
 import PinkhaHanlinUI
@@ -22,6 +23,29 @@ final class PinkhaHanlinBridgeWindowOwner {
     let lifetime = PinkhaHanlinExternalSceneOwner(deviceDisplayName: UIDevice.current.name)
     var scene: HanlinBridgeHostScene { lifetime.scene }
     var configurationGeneration: UUID? { configurationOwner.configuration?.generation }
+
+    private static weak var intentWindow: PinkhaHanlinBridgeWindowOwner?
+    @ObservationIgnored private weak var intentSessions: PinkhaHanlinExternalSessionOwner?
+
+    private func bindIntent(_ sessions: PinkhaHanlinExternalSessionOwner, key: PinkhaHanlinExternalSceneKey) {
+        guard key == requested, window?.isKeyWindow == true else { return }
+        intentSessions = sessions
+        Self.intentWindow = self
+    }
+
+    static func runIntent(alias: String, arguments: String) async throws -> String {
+        guard let owner = intentWindow, owner.window?.isKeyWindow == true,
+              owner.scene.snapshot.hasLiveLease(), owner.scene.snapshot.allowedTools.contains(where: { $0.id == alias }),
+              let sessions = owner.intentSessions else {
+            throw HanlinExternalBridgeError.offline
+        }
+        let text = try await sessions.runIntent(alias: alias, arguments: arguments)
+        guard owner === intentWindow, owner.window?.isKeyWindow == true,
+              owner.scene.snapshot.hasLiveLease(), owner.intentSessions === sessions else {
+            throw HanlinExternalBridgeError.staleRoute
+        }
+        return text
+    }
 
     @ObservationIgnored private let configurationOwner = PinkhaHanlinBridgeConfigurationOwner.shared
     @ObservationIgnored private let accounts = Container.shared.accountManager()
@@ -49,6 +73,9 @@ final class PinkhaHanlinBridgeWindowOwner {
     init() {
         // Native authentication is authoritative even before SwiftUI consumes
         // the new Home state. AccountOwner performs the checked async close.
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .sink { [weak self] _ in Task { @MainActor in self?.refresh() } }
+            .store(in: &subscriptions)
         accounts.accountPublisher.sink { [weak self] _ in
             Task { @MainActor in self?.authenticationChanged() }
         }.store(in: &subscriptions)
@@ -139,6 +166,7 @@ final class PinkhaHanlinBridgeWindowOwner {
     func recordVisibility(_ active: Bool) {
         guard !disposed else { return }
         windowIsActive = active
+        if active { refresh() }
         lifetime.recordVisibility(active && home && hubIsVisible)
     }
     func suspend() { lifetime.suspend() }
@@ -166,6 +194,7 @@ final class PinkhaHanlinBridgeWindowOwner {
               !accounts.account.id.isEmpty,
               users.usersId.utf8.elementsEqual(accounts.account.id.utf8) else { return }
         let account = accounts.account.id
+        configurationOwner.synchronizeLinkedAccount(account)
         let configuration = configurationOwner.configuration.flatMap {
             $0.nativeAccountID.utf8.elementsEqual(account.utf8) ? $0 : nil
         }
@@ -264,30 +293,51 @@ final class PinkhaHanlinBridgeWindowOwner {
     private func makeInstallation(configuration: PinkhaHanlinBridgeConfiguration,
                                   key: PinkhaHanlinExternalSceneKey) throws -> HanlinBridgeHostInstallation {
         try validate(configuration: configuration, key: key)
+        let access = KtavimConnectionAccess()
         let sessions = PinkhaHanlinExternalSessionOwner { [weak self] in
             guard let self else { throw HanlinHostError.staleContext }
-            return try self.prepareSource(configuration: configuration, key: key)
+            return try self.prepareSource(configuration: configuration, key: key, access: access)
         }
         let dispatcher = HanlinHostDispatcher(host: sessions)
         try sessions.bindOriginalDispatcher(dispatcher)
         let bridge = HanlinExternalHostBridge(host: sessions, dispatcher: dispatcher)
-        let client = HanlinExternalBridgeClient(bridge: bridge, transport: configuration.transport, device: configuration.device)
+        let nativeAccountID = configuration.nativeAccountID
+        let (transport, credentials) = try configuration.connection()
+        let client = HanlinExternalBridgeClient(bridge: bridge, transport: transport, device: configuration.device)
         return HanlinBridgeHostInstallation(client: client,
-            sessionProvider: { try await sessions.nextActivation() },
+            sessionProvider: { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                try await self.validate(configuration: configuration, key: key)
+                let activation = try await sessions.nextActivation()
+                let namespace = activation.session.context.namespace
+                guard namespace.app == "anytype", namespace.account == nativeAccountID,
+                      namespace.workspace == namespace.space else { throw HanlinHostError.denied }
+                await credentials?.bind(activation.session.context)
+                try Task.checkCancellation()
+                try await self.validate(configuration: configuration, key: key)
+                await self.bindIntent(sessions, key: key)
+                return activation
+            },
             validateHost: { [weak self] in
                 guard let self else { throw HanlinHostError.staleContext }
                 try self.validate(configuration: configuration, key: key)
             },
-            invalidateExternalAuthority: { sessions.invalidate() },
+            invalidateExternalAuthority: { access.writes = false; sessions.invalidate() },
             drainExternalAuthority: { try await sessions.retire().value },
             authorizeConnection: { [weak self] in
                 guard let self else { throw HanlinHostError.staleContext }
                 try self.validate(configuration: configuration, key: key)
-                try await configuration.credentials.authorize { [weak self] url, redirect in
+                guard let oauth = configuration.credentials else { return }
+                try await oauth.authorize { [weak self] url, redirect in
                     guard let self else { throw HanlinHostError.staleContext }
                     return try await self.authorize(configuration: configuration, key: key, url: url, redirect: redirect)
                 }
                 try self.validate(configuration: configuration, key: key)
+            },
+            requestWriteAccess: { [weak self] allow in
+                guard let self else { throw HanlinHostError.staleContext }
+                try self.validate(configuration: configuration, key: key)
+                access.writes = allow
             })
     }
 
@@ -303,7 +353,7 @@ final class PinkhaHanlinBridgeWindowOwner {
     }
 
     private func prepareSource(configuration: PinkhaHanlinBridgeConfiguration,
-                               key: PinkhaHanlinExternalSceneKey) throws -> PinkhaHanlinExternalSourcePreparation {
+                               key: PinkhaHanlinExternalSceneKey, access: KtavimConnectionAccess) throws -> PinkhaHanlinExternalSourcePreparation {
         try validate(configuration: configuration, key: key)
         guard let editor, let nativeOwner, let routeOwner, let attachment = sourceAttachment,
               key.sourceOwner == ObjectIdentifier(nativeOwner) else { throw HanlinHostError.invalidContext }
@@ -343,12 +393,21 @@ final class PinkhaHanlinBridgeWindowOwner {
                         guard let self else { throw HanlinHostError.staleContext }
                         return try self.promptController()
                     })
-                let host = try PinkhaHanlinReadWriteHost.makeForExternalRead(presenter: editor,
-                    routeOwner: routeOwner, conversationID: conversation, mount: mount)
+                let host: PinkhaHanlinReadWriteHost
+                if access.writes {
+                    host = try .makeForExternalWrites(presenter: editor, routeOwner: routeOwner,
+                        conversationID: conversation, mount: mount, validateGrant: {
+                            try validateMount()
+                            guard access.writes else { throw HanlinHostError.denied }
+                        })
+                } else {
+                    host = try .makeForExternalRead(presenter: editor, routeOwner: routeOwner,
+                        conversationID: conversation, mount: mount)
+                }
                 // Return ownership before any further callback or await; the
                 // forwarding owner validates the original captured source and
                 // owns the checked cleanup of every rejected native candidate.
-                return PinkhaHanlinExternalReadSession(host: host,
+                return PinkhaHanlinExternalReadSession(host: host, permitsCreation: access.writes,
                     providers: configuration.torahProviderIDs, allowNetwork: configuration.allowTorahNetwork,
                     validateScope: validateMount, releaseSource: release)
             } catch {
@@ -436,4 +495,10 @@ struct PinkhaHanlinBridgeWindowAnchor: UIViewControllerRepresentable {
         var didAttach: (() -> Void)?
         override func didMoveToWindow() { super.didMoveToWindow(); didAttach?() }
     }
+}
+
+/// Only the existing SDK's Allow Writes action sets this for the current installation.
+@MainActor
+private final class KtavimConnectionAccess {
+    var writes = false
 }

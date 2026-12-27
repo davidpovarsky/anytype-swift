@@ -39,10 +39,10 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
     private let access: any PinkhaHanlinHostAccess
     private let tool: HanlinHostTool
     private let catalogRevision = HanlinCatalogRevision(1)
-    private let maximumCalls = 256
+    private let maximumUnreservedCancellations = 256
     private var calls: [HanlinToolInvocationID: Call] = [:]
     private var providerCalls: [ProviderCall: HanlinToolInvocationID] = [:]
-    private var cancelled = Set<HanlinToolInvocationID>()
+    private var cancelledBeforeAdmission = Set<HanlinToolInvocationID>()
     private var pendingRead: (id: HanlinToolInvocationID, race: PinkhaHanlinReadRace)?
 
     private struct ProviderCall: Hashable {
@@ -66,6 +66,7 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
     }
     private struct Call {
         let fingerprint: Fingerprint
+        var isCancelled: Bool
         var receipt: HanlinHostExecutionResult?
     }
 
@@ -146,8 +147,10 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
         }
         do { try validateRequest(invocation, now: started) }
         catch { return failure(invocation, code: safeCode(error), effect: .notDispatched) }
-        guard calls.count < maximumCalls else { throw HanlinHostError.outputLimitExceeded }
-        calls[invocation.request.id] = Call(fingerprint: fingerprint)
+        // Finished reads keep only identity and receipt metadata for this presentation.
+        // A single unfinished native read bounds work without a lifetime quota.
+        let wasCancelled = cancelledBeforeAdmission.remove(invocation.request.id) != nil
+        calls[invocation.request.id] = Call(fingerprint: fingerprint, isCancelled: wasCancelled)
         providerCalls[key] = invocation.request.id
         var readRace: PinkhaHanlinReadRace?
         do {
@@ -196,14 +199,18 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
             }
             // Never deliver a payload/progress/error detail through a revoked presentation.
             try validate(invocation.session)
-            if Task.isCancelled || cancelled.contains(invocation.request.id) { throw HanlinHostError.cancelled }
+            if Task.isCancelled || calls[invocation.request.id]?.isCancelled == true { throw HanlinHostError.cancelled }
             return failure(invocation, code: safeCode(error), effect: readRace?.wasDispatched == true ? .confirmedNoEffect : .notDispatched)
         }
     }
 
     public func cancel(_ invocation: HanlinToolInvocationID) async {
         // Cancellation is a request fence, not native rollback. This adapter dispatches reads only.
-        if calls[invocation] != nil || cancelled.count < maximumCalls { cancelled.insert(invocation) }
+        if calls[invocation] != nil {
+            calls[invocation]?.isCancelled = true
+        } else if cancelledBeforeAdmission.count < maximumUnreservedCancellations {
+            cancelledBeforeAdmission.insert(invocation)
+        }
         if pendingRead?.id == invocation { pendingRead?.race.cancel() }
     }
 
@@ -237,7 +244,7 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
         try validate(invocation.session)
         try access.validateRead(invocation.session.context)
         try Task.checkCancellation()
-        guard !cancelled.contains(invocation.request.id) else { throw HanlinHostError.cancelled }
+        guard calls[invocation.request.id]?.isCancelled != true else { throw HanlinHostError.cancelled }
         guard let deadline = invocation.request.deadline, deadline > .now else { throw HanlinHostError.deadlineExceeded }
     }
 
