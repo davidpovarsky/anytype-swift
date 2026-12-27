@@ -10,6 +10,11 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
     @Injected(\.quickActionShortcutBuilder)
     private var quickActionShortcutBuilder: any QuickActionShortcutBuilderProtocol
     
+    // The app delegate is not asked about a scene session that UIKit saved.
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        AppOpening.shared.sceneConnects(connectionOptions)
+    }
+
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
         completionHandler(handleQuickAction(shortcutItem))
     }
