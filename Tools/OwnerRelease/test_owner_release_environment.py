@@ -1,8 +1,4 @@
-"""Five new offline native-environment boundaries; no product command executes.
-
-The original twelve-test module is imported only for its unchanged request/data
-helpers. The approved command selects only the five methods in this class.
-"""
+"""Offline release settings and native environment checks."""
 import copy
 import hashlib
 import json
@@ -40,7 +36,7 @@ def settings_fixture(request):
     rows=[]
     for target in K.TARGETS:
         rows.append({"target":target,"buildSettings":{
-            "CONFIGURATION":"Release-MiniAppsOwner",
+            "CONFIGURATION":"Release-MiniAppsOwner","IPHONEOS_DEPLOYMENT_TARGET":K.DEPLOYMENT_TARGETS[target],
             "PRODUCT_BUNDLE_IDENTIFIER":request["ownerDecision"]["bundleIDs"][target],
             "DEVELOPMENT_TEAM":K.TEAM,"CODE_SIGN_STYLE":"Manual",
             "MARKETING_VERSION":request["version"],"CURRENT_PROJECT_VERSION":request["build"],
@@ -70,9 +66,10 @@ def fixture_owner(ambient,settings=()):
     return SimpleNamespace(Commands=FixtureCommands)
 
 
-def fixture_execution(root,source,request=None):
+def fixture_execution(root,source,request=None,*,omit_target=None):
     budget=SimpleNamespace(limits=K.DEFAULT_LIMITS,timeout=lambda value:value,pulse=lambda:None)
-    owner=fixture_owner(environment_fixture(),settings_fixture(request) if request else ())
+    settings=settings_fixture(request) if request else ()
+    owner=fixture_owner(environment_fixture(),[row for row in settings if row["target"]!=omit_target])
     execution=R.Execution(owner,budget,root,source)
     if request is not None: execution.bind_environment(request)
     return execution
@@ -152,9 +149,21 @@ class ReleaseEnvironmentTests(unittest.TestCase):
                 str(source/"Anytype.xcodeproj"),"-scheme","Anytype","-clonedSourcePackagesDirPath",
                 str(root/"dependency-work/SourcePackages"),"-onlyUsePackageVersionsFromResolvedFile"])
             self.assertEqual(calls[2]["argv"],[str(value) for value in R.archive_command(execution,request)])
-            self.assertEqual(calls[1]["argv"][-2:],["-showBuildSettings","-json"])
-            self.assertNotIn("-resultBundlePath",calls[1]["argv"])
-            self.assertNotIn("-archivePath",calls[1]["argv"])
+            settings=calls[1]["argv"]
+            self.assertEqual(settings[:11],["xcodebuild","-project",str(source/"Anytype.xcodeproj"),
+                "-target","Anytype","-target","AnytypeShareExtension",
+                "-target","AnytypeNotificationServiceExtension","-target","AnytypeWidgetExtension"])
+            archive=calls[2]["argv"]
+            self.assertEqual(settings[11:-5],[
+                "-configuration","Release-MiniAppsOwner","-sdk","iphoneos",
+                "-clonedSourcePackagesDirPath",str(root/"dependency-work/SourcePackages"),
+                "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile",
+                *archive[archive.index("-hideShellScriptEnvironment"):-1]])
+            self.assertEqual(settings[-5:],[f"OBJROOT={root/'settings-work/intermediates'}",
+                f"SYMROOT={root/'settings-work/products'}",f"SHARED_PRECOMPS_DIR={root/'settings-work/precompiled'}",
+                "-showBuildSettings","-json"])
+            for flag in ("-scheme","-destination","-derivedDataPath","-resultBundlePath","-archivePath","archive"):
+                self.assertNotIn(flag,settings)
             for row in calls:
                 self.assertEqual({key:row["environment"][key] for key in R.NATIVE_BUILD_ENVIRONMENT},
                                  R.NATIVE_BUILD_ENVIRONMENT)
@@ -164,9 +173,20 @@ class ReleaseEnvironmentTests(unittest.TestCase):
             self.assertIs(execution.commands.environment,original_environment)
             self.assertFalse((root/"Anytype.xcarchive").exists())
 
+    def test_settings_reject_each_missing_extension(self):
+        request=native_request()
+        for omitted in K.TARGETS[1:]:
+            with self.subTest(omitted=omitted), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory)
+                execution=fixture_execution(root,root,request,omit_target=omitted)
+                with self.assertRaisesRegex(ValueError,"Exactly one actual settings record"):
+                    R.build_settings(execution,request)
+                self.assertFalse((root/"effective-release-settings.json").exists())
+
     def test_unbound_or_mutated_xcode_environment_refuses_before_owner_run(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);execution=fixture_execution(root,root)
+            execution.application_mode=False
             for argv in (["xcodebuild","-resolvePackageDependencies"],
                          ["/usr/bin/xcodebuild","-showBuildSettings","-json"],
                          ["xcodebuild","archive"]):
@@ -196,7 +216,7 @@ class ReleaseEnvironmentTests(unittest.TestCase):
                 "nativeXCFramework":{"root":str(wrong),"inventory":{"roleFixture":"nativeXCFramework"}},
                 "materializedSDK":{"root":str(sdk),"inventory":{"roleFixture":"materializedSDK"}}},
                 "sdkImporter":K.file_ref(importer)}
-            execution=SimpleNamespace(source=source,root=root,
+            execution=SimpleNamespace(source=source,root=root,application_mode=False,
                                       budget=SimpleNamespace(pulse=lambda:None),run=mock.Mock())
             request["limits"]=dict(K.DEFAULT_LIMITS)
             def inventory_input(row,*args):

@@ -393,11 +393,15 @@ def archive_command(execution,request):
      "ARCHS=arm64","ONLY_ACTIVE_ARCH=NO","archive"]
 
 def build_settings(execution,request):
-    argv=archive_command(execution,request)
-    # Reuse the exact archive inputs, but remove action-only output destinations.
-    for flag in ("-resultBundlePath","-archivePath"):
+    # Scheme queries can omit embedded extensions. Target mode needs its own output roots.
+    argv=archive_command(execution,request)[:-1]
+    i=argv.index("-scheme")
+    argv[i:i+2]=[arg for target in K.TARGETS for arg in ("-target",target)]
+    for flag in ("-destination","-derivedDataPath","-resultBundlePath","-archivePath"):
         i=argv.index(flag);del argv[i:i+2]
-    argv=argv[:-1]+["-showBuildSettings","-json"]
+    settings=execution.root/"settings-work"
+    argv.extend([f"OBJROOT={settings/'intermediates'}",f"SYMROOT={settings/'products'}",
+                 f"SHARED_PRECOMPS_DIR={settings/'precompiled'}","-showBuildSettings","-json"])
     original_environment=execution.commands.environment
     allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)|({"PYTHONDONTWRITEBYTECODE"} if execution.application_mode else set())
     execution.commands.environment={k:v for k,v in original_environment.items() if k in allowed}

@@ -1,5 +1,6 @@
 import Foundation
 import CryptoKit
+import UIKit
 import XCTest
 
 /// Real UIKit selection/menu/UIAlert journey against a fresh native account.
@@ -10,7 +11,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
     private var fixture: Fixture!
     private var environment: [String: String] = [:]
 
-    override func setUpWithError() throws {
+    private func prepareTest() throws {
         continueAfterFailure = false
         let env = ProcessInfo.processInfo.environment
         XCTAssertEqual(env["PINKHA_SEMANTIC_MOUNTED_TESTING"], "1")
@@ -39,6 +40,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
     }
 
     func testActualTextSelectionCancelThenCreateAndColdReopen() throws {
+        try prepareTest()
         try launchAndOpen(phase: "capture")
         try waitForPhase("READY")
         let initial = try currentReceipt()
@@ -136,12 +138,161 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         attach("semantic-anchor-persisted-in-cold-editor")
     }
 
+    func testRecoveryAddSourceDismissalThenCopyPassageLink() throws {
+        try prepareTest()
+        try launchAndOpen(phase: "capture", recordStartup: false)
+        try waitForPhase("READY")
+        let initial = try currentReceipt()
+        try verifyOwner(initial)
+        XCTAssertEqual(initial.preparations, 0)
+        XCTAssertEqual(initial.applyAttempts, 0)
+
+        try selectRealWordAndChooseRecoveryAction("Add source")
+        try waitForPhase("CANCEL_CONFIRMATION_VISIBLE")
+        let prepared = try currentReceipt()
+        try requireSelection(prepared)
+        XCTAssertEqual(prepared.preparations, 1)
+        XCTAssertEqual(prepared.applyAttempts, 0)
+
+        let sheets = app.descendants(matching: .any).matching(identifier: "torah-sources-search-sheet")
+        let sheet = sheets.firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 15))
+        XCTAssertEqual(sheets.count, 1)
+        XCTAssertFalse(app.alerts.staticTexts["Create an anchor for this text?"].exists)
+        try dismissRecoverySourcePicker(sheet)
+        XCTAssertTrue(sheet.waitForNonExistence(timeout: 15))
+        try waitForPhase("CANCELLED_UNCHANGED")
+        let cancelled = try currentReceipt()
+        try verifyOwner(cancelled)
+        XCTAssertEqual(cancelled.cancellations, 1)
+        XCTAssertEqual(cancelled.applyAttempts, 0)
+        XCTAssertEqual(cancelled.documentPublications, 0)
+        let before = try XCTUnwrap(Data(base64Encoded: fixture.beforeBlockBase64))
+        XCTAssertEqual(cancelled.cancelNativeBlockSHA256, digest(before))
+
+        let previousChange = UIPasteboard.general.changeCount
+        try selectRealWordAndChooseRecoveryAction("Copy link to passage")
+        try waitForPhase("PASS_CAPTURE_MOUNTED")
+        let captured = try currentReceipt()
+        try verifyOwner(captured)
+        try requireSelection(captured)
+        XCTAssertFalse(app.alerts.staticTexts["Create an anchor for this text?"].exists)
+        XCTAssertEqual(captured.processID, initial.processID)
+        XCTAssertEqual(captured.generation, initial.generation)
+        XCTAssertEqual(captured.preparations, 2)
+        XCTAssertEqual(captured.cancellations, 1)
+        XCTAssertEqual(captured.applyAttempts, 1)
+        XCTAssertEqual(captured.documentPublications, 1)
+        XCTAssertEqual(captured.publicationGeneration, initial.generation)
+        XCTAssertEqual(captured.checks["nativeReceiptVerified"], true)
+        XCTAssertEqual(captured.checks["nonMarkAndExcludedBlockUnchanged"], true)
+        let native = try XCTUnwrap(captured.native)
+        XCTAssertNotEqual(native.marker, try XCTUnwrap(captured.cancelledMarker))
+        try requireRendered(captured, marker: native.marker)
+        try requireCopiedPassage(native, after: previousChange)
+    }
+
+    private func requireCopiedPassage(_ native: Native, after change: Int) throws {
+        // The UI runner does not link PinkhaKit. Check the canonical v1 wire form independently.
+        func component(_ value: String) -> String {
+            Data(value.utf8).base64EncodedString()
+                .replacingOccurrences(of: "+", with: "-")
+                .replacingOccurrences(of: "/", with: "_")
+                .replacingOccurrences(of: "=", with: "")
+        }
+        let id = try XCTUnwrap(UUID(uuidString: native.anchorID))
+        let expected = "pinkha-anchor://v1/\(component(fixture.spaceID))/\(component(fixture.objectID))/"
+            + id.uuidString.lowercased()
+        XCTAssertTrue(native.marker == expected, "The native marker targets a different passage")
+        let board = UIPasteboard.general
+        let deadline = Date().addingTimeInterval(5)
+        while board.changeCount == change && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        guard board.changeCount != change else { return XCTFail("The copy action did not update the clipboard") }
+        XCTAssertTrue(board.numberOfItems == 1 && board.url?.absoluteString == native.marker,
+                      "The clipboard must contain the exact URL of the new passage")
+    }
+
+    private func dismissRecoverySourcePicker(_ sheet: XCUIElement) throws {
+        let panel = sheet.frame
+        let viewport = app.frame
+        guard !panel.isEmpty, !panel.isInfinite, viewport.contains(panel) else {
+            XCTFail("The native source picker has no valid frame inside the app")
+            return
+        }
+        let leftMargin = panel.minX - viewport.minX
+        let rightMargin = viewport.maxX - panel.maxX
+        let outsideX = rightMargin >= leftMargin
+            ? panel.maxX + rightMargin / 2
+            : viewport.minX + leftMargin / 2
+        let outside = CGPoint(x: outsideX, y: panel.midY)
+        let dismissRegions = app.otherElements.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "PopoverDismissRegion", "dismiss popup"))
+        // The centered iPad presentation exposes UIKit's outside dismissal area.
+        if max(leftMargin, rightMargin) >= 44,
+           viewport.contains(outside), !panel.contains(outside),
+           dismissRegions.allElementsBoundByIndex.contains(where: { $0.exists && $0.frame.contains(outside) }) {
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: outside.x - viewport.minX, dy: outside.y - viewport.minY))
+                .tap()
+            if sheet.waitForNonExistence(timeout: 4) { return }
+        }
+        // A full-width sheet uses the same native pull-down as the source continuation.
+        try dismissSemanticSourceSheet()
+    }
+
+    private func selectRealWordAndChooseRecoveryAction(_ title: String) throws {
+        try requireHittable(sourceText)
+        sourceText.tap()
+        sourceText.doubleTap()
+        let label = NSPredicate(format: "label == %@", title)
+        // Standard Cut and Copy controls may be on a different menu page.
+        let editMenus = app.collectionViews.containing(.button, identifier: title)
+        let nextPages = app.buttons.matching(NSPredicate(format: "label == %@", "Next Page"))
+        for page in 0..<4 {
+            let menuItems = app.menuItems.matching(label)
+            let item = menuItems.firstMatch
+            if item.waitForExistence(timeout: 1), item.isHittable, item.isEnabled, menuItems.count == 1 {
+                item.tap()
+                return
+            }
+            let menu = editMenus.firstMatch
+            let items = menu.cells.buttons.matching(label)
+            let target = items.firstMatch
+            if target.waitForExistence(timeout: 2), editMenus.count == 1, items.count == 1,
+               target.isEnabled, let point = recoveryMenuTouchPoint(target, in: menu) {
+                if target.isHittable { target.tap() }
+                else { point.tap() }
+                return
+            }
+            guard page < 3 else { break }
+            let next = nextPages.firstMatch
+            guard next.waitForExistence(timeout: 3), next.isHittable, nextPages.count == 1 else { break }
+            try tap(next)
+        }
+        throw StartupFailure.admission("native-menu-action-not-hittable: " + title)
+    }
+
+    private func recoveryMenuTouchPoint(_ target: XCUIElement, in menu: XCUIElement) -> XCUICoordinate? {
+        let window = app.windows.firstMatch
+        guard window.exists else { return nil }
+        let bounds = window.frame
+        let frame = target.frame
+        guard [bounds.minX, bounds.minY, bounds.width, bounds.height,
+               frame.minX, frame.minY, frame.width, frame.height].allSatisfy({ $0.isFinite }),
+              !bounds.isEmpty, !frame.isEmpty, bounds.contains(frame), menu.frame.contains(frame) else { return nil }
+        return window.coordinate(withNormalizedOffset: CGVector(
+            dx: (frame.midX - bounds.minX) / bounds.width,
+            dy: (frame.midY - bounds.minY) / bounds.height))
+    }
+
     private var sourceText: XCUIElement {
         app.textViews.matching(NSPredicate(format: "value == %@", fixture.text)).firstMatch
     }
     private var status: XCUIElement { app.staticTexts["pinkha.semanticAnchor.mounted-status"].firstMatch }
 
-    private func launchAndOpen(phase: String) throws {
+    private func launchAndOpen(phase: String, recordStartup: Bool = true) throws {
         if app.state != .notRunning { app.terminate() }
         app.launchEnvironment = environment.merging(["PINKHA_SEMANTIC_MOUNTED_PHASE": phase]) { _, next in next }
         app.launch()
@@ -149,7 +300,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         let home = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ OR label == %@ OR identifier == %@ OR label == %@",
             "SpaceHub", "SpaceHub", "NewSpaceButton", "NewSpaceButton")).firstMatch
-        try admitNativeStartup(home: home, phase: phase)
+        try admitNativeStartup(home: home, phase: phase, recordStartup: recordStartup)
         var route = URLComponents()
         route.scheme = "anytype"; route.host = "object"
         route.queryItems = [URLQueryItem(name: "objectId", value: fixture.objectID),
@@ -161,7 +312,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
 
     // One original 60-second startup admission budget. Synchronous XCTest
     // queries may return later; every successful admission is checked again.
-    private func admitNativeStartup(home: XCUIElement, phase: String) throws {
+    private func admitNativeStartup(home: XCUIElement, phase: String, recordStartup: Bool = true) throws {
         let started = ProcessInfo.processInfo.systemUptime
         let deadline = started + 60
         var trace: [String: Any] = [
@@ -188,7 +339,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
                 add(attachment)
             }
         }
-        defer { attachTrace() }
+        defer { if recordStartup { attachTrace() } }
         do {
             try require(phase == "capture" || phase == "reopen", "unexpected-startup-phase")
             let alerts = app.alerts.matching(NSPredicate(format: "label == %@", "Warning"))
@@ -206,11 +357,13 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
                 let button = proceed.firstMatch
                 try require(button.exists && button.isEnabled && button.isHittable, "native-continue-not-hittable")
                 trace["exactWarningObserved"] = true
-                let hierarchy = XCTAttachment(string: app.debugDescription)
-                hierarchy.name = "semantic-anchor-native-startup-warning-ax"
-                hierarchy.lifetime = .keepAlways
-                add(hierarchy)
-                attach("semantic-anchor-native-startup-warning")
+                if recordStartup {
+                    let hierarchy = XCTAttachment(string: app.debugDescription)
+                    hierarchy.name = "semantic-anchor-native-startup-warning-ax"
+                    hierarchy.lifetime = .keepAlways
+                    add(hierarchy)
+                    attach("semantic-anchor-native-startup-warning")
+                }
                 _ = try remaining()
                 button.tap()
                 trace["continueTaps"] = 1
@@ -406,12 +559,13 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
 
 
 // A separate continuation of the accepted native fixture. The original mounted
-// Cancel/Create/cold-open method above is byte-for-byte unchanged. The controller
+// Cancel/Create/cold-open journey supplies the receipts. The controller
 // must supply its original passed receipts; this test never creates another anchor.
 extension SemanticAnchorPage154MountedUITests {
     /// Preparation diagnostic only. It changes no content or association and
     /// cannot stand in for the original link/edit/cold-open acceptance method.
     func testDiagnoseExistingSemanticAnchorFocusAfterSourceDismissal() throws {
+        try prepareTest()
         _ = try admitSemanticSourceContinuation(phase: "linked")
         try launchSemanticSourceContinuation(expectedText: "Anchor")
         try openSelectedSemanticSources(text: "Anchor")
@@ -433,6 +587,7 @@ extension SemanticAnchorPage154MountedUITests {
     }
 
     func testExistingSemanticAnchorSourceLinkEditAndColdReopen() throws {
+        try prepareTest()
         let capture = try admitSemanticSourceContinuation(phase: "linked")
         try launchSemanticSourceContinuation(expectedText: "Anchor")
         try openSelectedSemanticSources(text: "Anchor")
@@ -504,6 +659,7 @@ extension SemanticAnchorPage154MountedUITests {
     }
 
     func testExistingSemanticAnchorSourceUnlinkAndColdReopen() throws {
+        try prepareTest()
         let capture = try admitSemanticSourceContinuation(phase: "unlinked")
         let env = ProcessInfo.processInfo.environment
         let previous = try XCTUnwrap(env["PINKHA_SEMANTIC_SOURCE_LINKED_READBACK_SHA256"])

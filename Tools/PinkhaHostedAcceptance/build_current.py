@@ -64,7 +64,7 @@ FLAGS = "$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DE
 REQUIRED_TESTS = {
     "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift": "2b1d3dbe3ad8c1e6e262eeea15a99e0c292dd693118f926c893f7bf9dfc8ac0b",
     "AnyTypeTests/Pinkha/TextViewLinkGestureArbitrationTests.swift": "75a75277870bedb564a5015e1c1f33b17369f179db1802620016b63c563dd1fd",
-    "PinkhaStage1Acceptance/Tests/SemanticAnchorPage154MountedUITests.swift": "8834541f5a47da80b460ecb96b20c930813b743d94f285fc1efba8a93f65ee4d",
+    "PinkhaStage1Acceptance/Tests/SemanticAnchorPage154MountedUITests.swift": "388a974ede57378ac484a9ca179e1dbcf9c9b71066f71a2804bd5033dc6e22c1",
 }
 SOURCE = ROOT = EVIDENCE = APP_DERIVED = None
 ENV = None

@@ -236,3 +236,16 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — Catalog, passage link and release checks
+
+- The six-turn fixture could not isolate denied reads. The opt-in single HTTPS turn checks the exact create/save schemas and delivery in `NativeCatalogFirstRound` and `NativeCatalogHTTPSControls`. Six turns remain the default.
+- The picker lacked repetition coverage. `testOriginalCatalogModelPickerSelectsAndDismissesFiftyTimes` binds two real catalog IDs across relaunch and checks each selection and dismissal. Setup stays on the main actor. Leave out extra provider tests, old frame changes and private attachments.
+- Creating an anchor did not prove copying worked. `testRecoveryAddSourceDismissalThenCopyPassageLink` checks cancellation leaves the document unchanged and the clipboard URL targets the newly created anchor.
+- A scheme query could omit extensions. `ReleaseEnvironmentTests` checks the explicit four-target query and rejects each missing extension. Preserve signing, the contract hash and archive/export inputs.
+
+## 2026-12-27 — Mounted check safeguards
+
+- A successful command could run zero tests or use the wrong simulator. `MountedChecks` requires explicit disposable authorization, a shutdown simulator named for the fresh fixture nonce and exactly one passing result for the requested method on that device.
+- The picker checks only fixture startup and zero model requests. Only `NativeCatalogHTTPSControls` sends a synthetic HTTPS round. Keep the adapter separate to preserve the six-round fixture and its prior run’s TLS hash in `native_ui_retained.py`.
+- The semantic setup override risked actor isolation errors. Each mounted test now calls main-actor setup, and menu paging finds the requested action independently of Cut and Copy. Updated only the current semantic source hash in `build_current.py` for fresh builds. `SourcePins` checks both hashes.
