@@ -13,7 +13,7 @@ struct AuthCoordinatorView: View {
         NavigationStack {
             content
         }
-        .authOverlayCircle(show: showCircle)
+        .welcomeCircle(show: showCircle) // Fork: PinkhaWelcomeLargeText.
     }
     
     private var content: some View {

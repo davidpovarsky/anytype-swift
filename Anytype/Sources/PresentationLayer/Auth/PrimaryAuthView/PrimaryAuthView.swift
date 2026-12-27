@@ -60,6 +60,7 @@ struct PrimaryAuthView: View {
              )
             .multilineTextAlignment(.center)
         }
+        .welcomeHeadlineAtLargeText() // Fork: PinkhaWelcomeLargeText.
         .onTapGesture(count: 10) {
             AudioServicesPlaySystemSound(1109)
             model.onDebugMenuTap()
@@ -117,6 +118,7 @@ struct PrimaryAuthView: View {
         .foregroundStyle(Color.Text.secondary)
         .multilineTextAlignment(.center)
         .accentColor(.Text.secondary)
+        .fixedSize(horizontal: false, vertical: true) // Fork: PinkhaWelcomeLargeText.
         .disabled(model.inProgress)
     }
 }
