@@ -164,3 +164,23 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
 - **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
 - **Guard:** `AnyNativeDisplayNameTests`.
+
+## 2026-12-25 — The opening: the launch circle becomes the pages of the icon
+
+- **What:** On a full launch the pulsing circle opens into a page, two more pages slide out behind it, the corners fold
+  and the lines appear. One second, and it leaves once `LaunchView` is gone. After 6 s it leaves anyway, and
+  `LaunchView` tells the rest. A tap skips it. With Reduce Motion the finished picture only fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **Dark mode:** the same drawing stands on a darker purple, chosen by the owner on 2026-12-27; light mode is unchanged.
+  The launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
+  Both follow the system's appearance: iOS draws the launch screen before the app can apply its own theme setting.
+- **If undone:** also return `LaunchScreen.storyboard` to `LaunchColors/primary` with its dot, or the launch screen
+  stays purple.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pinkha.swift`, two lines in
+  `AppDelegate`, two modifiers on `LaunchView` in `ApplicationCoordinatorView`.
