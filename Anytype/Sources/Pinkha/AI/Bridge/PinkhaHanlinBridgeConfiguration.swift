@@ -1,9 +1,20 @@
 import Foundation
+import iTorahAccountKit
+import HanlinHostContracts
 import HanlinExternalBridge
 import Observation
 import PinkhaHanlinCore
 import PinkhaKit
 import UIKit
+
+
+extension ITorahEnrolledHost: @retroactive HanlinBridgeCredentialProvider {
+    func bind(_ context: HanlinHostContext) {
+        let ns = context.namespace
+        bind(app: ns.app, account: ns.account, workspace: ns.workspace, space: ns.space,
+             scene: context.sceneID, generation: context.generation)
+    }
+}
 
 /// Deployment/authentication supplies the exact issuer, gateway resource and
 /// verified account mapping. A native account ID is never treated as an OAuth
@@ -13,6 +24,7 @@ final class PinkhaHanlinBridgeConfiguration {
     let generation: UUID
     let nativeAccountID: String
     let device: HanlinBridgeDeviceIdentity
+    private let enrollmentProfile: String?
     let credentials: HanlinBridgeOAuthClient?
     let transport: HanlinBridgeHTTPTransport?
     let selection: String?
@@ -23,13 +35,16 @@ final class PinkhaHanlinBridgeConfiguration {
 
     init(nativeAccountID: String, selection: String) throws {
         guard !nativeAccountID.isEmpty, Bundle.main.bundleIdentifier == "io.anytype.app.NA6HPWARQ2",
-              let deviceID = UIDevice.current.identifierForVendor else {
+              UIDevice.current.identifierForVendor != nil else {
             throw HanlinBridgeOAuthError.invalidConfiguration
         }
         self.generation = UUID()
         self.nativeAccountID = nativeAccountID
         self.selection = selection
-        self.device = try .init(deviceID: deviceID.uuidString.lowercased(),
+        let profile = selection + "/" + nativeAccountID
+        enrollmentProfile = profile
+        let identity = try Self.enrollment(profile, selection: selection)
+        self.device = try .init(deviceID: identity.deviceID,
                                  deviceName: UIDevice.current.name, appName: PinkhaName.app.text)
         credentials = nil
         transport = nil
@@ -40,16 +55,22 @@ final class PinkhaHanlinBridgeConfiguration {
         try validateAuthenticatedAccount()
     }
 
+    private static func enrollment(_ profile: String, selection: String) throws -> ITorahEnrolledHost {
+        guard let bundle = Bundle.main.bundleIdentifier else { throw HanlinBridgeOAuthError.invalidConfiguration }
+        return try ITorahEnrolledHost(service: "pinkha", appID: bundle, profile: profile) {
+            try ITorahHostBinding.activeToken(matching: selection)
+        }
+    }
+
     // The context binding belongs to a single window. A second editor must not replace it.
-    func connection() throws -> (HanlinBridgeHTTPTransport, HanlinAccountBridgeCredentials?) {
+    func connection() throws -> (HanlinBridgeHTTPTransport, ITorahEnrolledHost?) {
         if let transport { return (transport, nil) }
-        guard let selection, let bundle = Bundle.main.bundleIdentifier,
+        guard let selection, let enrollmentProfile,
               let url = URL(string: "https://mcp.itorah.pp.ua") else {
             throw HanlinBridgeOAuthError.invalidConfiguration
         }
-        let provider = HanlinAccountBridgeCredentials(service: "pinkha", appID: bundle, deviceID: device.deviceID) {
-            try await MainActor.run { try ITorahHostBinding.activeToken(matching: selection) }
-        }
+        let provider = try Self.enrollment(enrollmentProfile, selection: selection)
+        guard provider.deviceID == device.deviceID else { throw HanlinBridgeOAuthError.invalidConfiguration }
         return (try HanlinBridgeHTTPTransport(gatewayURL: url, credentials: provider), provider)
     }
 
@@ -69,6 +90,7 @@ final class PinkhaHanlinBridgeConfiguration {
         self.generation = generation
         self.nativeAccountID = nativeAccountID
         self.device = device
+        enrollmentProfile = nil
         self.torahProviderIDs = torahProviderIDs
         self.allowTorahNetwork = allowTorahNetwork
         selection = nil
