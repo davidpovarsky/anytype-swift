@@ -332,9 +332,10 @@ extension EditorFastTypingTests {
     enum Departure: CaseIterable, Sendable {
         case released, afterAcknowledgement, deleted, rebound, closed, locked, readOnly, preview
         case peer, undo, undoWithoutSuffix, merged, marks, changedKind, reorderedMarks
+        case liveNormalizedMarks, liveReorderedMarks, liveChangedText
     }
 
-    @Test("The final edit survives row release only for the same open block", arguments: Departure.allCases)
+    @Test("Defocus follows the row lifetime at dispatch, after the previous acknowledgement", arguments: Departure.allCases)
     func defocusDuringRunningSave(departure: Departure) async throws {
         let block = BlockInformation.empty(id: "leaving", content: .text(.plain("a", contentType: .text)))
         let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
@@ -348,7 +349,13 @@ extension EditorFastTypingTests {
         let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
         var handler: TextBlockActionHandler? = makeHandler(document: document, info: block, service: service,
             cursor: cursor, writer: writer, markup: markup, typeAhead: EditorTypeAhead())
+        var model: TextBlockViewModel? = TextBlockViewModel(document: document,
+            blockInformationProvider: BlockModelInfomationProvider(document: document, info: block),
+            actionHandler: try #require(handler), cursorManager: cursor, rowIdentity: block.id)
+        handler?.viewModel = model
+        weak var binding = model
         weak var released = handler
+        let live = [.liveNormalizedMarks, .liveReorderedMarks, .liveChangedText].contains(departure)
         let queue = try pendingQueue(#require(handler))
         let first = PausedTextSaves()
         defer { first.release() }
@@ -356,17 +363,44 @@ extension EditorFastTypingTests {
         service.onSetText = { context, id, value in
             #expect(context == document.objectId)
             #expect(id == block.id)
-            if writes.isEmpty {
-                _ = LocalEventConverter(infoContainer: container).convert(.setText(blockId: id, text: value))
-                try await first.accept(value.text)
-            }
             writes.append(value.text)
+            _ = LocalEventConverter(infoContainer: container).convert(.setText(blockId: id, text: value))
+            if writes.count == 1 {
+                try await first.accept(value.text)
+                if live {
+                    var response = Anytype_Event.Block.Set.Text()
+                    response.id = id
+                    response.text.value = departure == .liveChangedText ? "AB" : value.text
+                    response.marks.value = value.marks
+                    if departure == .liveNormalizedMarks {
+                        // Two adjacent bold runs become one without changing the formatting.
+                        let bold = value.marks.marks.filter { $0.type == .bold }
+                        try #require(bold.count == 2)
+                        var combined = try #require(bold.first)
+                        combined.range.from = 0
+                        combined.range.to = 2
+                        response.marks.value.marks.removeAll { $0.type == .bold }
+                        response.marks.value.marks.append(combined)
+                    } else if departure == .liveReorderedMarks {
+                        try #require(value.marks.marks.count >= 2)
+                        response.marks.value.marks.reverse()
+                    }
+                    let converter = MiddlewareEventConverter(infoContainer: container,
+                        informationCreator: BlockInformationCreator(validator: BlockValidator(), infoContainer: container),
+                        detailsStorage: document.detailsStorage, restrictionsContainer: ObjectRestrictionsContainer())
+                    #expect(converter.convert(.blockSetText(response)) == .block(blockId: id))
+                    let current = try #require(container.get(id: id)?.textContent)
+                    #expect(current.text == response.text.value)
+                    #expect(current.marks == response.marks.value)
+                }
+            }
         }
         let input = UITextView()
         input.text = "ab"
-        if departure == .reorderedMarks {
+        if [.reorderedMarks, .liveReorderedMarks, .liveNormalizedMarks].contains(departure) {
             let styled = NSMutableAttributedString(string: "ab")
-            styled.addAttribute(.font, value: UIFont.boldSystemFont(ofSize: 16), range: NSRange(location: 0, length: 1))
+            let boldLength = departure == .liveNormalizedMarks ? 2 : 1
+            styled.addAttribute(.font, value: UIFont.boldSystemFont(ofSize: 16), range: NSRange(location: 0, length: boldLength))
             styled.addAttribute(.strikethroughStyle, value: 1, range: NSRange(location: 1, length: 1))
             input.attributedText = styled
         }
@@ -382,7 +416,13 @@ extension EditorFastTypingTests {
             input.text = "abc שָׁלוֹם"
             handler?.textBlockActions().textViewDidChangeText(input)
         }
+        try #require(binding != nil)
         handler?.textBlockActions().textViewDidEndEditing(input)
+        if !live {
+            // Release only after enqueue. Keep the handler alive in every negative control.
+            model = nil
+            try #require(binding == nil)
+        }
         switch departure {
         case .deleted:
             container.remove(id: block.id)
@@ -421,16 +461,24 @@ extension EditorFastTypingTests {
             container.add(block.updated(content: .text(.plain("ab", contentType: .numbered))))
         case .released, .afterAcknowledgement:
             handler = nil
+        case .liveNormalizedMarks, .liveReorderedMarks, .liveChangedText:
+            break
         }
+        let beforeRelease = container.get(id: block.id)
         input.text = "reused"
         first.release()
         try await queue.drain()
-        if [.released, .afterAcknowledgement, .reorderedMarks].contains(departure) {
+        if live { withExtendedLifetime(model) { #expect(binding != nil) } }
+        model = nil
+        if live || [.released, .afterAcknowledgement, .reorderedMarks].contains(departure) {
             handler = nil
             #expect(writes == ["ab", "abc שָׁלוֹם"])
+            let saved = try #require(container.get(id: block.id)?.textContent?.text)
+            #expect(Array(saved.unicodeScalars) == Array("abc שָׁלוֹם".unicodeScalars))
             #expect(!queue.hasPendingChanges)
         } else {
             #expect(writes == ["ab"])
+            #expect(container.get(id: block.id) == beforeRelease)
             #expect(queue.hasPendingChanges)
             withExtendedLifetime(handler) { #expect(released != nil) }
             handler = nil

@@ -16,11 +16,7 @@ struct TextBlockURLInputParameters {
 @MainActor
 final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearchDelegate {
     private let document: any BaseDocumentProtocol
-    var info: BlockInformation {
-        didSet {
-            if !textEditQueue.hasPendingChanges { defocusBase = nil }
-        }
-    }
+    var info: BlockInformation
 
     let showObject: (String) -> Void
     let openURL: (URL) -> Void
@@ -1013,9 +1009,6 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func canFinishEditing(blockID: String, text: SafeNSAttributedString) -> Bool {
-        guard document.isOpened, document.mode.isHandling, !document.isLocked, document.permissions.canEditBlocks,
-              viewModel == nil || viewModel?.info.id == info.id,
-              info.id == blockID || restoredForkTarget?.failed.id == blockID else { return false }
         func matches(_ content: BlockText, _ snapshot: SafeNSAttributedString) -> Bool {
             let value = AttributedTextConverter.asMiddleware(attributedText: snapshot.value)
             // The converter enumerates dictionaries and sets, so equivalent marks can arrive reordered.
@@ -1025,6 +1018,10 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // Defocus during a failed first fill must not retry the identical replacement.
         if let failed = restoredForkTarget?.failed, failed.id == blockID,
            let prefix = failed.textContent, matches(prefix, text) { return false }
+        // Defocus supersedes queued typing. Only a write that outlives its row needs the extra guard.
+        if viewModel != nil { return true }
+        guard document.isOpened, document.mode.isHandling, !document.isLocked, document.permissions.canEditBlocks,
+              info.id == blockID || restoredForkTarget?.failed.id == blockID else { return false }
         if isVirtualUnmaterialized, virtualBlockSession?.blockId != info.id { return false }
         guard let current = document.infoContainer.get(id: info.id) else {
             // A virtual row can still create its minted ID after placeholder removal.
@@ -1101,6 +1098,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
     @MainActor
     private func textViewWillBeginEditing(textView: UITextView) {
+        if !textEditQueue.hasPendingChanges { defocusBase = nil }
         collectionController.textBlockWillBeginEditing()
         accessoryViewStateManager.willBeginEditing(with: accessoryConfiguration(using: textView))
     }
