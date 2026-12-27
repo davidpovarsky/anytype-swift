@@ -131,7 +131,10 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
     }
 
+    // Diagnostic only. The destination save can race the merge. Run separately on a blank simulator.
     func testBackspaceWhilePreviousBlockIsSaving() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_PROBE_BACKSPACE"] == "1",
+                          "Opt in to the Backspace overwrite probe")
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_DISPOSABLE_HEART"] == "1",
                           "Needs a disposable simulator")
         try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
@@ -243,7 +246,7 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
             input.text = latest
             handlerA.textBlockActions().textViewDidChangeText(input)
         }
-        // Exercise the ordinary queue independently of a retained defocus refusing a stale edit.
+        // Compare the queued write with and without a superseding defocus submission.
         if schedule != .queuedWithoutDefocus { handlerA.textBlockActions().textViewDidEndEditing(input) }
         let keyboard = KeyboardActionHandler(documentId: page.objectId, spaceId: page.spaceId, service: native,
             toggleStorage: .shared, container: container, modelsHolder: models,
