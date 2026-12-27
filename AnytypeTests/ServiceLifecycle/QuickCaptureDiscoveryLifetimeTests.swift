@@ -1280,6 +1280,7 @@ private final class CaptureDiscoveryDocuments: OpenedDocumentsProviderProtocol, 
             details: CaptureDiscoveryService.details(spaceId: spaceId, objectId: objectId, name: name)
         )
         document.mockSpaceId = spaceId
+        document.stubEmptyCaptureBody()
         documents.append(document)
         return document
     }

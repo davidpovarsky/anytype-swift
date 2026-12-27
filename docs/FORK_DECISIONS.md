@@ -171,3 +171,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** the test publisher keeps the latest selection like the app’s `@Published`. Only `nil` means the snapshot is pending. An empty list counts.
 - **Rejected:** waiting longer cannot recover a dropped value.
 - **Guard:** `testDeferredSelectionReplaysLatestSnapshotOnFirstDemand` withholds demand. Search and review must still wait for the first snapshot.
+
+## 2026-12-27 — Keep older unit tests aligned with the app
+
+- **Was:** English literals, incomplete document and provider fixtures, and updates sent before demand obscured real failures.
+- **Now:** Check localized output and inherited layout direction, supply the original inputs and observe the actual operation boundaries.
+- **Rejected:** longer waits, skipped checks and changing the app to match a stand-in.
+- **Guard:** Keep exact titles, identities, cancellation, ordering and recovery checks. A repeated MiniApps journal open must still succeed.

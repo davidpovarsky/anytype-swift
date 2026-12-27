@@ -45,6 +45,7 @@ struct PinkhaTextBlockLeadingMarkerTests {
             let label = try #require(firstLabel(in: numberedView))
             let originalText = label.text
 
+            controller.traitOverrides.layoutDirection = .rightToLeft
             controller.view.semanticContentAttribute = .forceRightToLeft
             marker.setNeedsLayout()
             marker.layoutIfNeeded()
@@ -89,6 +90,8 @@ struct PinkhaTextBlockLeadingMarkerTests {
         let previousKey = scene.windows.first(where: \.isKeyWindow)
         let window = UIWindow(windowScene: scene)
         let controller = UIViewController()
+        // An unspecified marker inherits the interface trait, even when its parent is forced.
+        controller.traitOverrides.layoutDirection = isRTL ? .rightToLeft : .leftToRight
         controller.view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
         window.rootViewController = controller
         window.makeKeyAndVisible()

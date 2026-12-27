@@ -226,11 +226,17 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
 
     @Test("A Hebrew text row keeps its content marker on the right across app-language changes")
     func physicalMarkerSide() throws {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previousKey = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
         let controller = UIViewController()
         window.rootViewController = controller
         window.makeKeyAndVisible()
-        defer { window.isHidden = true }
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKey?.makeKey()
+        }
 
         let nestedContainer = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 52))
         let view = TextBlockContentView()
@@ -244,6 +250,7 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
         configuration.attributedString = NSAttributedString(string: configuration.content.text)
         configuration.pinkhaWritingContext = pinkhaContext
 
+        controller.traitOverrides.layoutDirection = .rightToLeft
         controller.view.semanticContentAttribute = .forceRightToLeft
         view.update(with: configuration)
         view.layoutIfNeeded()
@@ -260,6 +267,7 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
         #expect(try #require(numberLabel(in: leadingView)).textAlignment == .natural)
 
         // Reuse the same host row while the effective app language changes at runtime.
+        controller.traitOverrides.layoutDirection = .leftToRight
         controller.view.semanticContentAttribute = .forceLeftToRight
         view.update(with: configuration)
         view.layoutIfNeeded()
@@ -277,6 +285,7 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
         let reusedLeadingView = try #require(firstDescendant(of: TextBlockLeadingView.self, in: view))
         markerFrame = reusedLeadingView.convert(reusedLeadingView.bounds, to: nestedContainer)
         textFrame = view.textView.convert(view.textView.bounds, to: nestedContainer)
+        #expect(reusedLeadingView.effectiveUserInterfaceLayoutDirection == .leftToRight)
         #expect(markerFrame.midX < textFrame.midX)
         #expect(try #require(numberLabel(in: reusedLeadingView)).textAlignment == .left)
     }

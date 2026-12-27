@@ -409,6 +409,7 @@ struct TorahAssociationNativeRepositoryTests {
             context: session.documentAssociationContext,
             onOpenSelection: { opened.append($0.canonicalRef) }
         )
+        presenter.selectProvider(provider.providerID)
         let old = TorahEditorSession.SearchResult(
             id: "old",
             scope: .references,
@@ -416,7 +417,8 @@ struct TorahAssociationNativeRepositoryTests {
             labelHe: nil,
             labelEn: "old",
             fallbackTitle: "old",
-            fallbackSubtitle: nil
+            fallbackSubtitle: nil,
+            providerID: provider.providerID
         )
         let new = TorahEditorSession.SearchResult(
             id: "new",
@@ -425,7 +427,8 @@ struct TorahAssociationNativeRepositoryTests {
             labelHe: nil,
             labelEn: "new",
             fallbackTitle: "new",
-            fallbackSubtitle: nil
+            fallbackSubtitle: nil,
+            providerID: provider.providerID
         )
 
         presenter.searchQuery = "old"
@@ -941,9 +944,10 @@ struct TorahAssociationNativeRepositoryTests {
         let presenter = TorahSourcesSearchPresenter(
             session: session, context: session.documentAssociationContext, onOpenSelection: { _ in }
         )
+        presenter.selectProvider(provider.providerID)
         let old = TorahEditorSession.SearchResult(
             id: "old", scope: .references, providerValue: "old", labelHe: nil, labelEn: nil,
-            fallbackTitle: "old", fallbackSubtitle: nil
+            fallbackTitle: "old", fallbackSubtitle: nil, providerID: provider.providerID
         )
         let cancelled = Task { await presenter.link(old) }
         try await Task.sleep(for: .milliseconds(10))
@@ -967,7 +971,11 @@ struct TorahAssociationNativeRepositoryTests {
             registeredDocumentTypes: ["chiddush": "type-chiddush", "article": "type-article", "research": "type-research"]
         )
         for typeID in manifest.registeredDocumentTypes.values {
-            let details = ObjectDetails(id: objectId, values: [BundledPropertyKey.type.rawValue: typeID.protobufValue])
+            let details = ObjectDetails(id: objectId, values: [
+                BundledPropertyKey.type.rawValue: typeID.protobufValue,
+                BundledPropertyKey.spaceId.rawValue: spaceId.protobufValue,
+                BundledPropertyKey.resolvedLayout.rawValue: DetailsLayout.basic.rawValue.protobufValue
+            ])
             let document = MockBaseDocument(objectId: objectId, details: details)
             document.mockSpaceId = spaceId
             let store = NativeStoreProbe(spaceId: spaceId, objectId: objectId, blockIds: [])
@@ -975,8 +983,10 @@ struct TorahAssociationNativeRepositoryTests {
                 spaceId: spaceId, objectId: objectId, workspace: try AnytypeTorahWorkspace.sefaria(),
                 associations: makeRepository(store: store)
             )
+            let bootstrap = PropertiesBootstrapProbe(value: manifest)
             let model = PinkhaTorahPropertiesModel(
-                document: document, session: session, bootstrap: PropertiesBootstrapProbe(value: manifest)
+                document: document, session: session, bootstrap: bootstrap,
+                policy: PinkhaTorahPropertyPolicy(bootstrapService: bootstrap)
             )
             #expect(model.isEligible)
             #expect(!model.canEdit)
@@ -997,6 +1007,7 @@ struct TorahAssociationNativeRepositoryTests {
                 PropertiesSection(id: "hidden", title: "hidden", relations: [raw, originals[0]], isMissingFields: false, isExpandable: true)
             ]
             let displayed = model.visibleSections(sections)
+            try #require(displayed.count == 2)
             #expect(displayed[0].relations == originals)
             #expect(displayed[1].relations == [originals[0]])
             #expect(sections[1].relations == [raw, originals[0]])
@@ -1658,7 +1669,8 @@ struct TorahNoteRepositoryAuthorityTests {
         phase: CreationPhase, retirement: Retirement
     ) async throws {
         let fixture = try HeartNoteAuthorityFixture(
-            seededNote: false, heldObjectID: phase == .source ? "note" : "origin", heldRead: 1)
+            // The service checks existing links before the repository reads for its write.
+            seededNote: false, heldObjectID: phase == .source ? "note" : "origin", heldRead: 2)
         let protectedBefore = try await fixture.store.protectedRecords()
         fixture.startCreation()
         do {
@@ -1694,8 +1706,11 @@ struct TorahNoteRepositoryAuthorityTests {
             let note = try await fixture.repository.listDocumentAssociations(objectId: "note", spaceId: "space")
             let origin = try await fixture.repository.listDocumentAssociations(objectId: "origin", spaceId: "space")
             #expect(note.filter(fixture.source.matches).count == 1)
-            #expect(origin.filter { $0.customMetadata?["anytypeNoteObjectId"] == "note" &&
-                $0.customMetadata?["torahSelectionId"] == fixture.selection.id }.count == 1)
+            let links = origin.filter { $0.customMetadata?[TorahNoteSourceIdentity.noteObjectIDKey] == "note" }
+            try #require(links.count == 1)
+            let identity = try TorahNoteSourceIdentity.capturing(selection: fixture.selection, resolvedSource: nil)
+            let stored = try TorahNoteSourceIdentity.recorded(in: links[0])
+            #expect(stored == identity)
             #expect(try await fixture.store.protectedRecords() == protectedBefore)
         } catch let firstFailure {
             // Retire before sampling actual service entries, so a queued old
@@ -1719,7 +1734,9 @@ struct TorahNoteRepositoryAuthorityTests {
         phase: UnlinkPhase, retirement: Retirement
     ) async throws {
         let fixture = try HeartNoteAuthorityFixture(
-            seededNote: true, heldObjectID: phase == .noteOrigin ? "origin" : "note", heldRead: 2)
+            // Note unlink matches, revalidates, then reads for removal. Related unlink only lists first.
+            seededNote: true, heldObjectID: phase == .noteOrigin ? "origin" : "note",
+            heldRead: phase == .related ? 2 : 3)
         let protectedBefore = try await fixture.store.protectedRecords()
         let request = Task { @MainActor in await fixture.unlink(phase) }
         do {

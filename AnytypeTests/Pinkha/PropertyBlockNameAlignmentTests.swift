@@ -9,6 +9,7 @@ struct PropertyBlockNameAlignmentTests {
     @Test("Original columns and rendered name follow the interface direction", arguments: [false, true])
     func originalColumnsAndNameLeading(isRTL: Bool) throws {
         let view = PropertyBlockView(frame: CGRect(x: 0, y: 0, width: 400, height: 120))
+        view.traitOverrides.layoutDirection = isRTL ? .rightToLeft : .leftToRight
         view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
 
         for width in [CGFloat(320), 400, 640] {
@@ -37,6 +38,7 @@ struct PropertyBlockNameAlignmentTests {
         ]
 
         for (isRTL, property) in states {
+            view.traitOverrides.layoutDirection = isRTL ? .rightToLeft : .leftToRight
             view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
             view.update(with: .init(actionOnValue: nil, property: property))
             // Updating attributed text must not leave a wrong-direction frame until a later layout.
@@ -53,6 +55,7 @@ struct PropertyBlockNameAlignmentTests {
         }
 
         // Change only the containing interface direction: no new configuration is delivered.
+        view.traitOverrides.layoutDirection = .rightToLeft
         view.semanticContentAttribute = .forceRightToLeft
         view.setNeedsLayout()
         view.layoutIfNeeded()
@@ -103,6 +106,7 @@ struct PropertyBlockNameAlignmentTests {
         })
         let nameColumn = row.arrangedSubviews[0].frame
         let valueColumn = row.arrangedSubviews[1].frame
+        #expect(row.effectiveUserInterfaceLayoutDirection == (isRTL ? .rightToLeft : .leftToRight))
         #expect(row.axis == .horizontal)
         #expect(nameColumn.width == view.bounds.width * 0.4)
         #expect(row.spacing == 12)

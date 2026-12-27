@@ -545,6 +545,8 @@ private extension MediaCacheHeatingService {
             guard let label = child.label, fields[label] == nil else {
                 throw MediaHeatingFixtureError.unexpectedActorShape
             }
+            // Swift can reflect the actor runtime's storage alongside the service fields.
+            if label == "$defaultActor" { continue }
             fields[label] = child.value
         }
         guard fields["scheduledDownloads"] is Set<String> else {

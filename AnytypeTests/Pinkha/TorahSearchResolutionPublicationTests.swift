@@ -29,6 +29,7 @@ struct TorahSearchResolutionPublicationTests {
             context: session.documentAssociationContext,
             onOpenSelection: { opened.append($0) }
         )
+        presenter.selectProvider(provider.providerID)
         presenter.searchQuery = "Genesis 1:1"
         let result = TorahEditorSession.SearchResult(
             id: "genesis",
@@ -37,7 +38,8 @@ struct TorahSearchResolutionPublicationTests {
             labelHe: nil,
             labelEn: "Genesis 1:1",
             fallbackTitle: "Genesis 1:1",
-            fallbackSubtitle: nil
+            fallbackSubtitle: nil,
+            providerID: provider.providerID
         )
 
         let request = Task { await presenter.openReference(result) }
@@ -179,9 +181,11 @@ struct TorahSearchQueuedRequestTests {
             ? { selected.append($0) } : nil
         let presenter = TorahSourcesSearchPresenter(
             session: session, context: session.documentAssociationContext,
-            searchQuery: "Genesis 1:1", associations: [item],
+            associations: [item],
             onSelectValue: onSelect, onOpenSelection: { opened.append($0) }
         )
+        presenter.selectProvider(provider.providerID)
+        presenter.searchQuery = "Genesis 1:1"
 
         // Match the real UI boundary: capture synchronously, enqueue, then
         // close before yielding MainActor. No sleep or scheduler timing is used.
@@ -273,7 +277,7 @@ struct TorahSearchQueuedRequestTests {
         let result = TorahEditorSession.SearchResult(
             id: "genesis", scope: .references, providerValue: "Genesis 1:1",
             labelHe: nil, labelEn: "Genesis 1:1", fallbackTitle: "Genesis 1:1",
-            fallbackSubtitle: nil
+            fallbackSubtitle: nil, providerID: presenter.providerID
         )
         switch operation {
         case .search: return presenter.makeSearchRequest()
@@ -311,7 +315,8 @@ enum SearchQueuedOperation: CaseIterable, Sendable {
 }
 
 private actor SearchQueuedProviderProbe: ReferenceProvider, TopicProvider, LexicalProvider {
-    nonisolated let providerID = "search-queued-presentation"
+    // The open control exercises Sefaria's segment-to-section mapping.
+    nonisolated let providerID = "sefaria"
     private var calls = [String]()
 
     func recordedCalls() -> [String] { calls }

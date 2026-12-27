@@ -402,9 +402,12 @@ final class QuickCaptureSpaceConflictConfirmationTests: XCTestCase {
             let opening = fixture.run { await fixture.model.openDraft(spaceId: "source") }
             let request = try await fixture.waitForRequest(.obtain, spaceId: "source")
             let dismissal = fixture.dismiss()
-            try await fixture.waitForAttempt(dismissal)
+            try await fixture.waitUntil { fixture.dismissalEntered }
+            XCTAssertFalse(fixture.isFinished(dismissal))
             try fixture.service.completeObtain(request.index)
             try await fixture.waitForAttempt(opening)
+            try await fixture.waitForAttempt(dismissal)
+            XCTAssertEqual(fixture.service.cancelledOnReturn[request.index], true)
             XCTAssertNil(fixture.model.editorData)
             XCTAssertFalse(fixture.model.draftLoadFailed)
             XCTAssertNil(fixture.model.toastBarData)

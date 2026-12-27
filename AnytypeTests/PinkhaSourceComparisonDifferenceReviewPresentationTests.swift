@@ -284,7 +284,9 @@ final class PinkhaSourceComparisonDifferenceReviewPresentationTests: XCTestCase 
     }
 
     func testOriginalInsertionAdmissionRetiresReviewWithoutCancellingOperation() throws {
-        let sample = try sample()
+        let sample = try sample(
+            leftEdition: #"{"family":"hebrew","language":"he","title":"First controlled edition"}"#
+        )
         let sourceContext = try XCTUnwrap(sample.leftSource.sourceContext)
         let transfer = TorahSourceTransfer(providerID: sourceContext.providerID,
             canonicalRef: sourceContext.canonicalRef, hebrewRef: "בראשית א׳:כ״ו",
