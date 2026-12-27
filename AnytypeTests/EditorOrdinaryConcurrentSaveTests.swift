@@ -5,6 +5,7 @@ import PinkhaKit
 import ProtobufMessages
 import Services
 import SwiftProtobuf
+import UIKit
 import XCTest
 @testable import Anytype
 
@@ -128,6 +129,104 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         try await verifyChapterMoves(spaceID: page.spaceId)
         try await reopened.model.document.close()
         _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
+    }
+
+    func testBackspaceWhilePreviousBlockIsSaving() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_DISPOSABLE_HEART"] == "1",
+                          "Needs a disposable simulator")
+        try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
+        let page = try await makeDisposablePage()
+        let state = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        state.model.viewDidLoad()
+        let document = state.model.document
+        try await wait("open") { document.isOpened && document.permissions.canEditBlocks }
+        for queued in [false, true] {
+            try await verifyBackspace(page: page, document: document, queued: queued)
+        }
+        try await document.close()
+        _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
+    }
+
+    private func verifyBackspace(page: EditorPageObject, document: any BaseDocumentProtocol,
+                                 queued: Bool) async throws {
+        let right = "B-שָׁלוֹם"
+        let latest = "A-עִבְרִית"
+        let a = try await addBlock("A", to: page)
+        let b = try await addBlock(right, to: page, after: a)
+        let next = try await addBlock("next", to: page, after: b)
+        let container = document.infoContainer
+        try await wait("three rows") { [a, b, next].allSatisfy { container.get(id: $0) != nil } }
+        let left = try XCTUnwrap(container.get(id: a))
+        let source = try XCTUnwrap(container.get(id: b))
+        let parent = try XCTUnwrap(source.configurationData.parentId)
+        let siblings = container.children(of: parent).map(\.id)
+        let start = try XCTUnwrap(siblings.firstIndex(of: a))
+        XCTAssertEqual(Array(siblings.dropFirst(start).prefix(3)), [a, b, next])
+
+        let models = EditorMainItemModelsHolder()
+        let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
+        let native = BlockActionService(documentId: page.objectId, modelsHolder: models, cursorManager: cursor)
+        let delayed = BlockActionServiceMock()
+        let markup = BlockMarkupChanger()
+        let writer = BlockActionHandler(document: document, markupChanger: markup, service: delayed)
+        let typeAhead = EditorTypeAhead()
+        func row(_ info: BlockInformation) -> (TextBlockViewModel, TextBlockActionHandler) {
+            let handler = EditorFastTypingTests().makeHandler(document: document, info: info, service: delayed,
+                cursor: cursor, writer: writer, markup: markup, typeAhead: typeAhead)
+            let model = TextBlockViewModel(document: document,
+                blockInformationProvider: BlockModelInfomationProvider(document: document, info: info),
+                actionHandler: handler, cursorManager: cursor, rowIdentity: info.id)
+            handler.viewModel = model
+            return (model, handler)
+        }
+        let (modelA, handlerA) = row(left)
+        let (modelB, _) = row(source)
+        models.items = [.block(modelA), .block(modelB)]
+        let first = PausedTextSaves()
+        defer {
+            first.release()
+            withExtendedLifetime(models) {}
+        }
+        var submitted = [String]()
+        delayed.onSetText = { context, id, value in
+            XCTAssertEqual(context, page.objectId)
+            XCTAssertEqual(id, a)
+            submitted.append(value.text)
+            if submitted.count == 1 && !queued { try await first.accept(value.text) }
+            try await native.setText(contextId: context, blockId: id, middlewareString: value)
+            if submitted.count == 1 && queued { try await first.accept(value.text) }
+        }
+        let input = UITextView()
+        input.text = queued ? "A-prefix" : latest
+        handlerA.textBlockActions().textViewDidChangeText(input)
+        try await wait("held A save") { first.isPaused }
+        if queued {
+            input.text = latest
+            handlerA.textBlockActions().textViewDidChangeText(input)
+        }
+        handlerA.textBlockActions().textViewDidEndEditing(input)
+        let keyboard = KeyboardActionHandler(documentId: page.objectId, spaceId: page.spaceId, service: native,
+            toggleStorage: .shared, container: container, modelsHolder: models,
+            editorCollectionController: EditorBlockCollectionController(viewInput: nil))
+        let second = UITextView()
+        second.text = right
+        second.selectedRange = NSRange(location: 0, length: 0)
+        try await keyboard.handle(info: source, textView: second, action: .delete)
+        let merged = try await nativeBlocks(page)
+        XCTAssertNil(merged[b])
+        let before = try XCTUnwrap(merged[a]?.text.text)
+        let prior = queued ? "A-prefix" : "A"
+        XCTAssertTrue(before.hasPrefix(prior) && before.hasSuffix(right), "Check the merge before releasing A")
+        XCTAssertTrue(first.isPaused && handlerA.hasPendingTextChanges)
+        first.release()
+        try await wait("final A save") { !handlerA.hasPendingTextChanges }
+        let after = try await nativeBlocks(page)
+        XCTAssertEqual(submitted.last, latest)
+        XCTAssertNil(after[b])
+        let saved = try XCTUnwrap(after[a]?.text.text)
+        let expected = Array(latest.unicodeScalars) + before.unicodeScalars.dropFirst(prior.unicodeScalars.count)
+        XCTAssertEqual(Array(saved.unicodeScalars), expected, "queued = \(queued)")
     }
 
     // MARK: - Steps
@@ -271,7 +370,7 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         return EditorPageObject(objectId: page.id, spaceId: spaceID)
     }
 
-    private func addBlock(_ value: String, to page: EditorPageObject) async throws -> String {
+    private func addBlock(_ value: String, to page: EditorPageObject, after target: String = "header") async throws -> String {
         let block = Anytype_Model_Block.with {
             $0.restrictions = .init()
             $0.text = .with {
@@ -281,7 +380,7 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         }
         return try await ClientCommands.blockCreate(.with {
             $0.contextID = page.objectId
-            $0.targetID = "header"
+            $0.targetID = target
             $0.position = .bottom
             $0.block = block
         }).invoke().blockID

@@ -1,6 +1,7 @@
 import AnytypeCore
 import Combine
 import ProtobufMessages
+import PinkhaKit
 import Services
 import Testing
 import UIKit
@@ -136,9 +137,9 @@ struct EditorFastTypingTests {
         }
     }
 
-    private func makeHandler(document: MockBaseDocument, info: BlockInformation, service: BlockActionServiceMock,
-                             cursor: EditorCursorManager, writer: BlockActionHandler, markup: BlockMarkupChanger,
-                             typeAhead: EditorTypeAhead) -> TextBlockActionHandler {
+    func makeHandler(document: some BaseDocumentProtocol, info: BlockInformation, service: BlockActionServiceMock,
+                     cursor: EditorCursorManager, writer: BlockActionHandler, markup: BlockMarkupChanger,
+                     typeAhead: EditorTypeAhead, rebinder: BlockForkRebinder? = nil) -> TextBlockActionHandler {
         let router = EditorRouter(viewController: UIViewController(), document: document, output: nil)
         let slash = SlashMenuActionHandler(document: document, actionHandler: writer, router: router,
             cursorManager: cursor, mediaBlockActionsProvider: MediaBlockActionsProvider(handler: writer, router: router))
@@ -153,12 +154,14 @@ struct EditorFastTypingTests {
             actionHandler: writer, pasteboardService: nil, markdownListener: MarkdownListenerImpl(internalListeners: []),
             collectionController: collection, cursorManager: cursor, accessoryViewStateManager: TypingAccessory(),
             keyboardHandler: keyboard, markupChanger: markup, slashMenuActionHandler: slash, openLinkToObject: { _ in },
-            rebindForkedBlock: { _, _ in false }, rollbackForkedBlockRebind: { _, _ in }, typeAhead: typeAhead)
+            rebindForkedBlock: { rebinder?.rebind(oldInfo: $0, to: $1) ?? false },
+            rollbackForkedBlockRebind: { rebinder?.rollbackFailedFork(replacementId: $0, oldId: $1) },
+            typeAhead: typeAhead)
     }
 }
 
 @MainActor
-private final class PausedTextSaves {
+final class PausedTextSaves {
     private var gate: CheckedContinuation<Void, Never>?
     private(set) var saved = [String]()
     var isPaused: Bool { gate != nil }
@@ -188,4 +191,156 @@ private struct TypingAccessory: AccessoryViewStateManager {
     func didEndEditing(with configuration: TextViewAccessoryConfiguration) {}
     func textDidChange(changeType: TextChangeType) {}
     func selectionDidChange(range: NSRange) {}
+}
+
+extension EditorFastTypingTests {
+    private func pendingQueue(_ handler: TextBlockActionHandler) throws -> PinkhaSerialTextEditQueue {
+        let queues = Mirror(reflecting: handler).children.compactMap { $0.value as? PinkhaSerialTextEditQueue }
+        try #require(queues.count == 1)
+        return try #require(queues.first)
+    }
+
+    enum ForkOutcome: CaseIterable, Sendable { case rollback, defocused, undo, deleted, differentRow, peerFilled }
+
+    @Test("Only a failed replacement of the same live row keeps queued typing", arguments: ForkOutcome.allCases)
+    func firstFillWithQueuedSuffix(outcome: ForkOutcome) async throws {
+        let original = BlockInformation.empty(id: "original", content: .text(.empty(contentType: .text)))
+        let container = InfoContainer()
+        container.add(original)
+        let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
+        document.mockInfoContainer = container
+        let service = BlockActionServiceMock()
+        let markup = BlockMarkupChanger()
+        let writer = BlockActionHandler(document: document, markupChanger: markup, service: service)
+        let subjects = FocusSubjectsHolder()
+        let cursor = EditorCursorManager(focusSubjectHolder: subjects)
+        let models = EditorMainItemModelsHolder()
+        let rebinder = BlockForkRebinder(modelsHolder: models, rowIdentityMap: BlockRowIdentityMap(),
+            infoContainer: container, focusSubjectHolder: subjects, cursorManager: cursor,
+            collectionController: EditorBlockCollectionController(viewInput: nil))
+        let handler = makeHandler(document: document, info: original, service: service, cursor: cursor,
+                                  writer: writer, markup: markup, typeAhead: EditorTypeAhead(), rebinder: rebinder)
+        let model = TextBlockViewModel(document: document,
+            blockInformationProvider: BlockModelInfomationProvider(document: document, info: original),
+            actionHandler: handler, cursorManager: cursor, rowIdentity: original.id)
+        handler.viewModel = model
+        models.items = [.block(model)]
+        defer {
+            service.onReplaceBlock = nil
+            models.items = []
+        }
+        let queue = try pendingQueue(handler)
+        let input = UITextView()
+        let complete = "שָׁלוֹם abc"
+        let first = PausedTextSaves()
+        defer { first.release() }
+        var targets = [String]()
+        var accepted = [String]()
+        service.onSetText = { _, _, _ in Issue.record("First fill must preserve the identity fork") }
+        service.onReplaceBlock = { replacement, target in
+            targets.append(target)
+            if targets.count == 1 {
+                try #require(replacement.textContent?.text == "ש")
+                try #require(handler.info.id == replacement.id)
+                input.text = complete
+                handler.textBlockActions().textViewDidChangeText(input)
+                if outcome == .defocused { handler.textBlockActions().textViewDidEndEditing(input) }
+                try await first.accept(target)
+                switch outcome {
+                case .undo:
+                    rebinder.rebindUndoneForks(presentIds: [replacement.id])
+                    rebinder.rebindUndoneForks(presentIds: [original.id])
+                    return replacement.id
+                case .deleted:
+                    container.remove(id: original.id)
+                case .peerFilled:
+                    container.add(.empty(id: original.id, content: .text(.plain("peer", contentType: .text))))
+                case .differentRow:
+                    let other = BlockInformation.empty(id: "other", content: .text(.empty(contentType: .text)))
+                    container.add(other)
+                    model.rebind(to: other)
+                    handler.info = other
+                    models.updateMappings()
+                case .rollback, .defocused:
+                    break
+                }
+                throw CancellationError()
+            }
+            accepted.append(try #require(replacement.textContent?.text))
+            return replacement.id
+        }
+        input.text = "ש"
+        handler.textBlockActions().textViewDidChangeText(input)
+        try await first.wait { first.isPaused }
+        first.release()
+        try await queue.drain()
+        if outcome == .rollback || outcome == .defocused {
+            #expect(targets == [original.id, original.id])
+            #expect(accepted.map { Array($0.unicodeScalars) } == [Array(complete.unicodeScalars)])
+        } else {
+            #expect(targets == [original.id])
+            #expect(accepted.isEmpty)
+            if outcome == .undo { #expect(handler.info.id == original.id) }
+            if outcome == .differentRow { #expect(handler.info.id == "other") }
+        }
+        #expect(!queue.hasPendingChanges)
+    }
+
+    enum Departure: CaseIterable, Sendable { case released, deleted, rebound, closed }
+
+    @Test("The final edit survives row release only for the same open block", arguments: Departure.allCases)
+    func defocusDuringRunningSave(departure: Departure) async throws {
+        let block = BlockInformation.empty(id: "leaving", content: .text(.plain("a", contentType: .text)))
+        let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
+        let container = InfoContainer()
+        container.add(block)
+        document.mockInfoContainer = container
+        let service = BlockActionServiceMock()
+        let markup = BlockMarkupChanger()
+        let writer = BlockActionHandler(document: document, markupChanger: markup, service: service)
+        let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
+        var handler: TextBlockActionHandler? = makeHandler(document: document, info: block, service: service,
+            cursor: cursor, writer: writer, markup: markup, typeAhead: EditorTypeAhead())
+        weak var released = handler
+        let queue = try pendingQueue(#require(handler))
+        let first = PausedTextSaves()
+        defer { first.release() }
+        var writes = [String]()
+        service.onSetText = { context, id, value in
+            #expect(context == document.objectId)
+            #expect(id == block.id)
+            if writes.isEmpty { try await first.accept(value.text) }
+            writes.append(value.text)
+        }
+        let input = UITextView()
+        input.text = "ab"
+        handler?.textBlockActions().textViewDidChangeText(input)
+        try await first.wait { first.isPaused }
+        input.text = "abc שָׁלוֹם"
+        handler?.textBlockActions().textViewDidChangeText(input)
+        handler?.textBlockActions().textViewDidEndEditing(input)
+        switch departure {
+        case .deleted:
+            container.remove(id: block.id)
+        case .rebound:
+            let other = BlockInformation.empty(id: "other", content: .text(.plain("other", contentType: .text)))
+            container.add(other)
+            handler?.info = other
+        case .closed:
+            document.mockIsOpened = false
+        case .released:
+            break
+        }
+        handler = nil
+        input.text = "reused"
+        first.release()
+        try await queue.drain()
+        if departure == .released {
+            #expect(writes == ["ab", "abc שָׁלוֹם"])
+            #expect(!queue.hasPendingChanges)
+        } else {
+            #expect(writes == ["ab"])
+        }
+        #expect(released == nil)
+    }
 }

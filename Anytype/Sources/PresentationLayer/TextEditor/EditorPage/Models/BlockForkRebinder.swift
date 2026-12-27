@@ -120,7 +120,8 @@ final class BlockForkRebinder {
         // subject under the old id; when the old block is gone, the row is about to drop
         // out of the snapshot and its subject is inert either way.
         focusSubjectHolder.rekeySubject(from: replacementId, to: oldId)
-        model.rebindAfterIdentityUndo(to: restoredInfo)
+        // The handler validates this rollback. Undo alone retires the row's queued input.
+        model.rebind(to: restoredInfo)
         modelsHolder.updateMappings()
         UIView.performWithoutAnimation {
             collectionController.reconfigure(items: [.block(model)])

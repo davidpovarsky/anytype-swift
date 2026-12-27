@@ -90,6 +90,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // in flight when resetEmptyBlockFork dissolved the fork (undo restored the replaced
     // block): their resumed continuation must not act on the forked (deleted) id.
     private var emptyBlockFork: Task<Void, any Error>?
+    private var restoredForkTarget: (failedID: String, original: BlockInformation)?
     private var forkGeneration = 0
     private let textEditQueue = PinkhaSerialTextEditQueue()
     var hasPendingTextChanges: Bool { textEditQueue.hasPendingChanges }
@@ -262,6 +263,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             guard generation == forkGeneration else { throw CancellationError() }
             return false
         }
+        if let target = restoredForkTarget?.original {
+            guard document.isOpened, !document.isLocked, info.id == target.id, viewModel?.info.id == target.id,
+                  document.infoContainer.get(id: target.id) == target else {
+                resetEmptyBlockFork()
+                throw CancellationError()
+            }
+            restoredForkTarget = nil
+        }
         guard canForkEmptyBlockOnFill(attrText) else { return false }
 
         let middlewareString = AttributedTextConverter.asMiddleware(attributedText: attrText)
@@ -291,9 +300,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             // The middleware never saw the replacement: put the row back on the old id so
             // edits keep routing to a block that exists.
             rollbackForkedBlockRebind(replacement.id, oldInfo.id)
-            if info.id == replacement.id {
-                info = oldInfo
+            let restored = document.infoContainer.get(id: oldInfo.id)
+            if info.id == replacement.id { info = restored ?? oldInfo }
+            guard viewModel?.info.id == oldInfo.id, info.id == oldInfo.id, restored == oldInfo else {
+                resetEmptyBlockFork()
+                throw error
             }
+            // A later full snapshot may fork the restored empty row again. Never replay the failed write.
+            restoredForkTarget = (replacement.id, oldInfo)
             throw error
         }
     }
@@ -302,6 +316,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// gate a fresh first fill. Bumping the generation also invalidates any fork await
     /// suspended right now — its resumed continuation must not act on the forked (deleted) id.
     func resetEmptyBlockFork() {
+        restoredForkTarget = nil
         emptyBlockFork = nil
         forkGeneration += 1
         textEditQueue.resetOwnership()
@@ -978,7 +993,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// Capture UIKit's accepted edit synchronously. Re-reading a reused text view
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
-    private func enqueueTextChange(textView: UITextView, allowDeferral: Bool) {
+    private func enqueueTextChange(textView: UITextView, allowDeferral: Bool, endingEditing: Bool = false) {
         if let capturedTextInput {
             // A verified structural save can defocus/remove this original row.
             // Its old UIKit buffer is not a new accepted edit. The existing
@@ -1005,8 +1020,16 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         let caret = textView.selectedRange
         let hasMarkedText = textView.markedTextRange != nil
         let draft = captureTextDraft(text)
+        // The row may disappear while the last ordinary edit waits for its predecessor.
+        let finishing = endingEditing && localTextDrafts == nil ? self : nil
+        let blockID = info.id
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            if finishing != nil {
+                guard document.isOpened, !document.isLocked,
+                      info.id == blockID || restoredForkTarget?.failedID == blockID,
+                      document.infoContainer.get(id: info.id) != nil else { return false }
+            }
             try validateCapturedTextDraft(draft)
             if localTextDrafts != nil, allowDeferral, hasMarkedText { return false }
             let generation = forkGeneration
@@ -1050,7 +1073,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             (isVirtualUnmaterialized && textView.attributedText.length > 0) {
             // Defocus commits a deferred composition/search buffer through the same
             // serial writer; it must not race another detached materialization task.
-            enqueueTextChange(textView: textView, allowDeferral: false)
+            enqueueTextChange(textView: textView, allowDeferral: false, endingEditing: true)
         } else if isVirtualUnmaterialized {
             virtualBlockSession?.dismiss()
         }

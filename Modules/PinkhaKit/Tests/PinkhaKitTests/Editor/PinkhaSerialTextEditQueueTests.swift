@@ -96,6 +96,31 @@ struct PinkhaSerialTextEditQueueTests {
         #expect(!queue.hasPendingChanges)
     }
 
+    @Test("A suffix queued before failure survives unless the owner resets", arguments: [false, true])
+    func queuedSuffixAfterFailedWrite(undo: Bool) async throws {
+        let queue = PinkhaSerialTextEditQueue()
+        let gate = TextEditTestGate()
+        let first = queue.enqueue {
+            await gate.pause()
+            throw TextEditTestError.denied
+        }
+        await gate.waitUntilPaused()
+        var saved = [String]()
+        queue.enqueue { saved.append("שָׁ"); return true }
+        queue.enqueue {
+            #expect(queue.hasPendingChanges)
+            saved.append("שָׁלוֹם")
+            return true
+        }
+        if undo { queue.resetOwnership() }
+        gate.resume()
+        do { try await first.value; Issue.record("The failed write must report its error") }
+        catch TextEditTestError.denied {}
+        try await queue.drain()
+        #expect(saved == (undo ? [] : ["שָׁלוֹם"]))
+        #expect(!queue.hasPendingChanges)
+    }
+
     @Test("A deferred composition remains dirty until its explicit commit")
     func deferredEditWaitsForCommit() async throws {
         let queue = PinkhaSerialTextEditQueue()
