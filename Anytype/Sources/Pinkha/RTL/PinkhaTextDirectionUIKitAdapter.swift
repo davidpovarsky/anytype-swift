@@ -194,6 +194,7 @@ enum PinkhaTextDirectionUIKitAdapter {
         fallback: PinkhaLayoutDirection
     ) -> PinkhaLayoutDirection? {
         guard !text.isEmpty else { return nil }
+        if PinkhaWritingDirectionPolicy.beginsWithHebrewLetter(text) { return .rightToLeft }
         guard let language = NLLanguageRecognizer.dominantLanguage(for: text)?.rawValue else {
             return fallback
         }

@@ -3,6 +3,25 @@ import Testing
 
 @Suite("App-wide writing direction policy")
 struct PinkhaWritingDirectionPolicyTests {
+    @Test("Only a Hebrew first letter decides; digits, marks and emoji before it are skipped", arguments: [
+        ("בדיקת RTL Stage 1", true),
+        ("רש\"י on Bava Metzia 2a", true),
+        ("שלום means peace", true),
+        ("12. בדיקה Stage 1", true),
+        ("👨‍👩‍👧 🇮🇱 - \"בדיקה\" Stage", true),
+        ("\u{200F}בדיקה", true),
+        ("\u{FB2A}לום", true),
+        ("RTL Stage 1", false),
+        ("iPad בדיקה", false),
+        ("مرحبا", false),
+        ("123 - !", false),
+        ("🙂", false),
+        ("", false)
+    ])
+    func hebrewFirstLetter(text: String, expected: Bool) {
+        #expect(PinkhaWritingDirectionPolicy.beginsWithHebrewLetter(text) == expected)
+    }
+
     @Test("Empty editing defaults follow the effective application direction", arguments: [
         (PinkhaLayoutDirection.leftToRight, PinkhaParagraphAlignment.left),
         (PinkhaLayoutDirection.rightToLeft, PinkhaParagraphAlignment.right)

@@ -416,8 +416,10 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
         -> (font: UIFont, attributes: [NSAttributedString.Key: Any]) {
         let paragraph = NSMutableParagraphStyle()
         let detected: PinkhaLayoutDirection? = {
-            guard !display.isEmpty,
-                  let language = NLLanguageRecognizer.dominantLanguage(for: display)?.rawValue else { return nil }
+            guard !display.isEmpty else { return nil }
+            // Same rule as the main editor, so a document looks alike in both.
+            if PinkhaWritingDirectionPolicy.beginsWithHebrewLetter(display) { return .rightToLeft }
+            guard let language = NLLanguageRecognizer.dominantLanguage(for: display)?.rawValue else { return nil }
             switch NSParagraphStyle.defaultWritingDirection(forLanguage: language) {
             case .rightToLeft: return .rightToLeft
             case .leftToRight: return .leftToRight
