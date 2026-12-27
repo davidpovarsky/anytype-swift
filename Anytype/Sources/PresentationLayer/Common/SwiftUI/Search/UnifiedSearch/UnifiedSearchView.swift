@@ -24,6 +24,12 @@ struct UnifiedSearchView: View {
             content
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Under the search block, so that the tip covers the results and not the search field.
+        .overlay {
+            if model.showOnboarding {
+                onboardingOverlay
+            }
+        }
         .safeAreaBarIOS26(edge: .bottom, spacing: 0) {
             bottomBlock
         }
@@ -52,11 +58,6 @@ struct UnifiedSearchView: View {
         .onChange(of: model.state.searchText) {
             model.dismissOnboarding()
             model.onSearchTextChanged()
-        }
-        .overlay {
-            if model.showOnboarding {
-                onboardingOverlay
-            }
         }
         .sheet(isPresented: $model.showChannelsPicker) {
             UnifiedSearchPickerView(rows: model.channelsPickerRows) {

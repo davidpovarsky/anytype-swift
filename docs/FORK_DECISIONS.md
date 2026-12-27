@@ -273,3 +273,8 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Study board:** the document sources offered for collecting are numbered like the lists with an unlink button.
 - **Home page picker:** built-in types use the shared Hebrew names. Searching there still uses the stored names, because the engine does the search.
 - **Rejected:** moving the caret of an empty name field to the right in Hebrew. A plain SwiftUI text field does the same with every alignment, so it is the system and not our code.
+
+## 2026-12-27 — The search tip covered the search field
+
+- **Was:** after the tip was given a full background, it also hid the search field and the filter chips until it was dismissed.
+- **Now:** the tip sits under the search block and covers only the results. No automated test: it is a matter of layer order, checked on the screen.
