@@ -2,10 +2,15 @@ import Foundation
 import PinkhaKit
 import Services
 
-// Names for display only. Search, saving and comparison keep using the stored `name`.
+// Names for display only. Saving and comparison keep using the stored `name`.
+// A list that is filtered on the screen uses `matchesSearch`, which finds both names.
 
 extension PropertyDetails {
     var displayName: String { PropertyItemModel.displayName(key: key, stored: name) }
+
+    func matchesSearch(_ text: String) -> Bool {
+        displayName.localizedStandardContains(text) || name.localizedStandardContains(text)
+    }
 }
 
 extension Property {
@@ -39,6 +44,10 @@ extension ObjectDetails {
     /// `pluralTitle` is the singular name when there is no plural one. A plural that the
     /// user chose is shown as it is, also when it equals the engine's singular name.
     var pluralDisplayTitle: String { builtInTitle(pluralTitle, form: pluralName.isEmpty ? .one : .many) }
+
+    func matchesSearch(_ text: String) -> Bool {
+        displayTitle.localizedStandardContains(text) || title.localizedStandardContains(text)
+    }
 
     private func builtInTitle(_ stored: String, form: PinkhaBuiltInName.Form) -> String {
         switch resolvedLayoutValue {

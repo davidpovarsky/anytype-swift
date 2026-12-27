@@ -132,7 +132,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
 - **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
 - **Going back:** opening a question from the board now returns to its row. Only the closing board owned the object that performs the jump, so the jump could be dropped without a message; the jump now keeps that object until it ends.
-- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it.
+- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it. A row taller than the free space is not moved once a line of it shows, and otherwise starts at the top; aligning its bottom hid its first line and made two calls undo each other (`EditorRevealOffsetTests`).
 - **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
 - **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`. It passed on an iPad simulator (iOS 27.2); it failed there without the jump fix and again without the title bar fix.
 
@@ -151,7 +151,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Was:** the engine stores names such as "Page" and "Creation date" in English inside every space, and the screens showed them as stored. Only an empty Tag was translated (entry above).
 - **Now:** `PinkhaBuiltInName` translates them when shown, by their stable key, and only while the stored name is still the engine's own. `PinkhaBuiltInNames.xcstrings` holds the engine's name and the Hebrew one. Screens use `displayName` or `displayTitle`; Tag goes through the same function and keeps Anytype's translations in other languages.
 - **Do not break:** `name`, `title` and `pluralName` stay as stored. Search, sorting, saving, sync, comparison, import and export use them.
-- **Searching:** short lists that are filtered on the screen find both the shown name and the stored one. The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
+- **Searching:** lists that are filtered on the screen, including the types in search, a type's channels, Set sorting and widget lists, find both the shown name and the stored one (`matchesSearch`). The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
 - **Limits:** a found built-in name is shown without the search highlight, which marks the stored text. A user who renames something back to exactly the engine's name sees the translation. If the engine changes a name, it is shown in English until the catalog is updated.
 - **Rejected:** writing Hebrew names into the space, because they would sync to other devices and languages.
 - **Guard:** `BuiltInDisplayNameTests`.

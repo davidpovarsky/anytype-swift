@@ -70,6 +70,25 @@ struct BuiltInDisplayNameTests {
         #expect(model.searchedItems.map(\.title) == ["תאריך יצירה"])
     }
 
+    @Test("Loaded types and properties are found by the shown name and by the stored one")
+    func loadedNamesAreFoundBothWays() {
+        let type = ObjectDetails(id: "type", values: [
+            BundledPropertyKey.name.rawValue: "Page".protobufValue,
+            BundledPropertyKey.uniqueKey.rawValue: "ot-page".protobufValue,
+            BundledPropertyKey.resolvedLayout.rawValue: DetailsLayout.objectType.rawValue.protobufValue
+        ])
+        #expect(type.matchesSearch("page") && type.matchesSearch(type.displayTitle))
+        let property = PropertyDetails(details: ObjectDetails(id: "property", values: [
+            BundledPropertyKey.name.rawValue: "Creation date".protobufValue,
+            BundledPropertyKey.relationKey.rawValue: "createdDate".protobufValue
+        ]))
+        #expect(property.matchesSearch("creation") && property.matchesSearch(property.displayName))
+        #expect(!property.matchesSearch("no such name"))
+        if PinkhaBuiltInName.isHebrew {
+            #expect(type.matchesSearch("דף") && property.matchesSearch("יצירה"))
+        }
+    }
+
     @Test("A plural that equals the engine's singular name is the user's own")
     func chosenPluralWins() {
         func title(plural: String) -> String {
