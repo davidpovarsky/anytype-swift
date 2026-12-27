@@ -6,9 +6,11 @@ import Foundation
 /// per name, both languages together). Code and other string tables never repeat
 /// a name: a sentence holds `%@` and takes the name from here.
 ///
-/// System permission messages cannot read a variable. After renaming the add-ons,
-/// update `InfoPlist.strings` too; `PinkhaNamingTests` fails until it matches.
+/// System permission messages and the name under the icon cannot read a variable.
+/// After renaming the add-ons or the app, update `InfoPlist.strings` too; `PinkhaNamingTests` fails until it matches.
 public enum PinkhaName: String, CaseIterable, Sendable {
+    /// The app itself.
+    case app
     /// Small apps that open inside a document.
     case addOns
     case addOn

@@ -12,7 +12,7 @@ public enum PinkhaBootstrapError: Error, Equatable, Sendable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .disabled:
-            return "Pinkha bootstrap is disabled."
+            return "\(PinkhaName.app.text) bootstrap is disabled."
         case .propertyCreationFailed(let reason), .typeCreationFailed(let reason),
              .templateCreationFailed(let reason), .manifestStoreError(let reason),
              .invalidManifest(let reason):
@@ -37,7 +37,7 @@ public enum PinkhaSchemaMigrationError: Error, Equatable, Sendable, LocalizedErr
     public var errorDescription: String? {
         switch self {
         case .unsupportedVersion(let version):
-            return "Unsupported Pinkha schema version: \(version)."
+            return "Unsupported \(PinkhaName.app.text) schema version: \(version)."
         case .migrationFailed(let reason):
             return reason
         }

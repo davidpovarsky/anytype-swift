@@ -39,7 +39,7 @@ public enum PinkhaDocumentExportFileName {
         }
         stem = stem.trimmingCharacters(in: .whitespacesAndNewlines)
         if stem.isEmpty || stem.unicodeScalars.allSatisfy({ $0.value == 0x2E }) {
-            stem = "Pinkha"
+            stem = PinkhaName.app.text
         }
         // A title that already ends in ".pdf" or ".docx" is still a title.
         // Preserve it as stem text; only this final suffix selects the file type.
