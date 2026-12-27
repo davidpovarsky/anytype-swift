@@ -43,14 +43,15 @@ final class PinkhaMiniAppsCoordinator {
         let space: String
         let object: String
     }
-    // A registration lasts for one page opening. Sync can discover new results
-    // but must not keep retrying a pending write in the same active scene.
+    // A registration lasts for one page opening. Sync must not keep rereading an
+    // uncertain write, but anything that failed before a write (for example while
+    // edit permission is still loading) has to be retried by the next sync.
     struct ResultChecks {
         enum Mode { case interactive, recovery, skip }
         private(set) var checked = Set<UUID>()
 
-        mutating func begin(_ id: UUID, prior: PinkhaMiniAppsEditPlan?) -> Mode {
-            guard checked.insert(id).inserted else { return .skip }
+        func mode(_ id: UUID, prior: PinkhaMiniAppsEditPlan?) -> Mode {
+            guard !checked.contains(id) else { return .skip }
             guard let prior else { return .interactive }
             guard let dispatch = prior.heartDispatch, !prior.completed,
                   prior.appliedBlocks.isEmpty, prior.insertedBlocks.isEmpty,
@@ -59,6 +60,7 @@ final class PinkhaMiniAppsCoordinator {
             return .interactive
         }
 
+        mutating func didFindUncertainWrite(_ id: UUID) { checked.insert(id) }
         mutating func didActivate() { checked.removeAll() }
     }
 
@@ -353,7 +355,7 @@ final class PinkhaMiniAppsCoordinator {
                             presentResult(result, request: request, target: target, store: store, editor: editor, lease: lease)
                         } else {
                             let journal = try PinkhaMiniAppsJournal(request: request)
-                            mode = registration.checks.begin(result.requestID, prior: try journal.load())
+                            mode = registration.checks.mode(result.requestID, prior: try journal.load())
                             guard mode != .skip else { return }
                             if mode == .interactive, result.operation != request.operation {
                                 let confirmation = PinkhaMiniAppsConfirmation()
@@ -381,6 +383,7 @@ final class PinkhaMiniAppsCoordinator {
                         observeCallback("result-apply-returned", editor: editor, requestID: result.requestID)
                         reported.remove(result.requestID)
                     } catch is PinkhaMiniAppsResultApplier.UnconfirmedPriorWrite {
+                        registration.checks.didFindUncertainWrite(result.requestID)
                         // Leave it pending for exact readback without alerting on every document sync.
                         return
                     } catch {
