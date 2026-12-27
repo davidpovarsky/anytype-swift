@@ -135,21 +135,54 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_DISPOSABLE_HEART"] == "1",
                           "Needs a disposable simulator")
         try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
-        let page = try await makeDisposablePage()
+        let page = try await makeDisposablePage(registerCleanup: true)
         let state = EditorPageModuleAssembly().buildStateModel(
             data: page, output: nil, showHeader: false, torahSession: nil)
-        state.model.viewDidLoad()
         let document = state.model.document
+        addTeardownBlock { try await document.close() }
+        state.model.viewDidLoad()
         try await wait("open") { document.isOpened && document.permissions.canEditBlocks }
-        for queued in [false, true] {
-            try await verifyBackspace(page: page, document: document, queued: queued)
+        var checks = [MergeCheck]()
+        for schedule in MergeSchedule.allCases {
+            checks.append(try await verifyBackspace(page: page, document: document, schedule: schedule))
         }
+
+        // Heart can buffer SetText until close. An immediate Show can still show the earlier merge.
         try await document.close()
-        _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
+        XCTAssertFalse(document.isOpened)
+        Container.shared.documentsProvider.reset()
+        Container.shared.openedDocumentProvider.reset()
+        let reopened = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        let fresh = reopened.model.document
+        addTeardownBlock { try await fresh.close() }
+        XCTAssertFalse(fresh === document)
+        reopened.model.viewDidLoad()
+        try await wait("fresh document") { fresh.isOpened && reopened.model.pinkhaOriginalWriteOwner != nil }
+        let after = try await nativeBlocks(page)
+        for check in checks {
+            XCTAssertNil(after[check.b])
+            XCTAssertNil(fresh.infoContainer.get(id: check.b))
+            let saved = try XCTUnwrap(after[check.a]?.text.text)
+            let loaded = try XCTUnwrap(fresh.infoContainer.get(id: check.a)?.textContent?.text)
+            XCTAssertEqual(Array(saved.unicodeScalars), check.expected, "Heart after reopen, \(check.schedule)")
+            XCTAssertEqual(Array(loaded.unicodeScalars), check.expected, "Fresh editor, \(check.schedule)")
+        }
+        try await fresh.close()
+    }
+
+    private enum MergeSchedule: CaseIterable { case running, queued, queuedWithoutDefocus }
+
+    private struct MergeCheck {
+        let schedule: MergeSchedule
+        let a: String
+        let b: String
+        let expected: [Unicode.Scalar]
     }
 
     private func verifyBackspace(page: EditorPageObject, document: any BaseDocumentProtocol,
-                                 queued: Bool) async throws {
+                                 schedule: MergeSchedule) async throws -> MergeCheck {
+        let queued = schedule != .running
         let right = "B-שָׁלוֹם"
         let latest = "A-עִבְרִית"
         let a = try await addBlock("A", to: page)
@@ -197,6 +230,11 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
             try await native.setText(contextId: context, blockId: id, middlewareString: value)
             if submitted.count == 1 && queued { try await first.accept(value.text) }
         }
+        let queue = try EditorFastTypingTests().pendingQueue(handlerA)
+        addTeardownBlock {
+            await first.release()
+            try await queue.drain()
+        }
         let input = UITextView()
         input.text = queued ? "A-prefix" : latest
         handlerA.textBlockActions().textViewDidChangeText(input)
@@ -205,7 +243,8 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
             input.text = latest
             handlerA.textBlockActions().textViewDidChangeText(input)
         }
-        handlerA.textBlockActions().textViewDidEndEditing(input)
+        // Exercise the ordinary queue independently of a retained defocus refusing a stale edit.
+        if schedule != .queuedWithoutDefocus { handlerA.textBlockActions().textViewDidEndEditing(input) }
         let keyboard = KeyboardActionHandler(documentId: page.objectId, spaceId: page.spaceId, service: native,
             toggleStorage: .shared, container: container, modelsHolder: models,
             editorCollectionController: EditorBlockCollectionController(viewInput: nil))
@@ -218,15 +257,16 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         let before = try XCTUnwrap(merged[a]?.text.text)
         let prior = queued ? "A-prefix" : "A"
         XCTAssertTrue(before.hasPrefix(prior) && before.hasSuffix(right), "Check the merge before releasing A")
+        try await wait("merge visible before releasing A") {
+            container.get(id: b) == nil && container.get(id: a)?.textContent?.text == before
+        }
         XCTAssertTrue(first.isPaused && handlerA.hasPendingTextChanges)
         first.release()
-        try await wait("final A save") { !handlerA.hasPendingTextChanges }
-        let after = try await nativeBlocks(page)
-        XCTAssertEqual(submitted.last, latest)
-        XCTAssertNil(after[b])
-        let saved = try XCTUnwrap(after[a]?.text.text)
+        try await queue.drain()
+        XCTAssertFalse(queue.hasPendingChanges, "Unsettled A after drain, \(schedule)")
+        XCTAssertEqual(submitted.last, latest, "Latest A never submitted, \(schedule), dirty = \(queue.hasPendingChanges)")
         let expected = Array(latest.unicodeScalars) + before.unicodeScalars.dropFirst(prior.unicodeScalars.count)
-        XCTAssertEqual(Array(saved.unicodeScalars), expected, "queued = \(queued)")
+        return MergeCheck(schedule: schedule, a: a, b: b, expected: expected)
     }
 
     // MARK: - Steps
@@ -353,12 +393,18 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         }
     }
 
-    private func makeDisposablePage() async throws -> EditorPageObject {
+    private func makeDisposablePage(registerCleanup: Bool = false) async throws -> EditorPageObject {
         Container.shared.serverConfigurationStorage().setupCurrentConfiguration(config: .localOnly)
         let auth = Container.shared.authService()
         let mnemonic = try await auth.createWallet()
         try Container.shared.seedService().saveSeed(mnemonic)
         _ = try await auth.createAccount(name: "Concurrent save", iconOption: 1, imagePath: "")
+        if registerCleanup {
+            // Registered first so document teardown runs before account removal even on a thrown check.
+            addTeardownBlock {
+                _ = try await ClientCommands.accountStop(.with { $0.removeData = true }).invoke()
+            }
+        }
         let spaceID = try await Container.shared.workspaceService().createSpace(
             name: "Concurrent save", iconOption: 1, accessType: .private,
             useCase: .none, withChat: false, spaceType: .regular).spaceID

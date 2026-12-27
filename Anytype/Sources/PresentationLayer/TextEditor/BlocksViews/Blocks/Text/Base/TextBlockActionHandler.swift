@@ -16,7 +16,11 @@ struct TextBlockURLInputParameters {
 @MainActor
 final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearchDelegate {
     private let document: any BaseDocumentProtocol
-    var info: BlockInformation
+    var info: BlockInformation {
+        didSet {
+            if !textEditQueue.hasPendingChanges { defocusBase = nil }
+        }
+    }
 
     let showObject: (String) -> Void
     let openURL: (URL) -> Void
@@ -90,7 +94,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // in flight when resetEmptyBlockFork dissolved the fork (undo restored the replaced
     // block): their resumed continuation must not act on the forked (deleted) id.
     private var emptyBlockFork: Task<Void, any Error>?
-    private var restoredForkTarget: (failedID: String, original: BlockInformation)?
+    private var restoredForkTarget: (failed: BlockInformation, original: BlockInformation)?
+    // Freeze the pre-edit binding. Reconfiguration can put a peer's value in info during a save.
+    private var defocusBase: (block: BlockInformation, published: SafeNSAttributedString?)?
     private var forkGeneration = 0
     private let textEditQueue = PinkhaSerialTextEditQueue()
     var hasPendingTextChanges: Bool { textEditQueue.hasPendingChanges }
@@ -206,6 +212,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         let materialization = try await virtualBlockSession.materialize(carrying: content)
         guard generation == forkGeneration else { throw CancellationError() }
         info = materialization.info
+        defocusBase = (info, nil)
         self.virtualBlockSession = nil
         return materialization.contentCarried
     }
@@ -244,6 +251,16 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         }
     }
 
+    private func restoredOriginal(_ original: BlockInformation) -> BlockInformation? {
+        guard info.id == original.id, viewModel == nil || viewModel?.info.id == original.id,
+              let current = document.infoContainer.get(id: original.id),
+              case let .text(content) = current.content, let previous = original.textContent else { return nil }
+        // IndentationBuilder recomputes numbering and the display color. Keep the parent and stored color.
+        let normalized = current.updated(content: .text(content.updated(number: previous.number)),
+            metadata: .init(parentId: current.configurationData.parentId, backgroundColor: original.configurationData.backgroundColor))
+        return normalized == original ? current : nil
+    }
+
     /// First content into an existing empty block forks its identity via BlockReplace: two
     /// clients filling the same empty block concurrently end up with two blocks — both texts
     /// survive — instead of one whole-value last-writer-wins text (the IOS-6572 guarantee).
@@ -263,12 +280,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             guard generation == forkGeneration else { throw CancellationError() }
             return false
         }
+        let detachedRecovery = restoredForkTarget != nil && viewModel == nil
         if let target = restoredForkTarget?.original {
-            guard document.isOpened, !document.isLocked, info.id == target.id, viewModel?.info.id == target.id,
-                  document.infoContainer.get(id: target.id) == target else {
+            guard document.isOpened, !document.isLocked, let current = restoredOriginal(target) else {
                 resetEmptyBlockFork()
                 throw CancellationError()
             }
+            info = current
             restoredForkTarget = nil
         }
         guard canForkEmptyBlockOnFill(attrText) else { return false }
@@ -278,12 +296,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         guard let replacement = actionHandler.makeEmptyBlockReplacement(info: oldInfo, middlewareString: middlewareString) else {
             return false
         }
-        if !rebindForkedBlock(oldInfo, replacement), let focusAt {
+        // A released row must never rebind a newer model or move its caret.
+        if !detachedRecovery, !rebindForkedBlock(oldInfo, replacement), let focusAt {
             // No live row to rebind: the replace event renders as a fresh row; a pending
             // focus moves the caret into it when its cell configures.
             cursorManager.blockFocus = BlockFocus(id: replacement.id, position: focusAt)
         }
         info = replacement
+        defocusBase = (replacement, nil)
         let generation = forkGeneration
         let task = Task { try await actionHandler.replaceEmptyBlock(replacement: replacement, replacingBlockId: oldInfo.id) }
         emptyBlockFork = task
@@ -302,12 +322,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             rollbackForkedBlockRebind(replacement.id, oldInfo.id)
             let restored = document.infoContainer.get(id: oldInfo.id)
             if info.id == replacement.id { info = restored ?? oldInfo }
-            guard viewModel?.info.id == oldInfo.id, info.id == oldInfo.id, restored == oldInfo else {
+            guard let original = restoredOriginal(oldInfo) else {
                 resetEmptyBlockFork()
                 throw error
             }
             // A later full snapshot may fork the restored empty row again. Never replay the failed write.
-            restoredForkTarget = (replacement.id, oldInfo)
+            defocusBase = (original, nil)
+            restoredForkTarget = (replacement, original)
             throw error
         }
     }
@@ -317,6 +338,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// suspended right now — its resumed continuation must not act on the forked (deleted) id.
     func resetEmptyBlockFork() {
         restoredForkTarget = nil
+        defocusBase = nil
         emptyBlockFork = nil
         forkGeneration += 1
         textEditQueue.resetOwnership()
@@ -990,6 +1012,31 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         }
     }
 
+    private func canFinishEditing(blockID: String, text: SafeNSAttributedString) -> Bool {
+        guard document.isOpened, document.mode.isHandling, !document.isLocked, document.permissions.canEditBlocks,
+              viewModel == nil || viewModel?.info.id == info.id,
+              info.id == blockID || restoredForkTarget?.failed.id == blockID else { return false }
+        func matches(_ content: BlockText, _ snapshot: SafeNSAttributedString) -> Bool {
+            let value = AttributedTextConverter.asMiddleware(attributedText: snapshot.value)
+            // The converter enumerates dictionaries and sets, so equivalent marks can arrive reordered.
+            return content.text.utf8.elementsEqual(value.text.utf8) &&
+                Dictionary(grouping: content.marks.marks, by: { $0 }) == Dictionary(grouping: value.marks.marks, by: { $0 })
+        }
+        // Defocus during a failed first fill must not retry the identical replacement.
+        if let failed = restoredForkTarget?.failed, failed.id == blockID,
+           let prefix = failed.textContent, matches(prefix, text) { return false }
+        if isVirtualUnmaterialized, virtualBlockSession?.blockId != info.id { return false }
+        guard let current = document.infoContainer.get(id: info.id) else {
+            // A virtual row can still create its minted ID after placeholder removal.
+            return isVirtualUnmaterialized
+        }
+        guard let base = defocusBase, base.block.id == current.id,
+              case let .text(content) = current.content, case let .text(initial) = base.block.content,
+              content.contentType == initial.contentType else { return false }
+        if let published = base.published { return matches(content, published) }
+        return content.text.utf8.elementsEqual(initial.text.utf8) && content.marks == initial.marks
+    }
+
     /// Capture UIKit's accepted edit synchronously. Re-reading a reused text view
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
@@ -1021,15 +1068,12 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         let hasMarkedText = textView.markedTextRange != nil
         let draft = captureTextDraft(text)
         // The row may disappear while the last ordinary edit waits for its predecessor.
+        if localTextDrafts == nil, defocusBase == nil { defocusBase = (info, nil) }
         let finishing = endingEditing && localTextDrafts == nil ? self : nil
         let blockID = info.id
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
-            if finishing != nil {
-                guard document.isOpened, !document.isLocked,
-                      info.id == blockID || restoredForkTarget?.failedID == blockID,
-                      document.infoContainer.get(id: info.id) != nil else { return false }
-            }
+            if let finishing, !finishing.canFinishEditing(blockID: blockID, text: text) { return false }
             try validateCapturedTextDraft(draft)
             if localTextDrafts != nil, allowDeferral, hasMarkedText { return false }
             let generation = forkGeneration
@@ -1048,6 +1092,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             let carried = try await forkEmptyBlockIfNeeded(carrying: text.value, focusAt: .at(caret))
             guard generation == forkGeneration else { throw CancellationError() }
             if carried { return true }
+            if let finishing, !finishing.canFinishEditing(blockID: blockID, text: text) { return false }
+            if localTextDrafts == nil { defocusBase = (info, text) }
             try await dispatchCapturedText(text, capture: draft)
             return true
         }
