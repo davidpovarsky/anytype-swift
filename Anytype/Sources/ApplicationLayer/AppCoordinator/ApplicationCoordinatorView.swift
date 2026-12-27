@@ -72,6 +72,8 @@ struct ApplicationCoordinatorView: View {
             AuthCoordinatorView()
         case .launch:
             LaunchView()
+                .onAppear { AppOpening.shared.appIsBusy(true) }
+                .onDisappear { AppOpening.shared.appIsBusy(false) }
         case .home:
             SpaceHubCoordinatorView(bridgeOwner: hanlinBridge)
         case .delete:

@@ -70,6 +70,23 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
 
+## 2026-12-25 — The opening: the launch circle becomes the pages of the icon
+
+- **What:** On a full launch the pulsing circle opens into a page, two more pages slide out behind it, the corners fold
+  and the lines appear. One second, and it leaves once `LaunchView` is gone. After 6 s it leaves anyway, and
+  `LaunchView` tells the rest. A tap skips it. With Reduce Motion the finished picture only fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **If undone:** also return `LaunchScreen.storyboard` to `LaunchColors/primary` with its dot, or the launch screen
+  stays purple.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pinkha.swift`, two lines in
+  `AppDelegate`, two modifiers on `LaunchView` in `ApplicationCoordinatorView`.
+
 ## 2026-12-26 — Repeated question saves
 
 - **Before:** the ordinary Heart test exercises 25 saves alongside typing and footnotes without presenting the question editor. The authoring UI test exercises one save in a different document.
@@ -165,3 +182,9 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Study board:** its lists draw `screenTitle` and `screenLabel`, while its search, sorting, copying and export keep the stored names, so searching by an id still works. Topics that look the same get their provider and then a number.
 - **Limits:** linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
 - **Guard:** `AnyNativeDisplayNameTests`, `PinkhaBoardScreenNameTests`.
+
+## 2026-12-27 — A darker purple for the opening in dark mode
+
+- **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.
+- **How:** the launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
+- **Limit:** both follow the system appearance, not a theme chosen in the app, because iOS draws the launch screen before the app runs.
