@@ -167,7 +167,8 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 
 ## 2026-12-27 — More than one add-on result per document
 
-- **Was:** opening a second request or replaying the first failed when the document’s receipt folder already existed.
-- **Now:** reuse a real folder, refuse links and files, and keep each request’s durable receipt.
-- **Rejected:** using the folder as a lock. The coordinator serializes document edits and the saved plan prevents repeat insertions.
-- **Guard:** `PinkhaMiniAppsHeartDispatchTests` and `PinkhaMiniAppsNativePreparationTests` cover reopen, replay and two pending results.
+- **Was:** an existing receipt folder blocked later requests. Two identical results at one caret could also be acknowledged after a single insertion.
+- **Now:** reuse the document’s folder. The check rejects a link or file at that folder itself. It does not cover parent paths or the receipt file.
+- **Replay:** matching text and marks count only after this request recorded dispatch. Otherwise, if the original changed, keep it and insert the result separately. Previously accepted blocks stay accepted.
+- **Rejected:** using the folder as a lock. The coordinator serializes edits and retries waiting windows when the document is free.
+- **Guard:** `PinkhaMiniAppsHeartDispatchTests` covers reopen, lost replies, identical results and waiting windows. `PinkhaMiniAppsNativePreparationTests` checks native insertion and replay.

@@ -812,6 +812,117 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         return directory
     }
 
+    @MainActor
+    private final class CaretDocument {
+        let support: URL
+        let store: MiniAppBridgeStore
+        let source: MiniAppSourceContext
+        var blocks = [BlockInformation.empty(id: "row", content: .text(.plain("ab", contentType: .text)))]
+        var writes = 0
+
+        init(_ support: URL) throws {
+            self.support = support
+            store = try MiniAppBridgeStore(containerURL: support)
+            let row = Anytype.PinkhaMiniAppsBlockSnapshot(id: "row", text: "ab", marks: Data())
+            source = .init(appID: "source", displayName: "Test", documentID: "document",
+                selection: .init(location: 1, length: 0, text: "", blockIDs: ["row"]),
+                documentText: "ab", metadata: [
+                    "anytype.accountID": "account", "anytype.spaceID": "space",
+                    "anytype.blocks": String(decoding: try JSONEncoder().encode([row]), as: UTF8.self)
+                ])
+        }
+
+        func enqueue() throws -> UUID {
+            let request = MiniAppInvocation(appID: "test", source: source, operation: .insert)
+            _ = try store.enqueue(request)
+            try store.complete(.init(requestID: request.id, operation: .insert,
+                items: [.init(kind: .text, text: "X")]))
+            return request.id
+        }
+
+        @discardableResult
+        func deliver(_ id: UUID, loseReply: Bool = false) async throws -> Bool {
+            let request = try XCTUnwrap(store.request(id: id))
+            let result = try XCTUnwrap(store.result(id: id))
+            let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
+            return try await PinkhaMiniAppsResultApplier.apply(request: request, result: result,
+                store: store, journal: journal, documentID: "document", validateContext: {},
+                nativeBlocks: { self.blocks }, setText: { blockID, value in
+                    self.writes += 1
+                    self.blocks[0] = .empty(id: blockID, content: .text(.plain(value.text, contentType: .text)))
+                    if loseReply { throw ProbeFailure.lostReply }
+                }, insert: { info, _ in
+                    self.writes += 1
+                    self.blocks.append(info)
+                    return info.id
+                }, uploadFile: { _, _ in XCTFail("Unexpected file upload") })
+        }
+
+        func pending() throws -> [UUID] {
+            try store.pendingResults(sourceAppID: source.appID).map(\.requestID)
+        }
+
+        var texts: [String] {
+            blocks.compactMap {
+                guard case .text(let text) = $0.content else { return nil }
+                return text.text
+            }
+        }
+    }
+
+    func testIdenticalCaretResultsHaveSeparateWritesAndAcknowledgements() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let first = try doc.enqueue(), second = try doc.enqueue()
+        try await doc.deliver(first)
+        XCTAssertEqual(try doc.pending(), [second])
+        let preserved = try await doc.deliver(second)
+        XCTAssertTrue(preserved)
+        try await doc.deliver(first)
+        try await doc.deliver(second)
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(doc.writes, 2)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testLostCaretReplyReopensOnceWhileIdenticalResultIsPending() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let first = try doc.enqueue()
+        do {
+            try await doc.deliver(first, loseReply: true)
+            XCTFail("The first native reply was lost")
+        } catch ProbeFailure.lostReply { }
+        XCTAssertEqual(doc.texts, ["aXb"])
+        XCTAssertEqual(doc.writes, 1)
+        let second = try doc.enqueue()
+        XCTAssertEqual(Set(try doc.pending()), [first, second])
+        try await doc.deliver(second)
+        XCTAssertEqual(try doc.pending(), [first])
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(doc.writes, 2)
+        try await doc.deliver(first)
+        XCTAssertEqual(doc.writes, 2)
+        XCTAssertEqual(doc.texts, ["aXb", "X"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testBusyDocumentRetriesBothWindowsOnce() {
+        let a = NSObject(), b = NSObject()
+        defer { withExtendedLifetime((a, b)) {} }
+        let first = ObjectIdentifier(a), second = ObjectIdentifier(b)
+        var applications = PinkhaMiniAppsCoordinator.DocumentApplications()
+        let document = PinkhaMiniAppsCoordinator.DocumentIdentity(account: "a", space: "s", object: "doc")
+        XCTAssertTrue(applications.begin(document, editor: first))
+        XCTAssertFalse(applications.begin(document, editor: second))
+        XCTAssertFalse(applications.begin(document, editor: second))
+        XCTAssertEqual(applications.finish(document), [first, second])
+        XCTAssertTrue(applications.begin(document, editor: second))
+        XCTAssertEqual(applications.finish(document), [second])
+    }
+
     func testTwoInsertionsShareDocumentAndReplayOnlyTheirOwnReceipts() async throws {
         let support = try supportDirectory()
         defer { try? FileManager.default.removeItem(at: support) }

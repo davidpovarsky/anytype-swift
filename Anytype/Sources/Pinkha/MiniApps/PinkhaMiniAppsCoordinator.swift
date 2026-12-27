@@ -37,12 +37,26 @@ final class PinkhaMiniAppsCoordinator {
     private var registrations: [ObjectIdentifier: Registration] = [:]
     private var preparing = Set<ObjectIdentifier>()
     private var applying = Set<UUID>()
-    private struct DocumentIdentity: Hashable {
+    struct DocumentIdentity: Hashable {
         let account: String
         let space: String
         let object: String
     }
-    private var applyingDocuments = Set<DocumentIdentity>()
+    struct DocumentApplications {
+        private var editors: [DocumentIdentity: Set<ObjectIdentifier>] = [:]
+
+        mutating func begin(_ document: DocumentIdentity, editor: ObjectIdentifier) -> Bool {
+            let available = editors[document] == nil
+            // A callback can reach its own window while another window holds the document.
+            editors[document, default: []].insert(editor)
+            return available
+        }
+
+        mutating func finish(_ document: DocumentIdentity) -> Set<ObjectIdentifier> {
+            editors.removeValue(forKey: document) ?? []
+        }
+    }
+    private var applyingDocuments = DocumentApplications()
     private var reported = Set<UUID>()
 
     /// Returns only after all issued native work has returned. The caller keeps its
@@ -64,7 +78,7 @@ final class PinkhaMiniAppsCoordinator {
         // A task revoked before it started never entered the adapter's defer block.
         preparing.removeAll()
         applying.removeAll()
-        applyingDocuments.removeAll()
+        applyingDocuments = DocumentApplications()
         return token
     }
 
@@ -282,23 +296,26 @@ final class PinkhaMiniAppsCoordinator {
         let document = editor.viewModel.document
         let identity = DocumentIdentity(account: Container.shared.accountManager().account.id,
             space: document.spaceId, object: document.objectId)
-        guard !applyingDocuments.contains(identity) else { return }
         for result in results {
             guard !skipping.contains(result.requestID), !applying.contains(result.requestID),
                   let request = try? store.request(id: result.requestID),
                   let target = returnTarget(request), target.requestID == result.requestID,
                   matchesEditor(target, editor: editor)
             else { continue }
+            guard applyingDocuments.begin(identity, editor: ObjectIdentifier(editor)) else { return }
             observeCallback("result-apply-admitted", editor: editor, requestID: result.requestID)
             applying.insert(result.requestID)
-            applyingDocuments.insert(identity)
             do {
                 try lifetime.submit { [weak self, weak editor] lease in
                     guard let self else { return }
                     defer {
                         applying.remove(result.requestID)
-                        applyingDocuments.remove(identity)
-                        if let editor { consume(editor: editor, skipping: skipping.union([result.requestID])) }
+                        let retry = applyingDocuments.finish(identity)
+                        for id in retry {
+                            if let mounted = registrations[id]?.editor {
+                                consume(editor: mounted, skipping: skipping.union([result.requestID]))
+                            }
+                        }
                     }
                     guard let editor, isVisible(editor) else { return }
                     do {
@@ -345,7 +362,7 @@ final class PinkhaMiniAppsCoordinator {
                 }
             } catch {
                 applying.remove(result.requestID)
-                applyingDocuments.remove(identity)
+                _ = applyingDocuments.finish(identity)
             }
             // Serialize mutations for one editor, including separate invocations.
             break
