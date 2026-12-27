@@ -9,8 +9,8 @@ struct PrimaryAuthLargeTextTests {
 
     @Test func theCircleLeavesTheHeadlineFreeAtAccessibilitySizes() {
         for size in DynamicTypeSize.allCases {
-            #expect(AuthOverlayCircleModifier.isVisible(show: true, textSize: size) == !size.isAccessibilitySize)
-            #expect(!AuthOverlayCircleModifier.isVisible(show: false, textSize: size))
+            #expect(PinkhaWelcomeCircle.isVisible(show: true, textSize: size) == !size.isAccessibilitySize)
+            #expect(!PinkhaWelcomeCircle.isVisible(show: false, textSize: size))
         }
     }
 

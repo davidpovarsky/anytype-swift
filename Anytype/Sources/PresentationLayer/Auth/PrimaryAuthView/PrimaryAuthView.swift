@@ -59,12 +59,8 @@ struct PrimaryAuthView: View {
                     .anytypeFontStyle(.riccioneTitle)
              )
             .multilineTextAlignment(.center)
-            // All its lines, whatever height the spacers leave: an equal share left one line of it, "Encrypted…".
-            .fixedSize(horizontal: false, vertical: true)
         }
-        // Any larger, and its longest word is wider than a small iPhone and breaks in the middle.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .layoutPriority(1)
+        .welcomeHeadlineAtLargeText() // Fork: PinkhaWelcomeLargeText.
         .onTapGesture(count: 10) {
             AudioServicesPlaySystemSound(1109)
             model.onDebugMenuTap()
@@ -121,9 +117,8 @@ struct PrimaryAuthView: View {
         )
         .foregroundStyle(Color.Text.secondary)
         .multilineTextAlignment(.center)
-        // The headline above has priority; the terms still show in full.
-        .fixedSize(horizontal: false, vertical: true)
         .accentColor(.Text.secondary)
+        .fixedSize(horizontal: false, vertical: true) // Fork: PinkhaWelcomeLargeText.
         .disabled(model.inProgress)
     }
 }

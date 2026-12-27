@@ -240,7 +240,9 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 ## 2026-12-27 — The welcome headline at the largest text sizes
 
 - **Was:** in Hebrew at the largest accessibility text size the headline was cut to one word, "מוצפן…", and the pulsing circle lay over its letters.
-- **Now:** in `PrimaryAuthView` the headline always gets the height of all its lines, wraps, and stops growing at the first accessibility size (about 66 points), where its longest word still fits a small iPhone. The terms below keep all their lines. `AuthOverlayCircle` hides the circle at the accessibility text sizes.
+- **Now:** the headline always gets the height of all its lines, wraps, and stops growing at the first accessibility size (about 66 points), where its longest word still fits a small iPhone. The terms below keep all their lines. The circle is hidden at the accessibility text sizes.
+- **Where:** our own `Anytype/Sources/Pinkha/Welcome/PinkhaWelcomeLargeText.swift`. Original files touched, one line at each place marked "Fork": `PrimaryAuthView.swift` (the headline and the terms) and `AuthCoordinatorView.swift` (`welcomeCircle` instead of `authOverlayCircle`, which it calls). `AuthOverlayCircle.swift` is as in the original.
+- **After an upstream merge:** check that the three marked lines are still there.
 - **Unchanged:** the original components, and everything at the ordinary text sizes, the circle included.
 - **Rejected:** `minimumScaleFactor`, which shrinks before it wraps and made the largest sizes smaller than the middle ones. Scrolling the whole screen, which pushed the two buttons out of sight. Also drawing the circle behind the text: the navigation stack's background would cover it.
 - **Guard:** `PrimaryAuthLargeTextTests`.
