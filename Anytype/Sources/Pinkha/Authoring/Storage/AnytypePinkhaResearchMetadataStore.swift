@@ -48,7 +48,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         try validateKey(key)
         let blocks = try await readBlocks(writing: false)
         guard let block = blocks.first(where: { $0.id == blockID }) else { throw Failure.missingBlock }
-        return try value(block.fields.fields[key])
+        return try Self.value(block.fields.fields[key])
     }
 
     func readMetadataForLiveBlocks(key: String) async throws -> [String: String] {
@@ -56,7 +56,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         let blocks = try await readBlocks(writing: false)
         var result: [String: String] = [:]
         for block in blocks {
-            if let string = try value(block.fields.fields[key]) { result[block.id] = string }
+            if let string = try Self.value(block.fields.fields[key]) { result[block.id] = string }
         }
         return result
     }
@@ -86,7 +86,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         let blocks = try await readBlocks(writing: true)
         guard let block = blocks.first(where: { $0.id == blockID }) else { throw Failure.missingBlock }
         guard !block.fields.fields["isLocked", default: .init()].boolValue else { throw Failure.permissionDenied }
-        guard exact(try value(block.fields.fields[key]), expected) else { throw Failure.conflict }
+        guard exact(try Self.value(block.fields.fields[key]), expected) else { throw Failure.conflict }
         if exact(expected, replacement) { return }
         try validateScope(writing: true)
         var fields = block.fields.fields
@@ -101,7 +101,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
             try validateScope(writing: true, checkCancellation: false)
             let after = try await readBlocks(writing: true, checkCancellation: false)
             guard let written = after.first(where: { $0.id == blockID }),
-                  exact(try value(written.fields.fields[key]), replacement),
+                  exact(try Self.value(written.fields.fields[key]), replacement),
                   try encodedFields(written.fields.fields) == encodedFields(fields) else {
                 throw Failure.readbackFailed
             }
@@ -138,12 +138,21 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
             $0.spaceID = spaceID
         }).invoke()
         try validateScope(writing: writing, checkCancellation: checkCancellation)
+        return try Self.validatedSnapshot(response, spaceID: spaceID, objectID: objectID, writing: writing).blocks
+    }
+
+    static func validatedSnapshot(
+        _ response: Anytype_Rpc.Object.Show.Response, spaceID: String, objectID: String, writing: Bool,
+        validateVisibility: (ObjectDetails) throws -> Void = { _ in }
+    ) throws -> (details: ObjectDetails, blocks: [Anytype_Model_Block]) {
         guard response.objectView.rootID == objectID,
               let raw = response.objectView.details.first(where: { $0.id == objectID })?.details else {
             throw Failure.wrongScope
         }
         let details = try ObjectDetails(protobufStruct: raw)
-        guard details.id == objectID, details.spaceId == spaceID, !details.isDeleted else { throw Failure.wrongScope }
+        guard details.id == objectID, details.spaceId == spaceID else { throw Failure.wrongScope }
+        try validateVisibility(details)
+        guard !details.isDeleted else { throw Failure.wrongScope }
         if writing {
             let restrictions = MiddlewareObjectRestrictionsConverter
                 .convertObjectRestrictions(middlewareRestrictions: response.objectView.restrictions).objectRestriction
@@ -161,7 +170,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
             pending.append(contentsOf: block.childrenIds)
         }
         guard reached.count == blocks.count else { throw Failure.malformedValue }
-        return blocks
+        return (details, blocks)
     }
 
     private func validateKey(_ key: String) throws {
@@ -170,7 +179,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         }
     }
 
-    private func value(_ value: Google_Protobuf_Value?) throws -> String? {
+    static func value(_ value: Google_Protobuf_Value?) throws -> String? {
         guard let value else { return nil }
         switch value.kind {
         case .stringValue(let string): return string
