@@ -390,6 +390,7 @@ struct PinkhaMiniAppsNativePreparationTests {
             try #require(try store.pendingResults(sourceAppID: PinkhaMiniAppsContext.sourceAppID).isEmpty)
             let selectionProof = try await verifyNestedTableSelection(editor: state.viewController,
                 store: store, previousBlockID: siblingID, previousText: "Unchanged sibling")
+            try await verifyPendingInsertions(editor: state.viewController, store: store, source: fileContext.source)
             var proof: [String: Any] = ["status": "NATIVE_MINIAPPS_ADAPTER_PASS",
                 "sourceSHA": try #require(environment["PINKHA_MINIAPPS_SOURCE_SHA"]),
                 "runID": try #require(environment["PINKHA_MINIAPPS_EXECUTION_ID"]), "objectID": object.id,
@@ -414,6 +415,38 @@ struct PinkhaMiniAppsNativePreparationTests {
         } catch {
             try? await document.close()
             throw error
+        }
+    }
+
+    private func verifyPendingInsertions(editor: EditorPageController, store: MiniAppBridgeStore,
+                                         source: MiniAppSourceContext) async throws {
+        let document = editor.viewModel.document
+        let requests = (0..<2).map { _ in
+            MiniAppInvocation(appID: "nativeapp.textstudio", source: source, operation: .insert)
+        }
+        for request in requests {
+            _ = try store.enqueue(request)
+            try store.complete(.init(requestID: request.id, operation: .insert,
+                items: [.init(kind: .text, text: "Insertion " + request.id.uuidString)]))
+        }
+        // Both callbacks are pending together. The coordinator admits one document edit at a time.
+        for (index, request) in requests.enumerated() {
+            let result = try #require(try store.result(id: request.id))
+            _ = try await PinkhaMiniAppsResultApplier.apply(request: request, result: result, editor: editor, store: store)
+            _ = try await PinkhaMiniAppsResultApplier.apply(request: request, result: result, editor: editor, store: store)
+            let pending = try store.pendingResults(sourceAppID: source.appID)
+            let remaining = requests.dropFirst(index + 1).map(\.id)
+            try #require(pending.map(\.requestID) == remaining)
+            try await document.close()
+            try await document.open()
+        }
+        let blocks = try await PinkhaMiniAppsContext.nativeBlocks(document: document)
+        for request in requests {
+            let key = request.id.uuidString.lowercased() + ":0"
+            let matches = blocks.filter { $0.fields[PinkhaMiniAppsResultApplier.receiptField]?.stringValue == key }
+            try #require(matches.count == 1)
+            guard case .text(let text) = matches[0].content else { throw PinkhaMiniAppsError.resultNotSaved }
+            try #require(text.text == "Insertion " + request.id.uuidString)
         }
     }
 
@@ -777,6 +810,66 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
                                                attributes: [.posixPermissions: 0o700])
         return directory
+    }
+
+    func testTwoInsertionsShareDocumentAndReplayOnlyTheirOwnReceipts() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let first = try request(), second = try request()
+        var writes: [String] = []
+        for invocation in [first, second, first, second] {
+            let returned = result(invocation, operation: .insert, text: invocation.id.uuidString)
+            let journal = try PinkhaMiniAppsJournal(request: invocation, testingSupportDirectory: support)
+            var plan = try PinkhaMiniAppsResultApplier.resumePlan(request: invocation, result: returned, journal: journal)
+            let key = invocation.id.uuidString.lowercased() + ":0"
+            if plan.completed {
+                XCTAssertEqual(plan.insertedBlocks[key], invocation.id.uuidString)
+                continue
+            }
+            try journal.save(plan)
+            let text = try XCTUnwrap(plan.additions.first?.text)
+            let blockID = try await PinkhaMiniAppsResultApplier.dispatch(.insertion, key: key,
+                plan: &plan, journal: journal, validate: {}) {
+                writes.append(text)
+                return invocation.id.uuidString
+            }
+            plan.insertedBlocks[key] = blockID
+            plan.completed = true
+            try journal.save(plan)
+        }
+        XCTAssertEqual(writes, [first.id.uuidString, second.id.uuidString])
+    }
+
+    func testConcurrentJournalOpensShareOnlyTheDirectory() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let first = try request(), second = try request()
+        async let a = PinkhaMiniAppsJournal(request: first, testingSupportDirectory: support)
+        async let b = PinkhaMiniAppsJournal(request: second, testingSupportDirectory: support)
+        let (one, two) = try await (a, b)
+        XCTAssertEqual(one.url.deletingLastPathComponent(), two.url.deletingLastPathComponent())
+        XCTAssertNotEqual(one.url, two.url)
+    }
+
+    func testDocumentDirectoryRefusesSymlinkAndRegularFile() throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let invocation = try request()
+        func openJournal() throws -> PinkhaMiniAppsJournal {
+            try PinkhaMiniAppsJournal(request: invocation, testingSupportDirectory: support)
+        }
+        let root = try openJournal().url.deletingLastPathComponent()
+        let target = support.appendingPathComponent("target", isDirectory: true)
+        let manager = FileManager.default
+        try manager.moveItem(at: root, to: target)
+        try manager.createSymbolicLink(atPath: root.path, withDestinationPath: target.path)
+        XCTAssertThrowsError(try openJournal())
+        try manager.removeItem(atPath: root.path)
+        try Data([0x01]).write(to: URL(fileURLWithPath: root.path, isDirectory: false))
+        XCTAssertThrowsError(try openJournal())
+        try manager.removeItem(atPath: root.path)
+        try manager.moveItem(at: target, to: root)
+        XCTAssertNoThrow(try openJournal())
     }
 
     func testLostTextReplyRemainsFencedAfterOriginalJournalReopen() async throws {

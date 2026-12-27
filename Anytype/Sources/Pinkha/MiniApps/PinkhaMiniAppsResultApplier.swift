@@ -378,7 +378,9 @@ struct PinkhaMiniAppsJournal {
         try FileManager.default.createDirectory(at: receipts, withIntermediateDirectories: true)
         try Self.synchronizeDirectory(supportDirectory)
         let root = receipts.appendingPathComponent(namespace, isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+        // Requests share this directory. Reject links before reading any existing receipt.
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try Self.synchronizeDirectory(root)
         try Self.synchronizeDirectory(receipts)
         url = root.appendingPathComponent(request.id.uuidString.lowercased()).appendingPathExtension("json")
     }

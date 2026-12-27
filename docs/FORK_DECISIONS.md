@@ -164,3 +164,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
 - **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
 - **Guard:** `AnyNativeDisplayNameTests`.
+
+## 2026-12-27 — More than one add-on result per document
+
+- **Was:** opening a second request or replaying the first failed when the document’s receipt folder already existed.
+- **Now:** reuse a real folder, refuse links and files, and keep each request’s durable receipt.
+- **Rejected:** using the folder as a lock. The coordinator serializes document edits and the saved plan prevents repeat insertions.
+- **Guard:** `PinkhaMiniAppsHeartDispatchTests` and `PinkhaMiniAppsNativePreparationTests` cover reopen, replay and two pending results.
