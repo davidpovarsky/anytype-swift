@@ -40,20 +40,20 @@ struct PinkhaImportedDocumentsView: View {
                     PinkhaSheetInfoRow(
                         title: PinkhaMigrationText.text("Destination"),
                         value: model.destination.displayName.isEmpty
-                            ? model.destination.spaceID : model.destination.displayName)
+                            ? PinkhaMigrationText.text("Space without a name") : model.destination.displayName)
                     SectionHeaderView(title: PinkhaMigrationText.text("Saved imports"))
                     if model.savedImports.isEmpty, !model.isBusy {
                         PinkhaSheetMessage(text: PinkhaMigrationText.text("No saved imports for this Space."))
                     }
-                    ForEach(model.savedImports) { saved in
+                    ForEach(Array(model.savedImports.enumerated()), id: \.element.id) { index, saved in
                         if saved.selection.completed != nil {
                             Button { model.requestDocuments(for: saved) } label: {
-                                savedRow(saved, completed: true)
+                                savedRow(number: index + 1, completed: true)
                             }
                             .buttonStyle(.plain)
                             .disabled(model.isBusy || model.isClosed)
                         } else {
-                            savedRow(saved, completed: false)
+                            savedRow(number: index + 1, completed: false)
                         }
                     }
                     if model.selectedImport != nil { documents }
@@ -91,9 +91,9 @@ struct PinkhaImportedDocumentsView: View {
         if model.documents.isEmpty, !model.isBusy, model.problem == nil {
             PinkhaSheetMessage(text: PinkhaMigrationText.text("No documents are available in this import."))
         }
-        ForEach(model.documents) { document in
+        ForEach(Array(model.documents.enumerated()), id: \.element.id) { index, document in
             Button { model.requestOpen(document) } label: {
-                row(document.destinationObjectID, subtitle: nil, icon: .X24.object, showsDisclosure: true)
+                row(PinkhaMigrationText.text("Imported document \(String(index + 1))"), subtitle: nil, icon: .X24.object, showsDisclosure: true)
             }
             .buttonStyle(.plain)
             .disabled(model.isBusy || model.isClosed)
@@ -101,17 +101,17 @@ struct PinkhaImportedDocumentsView: View {
     }
 
     private func savedRow(
-        _ saved: PinkhaImportedDocumentsPresentation.SavedImport,
+        number: Int,
         completed: Bool
     ) -> some View {
-        row(saved.selection.sourceSpaceID,
+        row(PinkhaMigrationText.text("Saved import \(String(number))"),
             subtitle: completed
                 ? PinkhaMigrationText.text("Completion recorded")
                 : PinkhaMigrationText.text("This import is incomplete or uncertain. It cannot be opened here."),
             icon: .X24.space, showsDisclosure: completed)
     }
 
-    // The migration records carry identities only, so the ID is the one available name.
+    // The migration records carry identities only. A learner cannot read those, so the rows are numbered.
     private func row(_ name: String, subtitle: String?, icon: ImageAsset, showsDisclosure: Bool) -> some View {
         HStack(spacing: 12) {
             Image(asset: icon)

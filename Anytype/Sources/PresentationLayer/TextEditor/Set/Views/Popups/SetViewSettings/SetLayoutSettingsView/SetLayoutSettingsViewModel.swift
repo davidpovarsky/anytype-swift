@@ -170,7 +170,7 @@ final class SetLayoutSettingsViewModel {
     private func groupByValue(with key: String) -> String {
         setDocument.dataViewRelationsDetails.first { relation in
             relation.key == key
-        }?.name ?? key
+        }?.name ?? (key.isEmpty ? key : Loc.Relation.deleted)
     }
     
     private func imagePreviewValue() -> String {

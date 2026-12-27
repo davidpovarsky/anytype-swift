@@ -317,7 +317,7 @@ private struct AnyStructuralInspectorSources: View {
     @ViewBuilder private func row(_ entry: AnyTorahAssociationListingEntry) -> some View {
         switch entry {
         case .canonicalBundleV1(let record):
-            let title = TorahAssociationDisplayFormatter.label(for: record.item, locale: locale)
+            let title = TorahAssociationDisplayFormatter.screenLabel(for: record.item, locale: locale)
             if record.blockId != nil {
                 blockButton(title, entry: entry)
             } else {
@@ -330,9 +330,9 @@ private struct AnyStructuralInspectorSources: View {
             } else if !quote.isCurrentlyReachable {
                 AnyNativeNote(AnyNativeDocumentCopy.text("This section is no longer available."))
             } else if case .pinkha(let payload) = quote.display {
-                let label = TorahAssociationDisplayFormatter.localized(hebrew: payload.labelHe,
-                    english: payload.labelEn, fallback: payload.canonicalKey.isEmpty
-                        ? payload.externalID : payload.canonicalKey, locale: locale)
+                let label = TorahReadableIdentity.shown(TorahAssociationDisplayFormatter.localized(
+                    hebrew: payload.labelHe, english: payload.labelEn, fallback: payload.canonicalKey.isEmpty
+                        ? payload.externalID : payload.canonicalKey, locale: locale), locale: locale)
                 blockButton(label, entry: entry)
             } else {
                 AnyNativeNote(AnyUIErrorText.incompleteIndex)

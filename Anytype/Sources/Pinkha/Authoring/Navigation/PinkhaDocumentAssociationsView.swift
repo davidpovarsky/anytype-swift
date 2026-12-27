@@ -32,10 +32,10 @@ struct PinkhaDocumentAssociationsView: View {
         let sectionSnapshot = sectionSourceReview.snapshot(current: sectionContext)
         let items = all.map {
             PinkhaSidebarNavigationItem(id: $0.id,
-                label: TorahAssociationDisplayFormatter.label(for: $0, locale: locale))
+                label: TorahAssociationDisplayFormatter.screenLabel(for: $0, locale: locale))
         } + locationRows.map {
             PinkhaSidebarNavigationItem(id: locationID($0),
-                label: TorahAssociationDisplayFormatter.label(for: $0.record.item, locale: locale))
+                label: TorahAssociationDisplayFormatter.screenLabel(for: $0.record.item, locale: locale))
         }
         let ids = items.map(\.id)
         return ScrollViewReader { proxy in
@@ -51,11 +51,11 @@ struct PinkhaDocumentAssociationsView: View {
                                     .padding(.horizontal, 16)
                                     .accessibilityAddTraits(.isHeader)
                                 ForEach(associations) { item in
-                                    let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
+                                    let label = TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)
                                     let canonical = TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical)
                                     Button { open(item) } label: {
                                         PinkhaInspectorRow(title: label,
-                                            subtitles: canonical.isEmpty || canonical.utf8.elementsEqual(label.utf8)
+                                            subtitles: canonical.isEmpty || TorahReadableIdentity.isOpaque(canonical) || canonical.utf8.elementsEqual(label.utf8)
                                                 ? [] : [canonical],
                                             icon: icon(kind))
                                     }
@@ -251,7 +251,7 @@ struct PinkhaDocumentAssociationsView: View {
         return VStack(alignment: .leading, spacing: 0) {
             menuPicker(text("Source occurrences"),
                        current: focused.map {
-                           TorahAssociationDisplayFormatter.label(for: $0.item, locale: locale)
+                           TorahAssociationDisplayFormatter.screenLabel(for: $0.item, locale: locale)
                        } ?? text("All occurrences"),
                        selection: Binding(
                 get: { snapshot.review.focusedSource },
@@ -287,7 +287,7 @@ struct PinkhaDocumentAssociationsView: View {
                     }
                 } label: {
                     PinkhaInspectorRow(title: text("Reveal linked block"),
-                        subtitles: [TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale)],
+                        subtitles: [TorahAssociationDisplayFormatter.screenLabel(for: row.record.item, locale: locale)],
                         icon: .X24.search)
                 }
                 .buttonStyle(.plain)
@@ -341,7 +341,7 @@ struct PinkhaDocumentAssociationsView: View {
         let details: [String?] = [kind, row.preview.isEmpty ? nil : row.preview,
                                   row.unavailable.map { unavailableMessage($0) }, note]
         return PinkhaInspectorRow(
-            title: TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale),
+            title: TorahAssociationDisplayFormatter.screenLabel(for: row.record.item, locale: locale),
             subtitles: details.compactMap { $0 },
             accessory: selected ? .selected : accessory)
     }
@@ -364,7 +364,7 @@ struct PinkhaDocumentAssociationsView: View {
     }
 
     private func groupLabel(for item: TorahAssociationItem, kind: TorahAssociationKind, count: Int) -> String {
-        let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
+        let label = TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)
         let source = text("\(label) · \(title(kind))")
         return text("\(source) · \(count)")
     }

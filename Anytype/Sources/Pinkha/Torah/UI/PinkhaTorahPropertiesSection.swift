@@ -67,7 +67,7 @@ struct PinkhaTorahPropertyRow: View {
                     tags: items.map { item in
                         Property.Tag.Option(
                             id: item.id,
-                            text: TorahAssociationDisplayFormatter.label(for: item, locale: locale),
+                            text: TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale),
                             textColor: style.fontColor,
                             backgroundColor: Color.Shape.tertiary
                         )
@@ -85,7 +85,7 @@ struct PinkhaTorahPropertyRow: View {
         .disabled(!canEdit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(items.map { TorahAssociationDisplayFormatter.label(for: $0, locale: locale) }.joined(separator: ", "))
+        .accessibilityValue(items.map { TorahAssociationDisplayFormatter.screenLabel(for: $0, locale: locale) }.joined(separator: ", "))
         .accessibilityIdentifier("torah-property-\(kind.rawValue)")
     }
 }

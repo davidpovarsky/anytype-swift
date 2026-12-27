@@ -69,7 +69,7 @@ struct PinkhaDocumentSourcesFeaturedContent: View {
     }
 
     private func sourceChip(for item: TorahAssociationItem) -> some View {
-        let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
+        let label = TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)
         return Button {
             session.openDocumentAssociation(item)
         } label: {
@@ -115,7 +115,7 @@ struct PinkhaDocumentSourcesFeaturedContent: View {
                 Button {
                     session.openDocumentAssociation(item)
                 } label: {
-                    Text(TorahAssociationDisplayFormatter.label(for: item, locale: locale))
+                    Text(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale))
                 }
             }
         } label: {
