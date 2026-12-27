@@ -16,6 +16,7 @@ enum PinkhaMiniAppsResultApplier {
 
     static func apply(request: MiniAppInvocation, result: MiniAppResult,
                       editor: EditorPageController, store: MiniAppBridgeStore,
+                      journal: PinkhaMiniAppsJournal? = nil,
                       authorize: @MainActor () throws -> Void = {}) async throws -> Bool {
         guard let model = editor.viewModel as? EditorPageViewModel else {
             throw PinkhaMiniAppsError.documentUnavailable
@@ -27,9 +28,10 @@ enum PinkhaMiniAppsResultApplier {
             try validate(request: request, document: document)
         }
         try validateContext()
-        let journal = try PinkhaMiniAppsJournal(request: request)
+        let journal = try journal ?? PinkhaMiniAppsJournal(request: request)
         return try await apply(request: request, result: result, store: store, journal: journal,
             documentID: document.objectId, validateContext: validateContext,
+            openBlock: { document.infoContainer.get(id: $0) },
             nativeBlocks: { try await PinkhaMiniAppsContext.nativeBlocks(document: document) },
             setText: { id, value in
                 try await model.blockActionService.setText(contextId: document.objectId,
@@ -43,12 +45,8 @@ enum PinkhaMiniAppsResultApplier {
                     contextId: document.objectId, info: info)
             }, uploadFile: { id, path in
                 try await model.blockActionService.upload(blockId: id, filePath: path)
-            }, publishText: { before, value in
-                // Heart only broadcasts BlockSetText to other sessions. Don't replace a newer local draft.
-                guard let row = document.infoContainer.get(id: before.id),
-                      try snapshot(id: before.id, blocks: [row])?.matchesExactly(before) == true else { return }
-                await OriginalEditorLocalEventPublisher().send(contextId: document.objectId,
-                    localEvents: [.setText(blockId: before.id, text: value), .reload(blockId: before.id)])
+            }, publishText: { event in
+                await OriginalEditorLocalEventPublisher().send(contextId: document.objectId, localEvents: [event])
             })
     }
 
@@ -56,11 +54,12 @@ enum PinkhaMiniAppsResultApplier {
     static func apply(request: MiniAppInvocation, result: MiniAppResult, store: MiniAppBridgeStore,
                       journal: PinkhaMiniAppsJournal, documentID: String,
                       validateContext: @MainActor () throws -> Void,
+                      openBlock: @MainActor (String) -> BlockInformation?,
                       nativeBlocks: @MainActor () async throws -> [BlockInformation],
                       setText: @MainActor (String, MiddlewareString) async throws -> Void,
                       insert: @MainActor (BlockInformation, String?) async throws -> String,
                       uploadFile: @MainActor (String, String) async throws -> Void,
-                      publishText: @MainActor (PinkhaMiniAppsBlockSnapshot, MiddlewareString) async throws -> Void,
+                      publishText: @MainActor (LocalEvent) async -> Void,
                       waitForReadback: @MainActor (Duration) async throws -> Void = {
                           try await Task.sleep(for: $0)
                       }) async throws -> Bool {
@@ -70,10 +69,26 @@ enum PinkhaMiniAppsResultApplier {
             return plan.preservedNewerContent
         }
         try journal.save(plan)
-        var blocks = try await nativeBlocks()
-        try validateContext()
+
+        // Ending editing can leave the latest draft buffered in Heart. Only fresh writes
+        // need agreement with the editor. Recovery may itself be repairing a stale row.
+        func alignedBlocks(_ mutations: [PinkhaMiniAppsEditPlan.Mutation]) async throws -> [BlockInformation] {
+            try await readUntil(nativeBlocks: nativeBlocks, validate: validateContext, wait: waitForReadback) { blocks in
+                for mutation in mutations {
+                    let id = mutation.before.id
+                    if plan.appliedBlocks.contains(id) || plan.heartDispatch?.mutations.contains(id) == true { continue }
+                    let native = try snapshot(id: id, blocks: blocks)
+                    let local = try snapshot(id: id, blocks: openBlock(id).map { [$0] } ?? [])
+                    if let native, let local {
+                        if !native.matchesExactly(local) { return false }
+                    } else if native != nil || local != nil { return false }
+                }
+                return true
+            }
+        }
 
         // Preflight the complete mutation set before its first write.
+        var blocks = try await alignedBlocks(plan.mutations)
         for mutation in plan.mutations {
             let marks = try resultingMarks(mutation)
             let snapshot = try snapshot(id: mutation.before.id, blocks: blocks)
@@ -90,8 +105,7 @@ enum PinkhaMiniAppsResultApplier {
             let marks = try resultingMarks(mutation)
             let marksData = try marks.serializedData()
             // Refresh before each independent native write; never replay over a newer edit.
-            blocks = try await nativeBlocks()
-            try validateContext()
+            blocks = try await alignedBlocks([mutation])
             switch try replayDecision(mutation: mutation,
                 current: snapshot(id: mutation.before.id, blocks: blocks),
                 plan: plan, expectedMarks: marksData) {
@@ -113,7 +127,9 @@ enum PinkhaMiniAppsResultApplier {
             }
             if plan.preservedNewerContent { break }
             guard let text = mutation.afterText else { throw PinkhaMiniAppsError.unsupportedResult }
-            try await publishText(mutation.before, .init(text: text, marks: marks))
+            // Heart only broadcasts BlockSetText to other sessions. Check the open row at delivery.
+            await publishText(.setTextIfUnchanged(blockId: mutation.before.id, expectedText: mutation.before.text,
+                expectedMarks: mutation.before.marks, text: .init(text: text, marks: marks)))
             try validateContext()
             plan.appliedBlocks.insert(mutation.before.id)
             try journal.save(plan)
@@ -278,19 +294,32 @@ enum PinkhaMiniAppsResultApplier {
                             nativeBlocks: @MainActor () async throws -> [BlockInformation],
                             validate: @MainActor () throws -> Void,
                             wait: @MainActor (Duration) async throws -> Void) async throws {
-        // Heart stext/text.go buffers ordinary typing for 3 s. ObjectShow doesn't flush it.
-        // Allow two extra 300 ms ticks for scheduling, retrying only the exact old snapshot.
-        let interval = Duration.milliseconds(300)
+        _ = try await readUntil(nativeBlocks: nativeBlocks, validate: validate, wait: wait) { blocks in
+            guard let current = try snapshot(id: before.id, blocks: blocks) else {
+                throw PinkhaMiniAppsError.resultNotSaved
+            }
+            if current.matchesExactly(expected) { return true }
+            guard current.matchesExactly(before) else { throw PinkhaMiniAppsError.resultNotSaved }
+            return false
+        }
+    }
+
+    private static func readUntil(nativeBlocks: @MainActor () async throws -> [BlockInformation],
+                                  validate: @MainActor () throws -> Void,
+                                  wait: @MainActor (Duration) async throws -> Void,
+                                  ready: @MainActor ([BlockInformation]) throws -> Bool) async throws -> [BlockInformation] {
+        // Heart stext/text.go buffers typing for 3 s. ObjectShow doesn't flush it.
+        // Allow slow devices up to 10 s, backing off from 200 ms to one second.
         let retries = 12
-        let deadline = ContinuousClock.now.advanced(by: interval * retries)
+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
         for attempt in 0...retries {
             try validate()
             let blocks = try await nativeBlocks()
             try validate()
-            guard let current = try snapshot(id: before.id, blocks: blocks) else { break }
-            if current.matchesExactly(expected) { return }
+            if try ready(blocks) { return blocks }
             let remaining = ContinuousClock.now.duration(to: deadline)
-            guard current.matchesExactly(before), remaining > .zero, attempt < retries else { break }
+            guard remaining > .zero, attempt < retries else { break }
+            let interval = min(Duration.milliseconds(200 * (attempt + 1)), .seconds(1))
             try await wait(min(interval, remaining))
         }
         throw PinkhaMiniAppsError.resultNotSaved

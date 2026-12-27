@@ -1,3 +1,5 @@
+import Foundation
+import SwiftProtobuf
 import Services
 import ProtobufMessages
 import AnytypeCore
@@ -21,7 +23,9 @@ final class LocalEventConverter {
         case let .setStyle(blockId):
             return [.block(blockId: blockId)]
         case let .setText(blockId: blockId, text: text):
-            return [blockSetTextUpdate(blockId: blockId, text: text)]
+            return blockSetTextUpdate(blockId: blockId, text: text)
+        case let .setTextIfUnchanged(blockId, expectedText, expectedMarks, text):
+            return blockSetTextUpdate(blockId: blockId, text: text, expected: (expectedText, expectedMarks))
         case .setLoadingState(blockId: let blockId):
             guard var info = infoContainer.get(id: blockId) else {
                 anytypeAssertionFailure("setLoadingState. Can't find model", info: ["blockId": "\(blockId)"])
@@ -44,16 +48,26 @@ final class LocalEventConverter {
     // simplified version of inner converter method
     // func blockSetTextUpdate(_ newData: Anytype_Event.Block.Set.Text)
     // only text is changed
-    private func blockSetTextUpdate(blockId: String, text: MiddlewareString) -> DocumentUpdate {
+    private func blockSetTextUpdate(blockId: String, text: MiddlewareString,
+                                    expected: (text: String, marks: Data)? = nil) -> [DocumentUpdate] {
         guard var info = infoContainer.get(id: blockId) else {
+            if expected != nil { return [] }
             anytypeAssertionFailure("Block model not found in container", info: ["blockId": "\(blockId)"])
-            return .unhandled(blockId: blockId)
+            return [.unhandled(blockId: blockId)]
         }
         guard case let .text(oldText) = info.content else {
+            if expected != nil { return [] }
             anytypeAssertionFailure("Block model doesn't support text", info: ["contentType": "\(info.content.type)"])
-            return .unhandled(blockId: blockId)
+            return [.unhandled(blockId: blockId)]
         }
         
+        // Typing can reach the document while the confirmed write is still queued.
+        if let expected {
+            guard info.id.utf8.elementsEqual(blockId.utf8),
+                  oldText.text.utf8.elementsEqual(expected.text.utf8),
+                  (try? oldText.marks.serializedData()) == expected.marks else { return [] }
+        }
+
         let middleContent = Anytype_Model_Block.Content.Text.with {
             $0.text = text.text
             $0.style = oldText.contentType.asMiddleware
@@ -66,7 +80,7 @@ final class LocalEventConverter {
         
         guard var textContent = middleContent.textContent else {
             anytypeAssertionFailure("We cannot block content")
-            return .unhandled(blockId: blockId)
+            return [.unhandled(blockId: blockId)]
         }
 
         textContent.contentType = oldText.contentType
@@ -75,7 +89,7 @@ final class LocalEventConverter {
         info = info.updated(content: .text(textContent))
         info = blockValidator.validated(information: info)
         infoContainer.add(info)
-        
-        return .unhandled(blockId: blockId)
+
+        return expected == nil ? [.unhandled(blockId: blockId)] : [.block(blockId: blockId)]
     }
 }

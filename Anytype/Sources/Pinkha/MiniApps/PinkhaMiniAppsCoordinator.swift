@@ -15,6 +15,7 @@ final class PinkhaMiniAppsCoordinator {
         weak var editor: EditorPageController?
         let accountID: String
         var subscriptions: Set<AnyCancellable> = []
+        var checks = ResultChecks()
         init(editor: EditorPageController, accountID: String) {
             self.editor = editor
             self.accountID = accountID
@@ -42,6 +43,25 @@ final class PinkhaMiniAppsCoordinator {
         let space: String
         let object: String
     }
+    // A registration lasts for one page opening. Sync can discover new results
+    // but must not keep retrying a pending write in the same active scene.
+    struct ResultChecks {
+        enum Mode { case interactive, recovery, skip }
+        private(set) var checked = Set<UUID>()
+
+        mutating func begin(_ id: UUID, prior: PinkhaMiniAppsEditPlan?) -> Mode {
+            guard checked.insert(id).inserted else { return .skip }
+            guard let prior else { return .interactive }
+            guard let dispatch = prior.heartDispatch, !prior.completed,
+                  prior.appliedBlocks.isEmpty, prior.insertedBlocks.isEmpty,
+                  dispatch.mutations.isEmpty, dispatch.insertions.isEmpty, dispatch.uploads.isEmpty
+            else { return .recovery }
+            return .interactive
+        }
+
+        mutating func didActivate() { checked.removeAll() }
+    }
+
     struct DocumentApplications {
         private var editors: [DocumentIdentity: Set<ObjectIdentifier>] = [:]
 
@@ -109,8 +129,10 @@ final class PinkhaMiniAppsCoordinator {
             self?.routePendingReturns()
         }.store(in: &registration.subscriptions)
         NotificationCenter.default.publisher(for: UIScene.didActivateNotification)
-            .receive(on: DispatchQueue.main).sink { [weak self, weak editor] _ in
-                guard let editor else { return }
+            .receive(on: DispatchQueue.main).sink { [weak self, weak editor, weak registration] notification in
+                guard let editor, let scene = notification.object as? UIScene,
+                      scene === editor.viewIfLoaded?.window?.windowScene else { return }
+                registration?.checks.didActivate()
                 self?.consume(editor: editor)
                 self?.routePendingReturns()
             }.store(in: &registration.subscriptions)
@@ -289,6 +311,7 @@ final class PinkhaMiniAppsCoordinator {
 
     func consume(editor: EditorPageController, skipping: Set<UUID> = []) {
         guard lifetime.acceptsOperations, isCurrent(editor), isVisible(editor),
+              let registration = registrations[ObjectIdentifier(editor)],
               editor.viewModel.document.isOpened, editor.presentedViewController == nil,
               let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared"),
               let results = try? store.pendingResults(sourceAppID: PinkhaMiniAppsContext.sourceAppID)
@@ -298,6 +321,7 @@ final class PinkhaMiniAppsCoordinator {
             space: document.spaceId, object: document.objectId)
         for result in results {
             guard !skipping.contains(result.requestID), !applying.contains(result.requestID),
+                  !registration.checks.checked.contains(result.requestID),
                   let request = try? store.request(id: result.requestID),
                   let target = returnTarget(request), target.requestID == result.requestID,
                   matchesEditor(target, editor: editor)
@@ -317,7 +341,8 @@ final class PinkhaMiniAppsCoordinator {
                             }
                         }
                     }
-                    guard let editor, isVisible(editor) else { return }
+                    guard let editor, isVisible(editor), registrations[ObjectIdentifier(editor)] === registration else { return }
+                    var mode = ResultChecks.Mode.interactive
                     do {
                         try validate(lease, editor: editor, target: target)
                         if result.status == .cancelled ||
@@ -327,7 +352,10 @@ final class PinkhaMiniAppsCoordinator {
                         } else if result.status == .error || result.operation == .display || result.operation == .custom {
                             presentResult(result, request: request, target: target, store: store, editor: editor, lease: lease)
                         } else {
-                            if result.operation != request.operation {
+                            let journal = try PinkhaMiniAppsJournal(request: request)
+                            mode = registration.checks.begin(result.requestID, prior: try journal.load())
+                            guard mode != .skip else { return }
+                            if mode == .interactive, result.operation != request.operation {
                                 let confirmation = PinkhaMiniAppsConfirmation()
                                 confirmations[result.requestID] = confirmation
                                 defer { confirmations.removeValue(forKey: result.requestID) }
@@ -343,13 +371,12 @@ final class PinkhaMiniAppsCoordinator {
                                 try validate(lease, editor: editor, target: target)
                                 guard accepted else { return }
                             }
-                            // Preserve the native editor flush before applying the returned result.
-                            editor.view.endEditing(true)
+                            if mode == .interactive { editor.view.endEditing(true) }
                             let preserved = try await PinkhaMiniAppsResultApplier.apply(
-                                request: request, result: result, editor: editor, store: store,
+                                request: request, result: result, editor: editor, store: store, journal: journal,
                                 authorize: { try self.validate(lease, editor: editor, target: target) })
                             try validate(lease, editor: editor, target: target)
-                            if preserved { show(message: PinkhaMiniAppsStrings.sourceChanged, on: editor) }
+                            if mode == .interactive, preserved { show(message: PinkhaMiniAppsStrings.sourceChanged, on: editor) }
                         }
                         observeCallback("result-apply-returned", editor: editor, requestID: result.requestID)
                         reported.remove(result.requestID)
@@ -359,7 +386,7 @@ final class PinkhaMiniAppsCoordinator {
                     } catch {
                         observeCallback("result-apply-error", editor: editor, requestID: result.requestID,
                             details: ["errorType": String(reflecting: type(of: error))])
-                        if lifetime.isCurrent(lease), isCurrent(editor),
+                        if mode == .interactive, lifetime.isCurrent(lease), isCurrent(editor),
                            reported.insert(result.requestID).inserted { show(error: error, on: editor) }
                     }
                 }

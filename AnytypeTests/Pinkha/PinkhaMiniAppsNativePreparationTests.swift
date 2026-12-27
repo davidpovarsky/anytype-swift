@@ -836,7 +836,11 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         var writes = 0
         var readbacks: [String] = []
         var published: [String] = []
+        var queuedEvent: LocalEvent?
         var waits = 0
+        var waited = Duration.zero
+        var openRow: BlockInformation?
+        var flushDraftOnWait = false
         var cancelWait = false
 
         init(_ support: URL, replaceSelection: Bool = false) throws {
@@ -868,6 +872,7 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
             let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
             return try await PinkhaMiniAppsResultApplier.apply(request: request, result: result,
                 store: store, journal: journal, documentID: "document", validateContext: {},
+                openBlock: { _ in self.openRow ?? self.blocks.first },
                 nativeBlocks: {
                     if self.writes > 0, !self.readbacks.isEmpty {
                         return [.empty(id: "row", content: .text(.plain(self.readbacks.removeFirst(), contentType: .text)))]
@@ -882,11 +887,17 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
                     self.blocks.append(info)
                     return info.id
                 }, uploadFile: { _, _ in XCTFail("Unexpected file upload") },
-                publishText: { before, value in
-                    XCTAssertEqual(before.id, "row")
+                publishText: { event in
+                    self.queuedEvent = event
+                    guard case let .setTextIfUnchanged(id, _, _, value) = event else {
+                        return XCTFail("Expected a guarded text update")
+                    }
+                    XCTAssertEqual(id, "row")
                     self.published.append(value.text)
-                }, waitForReadback: { _ in
+                }, waitForReadback: { interval in
                     self.waits += 1
+                    self.waited += interval
+                    if self.flushDraftOnWait, let draft = self.openRow { self.blocks[0] = draft }
                     if self.cancelWait { throw CancellationError() }
                 })
         }
@@ -903,6 +914,87 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         }
     }
 
+    func testConfirmedTextChecksDraftAtEventDelivery() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let rows = InfoContainer()
+        let converter = LocalEventConverter(infoContainer: rows)
+        let original = doc.blocks[0]
+        rows.add(original)
+        try await doc.deliver(doc.enqueue())
+        let queued = try XCTUnwrap(doc.queuedEvent)
+        _ = converter.convert(.setText(blockId: "row", text: .init(text: "typing", marks: .init())))
+        XCTAssertTrue(converter.convert(queued).isEmpty)
+        XCTAssertEqual(rows.get(id: "row")?.textContent?.text, "typing")
+        rows.add(original)
+        XCTAssertEqual(converter.convert(queued), [.block(blockId: "row")])
+        XCTAssertEqual(rows.get(id: "row")?.textContent?.text, "aX")
+    }
+
+    func testBufferedDraftSettlesBeforePreservingItAndInsertingSeparately() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.openRow = .empty(id: "row", content: .text(.plain("typing", contentType: .text)))
+        doc.flushDraftOnWait = true
+        let preserved = try await doc.deliver(id)
+        XCTAssertTrue(preserved)
+        XCTAssertEqual(doc.waits, 1)
+        XCTAssertEqual(doc.texts, ["typing", "X"])
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testUnsettledDraftTimesOutWithoutDispatch() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.openRow = .empty(id: "row", content: .text(.plain("typing", contentType: .text)))
+        do {
+            try await doc.deliver(id)
+            XCTFail("An unflushed draft must block the write")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waited, .seconds(10))
+        XCTAssertEqual(doc.writes, 0)
+        XCTAssertEqual(try doc.pending(), [id])
+        doc.flushDraftOnWait = true
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.texts, ["typing", "X"])
+    }
+
+    func testCoordinatorChecksPendingDispatchQuietlyOncePerOpeningOrActivation() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support)
+        let id = try doc.enqueue()
+        var checks = PinkhaMiniAppsCoordinator.ResultChecks()
+        XCTAssertEqual(checks.begin(id, prior: nil), .interactive)
+        doc.openRow = doc.blocks.first
+        do {
+            try await doc.deliver(id, loseReply: true)
+            XCTFail("Expected lost reply")
+        } catch ProbeFailure.lostReply { }
+        let request = try XCTUnwrap(doc.store.request(id: id))
+        let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
+        let prior = try XCTUnwrap(journal.load())
+        XCTAssertEqual(checks.begin(id, prior: prior), .skip)
+        checks.didActivate()
+        XCTAssertEqual(checks.begin(id, prior: prior), .recovery)
+        XCTAssertEqual(checks.begin(id, prior: prior), .skip)
+        var reopened = PinkhaMiniAppsCoordinator.ResultChecks()
+        XCTAssertEqual(reopened.begin(id, prior: prior), .recovery)
+        XCTAssertEqual(reopened.begin(id, prior: prior), .skip)
+        XCTAssertEqual(reopened.begin(UUID(), prior: nil), .interactive)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.waits, 0)
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
     func testLateSelectionWritePublishesOnlyAfterExactReadback() async throws {
         let support = try supportDirectory()
         defer { try? FileManager.default.removeItem(at: support) }
@@ -911,6 +1003,7 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         doc.readbacks = Array(repeating: "ab", count: 10)
         try await doc.deliver(id)
         XCTAssertEqual(doc.waits, 10)
+        XCTAssertEqual(doc.waited, .seconds(8))
         XCTAssertEqual(doc.writes, 1)
         XCTAssertEqual(doc.published, ["aX"])
         XCTAssertEqual(try doc.pending(), [])
@@ -927,6 +1020,7 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
             XCTFail("Unconfirmed write acknowledged")
         } catch PinkhaMiniAppsError.resultNotSaved { }
         XCTAssertEqual(doc.waits, 12)
+        XCTAssertEqual(doc.waited, .seconds(10))
         do {
             try await doc.deliver(id)
             XCTFail("A pending write must not be resent")
