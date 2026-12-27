@@ -692,7 +692,7 @@ final class PinkhaAuthoringController: ObservableObject {
                 } catch is CancellationError {
                     // A newer navigation or retired editor owns the next action.
                 } catch {
-                    guard generation == self.navigationGeneration else { return }
+                    guard generation == self.navigationGeneration, editor.pinkhaJump == jump else { return }
                     self.showNativeMessage(PinkhaAuthoringMessages.message(for: error))
                 }
             }

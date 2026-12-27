@@ -95,6 +95,13 @@ enum PinkhaNativeSourceLocations {
             let editor = try context.validate()
             guard editor === expectedEditor else { throw Failure.changed }
             let jump = editor.beginPinkhaJump()
+            try await editor.whileLatestPinkhaJump(jump) {
+                try await openLatest(editor: editor, jump: jump, validateAction: validateAction)
+            }
+        }
+
+        private func openLatest(editor: EditorPageController, jump: UInt64,
+                                validateAction: @escaping @MainActor () throws -> Void) async throws {
             let uncovered = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered) {
                 try validateAction()
                 try validateSession(self.original.session, in: self.context)

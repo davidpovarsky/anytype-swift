@@ -25,6 +25,19 @@ final class SharedSemanticSourceLinkTests: XCTestCase {
             spaceId: "space", objectId: "document", scope: .document)).isEmpty)
     }
 
+    /// Finding the marked words takes a moment. A jump made meanwhile must keep the Sources screen closed.
+    func testSourcesStayClosedWhenANewerRequestCameWhileTheMarkedWordsWereFound() async throws {
+        let fixture = try SemanticSourceFixture()
+        do {
+            try await fixture.session.presentSemanticAnchorSources(fixture.anchor) { throw CancellationError() }
+            XCTFail("An older request opened the Sources screen.")
+        } catch is CancellationError {}
+        XCTAssertEqual(fixture.resolveCount, 1)
+        XCTAssertFalse(fixture.session.isSearchPresented)
+        try await fixture.session.presentSemanticAnchorSources(fixture.anchor)
+        XCTAssertTrue(fixture.session.isSearchPresented)
+    }
+
     func testMissingAmbiguousAndForeignAnchorsCannotWriteOrFallBackToDocumentSources() async throws {
         for variant in ["missing", "ambiguous", "foreign"] {
             let fixture = try SemanticSourceFixture()
