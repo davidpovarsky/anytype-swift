@@ -87,6 +87,8 @@ struct UnifiedSearchView: View {
             VStack(spacing: 0) {
                 if model.chips.isNotEmpty {
                     UnifiedSearchChipsRowView(chips: model.chips, glassNamespace: glassNamespace) {
+                        // The chips are reachable while the tip shows, and their results must not stay behind it.
+                        model.dismissOnboarding()
                         model.onChipTap($0)
                     }
                 }

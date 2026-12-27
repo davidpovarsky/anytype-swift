@@ -68,10 +68,12 @@ final class HomepageSettingsPickerViewModel {
                 excludedIds: [],
                 spaceId: spaceId
             ).filter { !$0.isArchivedOrDeleted }
+            // Built-in types are shown by translated names, which the engine does not search.
+            let shown = await HomePickerNames.adding(to: results, for: query, spaceId: spaceId)
             guard !Task.isCancelled,
                   currentSearchID == searchID,
                   searchText == query else { return }
-            objects = results
+            objects = shown
             isSearchCompleted = true
         } catch is CancellationError {
             // Ignore

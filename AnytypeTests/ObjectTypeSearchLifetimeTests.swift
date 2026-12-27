@@ -821,7 +821,11 @@ final class ObjectTypeSelectorControlledProvider: ObjectTypeProviderProtocol, @u
     private let defaultType: ObjectType
     private var failDefault = false
     private var reads: [String] = []
-    init(defaultType: ObjectType) { self.defaultType = defaultType }
+    private let types: [ObjectType]
+    init(defaultType: ObjectType, types: [ObjectType] = []) {
+        self.defaultType = defaultType
+        self.types = types
+    }
 
     var syncPublisher: AnyPublisher<Void, Never> { Empty().eraseToAnyPublisher() }
     var defaultReadSpaces: [String] {
@@ -854,7 +858,7 @@ final class ObjectTypeSelectorControlledProvider: ObjectTypeProviderProtocol, @u
     func objectType(uniqueKey: ObjectTypeUniqueKey, spaceId: String) throws -> ObjectType {
         throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
     }
-    func objectTypes(spaceId: String) -> [ObjectType] { [] }
+    func objectTypes(spaceId: String) -> [ObjectType] { types }
     func deletedObjectType(id: String) -> ObjectType {
         XCTFail("Unexpected deleted type lookup")
         return defaultType

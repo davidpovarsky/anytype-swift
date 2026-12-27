@@ -116,9 +116,3 @@ struct HomepageSettingsPickerView: View {
         }
     }
 }
-
-extension ObjectDetails {
-    var homePickerTitle: String {
-        resolvedLayoutValue == .objectType ? pluralDisplayTitle : name.withPlaceholder
-    }
-}

@@ -155,6 +155,31 @@ struct SimpleTableTextPersistenceTests {
         #expect(!fixture.handler.hasPendingTextChanges)
     }
 
+    @Test("Return does not take the caret back after writing began elsewhere during the save")
+    func caretElsewhereWinsOverReturn() async throws {
+        let entered = SimpleTableTextGate()
+        let release = SimpleTableTextGate()
+        var keys = 0
+        let fixture = SimpleTableTextFixture(onKeyboardAction: { keys += 1 })
+        fixture.nativeWrite = { _, _ in
+            entered.open()
+            await release.wait()
+        }
+        let input = UITextView()
+        input.attributedText = NSAttributedString(string: "before return")
+        let actions = fixture.handler.textBlockActions()
+        actions.textViewDidChangeText(input)
+        await entered.wait()
+        actions.handleKeyboardAction(.enterForEmpty, input)
+        NotificationCenter.default.post(name: UITextView.textDidBeginEditingNotification, object: UITextView())
+        release.open()
+        for _ in 0..<50 where fixture.handler.hasPendingTextChanges { try await Task.sleep(for: .milliseconds(10)) }
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(!fixture.handler.hasPendingTextChanges)
+        #expect(keys == 0)
+        #expect(fixture.writes.map(\.value.text) == ["before return"])
+    }
+
     @Test("Explicit replacements claim dirty ownership before publishing their live value",
           .tags(.pinkhaSDK06Pending23), arguments: [false, true])
     func replacementClaimsPendingOwnershipBeforePublication(asyncEntry: Bool) async throws {

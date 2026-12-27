@@ -41,14 +41,39 @@ struct SimpleTableNewCellFocusTests {
 
     @Test("A failed fill also stops a request that the new cell already took")
     func failureStopsATakenRequest() async {
+        var taken: BlockFocus?
         let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
         await #expect(throws: CancellationError.self) {
             try await cursor.focusNewRow(cellID) {
-                #expect(cursor.consumeBlockFocus(for: cellID) != nil)
+                taken = cursor.consumeBlockFocus(for: cellID)
                 throw CancellationError()
             }
         }
-        #expect(cursor.focusRequestId == nil)
+        #expect(taken != nil && cursor.focusRequestId != taken?.requestId)
+    }
+
+    @Test("Writing elsewhere first gives up the request", arguments: [false, true])
+    func anotherCaretWins(alreadyTaken: Bool) async throws {
+        let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
+        var taken: BlockFocus?
+        try await cursor.focusNewRow(cellID) {
+            if alreadyTaken { taken = cursor.consumeBlockFocus(for: cellID) }
+            NotificationCenter.default.post(name: UITextView.textDidBeginEditingNotification, object: UITextView())
+        }
+        #expect(cursor.blockFocus == nil)
+        #expect(cursor.consumeBlockFocus(for: cellID) == nil)
+        #expect((taken != nil) == alreadyTaken)
+        if let taken { #expect(cursor.focusRequestId != taken.requestId) }
+    }
+
+    @Test("A caret that starts elsewhere is told apart from the cell that is being saved")
+    func watchIgnoresItsOwnCell() {
+        let cell = UITextView()
+        let watch = EditorCaretMoveWatch(from: cell)
+        NotificationCenter.default.post(name: UITextView.textDidBeginEditingNotification, object: cell)
+        #expect(!watch.didMove)
+        NotificationCenter.default.post(name: UITextView.textDidBeginEditingNotification, object: UITextView())
+        #expect(watch.didMove)
     }
 
     @Test("Measuring the table leaves the request for the cell that is shown")

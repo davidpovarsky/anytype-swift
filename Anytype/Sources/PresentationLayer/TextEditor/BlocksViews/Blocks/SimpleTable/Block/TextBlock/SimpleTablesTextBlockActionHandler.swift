@@ -338,9 +338,11 @@ final class SimpleTablesTextBlockActionHandler: TextBlockActionHandlerProtocol, 
         }
         let owner = textOwner
         enqueueTextChange(textView: textView, allowDeferral: false)
+        // In a table these keys only move the caret, so a tap elsewhere during the save wins.
+        let caret = EditorCaretMoveWatch(from: textView)
         Task { @MainActor in
             try await textEditQueue.drain()
-            guard textOwner == owner else { return }
+            guard textOwner == owner, !caret.didMove else { return }
             onKeyboardAction(action)
         }
     }

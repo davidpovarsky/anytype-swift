@@ -259,6 +259,39 @@ final class HomepageSettingsPickerSearchLifetimeTests: XCTestCase {
         }
     }
 
+    /// The engine knows a built-in type only by its stored name, not by the name on the screen.
+    func testTypeIsAlsoFoundByTheNameItShows() async throws {
+        try await withFixture { fixture in
+            let task = ObjectDetails(id: "task", values: [
+                BundledPropertyKey.name.rawValue: "Task".protobufValue,
+                BundledPropertyKey.pluralName.rawValue: "Tasks".protobufValue,
+                BundledPropertyKey.uniqueKey.rawValue: "ot-task".protobufValue,
+                BundledPropertyKey.resolvedLayout.rawValue: DetailsLayout.objectType.rawValue.protobufValue
+            ])
+            let type = ObjectType(details: task)
+            Container.shared.objectTypeProvider.register {
+                ObjectTypeSelectorControlledProvider(defaultType: type, types: [type])
+            }
+            let found = fixture.details("found")
+            let attempt = fixture.startSearch(task.homePickerTitle)
+            _ = try await fixture.waitForRequest(at: 0)
+            try await fixture.middle.complete(0, with: [found])
+            _ = try await fixture.waitForRequest(at: 1)
+            try await fixture.middle.complete(1, with: [task])
+            try await fixture.waitForSearch(attempt)
+            XCTAssertEqual(fixture.model.objects, [found, task])
+
+            // When the types cannot be read, the engine's results stay.
+            let second = fixture.startSearch(task.homePickerTitle)
+            _ = try await fixture.waitForRequest(at: 2)
+            try await fixture.middle.complete(2, with: [found])
+            _ = try await fixture.waitForRequest(at: 3)
+            try await fixture.middle.fail(3)
+            try await fixture.waitForSearch(second)
+            XCTAssertEqual(fixture.model.objects, [found])
+        }
+    }
+
     private func withFixture(
         _ body: @MainActor (HomepageSearchLifetimeFixture) async throws -> Void
     ) async throws {
