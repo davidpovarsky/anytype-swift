@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import iTorahAccountKit
 import Security
 import SharedSettingsKit
 import SwiftUI
@@ -19,16 +20,9 @@ enum ITorahHostBinding {
 
     private struct Snapshot: Decodable {
         let activeSubject: String?
-        let sessions: [Session]
-        struct Session: Decodable {
-            let account: Account
-            let sessionToken: String
-        }
-        struct Account: Decodable {
-            let subject: String
-            let username: String
-            let display_name: String
-        }
+        // AccountKit's normal sign-in flow may select the first saved session.
+        // External credentials require a unique, explicit selection from the scoped snapshot.
+        let sessions: [ITorahAccountSession]
     }
 
     static func resolve(_ data: Data, selection: String) -> State {
@@ -38,7 +32,7 @@ enum ITorahHostBinding {
         guard matches.count == 1, let session = matches.first,
               !session.sessionToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .unavailable }
         let digest = Data(SHA256.hash(data: Data(active.utf8))).base64EncodedString()
-        let name = session.account.display_name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = session.account.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let identity = Identity(fingerprint: digest, label: name.isEmpty ? session.account.username : name)
         return digest == selection ? .linked(identity) : .candidate(identity)
     }
