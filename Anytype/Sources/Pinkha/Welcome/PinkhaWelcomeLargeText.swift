@@ -12,6 +12,15 @@ extension View {
             .layoutPriority(1)
     }
 
+    /// Keep the spacers where everything fits. On a short phone the terms can otherwise fall off the bottom.
+    func welcomeLayoutAtLargeText() -> some View {
+        ViewThatFits(in: .vertical) {
+            self
+            ScrollView { self }
+        }
+        .environment(\.pinkhaWelcomeButtons, true)
+    }
+
     /// The original's circle, `authOverlayCircle`, where there is room for it.
     func welcomeCircle(show: Bool) -> some View {
         modifier(PinkhaWelcomeCircle(show: show))

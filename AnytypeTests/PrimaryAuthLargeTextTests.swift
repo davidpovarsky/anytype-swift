@@ -3,7 +3,7 @@ import Testing
 import UIKit
 @testable import Anytype
 
-/// The welcome headline was cut to its first word at the largest text size, with the circle over its letters.
+/// The headline and both welcome actions must keep all their lines under height pressure.
 @MainActor
 struct PrimaryAuthLargeTextTests {
 
@@ -11,6 +11,38 @@ struct PrimaryAuthLargeTextTests {
         for size in DynamicTypeSize.allCases {
             #expect(PinkhaWelcomeCircle.isVisible(show: true, textSize: size) == !size.isAccessibilitySize)
             #expect(!PinkhaWelcomeCircle.isVisible(show: false, textSize: size))
+        }
+    }
+
+    @Test func welcomeButtonsFitTheirFullLabels() throws {
+        let actions: [(String, StandardButtonStyle)] = [
+            ("I am new here", .primaryLarge), ("I already have a key", .secondaryLarge),
+            ("אני חדש כאן", .primaryLarge), ("כבר יש לי מפתח", .secondaryLarge)
+        ]
+        for (title, style) in actions {
+            let config = style.config
+            for width: CGFloat in [335, 362] {
+                let button = StandardButton(title, style: style, action: {})
+                for size in DynamicTypeSize.allCases {
+                    let label = AnytypeText(title, style: config.textFont)
+                        .padding(.horizontal, config.horizontalPadding)
+                        .environment(\.dynamicTypeSize, size)
+                    let reference = ImageRenderer(content: label)
+                    reference.proposedSize = ProposedViewSize(width: width, height: nil)
+                    let fullHeight = try #require(reference.uiImage).size.height
+
+                    // Propose the old height to catch a frame that still clips a wrapping label.
+                    let renderer = ImageRenderer(content: button
+                        .environment(\.pinkhaWelcomeButtons, true)
+                        .environment(\.dynamicTypeSize, size))
+                    renderer.proposedSize = ProposedViewSize(width: width, height: config.height)
+                    let height = try #require(renderer.uiImage).size.height
+                    #expect(height >= fullHeight + 16, "\(title), \(width), \(size)")
+                    if !size.isAccessibilitySize {
+                        #expect(height == CGFloat(config.height), "\(title), \(size), \(height)")
+                    }
+                }
+            }
         }
     }
 

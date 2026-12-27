@@ -246,3 +246,11 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Unchanged:** the original components, and everything at the ordinary text sizes, the circle included.
 - **Rejected:** `minimumScaleFactor`, which shrinks before it wraps and made the largest sizes smaller than the middle ones. Scrolling the whole screen, which pushed the two buttons out of sight. Also drawing the circle behind the text: the navigation stack's background would cover it.
 - **Guard:** `PrimaryAuthLargeTextTests`.
+
+## 2026-12-27 — Welcome buttons at large text sizes
+
+- At AX5 the 52-point frame cut “I already have a key” short on iPhone 16 Pro. Both English labels were cut short on iPhone SE, and the Hebrew letters could touch the edge.
+- Only the welcome screen opts into `PinkhaWelcomeButtonFrame`. The original height is a minimum. The full label and its vertical padding must resist compression together, inside the button's background and border.
+- `PinkhaWelcomeLargeText` keeps the original layout when it fits and allows scrolling only on overflow. Keep the headline cap, terms and circle rules above.
+- Rejected shrinking the type and adding padding outside the button. Outer padding cannot enlarge its clipped shape.
+- After an upstream merge, check the marked calls in `PrimaryAuthView.swift` and `StandardButton.swift`, run `PrimaryAuthLargeTextTests` and scroll to the terms on iPhone SE in English at AX5.

@@ -94,7 +94,7 @@ public struct StandardButton: View {
         .if(style.config.stretchSize) {
             $0.frame(minWidth: 0, maxWidth: .infinity)
         }
-        .frame(height: style.config.height)
+        .modifier(PinkhaWelcomeButtonFrame(height: style.config.height)) // Fork: PinkhaWelcomeLargeText.
         .background(background(style: colorConfigStyle))
         .clipShape(VariableRoundedRectangle(radius: style.config.radius, corners: corners))
         .ifLet(colorConfigStyle.borderColor) { view, borderColor in

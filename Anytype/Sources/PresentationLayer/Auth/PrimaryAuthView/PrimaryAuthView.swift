@@ -42,6 +42,7 @@ struct PrimaryAuthView: View {
             .padding(.horizontal, 20)
         }
         .fitIPadToReadableContentGuide()
+        .welcomeLayoutAtLargeText() // Fork: PinkhaWelcomeLargeText.
     }
 
     private var greetings: some View {
