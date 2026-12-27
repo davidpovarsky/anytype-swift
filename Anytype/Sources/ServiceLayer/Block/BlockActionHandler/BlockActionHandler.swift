@@ -3,6 +3,7 @@ import Services
 import Combine
 import AnytypeCore
 import ProtobufMessages
+import SwiftProtobuf
 
 /// A row that already captured its visible draft before its outer queue uses
 /// this internal route. Re-observing that older value could replace a newer
@@ -350,6 +351,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
 
     func changeText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        EditorTextSave.edits.send((document.objectId, blockId, EditorTextSave.origin))
         try await changeText(text, blockId: blockId, observeDraft: true)
     }
 
@@ -358,6 +360,26 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
         }
         try await changeText(text, blockId: blockId, observeDraft: false)
+    }
+
+    func saveReleasedText(_ value: MiddlewareString, blockId: String, recovery: EditorTextSave) async throws {
+        guard localTextDrafts == nil, nativeTextWrites[blockId] == nil,
+              unacknowledgedNativeText[blockId] == nil else { throw CancellationError() }
+        let writeID = UUID()
+        let task = Task<Void, any Error> { @MainActor [self] in
+            defer {
+                if nativeTextWrites[blockId]?.id == writeID { nativeTextWrites.removeValue(forKey: blockId) }
+            }
+            guard let before = recovery.checkedText() else { throw CancellationError() }
+            try await service.setText(contextId: document.objectId, blockId: blockId, middlewareString: value)
+            guard let current = recovery.checkedText(matching: before) else { return }
+            await localEvents.send(contextId: document.objectId, localEvents: [
+                .setTextIfUnchanged(blockId: blockId, expectedText: current.text,
+                                    expectedMarks: try current.marks.serializedData(), text: value)
+            ])
+        }
+        nativeTextWrites[blockId] = NativeTextWrite(id: writeID, value: value, task: task)
+        try await task.value
     }
 
     private func changeText(_ text: SafeNSAttributedString, blockId: String,

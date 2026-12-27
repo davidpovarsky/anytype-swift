@@ -22,6 +22,7 @@ final class UndoRedoViewModel {
 
     func undo() async throws {
         do {
+            EditorTextSave.historyWillChange(objectId)
             try await objectActionsService.undo(objectId: objectId)
             AnytypeAnalytics.instance().logUndo(resultType: .true)
         } catch let error as ObjectActionsServiceError {
@@ -32,6 +33,7 @@ final class UndoRedoViewModel {
 
     func redo() async throws {
         do {
+            EditorTextSave.historyWillChange(objectId)
             try await objectActionsService.redo(objectId: objectId)
             AnytypeAnalytics.instance().logRedo(resultType: .true)
         } catch let error as ObjectActionsServiceError {

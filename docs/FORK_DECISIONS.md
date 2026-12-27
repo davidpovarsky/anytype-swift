@@ -236,3 +236,18 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — Final edit after a row is released
+
+- The queued write saw a nil weak handler and dropped the last edit. Only then may the queue submit its newest text once after a successful save, including a committed first fill on the replacement ID. Live dispatch stays unchanged.
+- Check the open, editable document, block, parent, position, exact text and unordered marks against the acknowledged value or the original while the event is pending. Other local typing and editor Undo or Redo invalidate the check. Send directly to Heart, then publish conditionally against the checked value. Optimistic publication could hide a peer edit or leave unsaved text and a retry marker.
+- Rejected the local-only draft registry and container entry identities. They excluded synced accounts, retained abandoned drafts and rejected identical echoes. Refusal or failure can still lose text. Value checks miss identical delete/recreate or move-away-and-back cycles and an Undo by another route restoring the identical value. The ordinary race between checking and native execution remains.
+- Guards in `EditorFastTypingTests` include `releasedRowDuringRunningSave`, `releaseTiming`, `successfulFirstFill`, `releasedRowConflict` and `dismissedPlaceholderDoesNotRecreate`.
+- **Still to check in the app:** a new live row submitting unchanged text while recovery is being saved may send it once more, and an acknowledgement arriving during the recovery save can leave the older text on screen until the next event, although Heart holds the newer one.
+
+## 2026-12-27 — Queued text after a failed first fill remains open
+
+- Rollback resets queue ownership and can drop letters behind the failed replacement. Keep the reset to protect fresh typing, peer edits and Undo.
+- The first attempt tracked drafts and changed rollback identity checks. It could strand a recycled row on an unaccepted ID or replay stale typing over a programmatic replacement.
+- The second attempt reset and requeued a replacement. An extra reset could drop a surviving handler’s edit. A collection view could also redraw the empty block and preserve that empty buffer over the recovered text, letting the next key erase it.
+- Keep `firstFillWithQueuedSuffix` opt-in with its original assertions. The next attempt needs a simulator with a real collection view to check rollback, redraw and the next key.

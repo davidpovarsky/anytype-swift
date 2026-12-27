@@ -646,7 +646,8 @@ extension EditorPageViewModel {
             alertModel: .undoAlertModel(
                 undoAction: { [weak self] in
                     guard let self = self else { return }
-                    Task {
+                    Task { @MainActor in
+                        EditorTextSave.historyWillChange(self.document.objectId)
                         try await self.objectActionsService.undo(objectId: self.document.objectId)
                     }
                 }

@@ -91,6 +91,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // block): their resumed continuation must not act on the forked (deleted) id.
     private var emptyBlockFork: Task<Void, any Error>?
     private var forkGeneration = 0
+    private let editOwner = UUID()
+    // The queued successor keeps this available between writes, even if another key supersedes it.
+    private weak var saving: EditorTextSave?
     let textEditQueue = PinkhaSerialTextEditQueue()
     private(set) weak var queuedText: NSAttributedString?
     private var merging = false
@@ -278,11 +281,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         }
         info = replacement
         let generation = forkGeneration
+        let save = localTextDrafts == nil ? EditorTextSave(document, replacement, editOwner, replacing: oldInfo.id) : nil
+        saving = save
         let task = Task { try await actionHandler.replaceEmptyBlock(replacement: replacement, replacingBlockId: oldInfo.id) }
         emptyBlockFork = task
         do {
             try await task.value
             guard generation == forkGeneration else { throw CancellationError() }
+            save?.acknowledged = middlewareString
             return true
         } catch {
             anytypeAssertionFailure("Empty block identity fork failed", info: ["error": error.localizedDescription])
@@ -970,9 +976,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// Capture the real native base before either of the original serial queues
     /// can suspend. Legacy Heart rows retain their existing identity-fork flow.
     /// A failed admission remains a dirty queued error; it never dispatches.
-    private func captureTextDraft(_ text: SafeNSAttributedString) -> Result<String?, any Error> {
+    private func captureTextDraft(_ text: SafeNSAttributedString, defocus: Bool = false) -> Result<String?, any Error> {
         queuedText = text.value
-        guard let localTextDrafts else { return .success(nil) }
+        guard let localTextDrafts else {
+            EditorTextSave.edits.send((document.objectId, info.id, editOwner))
+            if !defocus || saving?.latest == nil { saving?.record(text, blockId: info.id) }
+            return .success(nil)
+        }
         return Result {
             let blockID = info.id
             try localTextDrafts.textWillEnqueue(contextId: document.objectId,
@@ -999,7 +1009,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             }
             try await capturedHandler.changeCapturedText(text, blockId: blockID)
         } else {
-            try await actionHandler.changeText(text, blockId: info.id)
+            let save = virtualBlockSession == nil ? document.infoContainer.get(id: info.id).map {
+                EditorTextSave(document, $0, editOwner)
+            } : nil
+            saving = save
+            try await EditorTextSave.$origin.withValue(editOwner) {
+                try await actionHandler.changeText(text, blockId: info.id)
+            }
+            save?.savedText = text
         }
     }
 
@@ -1032,9 +1049,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         let text = textView.attributedText.sendable()
         let caret = textView.selectedRange
         let hasMarkedText = textView.markedTextRange != nil
-        let draft = captureTextDraft(text)
-        textEditQueue.enqueue { [weak self] in
-            guard let self else { return false }
+        let draft = captureTextDraft(text, defocus: !allowDeferral)
+        if hasMarkedText || isVirtualUnmaterialized { saving?.latest = nil }
+        if case .search = accessoryState { saving?.latest = nil }
+        textEditQueue.enqueue { [weak self, previous = saving, actionHandler] in
+            guard let self else { return try await previous?.submit(through: actionHandler) ?? false }
             try validateCapturedTextDraft(draft)
             if localTextDrafts != nil, allowDeferral, hasMarkedText { return false }
             let generation = forkGeneration
@@ -1244,8 +1263,8 @@ extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccesso
             return task
         }
         let draft = captureTextDraft(attributedString)
-        let task = textEditQueue.enqueue { [weak self] in
-            guard let self else { return false }
+        let task = textEditQueue.enqueue { [weak self, previous = saving, actionHandler] in
+            guard let self else { return try await previous?.submit(through: actionHandler) ?? false }
             try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: endOfTextFocus(attributedString.value)) { return true }
             try await dispatchCapturedText(attributedString, capture: draft)
@@ -1265,8 +1284,8 @@ extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccesso
     func changeText(attributedString: SafeNSAttributedString) {
         if refuseUncapturedMutation("textWithoutCapturedSelectionAndIME") { return }
         let draft = captureTextDraft(attributedString)
-        textEditQueue.enqueue { [weak self] in
-            guard let self else { return false }
+        textEditQueue.enqueue { [weak self, previous = saving, actionHandler] in
+            guard let self else { return try await previous?.submit(through: actionHandler) ?? false }
             try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: nil) { return true }
             try await dispatchCapturedText(attributedString, capture: draft)
@@ -1402,5 +1421,94 @@ extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccesso
             guard forkGeneration == generation else { return }
             reconfigureLiveBlock(info.id)
         }
+    }
+}
+
+// Lives only through the running save and its queued successor. Undo has only an object ID.
+@MainActor
+final class EditorTextSave {
+    static let edits = PassthroughSubject<(String, String?, UUID?), Never>()
+    @TaskLocal static var origin: UUID?
+    private let document: any BaseDocumentProtocol
+    private let base: BlockInformation
+    private let siblings: [String]?
+    private let replacedID: String?
+    private let token: EditorDocumentWriteLifetime.Token?
+    private var observation: AnyCancellable?
+    private var invalid = false
+    private var sawChange = false
+    var latest: SafeNSAttributedString?
+    var savedText: SafeNSAttributedString?
+    var acknowledged: MiddlewareString?
+
+    static func historyWillChange(_ objectId: String) {
+        edits.send((objectId, nil, nil))
+    }
+
+    init(_ document: any BaseDocumentProtocol, _ base: BlockInformation, _ owner: UUID, replacing id: String? = nil) {
+        self.document = document
+        self.base = base
+        siblings = base.configurationData.parentId.flatMap { document.infoContainer.get(id: $0)?.childrenIds }
+        replacedID = id
+        token = (document as? any EditorDocumentWriteLifetimeProviding)?.editorWriteLifetime.token()
+        invalid = !editable
+        observation = Self.edits.filter { [object = document.objectId] context, block, row in
+            context == object && row != owner && (block == nil || block == base.id || block == id)
+        }.sink { [weak self] _ in self?.invalid = true }
+    }
+
+    private var editable: Bool {
+        let lifetime = (document as? any EditorDocumentWriteLifetimeProviding)?.editorWriteLifetime
+        if let lifetime, token == nil || lifetime.token() != token { return false }
+        return document.isOpened && document.mode.isHandling && !document.isLocked && document.permissions.canEditBlocks
+    }
+
+    func record(_ text: SafeNSAttributedString, blockId: String) {
+        if blockId != base.id { invalid = true }
+        if !sawChange, let current = document.infoContainer.get(id: base.id)?.textContent,
+           let original = base.textContent {
+            sawChange = !MiddlewareString(current).matches(MiddlewareString(original))
+        }
+        latest = text
+    }
+
+    func checkedText(matching checked: MiddlewareString? = nil) -> MiddlewareString? {
+        guard !invalid, editable, let acknowledged, let now = document.infoContainer.get(id: base.id),
+              case var .text(expected) = base.content, case let .text(actual) = now.content else { return nil }
+        if let parent = base.configurationData.parentId {
+            guard let siblings, siblings.contains(replacedID ?? base.id),
+                  let children = document.infoContainer.get(id: parent)?.childrenIds else { return nil }
+            // The parent event can trail a successful replacement.
+            if children != siblings {
+                guard let replacedID, children == siblings.map({ $0 == replacedID ? base.id : $0 }) else { return nil }
+            }
+        }
+        let current = MiddlewareString(actual)
+        if let checked, !current.matches(checked) { return nil }
+        guard current.matches(acknowledged) || (!sawChange && current.matches(MiddlewareString(expected))) else { return nil }
+        expected.text = actual.text
+        expected.marks = actual.marks
+        return now == base.updated(content: .text(expected)) ? current : nil
+    }
+
+    func submit(through writer: any BlockActionHandlerProtocol) async throws -> Bool {
+        guard let latest, let writer = writer as? BlockActionHandler else { return false }
+        self.latest = nil
+        if let savedText { acknowledged = AttributedTextConverter.asMiddleware(attributedText: savedText.value) }
+        guard let acknowledged, checkedText() != nil else { return false }
+        let value = AttributedTextConverter.asMiddleware(attributedText: latest.value)
+        if value.matches(acknowledged) { return true }
+        try await writer.saveReleasedText(value, blockId: base.id, recovery: self)
+        return true
+    }
+}
+
+private extension MiddlewareString {
+    init(_ content: BlockText) {
+        self.init(text: content.text, marks: content.marks)
+    }
+
+    func matches(_ other: MiddlewareString) -> Bool {
+        text.utf8.elementsEqual(other.text.utf8) && Set(marks.marks) == Set(other.marks.marks)
     }
 }

@@ -3,6 +3,7 @@ import Combine
 import ProtobufMessages
 import PinkhaKit
 import Services
+import SwiftProtobuf
 import Testing
 import UIKit
 @testable import Anytype
@@ -140,7 +141,8 @@ struct EditorFastTypingTests {
 
     func makeHandler(document: some BaseDocumentProtocol, info: BlockInformation, service: BlockActionServiceMock,
                      cursor: EditorCursorManager, writer: BlockActionHandler, markup: BlockMarkupChanger,
-                     typeAhead: EditorTypeAhead, rebinder: BlockForkRebinder? = nil) -> TextBlockActionHandler {
+                     typeAhead: EditorTypeAhead, rebinder: BlockForkRebinder? = nil,
+                     virtual: (any VirtualTrailingBlockSessionProtocol)? = nil) -> TextBlockActionHandler {
         let router = EditorRouter(viewController: UIViewController(), document: document, output: nil)
         let slash = SlashMenuActionHandler(document: document, actionHandler: writer, router: router,
             cursorManager: cursor, mediaBlockActionsProvider: MediaBlockActionsProvider(handler: writer, router: router))
@@ -155,6 +157,7 @@ struct EditorFastTypingTests {
             actionHandler: writer, pasteboardService: nil, markdownListener: MarkdownListenerImpl(internalListeners: []),
             collectionController: collection, cursorManager: cursor, accessoryViewStateManager: TypingAccessory(),
             keyboardHandler: keyboard, markupChanger: markup, slashMenuActionHandler: slash, openLinkToObject: { _ in },
+            virtualBlockSession: virtual,
             rebindForkedBlock: { [weak rebinder] in rebinder?.rebind(oldInfo: $0, to: $1) ?? false },
             rollbackForkedBlockRebind: { [weak rebinder] in rebinder?.rollbackFailedFork(replacementId: $0, oldId: $1) },
             typeAhead: typeAhead)
@@ -345,6 +348,97 @@ extension EditorFastTypingTests {
         #expect(!queue.hasPendingChanges)
     }
 
+    @Test("Successful first fill sends only the newest suffix to the replacement",
+          .enabled(if: FeatureFlags.forkEmptyBlockOnFill), arguments: [true, false])
+    func successfulFirstFill(releaseRow: Bool) async throws {
+        let original = BlockInformation.empty(id: "old", content: .text(.empty(contentType: .text)))
+            .updated(metadata: .init(parentId: "parent", backgroundColor: nil))
+        let parent = BlockInformation.empty(id: "parent", content: .smartblock(.init(style: .page)))
+        let container = InfoContainer()
+        container.add(parent.updated(childrenIds: [original.id]))
+        container.add(original)
+        let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
+        document.mockInfoContainer = container
+        document.mockPermissions.canEditBlocks = true
+        let subscription = await observeLocalText(document.objectId, container)
+        defer { subscription.cancel() }
+        let service = BlockActionServiceMock()
+        let markup = BlockMarkupChanger()
+        let writer = BlockActionHandler(document: document, markupChanger: markup, service: service)
+        let subjects = FocusSubjectsHolder()
+        let cursor = EditorCursorManager(focusSubjectHolder: subjects)
+        let models = EditorMainItemModelsHolder()
+        let rebinder = BlockForkRebinder(modelsHolder: models, rowIdentityMap: BlockRowIdentityMap(),
+            infoContainer: container, focusSubjectHolder: subjects, cursorManager: cursor,
+            collectionController: EditorBlockCollectionController(viewInput: nil))
+        var handler: TextBlockActionHandler? = makeHandler(document: document, info: original, service: service,
+            cursor: cursor, writer: writer, markup: markup, typeAhead: EditorTypeAhead(), rebinder: rebinder)
+        var model: TextBlockViewModel? = TextBlockViewModel(document: document,
+            blockInformationProvider: BlockModelInfomationProvider(document: document, info: original),
+            actionHandler: try #require(handler), cursorManager: cursor, rowIdentity: original.id)
+        handler?.viewModel = model
+        // An unlisted live model makes the rebinder decline.
+        if releaseRow { models.items = [.block(try #require(model))] }
+        weak var released = handler
+        weak var binding = model
+        let queue = try pendingQueue(#require(handler))
+        let first = PausedTextSaves()
+        defer {
+            first.release()
+            withExtendedLifetime((rebinder, model, handler)) {}
+        }
+        var writes = [String]()
+        service.onReplaceBlock = { replacement, target in
+            #expect(target == original.id)
+            #expect(replacement.textContent?.text == "X")
+            try await first.accept(replacement.id)
+            container.remove(id: original.id)
+            container.add(parent.updated(childrenIds: [replacement.id]))
+            container.add(replacement)
+            return replacement.id
+        }
+        service.onSetText = { _, id, value in
+            #expect(first.saved == [id])
+            if releaseRow { #expect(container.get(id: id)?.textContent?.text == "X") }
+            writes.append(value.text)
+        }
+        let input = UITextView()
+        input.text = "X"
+        handler?.textBlockActions().textViewDidChangeText(input)
+        try await first.wait { first.isPaused }
+        let minted = try #require(handler?.info.id)
+        try #require(minted != original.id)
+        #expect(model?.info.id == (releaseRow ? minted : original.id))
+        for text in ["XY", "XYZ"] {
+            input.text = text
+            handler?.textBlockActions().textViewDidChangeText(input)
+        }
+        if releaseRow {
+            models.items = []
+            model = nil
+            handler = nil
+            try #require(binding == nil)
+        }
+        first.release()
+        try await queue.drain()
+        #expect((released == nil) == releaseRow)
+        #expect(first.saved == [minted])
+        #expect(writes == ["XYZ"])
+        #expect(container.get(id: minted)?.textContent?.text == "XYZ")
+        #expect(!queue.hasPendingChanges)
+    }
+
+    private func observeLocalText(_ objectId: String, _ container: InfoContainer, delayed: Bool = false) async -> AnyCancellable {
+        await EventBunchSubscribtion.default.addHandlerAwaiting { events in
+            guard events.contextId == objectId else { return }
+            let local = LocalEventConverter(infoContainer: container)
+            for event in events.localEvents {
+                if delayed, case let .setText(_, text) = event, text.text == "ab" { continue }
+                _ = local.convert(event)
+            }
+        }
+    }
+
     enum Acknowledgement: CaseIterable, Sendable { case normalizedMarks, reorderedMarks, changedText }
 
     @Test("Live defocus preserves final letters across the preceding acknowledgement", arguments: Acknowledgement.allCases)
@@ -352,14 +446,35 @@ extension EditorFastTypingTests {
         try await exerciseDefocus(acknowledgement)
     }
 
-    // Diagnostic only. Releasing the last handler can skip the final queued write.
-    @Test("Probe row release with the previous save in flight",
-          .enabled(if: ProcessInfo.processInfo.environment["PINKHA_PROBE_ROW_RELEASE"] == "1"))
+    @Test("Releasing a row during a save preserves its final edit")
     func releasedRowDuringRunningSave() async throws {
         try await exerciseDefocus(nil)
     }
 
-    private func exerciseDefocus(_ acknowledgement: Acknowledgement?) async throws {
+    enum ReleaseConflict: CaseIterable, Sendable {
+        case peer, deleted, moved, restyled, marks, undo, redo, closed
+        case readOnly, locked, otherRow
+    }
+
+    @Test("A released row cannot overwrite a conflict", arguments: ReleaseConflict.allCases)
+    func releasedRowConflict(_ conflict: ReleaseConflict) async throws {
+        try await exerciseDefocus(nil, conflict: conflict)
+    }
+
+    enum Timing: CaseIterable, Sendable {
+        case identicalEcho, reorderedMarks, delayedEcho, backToOriginal, retainedHandler
+        case newestOfThree, betweenSaves, peerDuringSave, failedSave
+    }
+
+    private enum SaveError: Error { case rejected }
+
+    @Test("Acknowledgement timing and model release preserve the last edit", arguments: Timing.allCases)
+    func releaseTiming(_ timing: Timing) async throws {
+        try await exerciseDefocus(timing == .reorderedMarks ? .reorderedMarks : nil, timing: timing)
+    }
+
+    private func exerciseDefocus(_ acknowledgement: Acknowledgement?, conflict: ReleaseConflict? = nil,
+                                 timing: Timing? = nil) async throws {
         let block = BlockInformation.empty(id: "leaving", content: .text(.plain("a", contentType: .text)))
         let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
         let container = InfoContainer()
@@ -381,15 +496,25 @@ extension EditorFastTypingTests {
         let queue = try pendingQueue(#require(handler))
         let first = PausedTextSaves()
         defer { first.release() }
+        let delayed = timing == .delayedEcho || timing == .backToOriginal
+        let releaseModel = acknowledgement == nil || timing == .reorderedMarks
+        let subscription = await observeLocalText(document.objectId, container, delayed: delayed)
+        defer { subscription.cancel() }
         var writes = [String]()
         service.onSetText = { context, id, value in
             #expect(context == document.objectId)
             #expect(id == block.id)
             writes.append(value.text)
-            _ = LocalEventConverter(infoContainer: container).convert(.setText(blockId: id, text: value))
+            if writes.count == 2, releaseModel, timing != .retainedHandler {
+                #expect(container.get(id: id)?.textContent?.text == (delayed ? "a" : "ab"))
+                if timing == .failedSave { throw SaveError.rejected }
+                if timing == .peerDuringSave {
+                    container.add(block.updated(content: .text(.plain("peer", contentType: .text))))
+                }
+            }
             if writes.count == 1 {
                 try await first.accept(value.text)
-                if let acknowledgement {
+                if acknowledgement != nil || timing == .identicalEcho {
                     var response = Anytype_Event.Block.Set.Text()
                     response.id = id
                     response.text.value = acknowledgement == .changedText ? "AB" : value.text
@@ -428,28 +553,182 @@ extension EditorFastTypingTests {
         }
         handler?.textBlockActions().textViewDidChangeText(input)
         try await first.wait { first.isPaused }
-        try #require(container.get(id: block.id)?.textContent?.text == "ab")
-        let final = "abc שָׁלוֹם"
+        if delayed {
+            try #require(container.get(id: block.id) == block)
+        } else {
+            try #require(container.get(id: block.id)?.textContent?.text == "ab")
+        }
+        let gap = PausedTextSaves()
+        defer { gap.release() }
+        if timing == .betweenSaves {
+            queue.enqueue(mode: .mandatory) {
+                try await gap.accept("between")
+                return true
+            }
+        }
+        if timing == .newestOfThree || timing == .betweenSaves {
+            input.text = "abc"
+            handler?.textBlockActions().textViewDidChangeText(input)
+        }
+        if timing == .betweenSaves {
+            first.release()
+            try await gap.wait { gap.isPaused }
+        }
+        let final = timing == .backToOriginal ? "a" : "abc שָׁלוֹם"
         input.text = final
         handler?.textBlockActions().textViewDidChangeText(input)
         try #require(binding != nil)
         handler?.textBlockActions().textViewDidEndEditing(input)
-        if acknowledgement == nil {
+        if releaseModel {
             model = nil
-            handler = nil
+            if timing != .retainedHandler { handler = nil }
             try #require(binding == nil)
         }
         input.text = "reused"
+        let prefix = try #require(container.get(id: block.id))
+        switch conflict {
+        case .peer:
+            container.add(block.updated(content: .text(.plain("peer", contentType: .text))))
+        case .deleted:
+            container.remove(id: block.id)
+        case .moved:
+            container.add(prefix.updated(metadata: .init(parentId: "elsewhere", backgroundColor: .default)))
+        case .restyled:
+            container.add(block.updated(content: .text(.plain("ab", contentType: .numbered))))
+        case .marks:
+            var bold = BlockText.plain("ab", contentType: .text)
+            bold.marks.marks.append(.with { $0.type = .bold; $0.range.to = 2 })
+            container.add(block.updated(content: .text(bold)))
+        case .undo:
+            container.add(block)
+        case .redo:
+            EditorTextSave.historyWillChange(document.objectId)
+        case .closed:
+            document.mockIsOpened = false
+        case .readOnly:
+            document.mockPermissions.canEditBlocks = false
+        case .locked:
+            document.mockIsLocked = true
+        case .otherRow:
+            let otherService = BlockActionServiceMock()
+            let otherWriter = BlockActionHandler(document: document, markupChanger: markup, service: otherService)
+            let other = makeHandler(document: document, info: prefix, service: otherService, cursor: cursor,
+                writer: otherWriter, markup: markup, typeAhead: EditorTypeAhead())
+            var newer = [String]()
+            otherService.onSetText = { _, _, value in newer.append(value.text) }
+            let next = UITextView()
+            next.text = "newer"
+            other.textBlockActions().textViewDidChangeText(next)
+            try await other.textEditQueue.drain()
+            #expect(newer == ["newer"])
+            container.add(prefix) // A delayed echo hides the newer edit from a value check.
+        case nil:
+            break
+        }
+        let expected = container.get(id: block.id)
         first.release()
-        try await queue.drain()
-        if acknowledgement != nil {
+        gap.release()
+        do {
+            try await queue.drain()
+            #expect(timing != .failedSave)
+        } catch SaveError.rejected {
+            try #require(timing == .failedSave)
+            #expect(released == nil)
+            #expect(container.get(id: block.id) == expected)
+            // An identical later echo must not trigger a retry of the failed payload.
+            container.add(block.updated(content: .text(.plain(final, contentType: .text))))
+            try await writer.changeText(NSAttributedString(string: final).sendable(), blockId: block.id)
+            #expect(writes == ["ab", final])
+            return
+        }
+        if !releaseModel {
             withExtendedLifetime(model) { #expect(binding != nil) }
         } else {
-            #expect(released == nil)
+            if timing == .retainedHandler {
+                withExtendedLifetime(handler) { #expect(released != nil) }
+            } else {
+                #expect(released == nil)
+            }
+        }
+        if conflict != nil {
+            #expect(writes == ["ab"])
+            #expect(container.get(id: block.id) == expected)
+            return
         }
         #expect(writes == ["ab", final])
+        if timing == .peerDuringSave {
+            #expect(container.get(id: block.id)?.textContent?.text == "peer")
+            return
+        }
         let saved = try #require(container.get(id: block.id)?.textContent?.text)
         #expect(Array(saved.unicodeScalars) == Array(final.unicodeScalars))
         #expect(!queue.hasPendingChanges)
     }
+}
+
+extension EditorFastTypingTests {
+    @Test("A failed and dismissed trailing placeholder stays dismissed")
+    func dismissedPlaceholderDoesNotRecreate() async throws {
+        let document = MockBaseDocument(objectId: UUID().uuidString, details: nil)
+        let container = InfoContainer()
+        document.mockInfoContainer = container
+        document.mockPermissions.canEditBlocks = true
+        let session = DismissedTypingPlaceholder(container: container)
+        let info = BlockInformation.empty(id: session.blockId, content: .text(.empty(contentType: .text)))
+        container.add(info)
+        let service = BlockActionServiceMock()
+        service.onSetText = { _, _, _ in Issue.record("Wrote to a dismissed placeholder") }
+        service.onReplaceBlock = { _, _ in
+            Issue.record("Replaced a dismissed placeholder")
+            throw CancellationError()
+        }
+        let markup = BlockMarkupChanger()
+        let writer = BlockActionHandler(document: document, markupChanger: markup, service: service)
+        let cursor = EditorCursorManager(focusSubjectHolder: FocusSubjectsHolder())
+        var handler: TextBlockActionHandler? = makeHandler(document: document, info: info, service: service,
+            cursor: cursor, writer: writer, markup: markup, typeAhead: EditorTypeAhead(), virtual: session)
+        var model: TextBlockViewModel? = TextBlockViewModel(document: document,
+            blockInformationProvider: BlockModelInfomationProvider(document: document, info: info),
+            actionHandler: try #require(handler), cursorManager: cursor, rowIdentity: info.id)
+        handler?.viewModel = model
+        weak var released = handler
+        let queue = try pendingQueue(#require(handler))
+        let input = UITextView()
+        defer { session.gate.release() }
+        input.text = "א"
+        handler?.textBlockActions().textViewDidChangeText(input)
+        try await session.gate.wait { session.gate.isPaused }
+        input.text = "אב"
+        handler?.textBlockActions().textViewDidChangeText(input)
+        handler?.textBlockActions().textViewDidEndEditing(input)
+        model = nil
+        handler = nil
+        session.gate.release()
+        try await queue.drain()
+        #expect(released == nil)
+        #expect(session.attempts == 1)
+        #expect(container.get(id: session.blockId) == nil)
+    }
+}
+
+@MainActor
+private final class DismissedTypingPlaceholder: VirtualTrailingBlockSessionProtocol {
+    let blockId = UUID().uuidString
+    let gate = PausedTextSaves()
+    let isMaterialized = false
+    var isMaterializing: Bool { gate.isPaused }
+    private(set) var attempts = 0
+    private let container: InfoContainer
+
+    init(container: InfoContainer) { self.container = container }
+
+    func materialize(carrying content: BlockText) async throws -> VirtualTrailingBlockMaterialization {
+        attempts += 1
+        if attempts == 1 { try await gate.accept(content.text) }
+        dismiss()
+        throw CancellationError()
+    }
+
+    func dismiss() { container.remove(id: blockId) }
+    func dismissAndFocusPreviousBlock() { dismiss() }
 }
