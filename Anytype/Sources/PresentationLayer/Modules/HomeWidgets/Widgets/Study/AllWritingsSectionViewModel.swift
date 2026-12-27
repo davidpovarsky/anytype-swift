@@ -11,7 +11,8 @@ struct AllWritingsQuery: Equatable {
 @Observable
 final class AllWritingsSectionViewModel {
 
-    private static let firstPage = 5
+    private static let singleColumnPage = 5
+    private static let twoColumnsPage = 7
     private static let nextPage = 20
     private static let allTabId = "all"
 
@@ -20,7 +21,7 @@ final class AllWritingsSectionViewModel {
     @ObservationIgnored
     private weak var output: (any CommonWidgetModuleOutput)?
     @ObservationIgnored
-    private let dateFormatter = AnytypeRelativeDateTimeFormatter()
+    private let captionBuilder = WritingCaptionBuilder()
 
     @ObservationIgnored
     @Injected(\.expandedService)
@@ -32,8 +33,10 @@ final class AllWritingsSectionViewModel {
     @Injected(\.writingsSubscriptionService)
     private var writingsSubscriptionService: any WritingsSubscriptionServiceProtocol
 
+    @ObservationIgnored
+    private var firstPage = AllWritingsSectionViewModel.singleColumnPage
     private var types: [ObjectType] = []
-    private(set) var query = AllWritingsQuery(typeId: nil, limit: AllWritingsSectionViewModel.firstPage)
+    private(set) var query = AllWritingsQuery(typeId: nil, limit: AllWritingsSectionViewModel.singleColumnPage)
     private(set) var rows: [ListWidgetRowModel]?
     private(set) var canShowMore = false
     var isExpanded = true
@@ -74,6 +77,13 @@ final class AllWritingsSectionViewModel {
         }
     }
 
+    func updateFirstPage(twoColumns: Bool) {
+        let page = twoColumns ? Self.twoColumnsPage : Self.singleColumnPage
+        // A list that the user already extended stays as long as it is.
+        if query.limit == firstPage { query.limit = page }
+        firstPage = page
+    }
+
     func onTapHeader() {
         withAnimation(.disclosure) {
             isExpanded.toggle()
@@ -93,7 +103,7 @@ final class AllWritingsSectionViewModel {
 
     private func select(typeId: String?) {
         guard query.typeId != typeId else { return }
-        query = AllWritingsQuery(typeId: typeId, limit: Self.firstPage)
+        query = AllWritingsQuery(typeId: typeId, limit: firstPage)
     }
 
     private func tab(id: String, title: String, typeId: String?) -> ViewWidgetTabsItemModel {
@@ -107,12 +117,11 @@ final class AllWritingsSectionViewModel {
 
     private func row(_ details: ObjectDetails) -> ListWidgetRowModel {
         let screenData = details.screenData()
-        let date = details.lastModifiedDate.map { dateFormatter.localizedString(for: $0, relativeTo: Date()) }
         return ListWidgetRowModel(
             objectId: details.id,
             icon: details.objectIconImage,
             title: details.pluralDisplayTitle,
-            description: [details.objectType.displayName, date].compactMap { $0 }.joined(separator: ", "),
+            description: captionBuilder.caption(for: details),
             chatPreview: nil,
             parentBadge: nil,
             screenData: screenData,

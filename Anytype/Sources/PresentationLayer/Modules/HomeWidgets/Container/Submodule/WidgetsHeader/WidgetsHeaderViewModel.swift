@@ -43,6 +43,12 @@ final class WidgetsHeaderViewModel {
 
     // MARK: - Computed Properties
 
+    /// A one-to-one space shows its name under the header instead.
+    var titlePillSpace: SpaceView? {
+        guard let spaceView, !spaceView.isOneToOne else { return nil }
+        return spaceView
+    }
+
     var isSharedSpace: Bool {
         spaceView?.spaceAccessType == .shared
     }
@@ -83,6 +89,7 @@ final class WidgetsHeaderViewModel {
         self.onMembersSelected = onMembersSelected
         self.onQrCodeSelected = onQrCodeSelected
         self.onManageSectionsSelected = onManageSectionsSelected
+        self.spaceView = workspaceStorage.spaceView(spaceId: spaceId)
     }
 
     func startSubscriptions() async {

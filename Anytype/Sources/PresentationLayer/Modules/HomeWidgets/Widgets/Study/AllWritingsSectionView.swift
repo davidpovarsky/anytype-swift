@@ -2,9 +2,11 @@ import SwiftUI
 
 struct AllWritingsSectionView: View {
 
+    let twoColumns: Bool
     @State private var model: AllWritingsSectionViewModel
 
-    init(spaceId: String, output: (any CommonWidgetModuleOutput)?) {
+    init(spaceId: String, twoColumns: Bool, output: (any CommonWidgetModuleOutput)?) {
+        self.twoColumns = twoColumns
         self._model = State(wrappedValue: AllWritingsSectionViewModel(spaceId: spaceId, output: output))
     }
 
@@ -17,11 +19,10 @@ struct AllWritingsSectionView: View {
                 if model.isExpanded {
                     VStack(spacing: 0) {
                         ViewWidgetTabsView(items: model.tabs)
-                        ListWidgetContentView(
-                            style: .list,
+                        WritingRowsView(
                             rows: rows,
-                            showAllObjects: model.canShowMore,
-                            allObjectsTap: { model.onTapShowMore() }
+                            showsMoreButton: model.canShowMore,
+                            onTapMore: { model.onTapShowMore() }
                         )
                     }
                     .background(Color.Background.widget)
@@ -32,6 +33,9 @@ struct AllWritingsSectionView: View {
         }
         .task {
             await model.startTypesTask()
+        }
+        .onChange(of: twoColumns, initial: true) {
+            model.updateFirstPage(twoColumns: twoColumns)
         }
         .task(id: model.query) {
             await model.startWritingsTask()

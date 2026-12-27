@@ -27,12 +27,18 @@ struct WidgetsHeaderView: View {
     var body: some View {
         NavigationHeader(
             navigationButtonType: context.navigationButtonType,
-            isTitleInteractive: false
+            isTitleInteractive: model.titlePillSpace != nil
         ) {
-            EmptyView()
+            if let space = model.titlePillSpace {
+                NavigationHeaderInteractiveTitlePill(title: space.title, icon: space.objectIconImage) {
+                    model.onChannelSettingsTap()
+                }
+            }
         } rightContent: {
             settingsButton
         }
+        // Only the pill of the screen below is the source of the overlay's zoom transition.
+        .widgetsAnimationNamespace(nil)
         .task { await model.startSubscriptions() }
     }
 

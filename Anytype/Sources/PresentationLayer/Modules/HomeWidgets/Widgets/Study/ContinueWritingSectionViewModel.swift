@@ -11,6 +11,8 @@ final class ContinueWritingSectionViewModel {
     private let spaceId: String
     @ObservationIgnored
     private weak var output: (any CommonWidgetModuleOutput)?
+    @ObservationIgnored
+    private let captionBuilder = WritingCaptionBuilder()
 
     @ObservationIgnored
     @Injected(\.expandedService)
@@ -38,18 +40,15 @@ final class ContinueWritingSectionViewModel {
         }
     }
 
-    func row(snapshot: PinkhaSpaceStudySnapshot?) -> ListWidgetRowModel? {
+    func card(snapshot: PinkhaSpaceStudySnapshot?) -> ContinueWritingCardModel? {
         guard let details else { return nil }
-        let screenData = details.screenData()
-        return ListWidgetRowModel(
-            objectId: details.id,
+        return ContinueWritingCardModel(
             icon: details.objectIconImage,
+            caption: captionBuilder.caption(for: details),
             title: details.pluralDisplayTitle,
-            description: snapshot?.summaries[details.id].flatMap(HomeStudyText.summary) ?? details.subtitle,
-            chatPreview: nil,
-            parentBadge: nil,
-            screenData: screenData,
-            onTap: { [weak self] in self?.output?.onObjectSelected(screenData: screenData) }
+            snippet: details.subtitle,
+            tags: snapshot?.summaries[details.id].map(HomeStudyText.summary) ?? [],
+            onTap: { [weak self] in self?.output?.onObjectSelected(screenData: details.screenData()) }
         )
     }
 

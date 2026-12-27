@@ -47,6 +47,10 @@ final class HomeWidgetsViewModel {
     private(set) var prefetchedUnreadSection: PrefetchedUnreadSection?
     private(set) var studySnapshot: PinkhaSpaceStudySnapshot?
 
+    /// A one-to-one space keeps the original header, which shows the other person's membership.
+    private(set) var isOneToOne = false
+    private(set) var usesTwoColumns = false
+
     // Default false so readonly users never see (and can never tap) the Bin's empty-bin
     // action before `canEdit` resolves. Editors briefly see no Bin section until then —
     // matches pre-refactor `homeState = .readonly` default and `PinnedSectionViewModel`.
@@ -111,6 +115,11 @@ final class HomeWidgetsViewModel {
             guard !Task.isCancelled else { return }
             studySnapshot = snapshot
         }
+    }
+
+    func updateColumns(size: CGSize) {
+        let twoColumns = HomeColumnsMetrics.usesTwoColumns(size: size, isPad: UIDevice.isPad, sections: visibleSections)
+        if usesTwoColumns != twoColumns { usesTwoColumns = twoColumns }
     }
 
     func onAppear() {
@@ -181,6 +190,7 @@ final class HomeWidgetsViewModel {
 
         for await participantSpaceView in participantSpacesStorage.participantSpaceViewPublisher(spaceId: spaceId).values {
             let spaceView = participantSpaceView.spaceView
+            if isOneToOne != spaceView.isOneToOne { isOneToOne = spaceView.isOneToOne }
 
             // Home widget renders whichever object is set as homepage (Chat / Page / Collection).
             // 1-on-1 channels always home on Chat; `SpaceView.homepage` is unreliable there

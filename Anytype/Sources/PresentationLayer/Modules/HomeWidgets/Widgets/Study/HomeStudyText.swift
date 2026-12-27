@@ -8,8 +8,8 @@ enum HomeStudyText {
     static var openQuestions: String { string("Needs study") }
     static var allWritings: String { string("All writings") }
 
-    /// `nil` when the document has neither questions nor sources.
-    static func summary(_ summary: PinkhaDocumentStudySummary) -> String? {
+    /// Empty when the document has neither questions nor sources.
+    static func summary(_ summary: PinkhaDocumentStudySummary) -> [String] {
         var parts: [String] = []
         if summary.openQuestionCount > 0 {
             parts.append(summary.openQuestionCount == 1
@@ -21,7 +21,7 @@ enum HomeStudyText {
                 ? string("One source")
                 : string("\(summary.sourceCount) sources"))
         }
-        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+        return parts
     }
 
     private static func string(_ text: PinkhaText) -> String {

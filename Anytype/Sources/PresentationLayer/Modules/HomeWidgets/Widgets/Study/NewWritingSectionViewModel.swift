@@ -24,7 +24,7 @@ final class NewWritingSectionViewModel {
     @ObservationIgnored
     private var isCreating = false
 
-    private(set) var rows: [GalleryWidgetRowModel] = []
+    private(set) var tiles: [NewWritingTileModel] = []
     var isExpanded = true
     var toastData: ToastBarData?
 
@@ -36,7 +36,7 @@ final class NewWritingSectionViewModel {
 
     func startSubscriptions() async {
         for await types in writingTypesProvider.typesPublisher(spaceId: spaceId).values {
-            rows = types.documents.map { row(type: $0) }
+            tiles = types.documents.map { tile(type: $0) }
         }
     }
 
@@ -71,16 +71,12 @@ final class NewWritingSectionViewModel {
         }
     }
 
-    private func row(type: ObjectType) -> GalleryWidgetRowModel {
-        GalleryWidgetRowModel(
-            objectId: type.id,
-            title: type.displayName,
+    private func tile(type: ObjectType) -> NewWritingTileModel {
+        NewWritingTileModel(
+            id: type.id,
             icon: .object(type.icon),
-            cover: nil,
-            screenData: .editor(.type(EditorTypeObject(objectId: type.id, spaceId: spaceId))),
-            onTap: { [weak self] in
-                Task { await self?.create(type: type) }
-            }
+            title: type.displayName,
+            onTap: { [weak self] in await self?.create(type: type) }
         )
     }
 }

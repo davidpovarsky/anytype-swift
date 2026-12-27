@@ -22,6 +22,7 @@ private struct HomeWidgetsInternalView: View {
     @State private var model: HomeWidgetsViewModel
     // Hide pinned-widget badges by default; UnreadSectionViewModel releases them on first tick.
     @State private var shouldHideChatBadges: Bool = true
+    @State private var containerSize: CGSize = .zero
 
     let context: WidgetScreenContext
     weak var panelOutput: (any HomeBottomNavigationPanelModuleOutput)?
@@ -88,24 +89,40 @@ private struct HomeWidgetsInternalView: View {
     private var widgets: some View {
         ScrollView {
             VStack(spacing: 0) {
-                SpaceInfoView(spaceId: model.spaceId)
-                InviteMembersStubWidgetView(spaceId: model.spaceId, output: model.output)
-                if let channelWidgetsObject = model.channelWidgetsObject,
-                   let personalWidgetsObject = model.personalWidgetsObject {
-                    homeWidget
-                    ForEach(model.visibleSections, id: \.self) { section in
-                        manageableSection(
-                            section,
-                            channelWidgetsObject: channelWidgetsObject,
-                            personalWidgetsObject: personalWidgetsObject
-                        )
+                HomeColumnsLayout(twoColumns: model.usesTwoColumns) {
+                    if model.isOneToOne {
+                        SpaceInfoView(spaceId: model.spaceId)
+                    }
+                    InviteMembersStubWidgetView(spaceId: model.spaceId, output: model.output)
+                    if let channelWidgetsObject = model.channelWidgetsObject,
+                       let personalWidgetsObject = model.personalWidgetsObject {
+                        homeWidget
+                        ForEach(model.visibleSections, id: \.self) { section in
+                            manageableSection(
+                                section,
+                                channelWidgetsObject: channelWidgetsObject,
+                                personalWidgetsObject: personalWidgetsObject
+                            )
+                            .homeColumn(section.column)
+                        }
                     }
                 }
+                .padding(.horizontal, model.usesTwoColumns ? 32 : 20)
+                // The width changes without replacing the view, so rotation keeps the sections' state.
+                .frame(maxWidth: UIDevice.isPad && !model.usesTwoColumns ? ReadableContentGuide.maxWidth : .infinity)
+                .frame(maxWidth: .infinity)
+                .shouldHideChatBadges(model.hasUnreadSection && shouldHideChatBadges)
                 AnytypeNavigationSpacer(minHeight: context.showEmbeddedBottomPanel ? 72 : 0)
             }
-            .padding(.horizontal, 20)
-            .fitIPadToReadableContentGuide()
-            .shouldHideChatBadges(model.hasUnreadSection && shouldHideChatBadges)
+        }
+        .onGeometryChange(for: CGSize.self) { proxy in
+            proxy.size
+        } action: { size in
+            containerSize = size
+            model.updateColumns(size: size)
+        }
+        .onChange(of: model.visibleSections) {
+            model.updateColumns(size: containerSize)
         }
     }
 
@@ -167,7 +184,11 @@ private struct HomeWidgetsInternalView: View {
                 output: model.output
             )
         case .allWritings:
-            AllWritingsSectionView(spaceId: model.spaceId, output: model.output)
+            AllWritingsSectionView(
+                spaceId: model.spaceId,
+                twoColumns: model.usesTwoColumns,
+                output: model.output
+            )
         }
     }
 

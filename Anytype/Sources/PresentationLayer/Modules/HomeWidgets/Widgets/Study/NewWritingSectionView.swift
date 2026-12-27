@@ -10,16 +10,17 @@ struct NewWritingSectionView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if model.rows.isNotEmpty {
+            if model.tiles.isNotEmpty {
                 HomeWidgetsGroupView(title: HomeStudyText.newWriting) {
                     model.onTapHeader()
                 }
                 if model.isExpanded {
-                    GalleryWidgetView(rows: model.rows, showAllObjects: false, onShowAllObjects: {})
-                        .padding(.top, 8)
-                        .background(Color.Background.widget)
-                        .clipShape(.rect(cornerRadius: 24, style: .continuous))
-                        .transition(.sectionBody)
+                    HStack(spacing: 8) {
+                        ForEach(model.tiles) { tile in
+                            NewWritingTileView(model: tile)
+                        }
+                    }
+                    .transition(.sectionBody)
                 }
             }
         }

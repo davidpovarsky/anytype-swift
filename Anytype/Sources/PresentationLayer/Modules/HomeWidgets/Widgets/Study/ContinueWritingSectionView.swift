@@ -13,14 +13,12 @@ struct ContinueWritingSectionView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let row = model.row(snapshot: snapshot) {
+            if let card = model.card(snapshot: snapshot) {
                 HomeWidgetsGroupView(title: HomeStudyText.continueWriting) {
                     model.onTapHeader()
                 }
                 if model.isExpanded {
-                    ListWidgetRow(model: row, showDivider: false)
-                        .background(Color.Background.widget)
-                        .clipShape(.rect(cornerRadius: 24, style: .continuous))
+                    ContinueWritingCardView(model: card)
                         .transition(.sectionBody)
                 }
             }

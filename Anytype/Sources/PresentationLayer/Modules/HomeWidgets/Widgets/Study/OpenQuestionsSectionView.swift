@@ -19,11 +19,11 @@ struct OpenQuestionsSectionView: View {
                     model.onTapHeader()
                 }
                 if model.isExpanded {
-                    ListWidgetContentView(
-                        style: .list,
+                    WritingRowsView(
                         rows: rows,
-                        showAllObjects: model.canShowMore(snapshot: snapshot),
-                        allObjectsTap: { model.onTapShowAll() }
+                        titleStyle: .previewTitle1Medium,
+                        showsMoreButton: model.canShowMore(snapshot: snapshot),
+                        onTapMore: { model.onTapShowAll() }
                     )
                     .background(Color.Background.widget)
                     .clipShape(.rect(cornerRadius: 24, style: .continuous))
