@@ -240,8 +240,7 @@ struct PinkhaMiniAppsNativePreparationTests {
                 $0.range = NSRange(location: (prefix + selected).utf16.count, length: suffix.utf16.count).asMiddleware
             }
             let marks = Anytype_Model_Block.Content.Text.Marks.with { $0.marks = [prefixMark, suffixMark] }
-            try await state.model.blockActionService.setText(contextId: object.id, blockId: blockID,
-                middlewareString: .init(text: original, marks: marks))
+            try await prepareText(.init(text: original, marks: marks), blockID: blockID, model: state.model)
             let before = try await Container.shared.objectLifecycleService().openForPreview(
                 contextId: object.id, spaceId: spaceID)
             let originalBlock = try #require(before.blocks.first { $0.id == blockID })
@@ -264,6 +263,8 @@ struct PinkhaMiniAppsNativePreparationTests {
             shiftedSuffix.range = NSRange(location: (prefix + replacement).utf16.count, length: suffix.utf16.count).asMiddleware
             let expectedMarks = Anytype_Model_Block.Content.Text.Marks.with { $0.marks = [prefixMark, shiftedSuffix] }
             try #require(replacementBlock.text.text == expected && replacementBlock.text.marks == expectedMarks)
+            let live = try #require(document.infoContainer.get(id: blockID)?.textContent)
+            try #require(live.text == expected && live.marks == expectedMarks)
             try #require(replacementBlock.text.style == originalBlock.text.style)
             try #require(Dictionary(uniqueKeysWithValues: replaced.blocks.map { ($0.id, $0.childrenIds) }) == tree)
             try #require(replaced.blocks.first(where: { $0.id == childID })?.text.text == "Unchanged child")
@@ -272,8 +273,7 @@ struct PinkhaMiniAppsNativePreparationTests {
             let conflictRequest = try await selectionRequest(editor: state.viewController, store: store,
                 blockID: blockID, expectedText: expected, selectedText: replacement)
             let newerText = expected + " — subsequent native edit"
-            try await state.model.blockActionService.setText(contextId: object.id, blockId: blockID,
-                middlewareString: .init(text: newerText, marks: expectedMarks))
+            try await prepareText(.init(text: newerText, marks: expectedMarks), blockID: blockID, model: state.model)
             let replayed = try await PinkhaMiniAppsResultApplier.apply(
                 request: request, result: result, editor: state.viewController, store: store)
             try #require(!replayed)
@@ -418,6 +418,22 @@ struct PinkhaMiniAppsNativePreparationTests {
         }
     }
 
+    // Fixture edits use the same buffered RPC as typing. Seed both the open row and native state.
+    private func prepareText(_ value: MiddlewareString, blockID: String, model: EditorPageViewModel) async throws {
+        let document = model.document
+        let blocks = try await PinkhaMiniAppsContext.nativeBlocks(document: document)
+        let old = try #require(blocks.first(where: { $0.id == blockID })?.textContent)
+        await OriginalEditorLocalEventPublisher().send(contextId: document.objectId,
+            localEvents: [.setText(blockId: blockID, text: value), .reload(blockId: blockID)])
+        try await model.blockActionService.setText(contextId: document.objectId, blockId: blockID,
+            middlewareString: value)
+        try await PinkhaMiniAppsResultApplier.confirmText(
+            before: .init(id: blockID, text: old.text, marks: try old.marks.serializedData()),
+            expected: .init(id: blockID, text: value.text, marks: try value.marks.serializedData()),
+            nativeBlocks: { try await PinkhaMiniAppsContext.nativeBlocks(document: document) },
+            validate: { try Task.checkCancellation() }, wait: { try await Task.sleep(for: $0) })
+    }
+
     private func verifyPendingInsertions(editor: EditorPageController, store: MiniAppBridgeStore,
                                          source: MiniAppSourceContext) async throws {
         let document = editor.viewModel.document
@@ -479,8 +495,7 @@ struct PinkhaMiniAppsNativePreparationTests {
         let original = prefix + selected + suffix
         let returned = "נבחר 🙂"
         let expected = prefix + returned + suffix
-        try await model.blockActionService.setText(contextId: document.objectId, blockId: cellID,
-            middlewareString: .init(text: original, marks: .init()))
+        try await prepareText(.init(text: original), blockID: cellID, model: model)
 
         editor.loadViewIfNeeded()
         let previous = TextBlockContentView(frame: .zero)
@@ -819,13 +834,18 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         let source: MiniAppSourceContext
         var blocks = [BlockInformation.empty(id: "row", content: .text(.plain("ab", contentType: .text)))]
         var writes = 0
+        var readbacks: [String] = []
+        var published: [String] = []
+        var waits = 0
+        var cancelWait = false
 
-        init(_ support: URL) throws {
+        init(_ support: URL, replaceSelection: Bool = false) throws {
             self.support = support
             store = try MiniAppBridgeStore(containerURL: support)
             let row = Anytype.PinkhaMiniAppsBlockSnapshot(id: "row", text: "ab", marks: Data())
             source = .init(appID: "source", displayName: "Test", documentID: "document",
-                selection: .init(location: 1, length: 0, text: "", blockIDs: ["row"]),
+                selection: .init(location: 1, length: replaceSelection ? 1 : 0,
+                    text: replaceSelection ? "b" : "", blockIDs: ["row"]),
                 documentText: "ab", metadata: [
                     "anytype.accountID": "account", "anytype.spaceID": "space",
                     "anytype.blocks": String(decoding: try JSONEncoder().encode([row]), as: UTF8.self)
@@ -833,9 +853,10 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
         }
 
         func enqueue() throws -> UUID {
-            let request = MiniAppInvocation(appID: "test", source: source, operation: .insert)
+            let operation: MiniAppOperation = source.selection?.length == 1 ? .replaceSelection : .insert
+            let request = MiniAppInvocation(appID: "test", source: source, operation: operation)
             _ = try store.enqueue(request)
-            try store.complete(.init(requestID: request.id, operation: .insert,
+            try store.complete(.init(requestID: request.id, operation: operation,
                 items: [.init(kind: .text, text: "X")]))
             return request.id
         }
@@ -847,7 +868,12 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
             let journal = try PinkhaMiniAppsJournal(request: request, testingSupportDirectory: support)
             return try await PinkhaMiniAppsResultApplier.apply(request: request, result: result,
                 store: store, journal: journal, documentID: "document", validateContext: {},
-                nativeBlocks: { self.blocks }, setText: { blockID, value in
+                nativeBlocks: {
+                    if self.writes > 0, !self.readbacks.isEmpty {
+                        return [.empty(id: "row", content: .text(.plain(self.readbacks.removeFirst(), contentType: .text)))]
+                    }
+                    return self.blocks
+                }, setText: { blockID, value in
                     self.writes += 1
                     self.blocks[0] = .empty(id: blockID, content: .text(.plain(value.text, contentType: .text)))
                     if loseReply { throw ProbeFailure.lostReply }
@@ -855,7 +881,14 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
                     self.writes += 1
                     self.blocks.append(info)
                     return info.id
-                }, uploadFile: { _, _ in XCTFail("Unexpected file upload") })
+                }, uploadFile: { _, _ in XCTFail("Unexpected file upload") },
+                publishText: { before, value in
+                    XCTAssertEqual(before.id, "row")
+                    self.published.append(value.text)
+                }, waitForReadback: { _ in
+                    self.waits += 1
+                    if self.cancelWait { throw CancellationError() }
+                })
         }
 
         func pending() throws -> [UUID] {
@@ -868,6 +901,82 @@ final class PinkhaMiniAppsHeartDispatchTests: XCTestCase {
                 return text.text
             }
         }
+    }
+
+    func testLateSelectionWritePublishesOnlyAfterExactReadback() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = Array(repeating: "ab", count: 10)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.waits, 10)
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(doc.published, ["aX"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testNeverVisibleSelectionStaysPendingAndReopensQuietly() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = Array(repeating: "ab", count: 40)
+        do {
+            try await doc.deliver(id)
+            XCTFail("Unconfirmed write acknowledged")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waits, 12)
+        do {
+            try await doc.deliver(id)
+            XCTFail("A pending write must not be resent")
+        } catch is PinkhaMiniAppsResultApplier.UnconfirmedPriorWrite { }
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [id])
+    }
+
+    func testForeignEditStopsReadbackEvenIfExpectedTextAppearsLater() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = ["ab", "different", "aX"]
+        do {
+            try await doc.deliver(id)
+            XCTFail("Foreign text cannot confirm a write")
+        } catch PinkhaMiniAppsError.resultNotSaved { }
+        XCTAssertEqual(doc.waits, 1)
+        XCTAssertEqual(doc.readbacks, ["aX"])
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertTrue(doc.published.isEmpty)
+        XCTAssertEqual(try doc.pending(), [id])
+    }
+
+    func testStrandedSelectionConfirmsAfterReopenWithoutWritingAgain() async throws {
+        let support = try supportDirectory()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let doc = try CaretDocument(support, replaceSelection: true)
+        let id = try doc.enqueue()
+        doc.readbacks = ["ab"]
+        doc.cancelWait = true
+        do {
+            try await doc.deliver(id)
+            XCTFail("Cancelled readback acknowledged")
+        } catch is CancellationError { }
+        XCTAssertEqual(try doc.pending(), [id])
+        XCTAssertTrue(doc.published.isEmpty)
+        try await doc.deliver(id)
+        try await doc.deliver(id)
+        XCTAssertEqual(doc.writes, 1)
+        XCTAssertEqual(doc.published, ["aX"])
+        XCTAssertEqual(try doc.pending(), [])
+    }
+
+    func testReceiptFileErrorsUseOnlyTheAddOnMessage() {
+        let error = NSError(domain: NSCocoaErrorDomain, code: CocoaError.fileWriteFileExists.rawValue,
+            userInfo: [NSLocalizedDescriptionKey: "receipt.json already exists"])
+        XCTAssertEqual(PinkhaMiniAppsCoordinator.errorMessage(error), PinkhaMiniAppsStrings.resultNotSaved)
     }
 
     func testIdenticalCaretResultsHaveSeparateWritesAndAcknowledgements() async throws {

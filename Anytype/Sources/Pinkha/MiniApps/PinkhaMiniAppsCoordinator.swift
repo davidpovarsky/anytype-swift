@@ -353,6 +353,9 @@ final class PinkhaMiniAppsCoordinator {
                         }
                         observeCallback("result-apply-returned", editor: editor, requestID: result.requestID)
                         reported.remove(result.requestID)
+                    } catch is PinkhaMiniAppsResultApplier.UnconfirmedPriorWrite {
+                        // Leave it pending for exact readback without alerting on every document sync.
+                        return
                     } catch {
                         observeCallback("result-apply-error", editor: editor, requestID: result.requestID,
                             details: ["errorType": String(reflecting: type(of: error))])
@@ -469,8 +472,12 @@ final class PinkhaMiniAppsCoordinator {
         #endif
     }
 
+    static func errorMessage(_ error: Error) -> String {
+        (error as? PinkhaMiniAppsError)?.errorDescription ?? PinkhaMiniAppsStrings.resultNotSaved
+    }
+
     private func show(error: Error, on editor: EditorPageController) {
-        show(message: error.localizedDescription, on: editor)
+        show(message: Self.errorMessage(error), on: editor)
     }
 
     private func show(message: String, on editor: EditorPageController) {

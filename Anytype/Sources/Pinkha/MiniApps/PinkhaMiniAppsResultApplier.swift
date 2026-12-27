@@ -43,6 +43,12 @@ enum PinkhaMiniAppsResultApplier {
                     contextId: document.objectId, info: info)
             }, uploadFile: { id, path in
                 try await model.blockActionService.upload(blockId: id, filePath: path)
+            }, publishText: { before, value in
+                // Heart only broadcasts BlockSetText to other sessions. Don't replace a newer local draft.
+                guard let row = document.infoContainer.get(id: before.id),
+                      try snapshot(id: before.id, blocks: [row])?.matchesExactly(before) == true else { return }
+                await OriginalEditorLocalEventPublisher().send(contextId: document.objectId,
+                    localEvents: [.setText(blockId: before.id, text: value), .reload(blockId: before.id)])
             })
     }
 
@@ -53,7 +59,11 @@ enum PinkhaMiniAppsResultApplier {
                       nativeBlocks: @MainActor () async throws -> [BlockInformation],
                       setText: @MainActor (String, MiddlewareString) async throws -> Void,
                       insert: @MainActor (BlockInformation, String?) async throws -> String,
-                      uploadFile: @MainActor (String, String) async throws -> Void) async throws -> Bool {
+                      uploadFile: @MainActor (String, String) async throws -> Void,
+                      publishText: @MainActor (PinkhaMiniAppsBlockSnapshot, MiddlewareString) async throws -> Void,
+                      waitForReadback: @MainActor (Duration) async throws -> Void = {
+                          try await Task.sleep(for: $0)
+                      }) async throws -> Bool {
         var plan = try resumePlan(request: request, result: result, journal: journal)
         if plan.completed {
             _ = try store.acknowledgeResult(id: request.id, sourceAppID: request.source.appID)
@@ -86,9 +96,7 @@ enum PinkhaMiniAppsResultApplier {
                 current: snapshot(id: mutation.before.id, blocks: blocks),
                 plan: plan, expectedMarks: marksData) {
             case .alreadyApplied:
-                plan.appliedBlocks.insert(mutation.before.id)
-                try journal.save(plan)
-                continue
+                if plan.appliedBlocks.contains(mutation.before.id) { continue }
             case .preserveNewerContent:
                 try preserveResult(result, in: &plan)
                 try journal.save(plan)
@@ -99,16 +107,16 @@ enum PinkhaMiniAppsResultApplier {
                     journal: journal, validate: validateContext) {
                     try await setText(mutation.before.id, .init(text: text, marks: marks))
                 }
-                let persisted = try await nativeBlocks()
-                try validateContext()
-                guard let actual = try snapshot(id: mutation.before.id, blocks: persisted),
-                      actual.matchesExactly(.init(id: mutation.before.id, text: text, marks: marksData)) else {
-                    throw PinkhaMiniAppsError.resultNotSaved
-                }
-                plan.appliedBlocks.insert(mutation.before.id)
-                try journal.save(plan)
+                try await confirmText(before: mutation.before,
+                    expected: .init(id: mutation.before.id, text: text, marks: marksData),
+                    nativeBlocks: nativeBlocks, validate: validateContext, wait: waitForReadback)
             }
             if plan.preservedNewerContent { break }
+            guard let text = mutation.afterText else { throw PinkhaMiniAppsError.unsupportedResult }
+            try await publishText(mutation.before, .init(text: text, marks: marks))
+            try validateContext()
+            plan.appliedBlocks.insert(mutation.before.id)
+            try journal.save(plan)
         }
 
         var anchor = request.source.metadata["anytype.insertionAnchor"]
@@ -266,6 +274,28 @@ enum PinkhaMiniAppsResultApplier {
         return after
     }
 
+    static func confirmText(before: PinkhaMiniAppsBlockSnapshot, expected: PinkhaMiniAppsBlockSnapshot,
+                            nativeBlocks: @MainActor () async throws -> [BlockInformation],
+                            validate: @MainActor () throws -> Void,
+                            wait: @MainActor (Duration) async throws -> Void) async throws {
+        // Heart stext/text.go buffers ordinary typing for 3 s. ObjectShow doesn't flush it.
+        // Allow two extra 300 ms ticks for scheduling, retrying only the exact old snapshot.
+        let interval = Duration.milliseconds(300)
+        let retries = 12
+        let deadline = ContinuousClock.now.advanced(by: interval * retries)
+        for attempt in 0...retries {
+            try validate()
+            let blocks = try await nativeBlocks()
+            try validate()
+            guard let current = try snapshot(id: before.id, blocks: blocks) else { break }
+            if current.matchesExactly(expected) { return }
+            let remaining = ContinuousClock.now.duration(to: deadline)
+            guard current.matchesExactly(before), remaining > .zero, attempt < retries else { break }
+            try await wait(min(interval, remaining))
+        }
+        throw PinkhaMiniAppsError.resultNotSaved
+    }
+
     static func preserveResult(_ result: MiniAppResult, in plan: inout PinkhaMiniAppsEditPlan) throws {
         guard let dispatch = plan.heartDispatch,
               dispatch.mutations.isEmpty, dispatch.insertions.isEmpty, dispatch.uploads.isEmpty,
@@ -302,6 +332,8 @@ enum PinkhaMiniAppsResultApplier {
         return plan
     }
 
+    struct UnconfirmedPriorWrite: Error {}
+
     static func replayDecision(mutation: PinkhaMiniAppsEditPlan.Mutation,
                                current: PinkhaMiniAppsBlockSnapshot?, plan: PinkhaMiniAppsEditPlan,
                                expectedMarks: Data) throws -> PinkhaMiniAppsEditPlanner.ReplayDecision {
@@ -315,7 +347,7 @@ enum PinkhaMiniAppsResultApplier {
         }
         let decision = PinkhaMiniAppsEditPlanner.replayDecision(mutation: mutation, current: current,
             alreadyRecorded: recorded, expectedMarks: expectedMarks)
-        guard decision == .alreadyApplied else { throw PinkhaMiniAppsError.resultNotSaved }
+        guard decision == .alreadyApplied else { throw UnconfirmedPriorWrite() }
         return decision
     }
 
