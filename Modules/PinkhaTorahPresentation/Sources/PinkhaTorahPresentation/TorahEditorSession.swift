@@ -799,7 +799,7 @@ public final class TorahEditorSession {
     public func linkedAssociationLabel(blockId: String) -> String? {
         let context = TorahAssociationContext(spaceId: spaceId, objectId: objectId, scope: .block(blockId))
         guard let item = visibleAssociations(for: context).first else { return nil }
-        return TorahAssociationDisplayFormatter.label(for: item, locale: effectiveLocale)
+        return TorahAssociationDisplayFormatter.screenLabel(for: item, locale: effectiveLocale)
     }
 
     public func canOpenAssociation(_ item: TorahAssociationItem) -> Bool {

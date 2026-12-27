@@ -15,6 +15,8 @@ final class PinkhaResearchWorkspaceModel {
     let canInsertIntoDocument: () -> Bool
     let availableSources: () -> [TorahAssociationItem]
     let selectedBlockID: () -> String?
+    /// Where a new question goes: the selected row, or the row whose footnote was just opened.
+    let questionBlockID: () -> String?
     let selectedAnchor: () -> PinkhaSemanticTextAnchor?
     let openSource: (TorahInspectorSelection) -> Void
     let openRelated: (TorahInspectorSelection) -> Void
@@ -52,7 +54,8 @@ final class PinkhaResearchWorkspaceModel {
     init(repository: PinkhaResearchRepository, inspectorRepository: TorahInspectorRepository,
          canEdit: @escaping () -> Bool, canInsertIntoDocument: (() -> Bool)? = nil,
          availableSources: @escaping () -> [TorahAssociationItem],
-         selectedBlockID: @escaping () -> String?, selectedAnchor: @escaping () -> PinkhaSemanticTextAnchor?,
+         selectedBlockID: @escaping () -> String?, questionBlockID: (() -> String?)? = nil,
+         selectedAnchor: @escaping () -> PinkhaSemanticTextAnchor?,
          openSource: @escaping (TorahInspectorSelection) -> Void,
          openRelated: @escaping (TorahInspectorSelection) -> Void,
          insertSource: @escaping (TorahSourceTransfer) async throws -> Void,
@@ -68,6 +71,7 @@ final class PinkhaResearchWorkspaceModel {
         self.canInsertIntoDocument = { nativeOwner?.isRetired == false && canInsert() }
         self.availableSources = availableSources
         self.selectedBlockID = selectedBlockID
+        self.questionBlockID = questionBlockID ?? selectedBlockID
         self.selectedAnchor = selectedAnchor
         self.openSource = openSource
         self.openRelated = openRelated

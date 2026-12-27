@@ -80,6 +80,7 @@ final class TextBlockViewModel: BlockViewModelProtocol {
     private var anytypeText: UIKitAnytypeText?
     
     private let actionHandler: any TextBlockActionHandlerProtocol
+    var mergeHandler: TextBlockActionHandler? { actionHandler as? TextBlockActionHandler }
     private var customBackgroundColor: UIColor?
     private var cursorManager: EditorCursorManager
     

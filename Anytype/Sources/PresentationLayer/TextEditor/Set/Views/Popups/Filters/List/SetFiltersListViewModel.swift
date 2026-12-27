@@ -108,7 +108,7 @@ extension SetFiltersListViewModel {
             let isAdvanced = filter.isAdvanced
             return SetFilterRowConfiguration(
                 id: filter.filter.id,
-                title: isAdvanced ? Loc.EditSet.Popup.Filter.Advanced.title : filter.relationDetails.name,
+                title: isAdvanced ? Loc.EditSet.Popup.Filter.Advanced.title : filter.relationDetails.displayName,
                 subtitle: isAdvanced ? Loc.EditSet.Popup.Filter.Advanced.subtitle : filter.conditionString,
                 iconAsset: isAdvanced ? .X24.lock : filter.relationDetails.format.iconAsset,
                 type: type(for: filter),

@@ -8,6 +8,8 @@ struct ObjectPropertyOption: Equatable, Identifiable {
     let icon: Icon
     let title: String
     let type: String
+    // The engine's own type name when `type` is its translation: both can be searched
+    var storedType: String? = nil
     let isArchived: Bool
     let isDeleted: Bool
     let disableDeletion: Bool
@@ -40,6 +42,7 @@ extension ObjectPropertyOption {
         icon = objectDetails.objectIconImage
         title = objectDetails.pluralTitle
         type = objectDetails.objectType.displayName
+        storedType = objectDetails.objectType.name
         isArchived = objectDetails.isArchived
         isDeleted = objectDetails.isDeleted
         objectScreenData = ScreenData(details: objectDetails, openMediaFileAsObject: true)

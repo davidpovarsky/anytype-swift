@@ -53,7 +53,7 @@ struct PropertiesListRowView: View {
     
     private var name: some View {
         Menu {
-            AnytypeText(relation.name, style: .relation1Regular)
+            AnytypeText(relation.displayName, style: .relation1Regular)
                 .foregroundStyle(Color.Text.secondary)
         } label: {
             HStack(spacing: 6) {
@@ -62,7 +62,7 @@ struct PropertiesListRowView: View {
                         .tint(.Control.secondary)
                         .frame(width: 15, height: 12)
                 }
-                AnytypeText(relation.name, style: .relation1Regular)
+                AnytypeText(relation.displayName, style: .relation1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .lineLimit(1)
             }

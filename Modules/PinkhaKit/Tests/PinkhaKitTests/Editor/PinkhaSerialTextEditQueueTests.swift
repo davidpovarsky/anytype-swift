@@ -4,6 +4,51 @@ import Testing
 @Suite("Serial native text writes", .serialized)
 @MainActor
 struct PinkhaSerialTextEditQueueTests {
+    @Test("Late responses during pointed Hebrew and mixed typing preserve every scalar")
+    func mixedTypingDuringSlowWrites() async throws {
+        let queue = PinkhaSerialTextEditQueue()
+        let first = TextEditTestGate()
+        let second = TextEditTestGate()
+        let middle = String(repeating: "בְּרֵאשִׁית A12 שָׁלוֹם ", count: 16)
+        let end = String(repeating: "עִבְרִית 42 e\u{301} 📖 ", count: 16)
+        let expected = "א" + middle + end
+        var buffer = "א"
+        var writes = [String]()
+
+        func submit(waitingAt gate: TextEditTestGate? = nil) {
+            let snapshot = buffer
+            queue.enqueue {
+                await gate?.pause()
+                writes.append(snapshot)
+                let action = PinkhaTextInputRenderPolicy.action(
+                    incoming: snapshot, live: buffer, isComposing: false,
+                    hasPendingLocalChanges: queue.hasPendingChanges)
+                #expect(action == (gate == nil ? .updateAttributes : .preserve))
+                return true
+            }
+        }
+
+        submit(waitingAt: first)
+        await first.waitUntilPaused()
+        let middleCount = middle.unicodeScalars.count
+        for (index, scalar) in middle.unicodeScalars.enumerated() {
+            buffer.unicodeScalars.append(scalar)
+            submit(waitingAt: index + 1 == middleCount ? second : nil)
+        }
+        first.resume()
+        await second.waitUntilPaused()
+        #expect(queue.hasPendingChanges)
+        for scalar in end.unicodeScalars {
+            buffer.unicodeScalars.append(scalar)
+            submit()
+        }
+        second.resume()
+        try await queue.drain()
+        #expect(!queue.hasPendingChanges)
+        let expectedWrites = ["א", "א" + middle, expected]
+        #expect(writes.map { Array($0.unicodeScalars) } == expectedWrites.map { Array($0.unicodeScalars) })
+    }
+
     @Test("A delayed native fork serializes writes and carries only the latest queued text")
     func delayedFirstWriteCoalescesNewerInput() async throws {
         let queue = PinkhaSerialTextEditQueue()
@@ -48,6 +93,31 @@ struct PinkhaSerialTextEditQueueTests {
         queue.enqueue { attempts += 1; return true }
         try await queue.drain()
         #expect(attempts == 1, "No implicit retry of the failed native request")
+        #expect(!queue.hasPendingChanges)
+    }
+
+    @Test("A suffix queued before failure survives unless the owner resets", arguments: [false, true])
+    func queuedSuffixAfterFailedWrite(undo: Bool) async throws {
+        let queue = PinkhaSerialTextEditQueue()
+        let gate = TextEditTestGate()
+        let first = queue.enqueue {
+            await gate.pause()
+            throw TextEditTestError.denied
+        }
+        await gate.waitUntilPaused()
+        var saved = [String]()
+        queue.enqueue { saved.append("שָׁ"); return true }
+        queue.enqueue {
+            #expect(queue.hasPendingChanges)
+            saved.append("שָׁלוֹם")
+            return true
+        }
+        if undo { queue.resetOwnership() }
+        gate.resume()
+        do { try await first.value; Issue.record("The failed write must report its error") }
+        catch TextEditTestError.denied {}
+        try await queue.drain()
+        #expect(saved == (undo ? [] : ["שָׁלוֹם"]))
         #expect(!queue.hasPendingChanges)
     }
 

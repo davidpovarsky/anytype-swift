@@ -39,7 +39,7 @@ struct BlockLinkState: Hashable, Equatable {
             iconSize = .small
         }
 
-        let title = details.pluralTitle
+        let title = details.pluralDisplayTitle
         
         self.init(
             title: title.trimmed(numberOfCharacters: Constants.maxTitleLength),

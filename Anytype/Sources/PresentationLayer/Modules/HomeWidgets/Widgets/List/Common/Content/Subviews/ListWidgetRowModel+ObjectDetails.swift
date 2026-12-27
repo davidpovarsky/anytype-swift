@@ -13,7 +13,7 @@ extension ListWidgetRowModel {
         self = ListWidgetRowModel(
             objectId: details.id,
             icon: details.objectIconImage,
-            title: details.pluralTitle,
+            title: details.pluralDisplayTitle,
             description: details.subtitle,
             chatPreview: chatPreview,
             parentBadge: parentBadge,

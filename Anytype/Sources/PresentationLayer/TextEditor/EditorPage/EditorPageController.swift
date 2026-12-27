@@ -13,6 +13,10 @@ final class EditorPageController: UIViewController {
     let bottomNavigationManager: any EditorBottomNavigationManagerProtocol
     private(set) lazy var dataSource = makeCollectionViewDataSource()
     private(set) weak var firstResponderView: UIView?
+    private weak var pinkhaTappedMarkerModel: (any EditorPageViewModelProtocol)?
+    private var pinkhaTappedMarkerRow: String?
+    private var pinkhaTappedMarkerOpened = false
+    private var pinkhaTappedMarkerEditing: AnyCancellable?
     weak var pinkhaAuthoringHost: PinkhaAuthoringNativeHostModel?
     private weak var pinkhaHanlinRouteOwner: SpaceHubCoordinatorViewModel?
     // A later Chat or a detached/rebound editor cannot complete an earlier native return.
@@ -222,6 +226,7 @@ final class EditorPageController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        forgetTappedMarker()
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         pinkhaSemanticSelection?.editorWillDisappear()
 #endif
@@ -244,6 +249,7 @@ final class EditorPageController: UIViewController {
     }
 
     override func setEditing(_ editing: Bool, animated: Bool) {
+        if !editing { forgetTappedMarker() }
         // collectionView.isEditing can be mutated outside this method;
         // guard on both flags so any drift gets resynced.
         guard isEditing != editing || collectionView.isEditing != editing else { return }
@@ -328,6 +334,7 @@ final class EditorPageController: UIViewController {
             collectionView.isLocked = true
             view.isUserInteractionEnabled = true
         case .simpleTablesSelection:
+            forgetTappedMarker()
             bottomNavigationManager.multiselectActive(true)
             view.endEditing(true)
             collectionView.isLocked = true
@@ -513,6 +520,40 @@ extension EditorPageController: EditorPageViewInput {
         }
     }
     
+    /// The row whose footnote was opened last. Editing or selecting anything, or leaving
+    /// the page, forgets it.
+    var pinkhaTappedMarkerBlockID: String? {
+        guard let viewModel, pinkhaTappedMarkerOpened, pinkhaTappedMarkerModel === viewModel else { return nil }
+        return pinkhaTappedMarkerRow
+    }
+
+    /// Starts at the tap, so that editing while the note is still opening counts too.
+    func markerTapped(blockID: String) {
+        forgetTappedMarker()
+        guard firstResponderView == nil, collectionView.indexPathsForSelectedItems?.isEmpty != false else { return }
+        pinkhaTappedMarkerModel = viewModel
+        pinkhaTappedMarkerRow = blockID
+        // Table cells do not report editing to this controller, so listen to UIKit itself.
+        pinkhaTappedMarkerEditing = NotificationCenter.default
+            .publisher(for: UITextView.textDidBeginEditingNotification)
+            .sink { [weak self] notification in
+                guard let self, let input = notification.object as? UIView, input.isDescendant(of: view) else { return }
+                forgetTappedMarker()
+            }
+    }
+
+    /// Only a footnote that really opened is remembered, not a link to a source.
+    func tappedMarkerDidOpenNote(blockID: String) {
+        pinkhaTappedMarkerOpened = pinkhaTappedMarkerRow == blockID
+    }
+
+    private func forgetTappedMarker() {
+        pinkhaTappedMarkerOpened = false
+        pinkhaTappedMarkerModel = nil
+        pinkhaTappedMarkerRow = nil
+        pinkhaTappedMarkerEditing = nil
+    }
+
     func textBlockDidBeginEditing(firstResponderView: UIView) {
         self.firstResponderView = firstResponderView
         // A selection display deactivated during a past Enter handoff (takeFocus) must come
@@ -617,7 +658,10 @@ extension EditorPageController: EditorPageViewInput {
             collectionView.layoutIfNeeded()
             guard let cellFrame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else { return }
             let insets = collectionView.adjustedContentInset
-            let visibleMinY = collectionView.contentOffset.y + insets.top
+            // The list runs under the title bar without an inset for it, so a jump up the
+            // page used to stop with its row hidden behind the bar.
+            let coveredTop = max(insets.top, showHeader ? navigationBarView.frame.maxY : 0)
+            let visibleMinY = collectionView.contentOffset.y + coveredTop
             let visibleMaxY = collectionView.contentOffset.y + collectionView.bounds.height - insets.bottom
             var offsetY = collectionView.contentOffset.y
             if cellFrame.maxY > visibleMaxY {

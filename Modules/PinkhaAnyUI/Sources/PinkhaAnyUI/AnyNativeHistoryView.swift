@@ -32,7 +32,7 @@ struct AnyNativeHistoryView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             AnytypeText(historyDate(change.timestamp), style: .uxTitle2Medium)
                                 .foregroundStyle(Color.Text.primary)
-                            AnytypeText(AnyNativeDocumentCopy.text("Author: \(change.author)"), style: .caption1Regular)
+                            AnytypeText(AnyNativeDocumentCopy.text("Author: \(AnyNativeDisplayName.member(change.author, accountID: presentation.accountID))"), style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .lineLimit(1)
                             if change.truncated {

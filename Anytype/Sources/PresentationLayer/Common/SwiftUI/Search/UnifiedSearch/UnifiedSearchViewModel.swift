@@ -538,11 +538,12 @@ final class UnifiedSearchViewModel {
         return types.map { type in
             UnifiedSearchPickerRow(
                 id: type.uniqueKey,
-                title: type.title,
+                title: type.displayTitle,
                 icon: type.objectIconImage,
                 // "in <Channel> + N other Channels" - global mode only; in a scope
                 // every type is from the scope space
-                subtitle: scopeId == nil ? typeChannelsCaption(type) : nil
+                subtitle: scopeId == nil ? typeChannelsCaption(type) : nil,
+                storedTitle: type.title
             )
         }
     }
@@ -922,7 +923,7 @@ final class UnifiedSearchViewModel {
         rows = records.map { details in
             searchWithMetaModelBuilder.buildCrossSpaceModel(
                 details: details,
-                typeName: typesById[details.type]?.title ?? "",
+                typeName: typesById[details.type]?.displayTitle ?? "",
                 spaceCaption: showSpaceCaption ? spaceCaption(spaceId: details.spaceId) : nil
             )
         }
@@ -1029,7 +1030,7 @@ final class UnifiedSearchViewModel {
             .map { type in
                 UnifiedSearchPickerRow(
                     id: type.uniqueKey,
-                    title: type.title,
+                    title: type.displayTitle,
                     icon: type.objectIconImage,
                     subtitle: typeChannelsCaption(type)
                 )
@@ -1115,14 +1116,14 @@ final class UnifiedSearchViewModel {
                 kind: .typeInstance,
                 objectId: type.id,
                 spaceId: type.spaceId,
-                title: type.title,
+                title: type.displayTitle,
                 icon: type.objectIconImage,
                 caption: Loc.UnifiedSearch.inSpace(spaceName)
             )
         }
         focusRows = instances
 
-        if let name = typesById.values.first(where: { $0.uniqueKey == uniqueKey })?.title {
+        if let name = typesById.values.first(where: { $0.uniqueKey == uniqueKey })?.displayTitle {
             focusSectionTitle = name
             focusSuggestions = [.searchTypeEverywhere(uniqueKey: uniqueKey, name: name)]
         }
@@ -1337,7 +1338,8 @@ final class UnifiedSearchViewModel {
             // The name order groups by first letter, mirroring the day buckets
             // (and keeping the header that anchors the sort menu)
             let grouped = OrderedDictionary(grouping: rows) { row in
-                let first = String(row.title.characters).trimmed.first
+                // The rows are sorted by the stored name, so the letter comes from it too
+                let first = row.storedTitle.trimmed.first
                 guard let first, first.isLetter else { return "#" }
                 return String(first).localizedUppercase
             }
@@ -1490,7 +1492,7 @@ final class UnifiedSearchViewModel {
     private func typeChips(spaceId: String) -> [UnifiedSearchChipModel] {
         typesBrowseList(scopeSpaceId: spaceId)
             .prefix(Constants.typeChipsLimit)
-            .map { UnifiedSearchChipModel(token: .type(uniqueKey: $0.uniqueKey), title: $0.title) }
+            .map { UnifiedSearchChipModel(token: .type(uniqueKey: $0.uniqueKey), title: $0.displayTitle) }
     }
 
     // Types deduped by uniqueKey (stable across spaces), name order. The scope
@@ -1646,7 +1648,7 @@ final class UnifiedSearchViewModel {
                 // The types map is cold right after open - keep the token and let
                 // the subscription resolve the title
                 let typeDetails = typesById.values.first { $0.uniqueKey == uniqueKey }
-                return UnifiedSearchTokenViewModel(token: token, title: typeDetails?.title ?? "…", icon: typeDetails?.objectIconImage)
+                return UnifiedSearchTokenViewModel(token: token, title: typeDetails?.displayTitle ?? "…", icon: typeDetails?.objectIconImage)
             case .creator(let identity):
                 let participant = allParticipants.first { $0.identity == identity }
                 let icon = participant?.icon.map { Icon.object($0) } ?? .object(.profile(.placeholder))
@@ -1658,7 +1660,7 @@ final class UnifiedSearchViewModel {
             case .typeFocus(let uniqueKey):
                 // The pill names the focused thing - it says what the listing shows
                 let typeDetails = typesById.values.first { $0.uniqueKey == uniqueKey }
-                return UnifiedSearchTokenViewModel(token: token, title: typeDetails?.title ?? "…", icon: typeDetails?.objectIconImage)
+                return UnifiedSearchTokenViewModel(token: token, title: typeDetails?.displayTitle ?? "…", icon: typeDetails?.objectIconImage)
             case .personFocus(let identity):
                 let participant = allParticipants.first { $0.identity == identity }
                 return UnifiedSearchTokenViewModel(

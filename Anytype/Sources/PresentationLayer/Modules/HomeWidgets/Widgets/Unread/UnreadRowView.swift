@@ -15,7 +15,7 @@ struct UnreadRowView: View {
                 IconView(icon: data.details.objectIconImage)
                     .frame(width: 20, height: 20)
 
-                AnytypeText(data.details.pluralTitle, style: .bodySemibold)
+                AnytypeText(data.details.pluralDisplayTitle, style: .bodySemibold)
                     .foregroundStyle(titleColor)
                     .lineLimit(1)
 

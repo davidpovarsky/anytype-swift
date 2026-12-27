@@ -70,7 +70,7 @@ final class MyFavoritesRowViewModel {
         self.channelWidgetsObject = channelWidgetsObject
         self.personalWidgetsObject = personalWidgetsObject
         self.onObjectSelected = onObjectSelected
-        self.title = details.pluralTitle
+        self.title = details.pluralDisplayTitle
         self.icon = details.objectIconImage
         self.menuViewModel = MyFavoritesRowContextMenuViewModel(
             objectId: details.id,
@@ -98,7 +98,7 @@ final class MyFavoritesRowViewModel {
     private func startDetailsSubscription() async {
         for await details in personalWidgetsObject.widgetTargetDetailsPublisher(widgetBlockId: widgetBlockId).values {
             self.details = details
-            title = details.pluralTitle
+            title = details.pluralDisplayTitle
             icon = details.objectIconImage
             updateBadges()
         }

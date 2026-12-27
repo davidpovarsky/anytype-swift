@@ -52,12 +52,12 @@ public struct AnyNativePropertiesView: View {
                         Picker(selection: Binding(get: { snapshot.currentTypeID },
                                                   set: { id in Task { await model.setType(id) } })) {
                             if !snapshot.catalog.selectableDocumentTypes.contains(where: { $0.id == snapshot.currentTypeID }) {
-                                Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ??
+                                Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID }).map(AnyNativeDisplayName.type) ??
                                      AnyNativeDocumentCopy.text("Current type"))
                                     .tag(snapshot.currentTypeID)
                             }
                             ForEach(snapshot.catalog.selectableDocumentTypes) { type in
-                                Text(type.name).tag(type.id)
+                                Text(AnyNativeDisplayName.type(type)).tag(type.id)
                             }
                         } label: {
                             AnytypeText(AnyNativeDocumentCopy.text("Document type"), style: .relation1Regular)
@@ -70,7 +70,7 @@ public struct AnyNativePropertiesView: View {
                         .padding(.horizontal, 16)
                         .disabled(!model.canWrite)
                         .accessibilityIdentifier("any-native-property-type")
-                        .accessibilityValue(Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ?? snapshot.currentTypeID))
+                        .accessibilityValue(Text(AnyNativeDisplayName.type(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID }))))
                     }
                     if let source = snapshot.bookmarkSourceRow, let url = snapshot.bookmarkSourceURL {
                         AnyNativeSection(AnyNativeDocumentCopy.text("Bookmark")) {
@@ -245,7 +245,7 @@ public struct AnyNativePropertiesView: View {
                 ForEach(snapshot.values) { value in
                     AnyNativeValueRow(
                         AnyNativeImportedPropertyDisplay.title(value.role, locale: locale),
-                        value: AnyNativeImportedPropertyDisplay.value(value.originalValue, locale: locale))
+                        value: AnyNativeImportedPropertyDisplay.value(value, locale: locale))
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("any-native-imported-property-" + value.id)
                 }
@@ -285,7 +285,7 @@ public struct AnyNativePropertiesView: View {
     @ViewBuilder private func propertyRow(_ row: AnyNativePropertyRow,
                                           snapshot: AnyNativePropertySnapshot) -> some View {
         if row.isReadOnly {
-            AnyNativeValueRow(row.definition.name, value: display(row), isPlaceholder: row.value == nil)
+            AnyNativeValueRow(AnyNativeDisplayName.title(row.definition), value: display(row, in: snapshot), isPlaceholder: row.value == nil)
         } else {
             Button {
                 do {
@@ -295,20 +295,23 @@ public struct AnyNativePropertiesView: View {
                         text: text)
                 } catch { model.message = AnyUIErrorText.describe(error) }
             } label: {
-                AnyNativeValueRow(row.definition.name, value: display(row), isPlaceholder: row.value == nil)
+                AnyNativeValueRow(AnyNativeDisplayName.title(row.definition), value: display(row, in: snapshot), isPlaceholder: row.value == nil)
             }
             .buttonStyle(.plain)
             .disabled(!model.canWrite || !canPresentPropertyChild)
             .accessibilityIdentifier(row.id.ownerID == "any" && row.id.propertyID == "name"
                 ? "any-native-property-name" : "any-native-property-" + row.id.visibilityKey)
-            .accessibilityValue(Text(display(row)))
+            .accessibilityValue(Text(display(row, in: snapshot)))
         }
     }
 
-    private func display(_ row: AnyNativePropertyRow) -> String {
+    private func display(_ row: AnyNativePropertyRow, in snapshot: AnyNativePropertySnapshot) -> String {
         guard let value = row.value else { return AnyNativeDocumentCopy.text("No value") }
         if let boolean = value.bool {
             return boolean ? AnyNativeDocumentCopy.text("Yes") : AnyNativeDocumentCopy.text("No")
+        }
+        if let named = AnyNativeDisplayName.value(value, of: row.definition, accountID: snapshot.workspace.accountID) {
+            return named
         }
         return (try? AnyNativePropertyValueCodec.text(value, kind: row.definition.kind)) ??
             AnyNativeDocumentCopy.text("Stored value")
@@ -325,7 +328,7 @@ public struct AnyNativePropertiesView: View {
                 if let snapshot = model.snapshot {
                     AnyNativeSection(AnyNativeDocumentCopy.text("Visible properties")) {
                         ForEach(snapshot.rows) { row in
-                            AnyNativeToggle(row.definition.name, isOn: Binding(get: { row.isVisible }, set: { visible in
+                            AnyNativeToggle(AnyNativeDisplayName.title(row.definition), isOn: Binding(get: { row.isVisible }, set: { visible in
                                 Task { await model.setVisibility(.init(property: row.id), visible: visible) }
                             })).disabled(!model.canWrite)
                                 .accessibilityIdentifier(row.id.ownerID == "any" && row.id.propertyID == "name"
@@ -338,7 +341,7 @@ public struct AnyNativePropertiesView: View {
                         ForEach(model.attachableCollections) { collection in
                             Button {
                                 Task { await model.setCollection(collection.id, attached: true) }
-                            } label: { AnyNativeRow(collection.name, icon: .X24.plus) }
+                            } label: { AnyNativeRow(AnyNativeDisplayName.collection(collection), icon: .X24.plus) }
                                 .buttonStyle(.plain).disabled(!model.canWrite)
                         }
                     }
@@ -346,7 +349,7 @@ public struct AnyNativePropertiesView: View {
                 if !model.removableCollections.isEmpty {
                     AnyNativeSection(AnyNativeDocumentCopy.text("Attached property collections")) {
                         ForEach(model.removableCollections) { collection in
-                            AnyNativeRow(collection.name) {
+                            AnyNativeRow(AnyNativeDisplayName.collection(collection)) {
                                 Button(role: .destructive) {
                                     Task { await model.setCollection(collection.id, attached: false) }
                                 } label: {
@@ -357,7 +360,7 @@ public struct AnyNativePropertiesView: View {
                                         .fixTappableArea()
                                 }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel(AnyNativeDocumentCopy.text("Detach \(collection.name)"))
+                                    .accessibilityLabel(AnyNativeDocumentCopy.text("Detach \(AnyNativeDisplayName.collection(collection))"))
                                     .disabled(!model.canWrite)
                             }
                         }
@@ -387,7 +390,7 @@ public struct AnyNativePropertiesView: View {
                                               items: [TorahAssociationItem]) -> some View {
         AnyNativeSection(scope.title) {
             ForEach(items) { item in
-                AnyNativeRow(TorahAssociationDisplayFormatter.label(for: item, locale: locale)) {
+                AnyNativeRow(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)) {
                     Menu {
                         if presentation.torah.canOpenAssociation(item) {
                             Button(AnyNativeDocumentCopy.text("Open source")) {
@@ -421,7 +424,7 @@ public struct AnyNativePropertiesView: View {
                     } label: { AnyNativeMoreIcon() }
                         .accessibilityIdentifier("any-native-derived-actions-\(item.id)")
                         .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
-                            "Actions for \(TorahAssociationDisplayFormatter.label(for: item, locale: locale))")))
+                            "Actions for \(TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale))")))
                 }
             }
             Button {
@@ -453,7 +456,7 @@ private struct AnyNativePropertyValueEditor: View {
                 VStack(spacing: 0) {
                     switch selection.row.definition.kind {
                     case .boolean:
-                        AnyNativeToggle(selection.row.definition.name,
+                        AnyNativeToggle(AnyNativeDisplayName.title(selection.row.definition),
                                isOn: Binding(get: { text == "true" }, set: { text = $0 ? "true" : "false" }))
                     case .array, .object:
                         TextEditor(text: $text)
@@ -465,7 +468,7 @@ private struct AnyNativePropertyValueEditor: View {
                             .accessibilityIdentifier("any-native-property-value-input")
                         AnyNativeNote(AnyNativeDocumentCopy.text("Structured data in JSON format"))
                     default:
-                        AnyNativeTextFieldRow(selection.row.definition.name, text: $text, axis: .vertical)
+                        AnyNativeTextFieldRow(AnyNativeDisplayName.title(selection.row.definition), text: $text, axis: .vertical)
                             .focused($focused)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled(selection.row.definition.kind != .string)
@@ -497,7 +500,7 @@ private struct AnyNativePropertyValueEditor: View {
                 }
             }
             .background(Color.Background.secondary)
-            .anyNativeScreenTitle(selection.row.definition.name)
+            .anyNativeScreenTitle(AnyNativeDisplayName.title(selection.row.definition))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { dismiss() } label: { AnyNativeBarText(AnyNativeDocumentCopy.text("Cancel")) }

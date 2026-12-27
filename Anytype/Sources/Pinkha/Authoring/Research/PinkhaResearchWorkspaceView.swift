@@ -139,7 +139,7 @@ struct PinkhaResearchWorkspaceView: View {
                         Button(tr("New question")) {
                             startNewQuestion()
                         }
-                        .disabled(model.selectedBlockID() == nil)
+                        .disabled(model.questionBlockID() == nil)
                         .accessibilityIdentifier("pinkha-research-new-question")
                     } label: { PinkhaStudyHeaderGlyph(asset: .X24.plus) }
                     .disabled(!model.canEdit() || model.isSaving)
@@ -660,7 +660,7 @@ struct PinkhaResearchWorkspaceView: View {
             PinkhaStudySection {
                 if let error = sourcePickerError, !showsSourcePicker { researchError(error) }
                 ForEach(linked) { source in
-                    PinkhaStudyActionRow(TorahAssociationDisplayFormatter.label(for: source, locale: locale),
+                    PinkhaStudyActionRow(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale),
                                          icon: .X24.plus, opensScreen: false) { collectSource(source) }
                         .disabled(model.isLoading || model.isSaving || sourcePickerSaving)
                         .accessibilityHint(tr("Add to study board"))
@@ -926,7 +926,7 @@ struct PinkhaResearchWorkspaceView: View {
                     title: tr("No questions here yet"),
                     subtitle: !model.canEdit() ? viewOnlyText : tr("Place the cursor on a line in the document and write a question about it. You can add an answer later."),
                     style: .plain,
-                    buttonData: model.canEdit() && model.selectedBlockID() != nil
+                    buttonData: model.canEdit() && model.questionBlockID() != nil
                         ? .init(title: tr("New question")) { startNewQuestion() } : nil)
             } else if model.filteredQuestions.isEmpty && !model.questions.isEmpty
                         && (model.questionTopicFilter == nil || model.activeQuestionTopics != nil) {
@@ -1169,7 +1169,7 @@ struct PinkhaResearchWorkspaceView: View {
                     Button {
                         collectSource(source)
                     } label: {
-                        PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: source, locale: locale))
+                        PinkhaStudyRowText(TorahAssociationDisplayFormatter.screenLabel(for: source, locale: locale))
                             .pinkhaStudyCell()
                     }
                     .buttonStyle(.plain)

@@ -196,6 +196,64 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         attachEvidence("authoring-footnote-redone-cold-reopen")
     }
 
+    /// A word with a footnote opens its note without focusing the row. The board must
+    /// still attach a new question to that row, not to the note and not to nothing.
+    func testQuestionAfterFootnoteTapKeepsItsRow() throws {
+        try launchSourceDocument()
+        let anchorText = "Footnote question " + UUID().uuidString
+        let anchorID = try createBody(anchorText)
+        // Empty rows push the note off the first screen, so the row and its note are never
+        // visible together and returning from the question has to scroll back.
+        body(anchorID).typeText(String(repeating: "\n", count: 40))
+        for _ in 0..<12 where !body(anchorID).isHittable { app.swipeDown() }
+        // A row that stops right under the navigation bar does not get the double tap.
+        for _ in 0..<4 where body(anchorID).frame.minY < 200 {
+            let middle = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: 160)))
+        }
+        body(anchorID).doubleTap()
+        try openTool("footnotes")
+        let editor = app.textViews["pinkha.footnotes.body"]
+        try require(editor.waitForExistence(timeout: 20) && editor.isHittable, "The native footnote form is missing")
+        let noteText = "Note " + UUID().uuidString
+        editor.tap(); editor.typeText(noteText)
+        try tap("pinkha.footnotes.create")
+        let displayedNote = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", noteText)).firstMatch
+        try require(displayedNote.waitForExistence(timeout: 40), "The native note was not saved")
+
+        // A cold start leaves no focused or selected row behind.
+        try launchSourceDocument()
+        try waitHittable(body(anchorID), "The marked row is not reachable")
+        try require(!bodyRows(noteText).firstMatch.isHittable, "The note is already visible, so opening it proves nothing")
+        body(anchorID).tap()
+        try waitHittable(bodyRows(noteText).firstMatch, "Tapping the marked word did not open its note")
+        try require(!body(anchorID).isHittable, "The marked row is still visible, so returning to it proves nothing")
+        let focused = app.textViews.matching(NSPredicate(format: "label CONTAINS %@", "first-responder-true"))
+        try require(focused.count == 0, "The tap focused a row, so this run does not test the reported case")
+
+        try openTool("research")
+        // The board's own identifier hides the ones of its header, so its menu is found by label.
+        for label in ["Add to study board", "New question"] {
+            let control = app.descendants(matching: .any).matching(NSPredicate(
+                format: "label == %@ AND elementType IN %@", label,
+                [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue])).firstMatch
+            try waitHittable(control, "The study board does not offer: " + label)
+            try require(control.isEnabled, "Disabled, so the row was not kept: " + label)
+            control.tap()
+        }
+        let question = app.textViews["pinkha-question-text"]
+        try require(question.waitForExistence(timeout: 20) && question.isHittable, "The question editor did not open")
+        let questionText = "Question " + UUID().uuidString
+        question.tap(); question.typeText(questionText)
+        try tap("pinkha-question-save")
+        let saved = questionRows(questionText)
+        try require(saved.firstMatch.waitForExistence(timeout: 30) && saved.count == 1, "The question was not saved once")
+        attachEvidence("authoring-question-after-footnote-tap")
+        try tap(saved.firstMatch.identifier)
+        try requireCurrentDocument()
+        try requireBody(anchorID, text: anchorText, hittable: true)
+    }
+
     /// A separate successor selector; the original six-test authoring lane is
     /// unchanged. Requires the actual app with the original host bridge wired.
     func testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch() throws {
@@ -457,7 +515,11 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
     }
 
     private func createBody(_ text: String, inCapture: Bool = false) throws -> String {
-        let empty = bodyRows("").allElementsBoundByIndex.first(where: \.isHittable)
+        // An empty row without focus has no accessibility value, so the app's own marker finds it.
+        let emptyRows = app.textViews.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier != %@ AND label CONTAINS %@",
+            bodyPrefix, bodyPrefix + "description", "text-empty-true"))
+        let empty = emptyRows.allElementsBoundByIndex.first(where: \.isHittable)
         if let empty { empty.tap() }
         else {
             let editors = inCapture ? app.collectionViews : app.collectionViews.containing(.button, identifier: "torah-document-sources-add")

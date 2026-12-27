@@ -349,7 +349,7 @@ struct TorahAssociationPreviewStrip: View {
     }
 
     private func displayLabel(_ item: TorahAssociationItem) -> String {
-        TorahAssociationDisplayFormatter.label(for: item, locale: locale)
+        TorahAssociationDisplayFormatter.screenLabel(for: item, locale: locale)
     }
 
     private func kindAsset(_ kind: TorahAssociationKind) -> ImageAsset {

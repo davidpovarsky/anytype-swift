@@ -94,7 +94,7 @@ final class SetObjectWidgetInternalViewModel {
 
         // Avoid a frame of empty row before `targetDetailsPublisher` first ticks.
         if let details = data.prefetchedDetails {
-            self.name = details.pluralTitle
+            self.name = details.pluralDisplayTitle
             self.icon = details.objectIconImage
         }
 
@@ -345,7 +345,7 @@ final class SetObjectWidgetInternalViewModel {
         await updateBodyState()
         // setPermissions is assigned async by SetDocument.updateData(); read it in dataviewUpdateTask.
         guard let setDocument, let details = setDocument.details else { return }
-        name = details.pluralTitle
+        name = details.pluralDisplayTitle
         icon = details.objectIconImage
     }
     

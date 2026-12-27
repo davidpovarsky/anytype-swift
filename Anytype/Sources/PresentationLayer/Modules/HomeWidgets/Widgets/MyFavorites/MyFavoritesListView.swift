@@ -54,7 +54,7 @@ private struct MyFavoritesDragPreviewView: View {
             IconView(icon: row.details.objectIconImage)
                 .frame(width: 20, height: 20)
 
-            AnytypeText(row.details.pluralTitle, style: .bodySemibold)
+            AnytypeText(row.details.pluralDisplayTitle, style: .bodySemibold)
                 .foregroundStyle(Color.Text.primary)
                 .lineLimit(1)
 

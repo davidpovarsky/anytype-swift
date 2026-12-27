@@ -44,6 +44,8 @@ public final class AnyNativeHistoryPresentation: Identifiable {
     public private(set) var hasMore = false
     public private(set) var problem: AnyNativeHistoryProblem?
     public private(set) var versionProblem: AnyNativeHistoryProblem?
+    /// Tells your versions from those of other members.
+    var accountID: String { session.workspace.accountID }
     @ObservationIgnored private let reader: any AnyNativeHistoryReading
     @ObservationIgnored private let session: AnyApplicationSession
     @ObservationIgnored private let checkOwner: @MainActor @Sendable () throws -> Void

@@ -4,11 +4,11 @@ import Services
 extension ObjectType {
     
     var displayName: String {
-        name.isNotEmpty ? name : Loc.untitled
+        name.isNotEmpty ? uniqueKey.displayName(stored: name) : Loc.untitled
     }
     
     var pluralDisplayName: String {
-        pluralName.isNotEmpty ? pluralName : displayName
+        pluralName.isNotEmpty ? uniqueKey.displayName(stored: pluralName, form: .many) : displayName
     }
     
     public static let emptyType: ObjectType = ObjectType(

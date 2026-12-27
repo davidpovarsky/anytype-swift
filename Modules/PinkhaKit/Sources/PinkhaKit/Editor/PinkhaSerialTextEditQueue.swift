@@ -17,6 +17,8 @@ public final class PinkhaSerialTextEditQueue {
 
     private var generation: UInt64 = 0
     private var revision: UInt64 = 0
+    private var unsuccessfulWrites: UInt64 = 0
+    private var writing = false
     private var tail: Task<Void, any Error>?
     private var latestCoalescingSubmission: Submission?
     public private(set) var hasPendingChanges = false
@@ -51,7 +53,13 @@ public final class PinkhaSerialTextEditQueue {
             // Its error is still available to its own waiter; no write is retried.
             _ = try? await predecessor?.value
             guard generation == submittedGeneration, !submission.isSuperseded else { return }
-            let saved = try await write()
+            writing = true
+            var saved = false
+            defer {
+                writing = false
+                if !saved { unsuccessfulWrites &+= 1 }
+            }
+            saved = try await write()
             guard generation == submittedGeneration, revision == submittedRevision else { return }
             if saved { hasPendingChanges = false }
         }
@@ -77,5 +85,64 @@ public final class PinkhaSerialTextEditQueue {
         revision &+= 1
         latestCoalescingSubmission = nil
         hasPendingChanges = false
+    }
+}
+
+extension PinkhaSerialTextEditQueue {
+    @MainActor
+    public struct MergeWait {
+        private let rows: [(queue: PinkhaSerialTextEditQueue, revision: UInt64, failures: UInt64)]
+        private let deadline: ContinuousClock.Instant
+
+        public init(upper: PinkhaSerialTextEditQueue?, lower: PinkhaSerialTextEditQueue,
+                    timeout: Duration = .seconds(2)) {
+            rows = [upper, lower].compactMap { $0 }.map { ($0, $0.revision, $0.unsuccessfulWrites) }
+            deadline = .now + timeout
+        }
+
+        private var isCurrent: Bool {
+            !Task.isCancelled && .now < deadline && rows.allSatisfy {
+                $0.queue.revision == $0.revision && $0.queue.unsuccessfulWrites == $0.failures
+            }
+        }
+
+        public var isReady: Bool {
+            isCurrent && rows.allSatisfy { !$0.queue.hasPendingChanges && !$0.queue.writing }
+        }
+
+        public func wait() async -> Bool {
+            guard isCurrent else { return false }
+            let tails = rows.compactMap { row in
+                row.queue.hasPendingChanges || row.queue.writing ? row.queue.tail : nil
+            }
+            guard !tails.isEmpty else { return true }
+
+            // A timeout must never join or cancel a native write. Late observers can only signal this stream.
+            let (results, sender) = AsyncStream<Void>.makeStream()
+            for tail in tails {
+                Task {
+                    do {
+                        try await tail.value
+                        sender.yield()
+                    } catch {
+                        sender.finish()
+                    }
+                }
+            }
+            let timer = Task {
+                try await Task.sleep(until: deadline, clock: .continuous)
+                sender.finish()
+            }
+            defer {
+                timer.cancel()
+                sender.finish()
+            }
+            var remaining = tails.count
+            for await _ in results {
+                remaining -= 1
+                if remaining == 0 { return isReady }
+            }
+            return false
+        }
     }
 }

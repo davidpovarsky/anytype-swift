@@ -146,7 +146,7 @@ final class SetContentViewDataBuilder: SetContentViewDataBuilderProtocol {
             )
             return SetContentViewItemConfiguration(
                 id: item.details.id,
-                title: item.details.pluralTitle,
+                title: item.details.pluralDisplayTitle,
                 showTitle: showTitle,
                 description: item.details.description,
                 icon: item.details.objectIconImage,

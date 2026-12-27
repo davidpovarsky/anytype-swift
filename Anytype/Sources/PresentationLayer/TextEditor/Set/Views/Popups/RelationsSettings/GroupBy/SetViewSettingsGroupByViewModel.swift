@@ -27,7 +27,7 @@ final class SetViewSettingsGroupByViewModel: CheckPopupViewViewModelProtocol {
             CheckPopupItem(
                 id: relation.id,
                 iconAsset: relation.format.iconAsset,
-                title: relation.name,
+                title: relation.displayName,
                 subtitle: nil,
                 isSelected: relation.key == selectedRelationKey,
                 onTap: { [weak self] in self?.onTap(relation: relation) }

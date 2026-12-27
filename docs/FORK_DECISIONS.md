@@ -86,3 +86,98 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
   stays purple.
 - **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pinkha.swift`, two lines in
   `AppDelegate`, two modifiers on `LaunchView` in `ApplicationCoordinatorView`.
+
+## 2026-12-26 — Repeated question saves
+
+- **Before:** the ordinary Heart test exercises 25 saves alongside typing and footnotes without presenting the question editor. The authoring UI test exercises one save in a different document.
+- **Change:** build the UI test target with `PINKHA_QUESTION_SAVE_STRESS` and select only `testFiftyHebrewQuestionSavesWithKeyboard`. Set `PINKHA_QUESTION_SAVE_STRESS_PAGE` to the freshly prepared disposable Heart Page ID. Ordinary builds omit the method.
+- **Why:** one freeze in 24 saves was reported on a Hebrew iPad simulator running iOS 27.2. The question reportedly survived. The sampled waits during keyboard layout and asynchronous rendering are consistent with lock inversion, but do not establish a cycle or its trigger.
+- **Preserve:** the test is designed to observe the typed draft, enabled Save and visible keyboard together before a single tap, then sheet disappearance, a newly observed matching row and a responsive Add menu. It does not check cold persistence. The separate in-memory test checks the full collection after every write.
+- **Simulator follow-up:** on the first run in the retained app from `121c5133`, the Hebrew study board was visible but the button-only Add query timed out before the first save. The stress test now looks for the menu actions by identifier or exact Hebrew control label and attaches the accessibility tree on timeout. Keep the dedicated Page binding and single Save tap.
+- **Observed timing:** six questions appeared in the first save run. After five complete checks, XCTest waited for animation notifications inside Add even though New question appeared. The menu check now starts its own deadline when Add returns. Keep the external watchdog running across synchronous taps, since the test cannot observe a blocked tap itself.
+- **Reproduction:** on the same disposable Heart Page with a fresh token, 12 consecutive saves passed all checks. Question 13 appeared on the board, then interaction remained blocked. During keyboard layout the main thread waited for a SwiftUI mutex held by AsyncRenderer. AsyncRenderer waited in a layer opacity update for the CoreAnimation transaction lock held by the main thread. Repeated samples and debugger lock ownership establish a cycle in this run. The initiating app operation and cold persistence remain unverified. No dismissal behavior was changed.
+
+## 2026-12-27 — Close the keyboard before a question sheet locks
+
+- **Before:** tapping Save disabled the whole form while its text field was still focused, then closed the sheet as soon as the save returned. The keyboard went down during those updates, and the app could freeze for good (see the entry above).
+- **Change:** Save first ends editing and waits for UIKit's keyboard-did-hide event. Only then does it read the final text, lock the form, save and close the sheet. `PinkhaKeyboardCloser` does the waiting. The look is unchanged.
+- **Why:** in the reproduced freeze the main thread was laying out the keyboard window. Keeping form locking and sheet closing out of that moment removes the overlap we control. The lock cycle itself is inside SwiftUI and Core Animation, so this avoids the likely trigger and does not repair the frameworks.
+- **Preserve:** do not disable the form, change its focus or close the sheet before the hide event. Read the text after the keyboard closes, since closing can commit typed letters. Going back to typing (also inside resign or right after the hide event) or tapping Cancel stops the save. Swiping the sheet away is blocked from the tap on, so a failed save cannot lose its draft or error. A failed save keeps the text and shows its error. With no on-screen keyboard there is no wait. The five-second limit is only a safety net for a missing event, not a delay to tune.
+- **Status (2026-12-27):** built from 54175ce6 and run on an iPad simulator with iOS 27.2. All 10 `PinkhaKeyboardCloserTests` passed. The 50-save test passed twice, 100 saves with no freeze, and all 100 questions were there after a cold start. Before the change the app froze after 19 saves. Moving on to the next question took 9 to 20 seconds in many rounds, always after the board had answered, on a very busy Mac. This is a strong sign and not proof: the freeze is rare, and these runs were on a different Mac than the one that reproduced it. Not tried on a real iPad.
+- **Not covered:** the group editor has the same older order and was left alone.
+- **Tests:** `PinkhaKeyboardCloserTests` guards the wait and its ways out, not the editor's call to it. The freeze is rare, so only repeated runs of the 50-save test say anything about it.
+
+## 2026-12-27 — A Hebrew first letter decides the direction of a text
+
+- **Was:** the direction followed the detected language of the whole text. Detection guesses on short mixed text: "בדיקת RTL Stage 1" is reported as Danish with a confidence of 0.19, so that title sat on the left.
+- **Now:** if the first letter is Hebrew, the text is right to left. Digits, punctuation, points and emoji before it are skipped. Everything else keeps language detection, so "iPad בדיקה" is still right to left. An alignment chosen by hand always wins, and nothing is written to the document.
+- **Where:** `PinkhaWritingDirectionPolicy.beginsWithHebrewLetter`, used by `detectedDirection` (titles, paragraphs, list markers, export) and by the native editor's own copy of the detection. Keep them on the same rule.
+- **Price:** an English paragraph that opens with a Hebrew word is right to left.
+- **Rejected:** the first letter alone for every text, because Hebrew that opens with an English word would move to the left.
+- **Guard:** `PinkhaWritingDirectionPolicyTests`, `PinkhaTextDirectionUIKitAdapterTests`.
+
+## 2026-12-27 — The empty Tag property is shown in the app's language
+
+- **Was:** under the title, an empty built-in property shows its name, and Heart names it "Tag" in English.
+- **Now:** `PropertyItemModel.featuredPlaceholderName` shows the existing translation (`Loc.tag(1)`) for the built-in key while the name is still "Tag". A renamed property keeps its name; stored data is unchanged. Languages that have only a counted form keep "Tag".
+- **Not covered:** other built-in properties, and the name in the property list, still come from Heart in English.
+- **Guard:** `PropertyFeaturedPlaceholderNameTests`.
+
+## 2026-12-27 — Typing during slow saves
+
+- **Keep the original editor.** A failed first fill resets the row and can discard queued letters. Skipping that reset let a queued edit or later defocus overwrite a peer fill after rollback. Preserve Undo, row identity and fresh typing after a move.
+- **Rare confirmed loss.** Releasing the row and handler during a save can drop the last queued edit. Retaining the handler and comparing snapshots could reject fresh input, overwrite Undo, replace a changed block, bind another row or recreate a dismissed placeholder. A stored rollback target also swallowed a fresh key after a move. Recovery needs a document-scoped owner for pending drafts and conflict checks before saving.
+- **Coverage.** Keep the mixed Hebrew typing, queue, rollback and acknowledgement tests. First-fill loss, row release and Backspace merge are opt-in probes that fail today; they describe open bugs, so do not make them pass by weakening them.
+- **Run on an iPad simulator, iOS 27.2, 2026-12-27.** The ordinary typing tests pass, and typing during saves against the real Heart loses nothing. The three probes fail as described: text queued behind a failed first fill is never submitted; a row released during a save drops the queued edit; and a Backspace merge is overwritten when another edit of the upper row is still queued, so the merged line is gone after reopening. A merge with one running save and nothing queued is kept. Saves were held or failed on purpose; how often this happens in real use is not known.
+
+## 2026-12-27 — Backspace while the upper row is saving
+
+- Backspace waited only for the lower row. A queued whole-text save of the upper row could run after Merge and erase everything just joined, even after reopening.
+- Backspace resubmits the lower row’s pending nonempty text through its original queue before capturing the wait. Mention removal uses that queue too. Code rows capture their text at the edit and use a queue supplied by the builder.
+- The ordinary handler gives the participating queues two seconds in total to finish cleanly. A failed or deferred write during the wait, a changed queue revision or an expired command cancels the action. An upper row that looked empty while saving needs another press. With no previous text row, the original deletion of the current row still requires a clean save.
+- Before dispatch, check the source model, parent, document text, edit permission and live input, including marks, selection, focus and window. Check the same predecessor and its expected saved text. Other text models without a row queue use the block ID and text after the lower row drains. If the trailing row materializes during that drain, check the pair immediately and proceed only if already clean and current.
+- Typing during a pending save can cancel the join. With clean rows, type-ahead holds letters immediately. Repeated structural Backspaces are consumed, but Backspace after a held letter edits that input. The watchdog can revoke an undispatched command. Dispatch starts a separate ten-second timer for a text Merge. The ordinary three-second watchdog cannot release keys during that call. Completion uses the existing focus handling. If the call stalls, the ten-second timer replays held keys once without retrying Merge. The original caret request stays in place.
+- **Open.** Held letters can replay before the upper row refreshes after Merge returns. A failed Merge can leave focus there. IME input bypasses the hold, code rows do not report focus to it, and Backspace does not resubmit an empty lower row’s failed save.
+- The wait belongs outside both queues in `TextBlockActionHandler`. The direct `KeyboardActionHandler` probe deliberately holds the upper save until it sees Merge. Waiting there would deadlock that probe. It remains a diagnostic of the unguarded call.
+- This covers live rows in one editor. Another device, another window, direct formatting writes and a released upper row are outside the check. Heart has no atomic text precondition here.
+- Guards include `PinkhaRowMergeWaitTests`, `EditorRowMergeTests` and the disposable Heart test `testQueuedUpperTextSurvivesBackspaceReopenUndoAndRedo` for pointed Hebrew across reopen, Undo and Redo.
+- **Checked** on an iPad simulator (iOS 27.2): the Heart test passed, and so did the screen test `testMiddleSplitMergeUndoRedoAndColdReopen` (split, merge, Undo, Redo, cold reopen). Not checked on a real device.
+
+## 2026-12-27 — A question can be added right after opening a footnote
+
+- **Was:** tapping a word with a footnote opens the note without focusing the row. The study board then had no row, so "New question" was disabled.
+- **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
+- **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
+- **Going back:** opening a question from the board now returns to its row. Only the closing board owned the object that performs the jump, so the jump could be dropped without a message; the jump now keeps that object until it ends.
+- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it.
+- **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
+- **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`. It passed on an iPad simulator (iOS 27.2); it failed there without the jump fix and again without the title bar fix.
+
+## 2026-12-27 — A replaced title moves to its new side while it is typed
+
+- **Was:** alignment was applied only when the row was displayed again, so an English title replaced by a Hebrew one stayed on the left until the page was reopened.
+- **Now:** after the whole title is replaced, cut or cleared, a Hebrew first letter moves it at once. Other text moves after its first word, and the side is settled when editing ends.
+- **Price:** a one-word title that does not start in Hebrew moves only when editing ends.
+- **Do not break:** ordinary typing never decides again, a chosen alignment wins, and text that the keyboard is still composing is left alone.
+- **Rejected:** deciding on every key (the title jumps while typing); deciding from one Latin letter (detection only guesses).
+- **Caret:** the new letters take over the old title's left-to-right paragraph, so the caret of a Hebrew title stood before its first word. The paragraph now follows its own text again, as after reopening. Only display attributes change; they are not saved.
+- **Guard:** the four title replacement tests in `PinkhaTextDirectionUIKitAdapterTests`.
+
+## 2026-12-27 — Built-in types and properties are shown in Hebrew
+
+- **Was:** the engine stores names such as "Page" and "Creation date" in English inside every space, and the screens showed them as stored. Only an empty Tag was translated (entry above).
+- **Now:** `PinkhaBuiltInName` translates them when shown, by their stable key, and only while the stored name is still the engine's own. `PinkhaBuiltInNames.xcstrings` holds the engine's name and the Hebrew one. Screens use `displayName` or `displayTitle`; Tag goes through the same function and keeps Anytype's translations in other languages.
+- **Do not break:** `name`, `title` and `pluralName` stay as stored. Search, sorting, saving, sync, comparison, import and export use them.
+- **Searching:** short lists that are filtered on the screen find both the shown name and the stored one. The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
+- **Limits:** a found built-in name is shown without the search highlight, which marks the stored text. A user who renames something back to exactly the engine's name sees the translation. If the engine changes a name, it is shown in English until the catalog is updated.
+- **Rejected:** writing Hebrew names into the space, because they would sync to other devices and languages.
+- **Guard:** `BuiltInDisplayNameTests`.
+
+## 2026-12-27 — Screens show a name or a plain text, never an id
+
+- **Problem:** where the engine has no name, its id is kept in the name field, and the screens printed it: properties, types, collections, chosen options, linked documents, authors, imported documents and sources without a label. In a Set, a removed grouping property showed its key.
+- **Choice:** the change is only in what is drawn. `AnyNativeDisplayName` takes the option's name from the property's own definition, and otherwise shows a plain text such as "Property without a name". Imported documents are numbered, because the import record holds only ids.
+- **Sources:** `TorahReadableIdentity` keeps a reference that can be read ("Genesis 1:1") and hides only a machine id. Rows on the screen use `screenLabel`; exports, search and comparison keep `label`, where sources without a name must stay different from each other.
+- **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
+- **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
+- **Guard:** `AnyNativeDisplayNameTests`.
