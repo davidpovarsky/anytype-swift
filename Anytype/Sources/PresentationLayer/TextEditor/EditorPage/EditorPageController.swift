@@ -648,6 +648,22 @@ extension EditorPageController: EditorPageViewInput {
         }
     }
 
+    /// The smallest scroll that shows a row between the covered strips at the top and bottom.
+    /// A row taller than that space cannot fit: it stays where it is once a line of it shows, and
+    /// otherwise starts at the top. Aligning its bottom hid its first line, and a second call undid the first.
+    static func revealOffset(
+        row: CGRect, offset: CGFloat, height: CGFloat, coveredTop: CGFloat, coveredBottom: CGFloat
+    ) -> CGFloat {
+        let top = offset + coveredTop, bottom = offset + height - coveredBottom
+        if row.height > bottom - top {
+            let shown = min(row.maxY, bottom) - max(row.minY, top)
+            return shown >= min(44, bottom - top) ? offset : row.minY - coveredTop
+        }
+        if row.maxY > bottom { return offset + row.maxY - bottom }
+        if row.minY < top { return offset + row.minY - top }
+        return offset
+    }
+
     func revealBlock(blockId: String) {
         guard let item = dataSourceItem(for: blockId),
               let indexPath = dataSource.indexPath(for: item) else { return }
@@ -661,14 +677,10 @@ extension EditorPageController: EditorPageViewInput {
             // The list runs under the title bar without an inset for it, so a jump up the
             // page used to stop with its row hidden behind the bar.
             let coveredTop = max(insets.top, showHeader ? navigationBarView.frame.maxY : 0)
-            let visibleMinY = collectionView.contentOffset.y + coveredTop
-            let visibleMaxY = collectionView.contentOffset.y + collectionView.bounds.height - insets.bottom
-            var offsetY = collectionView.contentOffset.y
-            if cellFrame.maxY > visibleMaxY {
-                offsetY += cellFrame.maxY - visibleMaxY
-            } else if cellFrame.minY < visibleMinY {
-                offsetY -= visibleMinY - cellFrame.minY
-            }
+            var offsetY = Self.revealOffset(
+                row: cellFrame, offset: collectionView.contentOffset.y,
+                height: collectionView.bounds.height, coveredTop: coveredTop, coveredBottom: insets.bottom
+            )
             // setContentOffset does not clamp: revealing a row near the document end would
             // otherwise park the view overscrolled past the bottom inset.
             let minOffsetY = -insets.top

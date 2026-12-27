@@ -140,7 +140,7 @@ final class WidgetObjectListViewModel: ObservableObject, OptionsItemProvider, Wi
         if let searchText, searchText.isNotEmpty {
             filteredDetails = rowDetails.map { section in
                 var section = section
-                section.details = section.details.filter { $0.title.localizedStandardContains(searchText) }
+                section.details = section.details.filter { $0.matchesSearch(searchText) }
                 return section
             }
             .filter { $0.details.isNotEmpty }

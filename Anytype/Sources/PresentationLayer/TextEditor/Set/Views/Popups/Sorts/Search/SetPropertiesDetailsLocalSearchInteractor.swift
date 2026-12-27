@@ -17,7 +17,7 @@ extension SetPropertiesDetailsLocalSearchInteractor {
         }
 
         let searchedRelations = relationsDetails.filter {
-            $0.name.localizedStandardContains(text)
+            $0.matchesSearch(text)
         }
         
         if searchedRelations.isEmpty {
