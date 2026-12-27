@@ -1,0 +1,1352 @@
+diff --git a/heart/core/block/editor/basic/basic.go b/heart/core/block/editor/basic/basic.go
+index b7daa38..51bc36d 100644
+--- a/heart/core/block/editor/basic/basic.go
++++ b/heart/core/block/editor/basic/basic.go
+@@ -8,6 +8,7 @@ import (
+ 
+ 	"github.com/anyproto/anytype-heart/core/block/editor/converter"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/smartblock"
++	"github.com/anyproto/anytype-heart/core/block/editor/sourcelink"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/state"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/table"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/template"
+@@ -174,6 +175,9 @@ func (bs *basic) Duplicate(srcState, destState *state.State, targetBlockId strin
+ 		targetBlockId = copyId
+ 		newIds = append(newIds, copyId)
+ 	}
++	if err = sourcelink.Finish(destState, sourcelink.PropertyOf(bs.objectStore)); err != nil {
++		return nil, fmt.Errorf("link sources of the copied blocks: %w", err)
++	}
+ 	return
+ }
+ 
+@@ -200,6 +204,7 @@ func (bs *basic) copyBlocks(srcState, destState *state.State, sourceId string) (
+ 	}
+ 
+ 	m := b.Copy().Model()
++	sourcelink.Copy(srcState.Details(), []*model.Block{m})
+ 	m.Id = "" // reset id
+ 	result := simple.New(m)
+ 	destState.Add(result)
+diff --git a/heart/core/block/editor/basic/basic_test.go b/heart/core/block/editor/basic/basic_test.go
+index aa01154..6e507cb 100644
+--- a/heart/core/block/editor/basic/basic_test.go
++++ b/heart/core/block/editor/basic/basic_test.go
+@@ -119,6 +119,19 @@ func TestBasic_Duplicate(t *testing.T) {
+ 		assert.Len(t, sb.Blocks(), 5)
+ 	})
+ 
++	t.Run("a copy of a paragraph has its source", func(t *testing.T) {
++		sb := smarttest.New("test")
++		sb.AddBlock(simple.New(&model.Block{Id: "test", ChildrenIds: []string{"2"}})).AddBlock(simple.New(&model.Block{Id: "2"}))
++		st := sb.NewState()
++		st.SetDetail("sources", domain.String(`{"records":[{"blockId":"2","item":{"id":"A","kind":"source"},"objectId":"test","spaceId":"space"}],"version":2}`))
++
++		newIds, err := NewBasic(sb, nil, converter.NewLayoutConverter(), nil).Duplicate(st, st, "2", model.Block_Bottom, []string{"2"})
++		require.NoError(t, err)
++		assert.Contains(t, st.Details().GetString("sources"), `"blockId":"2"`)
++		assert.Contains(t, st.Details().GetString("sources"), `"blockId":"`+newIds[0]+`"`)
++		assert.Empty(t, st.Pick(newIds[0]).Model().GetFields().GetFields())
++	})
++
+ 	for _, tc := range []struct {
+ 		name     string
+ 		fos      func() fileobject.Service
+diff --git a/heart/core/block/editor/clipboard/clipboard.go b/heart/core/block/editor/clipboard/clipboard.go
+index bac9104..274afec 100644
+--- a/heart/core/block/editor/clipboard/clipboard.go
++++ b/heart/core/block/editor/clipboard/clipboard.go
+@@ -12,6 +12,7 @@ import (
+ 
+ 	"github.com/anyproto/anytype-heart/core/block/editor/file"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/smartblock"
++	"github.com/anyproto/anytype-heart/core/block/editor/sourcelink"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/state"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/template"
+ 	"github.com/anyproto/anytype-heart/core/block/import/markdown/anymark"
+@@ -107,6 +108,19 @@ func (cb *clipboard) Paste(ctx session.Context, req *pb.RpcBlockPasteRequest, gr
+ }
+ 
+ func (cb *clipboard) Copy(ctx session.Context, req pb.RpcBlockCopyRequest) (textSlot string, htmlSlot string, anySlot []*model.Block, err error) {
++	textSlot, htmlSlot, anySlot, err = cb.copyBlocks(req)
++	sourcelink.Copy(cb.Details(), anySlot)
++	return
++}
++
++func (cb *clipboard) Cut(ctx session.Context, req pb.RpcBlockCutRequest) (textSlot string, htmlSlot string, anySlot []*model.Block, err error) {
++	details := cb.Details()
++	textSlot, htmlSlot, anySlot, err = cb.cutBlocks(ctx, req)
++	sourcelink.Copy(details, anySlot)
++	return
++}
++
++func (cb *clipboard) copyBlocks(req pb.RpcBlockCopyRequest) (textSlot string, htmlSlot string, anySlot []*model.Block, err error) {
+ 	anySlot = req.Blocks
+ 	textSlot = ""
+ 	htmlSlot = ""
+@@ -214,7 +228,7 @@ func trimBlockToRange(s *state.State, b *model.Block, r *model.Range) error {
+ 	return nil
+ }
+ 
+-func (cb *clipboard) Cut(ctx session.Context, req pb.RpcBlockCutRequest) (textSlot string, htmlSlot string, anySlot []*model.Block, err error) {
++func (cb *clipboard) cutBlocks(ctx session.Context, req pb.RpcBlockCutRequest) (textSlot string, htmlSlot string, anySlot []*model.Block, err error) {
+ 	s := cb.NewStateCtx(ctx)
+ 	textSlot = ""
+ 
+@@ -580,6 +594,10 @@ func (cb *clipboard) pasteAny(
+ 	if err = ctrl.Exec(req); err != nil {
+ 		return
+ 	}
++	if err = sourcelink.Finish(s, sourcelink.PropertyOf(cb.objectStore)); err != nil {
++		err = fmt.Errorf("link sources of the pasted blocks: %w", err)
++		return
++	}
+ 	caretPosition = ctrl.caretPos
+ 	uploadArr = ctrl.uploadArr
+ 	blockIds = ctrl.blockIds
+diff --git a/heart/core/block/editor/clipboard/paste.go b/heart/core/block/editor/clipboard/paste.go
+index 86c2f40..ab07872 100644
+--- a/heart/core/block/editor/clipboard/paste.go
++++ b/heart/core/block/editor/clipboard/paste.go
+@@ -6,8 +6,10 @@ import (
+ 	"fmt"
+ 	"strings"
+ 
++	"github.com/gogo/protobuf/types"
+ 	"github.com/samber/lo"
+ 
++	"github.com/anyproto/anytype-heart/core/block/editor/sourcelink"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/state"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/template"
+ 	"github.com/anyproto/anytype-heart/core/block/simple"
+@@ -117,6 +119,9 @@ func (p *pasteCtrl) forkFilledEmptyBlock() (err error) {
+ 	if err = p.s.InsertTo(p.filledEmptyBlockId, model.Block_Top, forked.Model().Id); err != nil {
+ 		return fmt.Errorf("insert forked block: %w", err)
+ 	}
++	if err = sourcelink.Move(p.s, p.filledEmptyBlockId, forked.Model().Id, false); err != nil {
++		return fmt.Errorf("move the sources of the forked block: %w", err)
++	}
+ 	p.s.Unlink(p.filledEmptyBlockId)
+ 	p.blockIds = append([]string{forked.Model().Id}, p.blockIds...)
+ 	return nil
+@@ -280,6 +285,9 @@ func (p *pasteCtrl) singleRange() (err error) {
+ 		return
+ 	}
+ 	p.s.Add(secondBlock)
++	if err = sourcelink.Split(p.s, selText, secondBlock); err != nil {
++		return fmt.Errorf("split sources: %w", err)
++	}
+ 
+ 	if target := resolvePasteTarget(p.s.Get(targetId)); target != nil {
+ 		return target.PasteInside(p.s, p.ps, secondBlock)
+@@ -300,6 +308,7 @@ func (p *pasteCtrl) singleRange() (err error) {
+ 	firstPasteText := p.getFirstPasteText()
+ 	if isPasteToHeader && selText.GetText() == "" {
+ 		if firstPasteText != nil {
++			sourcelink.Absorb(p.s, selText, firstPasteText)
+ 			selText.SetText(firstPasteText.GetText(), nil)
+ 			p.ps.Unlink(firstPasteText.Model().Id)
+ 			return
+@@ -319,6 +328,7 @@ func (p *pasteCtrl) singleRange() (err error) {
+ 		// its own, which is the GO-6615 "Keep target toggle block" intent.
+ 		if wasEmpty && firstPasteText != nil && !isDisposablePlaceholder(selText) {
+ 			p.mode.removeSelection = false
++			sourcelink.Absorb(p.s, selText, firstPasteText)
+ 			selText.SetText(firstPasteText.GetText(), firstPasteText.Model().GetText().Marks)
+ 			if err = p.rehomeFirstPasteChildren(selText, firstPasteText); err != nil {
+ 				return
+@@ -399,10 +409,16 @@ func isDisposablePlaceholder(b text.Block) bool {
+ 	m := b.Model()
+ 	return b.IsEmpty() &&
+ 		len(m.ChildrenIds) == 0 &&
+-		len(m.Fields.GetFields()) == 0 &&
++		hasOnlyDirection(m.Fields.GetFields()) &&
+ 		!hasRestrictions(m.Restrictions)
+ }
+ 
++// hasOnlyDirection reports whether the fields hold nothing, or only the direction that an empty line got from the one above
++func hasOnlyDirection(fields map[string]*types.Value) bool {
++	_, ok := fields[sourcelink.DirectionField]
++	return len(fields) == 0 || ok && len(fields) == 1
++}
++
+ func hasRestrictions(r *model.BlockRestrictions) bool {
+ 	return r != nil && (r.Read || r.Edit || r.Remove || r.Drag || r.DropOn)
+ }
+@@ -421,6 +437,7 @@ func (p *pasteCtrl) intoBlock() (err error) {
+ 		return
+ 	}
+ 	wasEmpty := firstSelText.GetText() == "" && !state.IsRequiredBlockId(firstSelText.Model().Id)
++	sourcelink.Absorb(p.s, firstSelText, firstPasteText)
+ 	p.caretPos, err = firstSelText.RangeTextPaste(p.selRange.From, p.selRange.To, firstPasteText.Model(), p.mode.intoBlockCopyStyle)
+ 	p.ps.Unlink(firstPasteText.Model().Id)
+ 	if err == nil && wasEmpty {
+@@ -449,6 +466,7 @@ func (p *pasteCtrl) multiRange() (err error) {
+ 			return
+ 		}
+ 		if firstPasteText != nil && firstPasteText.Model().GetText().Style == firstSelText.Model().GetText().Style {
++			sourcelink.Absorb(p.s, firstSelText, firstPasteText)
+ 			if err = firstSelText.Merge(firstPasteText); err != nil {
+ 				return
+ 			}
+@@ -461,6 +479,11 @@ func (p *pasteCtrl) multiRange() (err error) {
+ 			return
+ 		}
+ 		if lastPasteText != nil && lastPasteText.Model().GetText().Style == lastSelText.Model().GetText().Style {
++			if p.ps.PickParentOf(lastPasteText.Model().Id) != nil {
++				if err = sourcelink.Merge(p.s, lastPasteText, lastSelText); err != nil {
++					return
++				}
++			}
+ 			if err = lastPasteText.Merge(lastSelText); err != nil {
+ 				return
+ 			}
+@@ -594,6 +617,13 @@ func (p *pasteCtrl) intoCodeBlock() (err error) {
+ 			},
+ 		},
+ 	}
++	// As in the later Heart that has a mode of its own for cells: a cell takes the sources, a Code block does not
++	if selText.Model().GetText().Style != model.BlockContentText_Code && table.IsTableCell(selText.Model().Id) {
++		_ = p.ps.Iterate(func(b simple.Block) (isContinue bool) {
++			sourcelink.Absorb(p.s, selText, b)
++			return true
++		})
++	}
+ 	p.ps.Get(p.ps.RootId()).Model().ChildrenIds = nil
+ 	p.caretPos, err = selText.RangeTextPaste(p.selRange.From, p.selRange.To, tb, true)
+ 	return err
+diff --git a/heart/core/block/editor/clipboard/sources_test.go b/heart/core/block/editor/clipboard/sources_test.go
+new file mode 100644
+index 0000000..ecc8237
+--- /dev/null
++++ b/heart/core/block/editor/clipboard/sources_test.go
+@@ -0,0 +1,126 @@
++package clipboard
++
++import (
++	"encoding/json"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/anyproto/anytype-heart/core/block/editor/smartblock/smarttest"
++	"github.com/anyproto/anytype-heart/core/block/editor/state"
++	"github.com/anyproto/anytype-heart/core/domain"
++	"github.com/anyproto/anytype-heart/pb"
++	"github.com/anyproto/anytype-heart/pkg/lib/pb/model"
++)
++
++const twoSources = `{"records":[` +
++	`{"blockId":"1","item":{"canonicalKey":"Genesis 1:1","id":"A","kind":"source","role":"sourceQuote"},"objectId":"test","spaceId":"space"},` +
++	`{"blockId":"2","item":{"canonicalKey":"Exodus 1:1","id":"B","kind":"source","role":"sourceQuote"},"objectId":"test","spaceId":"space"}` +
++	`],"version":2}`
++
++func givenSources(blocks ...*model.Block) *smarttest.SmartTest {
++	sb := page(blocks...)
++	sb.Doc.(*state.State).SetDetail("sources", domain.String(twoSources))
++	return sb
++}
++
++type paragraph struct {
++	text    string
++	sources []string
++}
++
++func paragraphs(t *testing.T, sb *smarttest.SmartTest) (res []paragraph) {
++	var data struct {
++		Records []struct {
++			BlockId string
++			Item    struct{ Id, CanonicalKey string }
++		}
++	}
++	require.NoError(t, json.Unmarshal([]byte(sb.Details().GetString("sources")), &data))
++	ids := map[string]bool{}
++	for _, r := range data.Records {
++		require.False(t, ids[r.Item.Id])
++		ids[r.Item.Id] = true
++	}
++	for _, id := range sb.Pick("test").Model().ChildrenIds {
++		m := sb.Pick(id).Model()
++		assert.NotContains(t, m.GetFields().GetFields(), "pinkha.torah.clipboard.v1")
++		p := paragraph{text: m.GetText().Text}
++		for _, r := range data.Records {
++			if r.BlockId == id {
++				p.sources = append(p.sources, r.Item.CanonicalKey)
++			}
++		}
++		res = append(res, p)
++	}
++	return
++}
++
++func copyBlocks(t *testing.T, sb *smarttest.SmartTest, r *model.Range, ids ...string) []*model.Block {
++	var blocks []*model.Block
++	for _, id := range ids {
++		blocks = append(blocks, sb.Pick(id).Copy().Model())
++	}
++	_, _, res, err := newFixture(t, sb).Copy(nil, pb.RpcBlockCopyRequest{Blocks: blocks, SelectedTextRange: r})
++	require.NoError(t, err)
++	return res
++}
++
++func TestSourcesFollowPastedText(t *testing.T) {
++	genesis, exodus := []string{"Genesis 1:1"}, []string{"Exodus 1:1"}
++	given := func() *smarttest.SmartTest {
++		return givenSources(block("1", "aaaa"), block("2", "bbbb"), block("3", "cccc"), block("4", ""))
++	}
++
++	for _, tc := range []struct {
++		name     string
++		copied   []string
++		rng      *model.Range
++		focus    string
++		to       model.Range
++		selected []string
++		want     []paragraph
++	}{
++		{"a whole paragraph into an empty line", []string{"1"}, &model.Range{}, "4", model.Range{}, nil,
++			[]paragraph{{"aaaa", genesis}, {"bbbb", exodus}, {"cccc", nil}, {"aaaa", genesis}}},
++		{"some words into other words", []string{"1"}, &model.Range{From: 1, To: 3}, "3", model.Range{From: 2, To: 2}, nil,
++			[]paragraph{{"aaaa", genesis}, {"bbbb", exodus}, {"ccaacc", genesis}, {"", nil}}},
++		{"some words into a paragraph that has a source", []string{"1"}, &model.Range{From: 1, To: 3}, "2", model.Range{From: 2, To: 2}, nil,
++			[]paragraph{{"aaaa", genesis}, {"bbaabb", []string{"Exodus 1:1", "Genesis 1:1"}}, {"cccc", nil}, {"", nil}}},
++		{"words into the paragraph they came from", []string{"1"}, &model.Range{From: 1, To: 3}, "1", model.Range{From: 4, To: 4}, nil,
++			[]paragraph{{"aaaaaa", genesis}, {"bbbb", exodus}, {"cccc", nil}, {"", nil}}},
++		{"two paragraphs into an empty line", []string{"1", "2"}, &model.Range{}, "4", model.Range{}, nil,
++			[]paragraph{{"aaaa", genesis}, {"bbbb", exodus}, {"cccc", nil}, {"aaaa", genesis}, {"bbbb", exodus}}},
++		{"two paragraphs in the middle of one that has a source", []string{"1", "2"}, &model.Range{}, "2", model.Range{From: 2, To: 2}, nil,
++			[]paragraph{{"aaaa", genesis}, {"bb", exodus}, {"aaaa", genesis}, {"bbbb", exodus}, {"bb", exodus}, {"cccc", nil}, {"", nil}}},
++		{"two paragraphs over a selection of two", []string{"1", "2"}, &model.Range{}, "", model.Range{From: 2, To: 2}, []string{"2", "3"},
++			[]paragraph{{"aaaa", genesis}, {"bbaaaa", []string{"Exodus 1:1", "Genesis 1:1"}}, {"bbbbcc", exodus}, {"", nil}}},
++		{"two paragraphs over a selection that ends in a source", []string{"1", "2"}, &model.Range{}, "", model.Range{From: 2, To: 2}, []string{"1", "2"},
++			[]paragraph{{"aaaaaa", genesis}, {"bbbbbb", exodus}, {"cccc", nil}, {"", nil}}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			sb := given()
++			pasteAny(t, sb, tc.focus, tc.to, tc.selected, copyBlocks(t, sb, tc.rng, tc.copied...))
++			assert.Equal(t, tc.want, paragraphs(t, sb))
++		})
++	}
++
++	t.Run("cut and paste moves the source, and does not leave another one behind", func(t *testing.T) {
++		sb := given()
++		cb := newFixture(t, sb)
++		_, _, cut, err := cb.Cut(nil, pb.RpcBlockCutRequest{Blocks: []*model.Block{sb.Pick("1").Copy().Model()}, SelectedTextRange: &model.Range{}})
++		require.NoError(t, err)
++		pasteAny(t, sb, "4", model.Range{}, nil, cut)
++		assert.Equal(t, []paragraph{{"bbbb", exodus}, {"cccc", nil}, {"aaaa", genesis}}, paragraphs(t, sb))
++		assert.NotContains(t, sb.Details().GetString("sources"), `"blockId":"1"`)
++	})
++}
++
++func TestSourcesFollowTextIntoTableCell(t *testing.T) {
++	sb := givenSources(block("1", "aaaa"), block("2", "bbbb"), block("row-col", ""))
++	pasteAny(t, sb, "row-col", model.Range{}, nil, copyBlocks(t, sb, &model.Range{}, "1", "2"))
++	assert.Equal(t, []paragraph{
++		{"aaaa", []string{"Genesis 1:1"}}, {"bbbb", []string{"Exodus 1:1"}}, {"aaaa\nbbbb", []string{"Genesis 1:1", "Exodus 1:1"}},
++	}, paragraphs(t, sb))
++}
+diff --git a/heart/core/block/editor/sourcelink/sourcelink.go b/heart/core/block/editor/sourcelink/sourcelink.go
+new file mode 100644
+index 0000000..0706aa9
+--- /dev/null
++++ b/heart/core/block/editor/sourcelink/sourcelink.go
+@@ -0,0 +1,655 @@
++// Package sourcelink keeps the Torah sources of a block with its text when an edit moves the
++// text to another block: a split, a merge or a paste.
++//
++// The iOS and the Linux app keep the links of a whole document in one of its details, as JSON
++// records that name their block by id. Without this package a new id leaves its record behind.
++// The change is made in the same state as the edit itself, so one undo returns both.
++//
++// Data that cannot be read, or that has a newer version, is never changed.
++package sourcelink
++
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"strings"
++
++	"github.com/gogo/protobuf/types"
++	"github.com/google/uuid"
++
++	"github.com/anyproto/anytype-heart/core/block/editor/state"
++	"github.com/anyproto/anytype-heart/core/block/simple"
++	"github.com/anyproto/anytype-heart/core/block/simple/text"
++	"github.com/anyproto/anytype-heart/core/domain"
++	"github.com/anyproto/anytype-heart/pkg/lib/bundle"
++	"github.com/anyproto/anytype-heart/pkg/lib/database"
++	"github.com/anyproto/anytype-heart/pkg/lib/pb/model"
++	"github.com/anyproto/anytype-heart/util/pbtypes"
++)
++
++const (
++	// DirectionField says whether the alignment of a block was chosen or detected
++	DirectionField    = "pinkha.textDirection.v1"
++	associationsField = "pinkha.torah.associations.v1"
++	quoteField        = "pinkha.torah.sourceQuote.v1"
++	questionsField    = "pinkha.authoring.questions.v1"
++	// clipboardField carries the links of a copied block until it is pasted. It is not kept in a document.
++	clipboardField = "pinkha.torah.clipboard.v1"
++)
++
++type object = map[string]json.RawMessage
++
++// document is the detail that holds the links of a whole document
++type document struct {
++	key     domain.RelationKey
++	payload object
++	records []object
++	changed bool
++}
++
++// carried are the links of one copied block
++type carried struct {
++	Items []json.RawMessage `json:"items"`
++}
++
++func encode(v any) (json.RawMessage, error) {
++	buf := &bytes.Buffer{}
++	enc := json.NewEncoder(buf)
++	enc.SetEscapeHTML(false)
++	if err := enc.Encode(v); err != nil {
++		return nil, err
++	}
++	return bytes.TrimSpace(buf.Bytes()), nil
++}
++
++func str(raw json.RawMessage) (s string) {
++	_ = json.Unmarshal(raw, &s)
++	return
++}
++
++func isVersion(raw json.RawMessage, version string) bool {
++	return string(bytes.TrimSpace(raw)) == version
++}
++
++func read(details *domain.Details) *document {
++	var found *document
++	for key, value := range details.Iterate() {
++		raw, ok := value.TryString()
++		if !ok || !strings.HasPrefix(raw, "{") || !strings.Contains(raw, `"records"`) {
++			continue
++		}
++		doc := &document{key: key}
++		if json.Unmarshal([]byte(raw), &doc.payload) != nil || !isVersion(doc.payload["version"], "2") ||
++			json.Unmarshal(doc.payload["records"], &doc.records) != nil || doc.records == nil || !doc.isValid() {
++			continue
++		}
++		if found != nil {
++			return nil // two candidates, and guessing could damage one of them
++		}
++		found = doc
++	}
++	return found
++}
++
++func (d *document) isValid() bool {
++	for _, record := range d.records {
++		var item object
++		if json.Unmarshal(record["item"], &item) != nil || str(item["id"]) == "" || str(record["objectId"]) == "" {
++			return false
++		}
++	}
++	return true
++}
++
++func (d *document) items(blockId string) (items []json.RawMessage) {
++	for _, record := range d.records {
++		if str(record["blockId"]) == blockId {
++			items = append(items, record["item"])
++		}
++	}
++	return
++}
++
++func (d *document) save(s *state.State) error {
++	if !d.changed {
++		return nil
++	}
++	raw, err := encode(d.records)
++	if err != nil {
++		return err
++	}
++	d.payload["records"] = raw
++	if raw, err = encode(d.payload); err != nil {
++		return err
++	}
++	s.SetDetail(d.key, domain.String(string(raw)))
++	return nil
++}
++
++// sameLink reports whether two items say the same thing. The id and the times tell two copies apart, not two sources.
++func sameLink(a, b json.RawMessage) bool {
++	normal := func(raw json.RawMessage) string {
++		item := map[string]any{}
++		dec := json.NewDecoder(bytes.NewReader(raw))
++		dec.UseNumber()
++		if dec.Decode(&item) != nil {
++			return string(raw)
++		}
++		for _, key := range []string{"id", "createdAt", "updatedAt"} {
++			delete(item, key)
++		}
++		// Context links to one source are one link, also when one of them has other labels
++		if item["role"] == "context" {
++			source := item["canonicalKey"]
++			if source == nil || source == "" {
++				source = item["externalID"]
++			}
++			item = map[string]any{"kind": item["kind"], "role": item["role"], "providerID": item["providerID"], "source": source}
++		}
++		res, _ := encode(item)
++		return string(res)
++	}
++	return normal(a) == normal(b)
++}
++
++func hasLink(items []json.RawMessage, item json.RawMessage) bool {
++	for _, it := range items {
++		if sameLink(it, item) {
++			return true
++		}
++	}
++	return false
++}
++
++func withNewId(raw json.RawMessage) (json.RawMessage, error) {
++	var item object
++	if err := json.Unmarshal(raw, &item); err != nil {
++		return nil, err
++	}
++	id, err := encode(strings.ToUpper(uuid.NewString()))
++	if err != nil {
++		return nil, err
++	}
++	item["id"] = id
++	return encode(item)
++}
++
++// transfer gives the links of one block to another. A copy gets ids of its own.
++func (d *document) transfer(from, to string, isCopy bool) error {
++	existing := d.items(to)
++	result := make([]object, 0, len(d.records))
++	for _, record := range d.records {
++		if str(record["blockId"]) != from {
++			result = append(result, record)
++			continue
++		}
++		d.changed = true
++		if isCopy {
++			result = append(result, record)
++		}
++		if hasLink(existing, record["item"]) {
++			continue
++		}
++		moved := make(object, len(record))
++		for key, value := range record {
++			moved[key] = value
++		}
++		var err error
++		if moved["blockId"], err = encode(to); err != nil {
++			return err
++		}
++		if isCopy {
++			if moved["item"], err = withNewId(record["item"]); err != nil {
++				return err
++			}
++		}
++		existing = append(existing, moved["item"])
++		result = append(result, moved)
++	}
++	d.records = result
++	return nil
++}
++
++func field(b *model.Block, key string) string {
++	return pbtypes.GetString(b.GetFields(), key)
++}
++
++func setField(m *model.Block, key, value string) {
++	if value == "" {
++		if m.Fields != nil {
++			delete(m.Fields.Fields, key)
++		}
++		return
++	}
++	if m.Fields == nil {
++		m.Fields = &types.Struct{}
++	}
++	if m.Fields.Fields == nil {
++		m.Fields.Fields = map[string]*types.Value{}
++	}
++	m.Fields.Fields[key] = pbtypes.String(value)
++}
++
++func isBlank(b simple.Block) bool {
++	tb, ok := b.(text.Block)
++	return ok && strings.TrimSpace(tb.GetText()) == ""
++}
++
++func emptyRows(rows string) string {
++	return `{"` + rows + `":[],"version":1}`
++}
++
++// joinRows adds the rows of one versioned list to another. It fails when one of them cannot be read.
++func joinRows(first, second, rows string, prepare func(row object) (object, error)) (string, bool) {
++	var a, b object
++	var listA, listB []object
++	if first == "" {
++		first = emptyRows(rows)
++	}
++	if json.Unmarshal([]byte(first), &a) != nil || json.Unmarshal([]byte(second), &b) != nil ||
++		!isVersion(a["version"], "1") || !isVersion(b["version"], "1") ||
++		json.Unmarshal(a[rows], &listA) != nil || json.Unmarshal(b[rows], &listB) != nil {
++		return "", false
++	}
++	ids := map[string]struct{}{}
++	for _, row := range listA {
++		ids[str(row["id"])] = struct{}{}
++	}
++	for _, row := range listB {
++		if _, ok := ids[str(row["id"])]; ok {
++			continue
++		}
++		row, err := prepare(row)
++		if err != nil {
++			return "", false
++		}
++		if row != nil {
++			listA = append(listA, row)
++		}
++	}
++	var err error
++	if a[rows], err = encode(listA); err != nil {
++		return "", false
++	}
++	res, err := encode(a)
++	if err != nil {
++		return "", false
++	}
++	return string(res), true
++}
++
++// moveQuestions gives the questions on a text to the block that holds it now. A question has one place, so it is never copied.
++func moveQuestions(from, to simple.Block) {
++	raw := field(from.Model(), questionsField)
++	if raw == "" {
++		return
++	}
++	before := field(to.Model(), questionsField)
++	joined, ok := joinRows(before, raw, "value", func(row object) (object, error) {
++		id, err := encode(to.Model().Id)
++		row["blockID"] = id
++		return row, err
++	})
++	if !ok {
++		if before != "" {
++			return
++		}
++		joined = raw // unreadable, and still not ours to drop
++	}
++	setField(to.Model(), questionsField, joined)
++}
++
++// joinFields gives a block what the fields of another block say about its sources, and never replaces what is there
++func joinFields(from, to simple.Block) {
++	if field(to.Model(), quoteField) == "" && isBlank(to) {
++		setField(to.Model(), quoteField, field(from.Model(), quoteField))
++	}
++	if raw := field(from.Model(), associationsField); raw != "" {
++		before := field(to.Model(), associationsField)
++		joined, ok := joinRows(before, raw, "items", func(row object) (object, error) {
++			return row, nil
++		})
++		if ok {
++			setField(to.Model(), associationsField, joined)
++		} else if before == "" {
++			setField(to.Model(), associationsField, raw)
++		}
++	}
++}
++
++// Split is called after a text was split and before the new state is applied. Each part that has words keeps the
++// sources of the whole. An empty part, such as the line that Enter opens, gets none.
++func Split(s *state.State, original, created simple.Block) error {
++	if value := field(original.Model(), DirectionField); value != "" {
++		setField(created.Model(), DirectionField, value)
++	}
++	if isBlank(created) {
++		return nil
++	}
++	isMove := isBlank(original)
++	if field(created.Model(), quoteField) == "" {
++		setField(created.Model(), quoteField, field(original.Model(), quoteField))
++	}
++	if raw := field(original.Model(), associationsField); raw != "" && field(created.Model(), associationsField) == "" {
++		setField(created.Model(), associationsField, raw)
++	}
++	if isMove {
++		moveQuestions(original, created)
++		for _, key := range []string{quoteField, associationsField, questionsField} {
++			setField(original.Model(), key, "")
++		}
++	}
++	return Move(s, original.Model().Id, created.Model().Id, !isMove)
++}
++
++// Merge is called before the text of second is added to first
++func Merge(s *state.State, first, second simple.Block) error {
++	joinFields(second, first)
++	moveQuestions(second, first)
++	return Move(s, second.Model().Id, first.Model().Id, false)
++}
++
++// Move gives the links of one block of the document to another
++func Move(s *state.State, from, to string, isCopy bool) error {
++	doc := read(s.Details())
++	if doc == nil {
++		return nil
++	}
++	if err := doc.transfer(from, to, isCopy); err != nil {
++		return err
++	}
++	return doc.save(s)
++}
++
++// Copy writes the links of the copied blocks on the blocks themselves, because a paste sees only them
++func Copy(details *domain.Details, blocks []*model.Block) {
++	doc := read(details)
++	if doc == nil {
++		return
++	}
++	for _, m := range blocks {
++		if items := doc.items(m.Id); m.Id != "" && len(items) > 0 {
++			if raw, err := encode(carried{Items: items}); err == nil {
++				setField(m, clipboardField, string(raw))
++			}
++		}
++	}
++}
++
++// Absorb is called before the text of a pasted block is written into a block of the document
++func Absorb(s *state.State, into simple.Block, pasted simple.Block) {
++	joinFields(pasted, into)
++
++	// A question stays on its block when the text was copied, and moves with the text when it was cut
++	taken := map[string]struct{}{}
++	_ = s.Iterate(func(b simple.Block) bool {
++		var data struct{ Value []object }
++		_ = json.Unmarshal([]byte(field(b.Model(), questionsField)), &data)
++		for _, row := range data.Value {
++			taken[str(row["id"])] = struct{}{}
++		}
++		return true
++	})
++	if raw := field(pasted.Model(), questionsField); raw != "" {
++		joined, ok := joinRows(field(into.Model(), questionsField), raw, "value", func(row object) (object, error) {
++			if _, ok := taken[str(row["id"])]; ok || str(row["objectID"]) != s.RootId() {
++				return nil, nil
++			}
++			id, err := encode(into.Model().Id)
++			row["blockID"] = id
++			return row, err
++		})
++		var data struct{ Value []object }
++		if ok && json.Unmarshal([]byte(joined), &data) == nil && len(data.Value) > 0 {
++			setField(into.Model(), questionsField, joined)
++		}
++	}
++
++	second, ok := readCarried(pasted)
++	if !ok {
++		return
++	}
++	first, _ := readCarried(into)
++	for _, item := range second.Items {
++		if !hasLink(first.Items, item) {
++			first.Items = append(first.Items, item)
++		}
++	}
++	if raw, err := encode(first); err == nil {
++		setField(into.Model(), clipboardField, string(raw))
++	}
++}
++
++func readCarried(b simple.Block) (res carried, ok bool) {
++	raw := field(b.Model(), clipboardField)
++	if raw == "" || json.Unmarshal([]byte(raw), &res) != nil {
++		return carried{}, false
++	}
++	for _, it := range res.Items {
++		var item object
++		if json.Unmarshal(it, &item) != nil || str(item["id"]) == "" || str(item["kind"]) == "" {
++			return carried{}, false
++		}
++	}
++	return res, len(res.Items) > 0
++}
++
++// manifestName is the name of the object where the apps write which properties this space has for them
++const manifestName = "pinkha.space.manifest"
++
++type spaceStore interface {
++	GetRelationFormatByKey(key domain.RelationKey) (model.RelationFormat, error)
++	Query(q database.Query) ([]database.Record, error)
++}
++
++// PropertyOf finds the property for sources of a space, as the apps do: each space has a key of its own, which is
++// written in its manifest. It returns an empty key when there is none, or when it is not certain.
++func PropertyOf(store spaceStore) func(spaceId string) (domain.RelationKey, error) {
++	return func(spaceId string) (domain.RelationKey, error) {
++		if store == nil || spaceId == "" {
++			return "", nil
++		}
++		found := map[string]domain.RelationKey{}
++		for _, key := range []domain.RelationKey{bundle.RelationKeyUniqueKey, bundle.RelationKeyName} {
++			records, err := store.Query(database.Query{Filters: []database.FilterRequest{{
++				RelationKey: key,
++				Condition:   model.BlockContentDataviewFilter_Equal,
++				Value:       domain.String(manifestName),
++			}}})
++			if err != nil {
++				return "", fmt.Errorf("find the manifest of the space: %w", err)
++			}
++			for _, record := range records {
++				var manifest struct {
++					SchemaVersion                   int
++					SpaceId                         string
++					DocumentAssociationsPropertyKey string
++				}
++				raw := record.Details.GetString(bundle.RelationKeyDescription)
++				if json.Unmarshal([]byte(raw), &manifest) == nil && manifest.SpaceId == spaceId && manifest.SchemaVersion == 1 {
++					id := record.Details.GetString(bundle.RelationKeyId)
++					found[id] = domain.RelationKey(manifest.DocumentAssociationsPropertyKey)
++				}
++			}
++		}
++		if len(found) != 1 {
++			return "", nil
++		}
++		for _, key := range found {
++			if key == "" || bundle.HasRelation(key) {
++				return "", nil
++			}
++			format, err := store.GetRelationFormatByKey(key)
++			if err == nil && format == model.RelationFormat_longtext {
++				return key, nil
++			}
++		}
++		return "", nil
++	}
++}
++
++var errNoProperty = errors.New("this space has no property for sources")
++
++// Finish turns the links that came with the pasted blocks into links of the document. property gives the key of the
++// property for sources in a space. Links with no place here stay on their block, so that nothing is lost.
++func Finish(s *state.State, property func(spaceId string) (domain.RelationKey, error)) error {
++	if err := settleQuestions(s); err != nil {
++		return err
++	}
++	var pending []simple.Block
++	if err := s.Iterate(func(b simple.Block) bool {
++		if field(b.Model(), clipboardField) != "" {
++			pending = append(pending, b)
++		}
++		return true
++	}); err != nil {
++		return err
++	}
++	if len(pending) == 0 {
++		return nil
++	}
++
++	doc := read(s.Details())
++	for _, b := range pending {
++		id := b.Model().Id
++		links, ok := readCarried(b)
++		if !ok {
++			setField(s.Get(id).Model(), clipboardField, "")
++			continue
++		}
++		target := doc
++		if target == nil {
++			var err error
++			if target, err = create(s, property); errors.Is(err, errNoProperty) {
++				continue
++			} else if err != nil {
++				return err
++			}
++			doc = target
++		}
++		if err := target.add(s, id, links.Items); err != nil {
++			return err
++		}
++		setField(s.Get(id).Model(), clipboardField, "")
++	}
++	if doc == nil {
++		return nil
++	}
++	return doc.save(s)
++}
++
++func create(s *state.State, property func(spaceId string) (domain.RelationKey, error)) (*document, error) {
++	key, err := property(s.SpaceID())
++	if err != nil {
++		return nil, err
++	}
++	// A value that could not be read is there for a reason
++	if key == "" || s.Details().GetString(key) != "" {
++		return nil, errNoProperty
++	}
++	s.AddRelationLinks(&model.RelationLink{Key: key.String(), Format: model.RelationFormat_longtext})
++	return &document{key: key, payload: object{"version": json.RawMessage("2")}}, nil
++}
++
++func (d *document) add(s *state.State, blockId string, items []json.RawMessage) error {
++	spaceId := s.SpaceID()
++	if spaceId == "" && len(d.records) > 0 {
++		spaceId = str(d.records[0]["spaceId"])
++	}
++	existing := d.items(blockId)
++	for _, item := range items {
++		if hasLink(existing, item) {
++			continue
++		}
++		// The link of a text that was cut is still here, on a block that is gone. It moves instead of showing twice.
++		if record := d.orphan(s, item); record != nil {
++			id, err := encode(blockId)
++			if err != nil {
++				return err
++			}
++			record["blockId"] = id
++			existing = append(existing, record["item"])
++			d.changed = true
++			continue
++		}
++		item, err := withNewId(item)
++		if err != nil {
++			return err
++		}
++		record := object{"item": item}
++		for key, value := range map[string]string{"spaceId": spaceId, "objectId": s.RootId(), "blockId": blockId} {
++			if record[key], err = encode(value); err != nil {
++				return err
++			}
++		}
++		existing = append(existing, item)
++		d.records = append(d.records, record)
++		d.changed = true
++	}
++	return nil
++}
++
++func (d *document) orphan(s *state.State, item json.RawMessage) object {
++	for _, record := range d.records {
++		id := str(record["blockId"])
++		if id != "" && !isInTree(s, id) && sameLink(record["item"], item) {
++			return record
++		}
++	}
++	return nil
++}
++
++func isInTree(s *state.State, id string) bool {
++	return s.Pick(id) != nil && s.PickParentOf(id) != nil
++}
++
++// settleQuestions puts right the pasted blocks, that still have questions of the block they were copied from. When that
++// block is here the question is its own, and otherwise the question came along with its text.
++func settleQuestions(s *state.State) error {
++	type place struct{ row, block string }
++	owners := map[string]string{}
++	var strays []place
++	if err := s.Iterate(func(b simple.Block) bool {
++		var data struct{ Value []object }
++		_ = json.Unmarshal([]byte(field(b.Model(), questionsField)), &data)
++		for _, row := range data.Value {
++			if str(row["objectID"]) != s.RootId() {
++				continue
++			}
++			if str(row["blockID"]) == b.Model().Id {
++				owners[str(row["id"])] = b.Model().Id
++			} else {
++				strays = append(strays, place{str(row["id"]), b.Model().Id})
++			}
++		}
++		return true
++	}); err != nil {
++		return err
++	}
++	for _, stray := range strays {
++		if _, ok := owners[stray.row]; !ok {
++			owners[stray.row] = stray.block
++		}
++		b := s.Get(stray.block)
++		joined, ok := joinRows("", field(b.Model(), questionsField), "value", func(row object) (object, error) {
++			if str(row["id"]) != stray.row {
++				return row, nil
++			}
++			if owners[stray.row] != stray.block {
++				return nil, nil
++			}
++			id, err := encode(stray.block)
++			row["blockID"] = id
++			return row, err
++		})
++		if !ok {
++			continue
++		}
++		if joined == emptyRows("value") {
++			joined = ""
++		}
++		setField(b.Model(), questionsField, joined)
++	}
++	return nil
++}
+diff --git a/heart/core/block/editor/sourcelink/sourcelink_test.go b/heart/core/block/editor/sourcelink/sourcelink_test.go
+new file mode 100644
+index 0000000..f27850b
+--- /dev/null
++++ b/heart/core/block/editor/sourcelink/sourcelink_test.go
+@@ -0,0 +1,240 @@
++package sourcelink
++
++import (
++	"encoding/json"
++	"fmt"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/anyproto/anytype-heart/core/block/editor/state"
++	"github.com/anyproto/anytype-heart/core/block/simple"
++	"github.com/anyproto/anytype-heart/core/block/simple/text"
++	"github.com/anyproto/anytype-heart/core/domain"
++	"github.com/anyproto/anytype-heart/pkg/lib/bundle"
++	"github.com/anyproto/anytype-heart/pkg/lib/localstore/objectstore/spaceindex"
++	"github.com/anyproto/anytype-heart/pkg/lib/pb/model"
++)
++
++const key = domain.RelationKey("sources")
++
++func property(string) (domain.RelationKey, error) { return key, nil }
++
++func newBlock(id, txt string) simple.Block {
++	return simple.New(&model.Block{Id: id, Content: &model.BlockContentOfText{Text: &model.BlockContentText{Text: txt}}})
++}
++
++func record(blockId, itemId, source string) string {
++	return fmt.Sprintf(`{"blockId":%q,"future":1,"item":{"id":%q,"kind":"source","labelHe":"א<ב","role":"sourceQuote","canonicalKey":%q},"objectId":"doc","spaceId":"space"}`, blockId, itemId, source)
++}
++
++func question(id, objectId, blockId string) string {
++	return fmt.Sprintf(`{"version":1,"value":[{"id":%q,"objectID":%q,"blockID":%q,"text":"?"}]}`, id, objectId, blockId)
++}
++
++func newState(detail string, blocks ...simple.Block) *state.State {
++	root := &model.Block{Id: "doc"}
++	all := map[string]simple.Block{}
++	for _, b := range blocks {
++		root.ChildrenIds = append(root.ChildrenIds, b.Model().Id)
++		all[b.Model().Id] = b
++	}
++	all["doc"] = simple.New(root)
++	s := state.NewDoc("doc", all).NewState()
++	if detail != "" {
++		s.SetDetail(key, domain.String(detail))
++	}
++	return s
++}
++
++func detail(records ...string) string {
++	return `{"extra":true,"records":[` + strings.Join(records, ",") + `],"version":2}`
++}
++
++// links lists the sources of a block as the apps read them
++func links(t *testing.T, s *state.State, blockId string) (sources []string) {
++	doc := read(s.Details())
++	require.NotNil(t, doc)
++	ids := map[string]bool{}
++	for _, r := range doc.records {
++		var item object
++		require.NoError(t, json.Unmarshal(r["item"], &item))
++		require.False(t, ids[str(item["id"])], "each record has an id of its own")
++		ids[str(item["id"])] = true
++		assert.Equal(t, "doc", str(r["objectId"]))
++		if str(r["blockId"]) == blockId {
++			sources = append(sources, str(item["canonicalKey"]))
++		}
++	}
++	return
++}
++
++func TestSplit(t *testing.T) {
++	split := func(t *testing.T, at int32) (*state.State, simple.Block) {
++		s := newState(detail(record("a", "1", "Genesis 1:1"), record("b", "2", "Exodus 1:1")), newBlock("a", "בראשית ברא"), newBlock("b", ""))
++		original := s.Get("a").(text.Block)
++		setField(original.Model(), DirectionField, "rtl")
++		setField(original.Model(), questionsField, question("q", "doc", "a"))
++		created, err := original.RangeSplit(at, at, false)
++		require.NoError(t, err)
++		s.Add(created)
++		require.NoError(t, Split(s, original, created))
++		return s, created
++	}
++	t.Run("both parts keep the source", func(t *testing.T) {
++		s, created := split(t, 6)
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, "a"))
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, created.Model().Id))
++		assert.Equal(t, []string{"Exodus 1:1"}, links(t, s, "b"))
++		assert.Equal(t, "rtl", field(created.Model(), DirectionField))
++		assert.Empty(t, field(created.Model(), questionsField))
++		assert.Contains(t, s.Details().GetString(key), `"extra":true`)
++		assert.Contains(t, s.Details().GetString(key), `א<ב`)
++		assert.Equal(t, 3, strings.Count(s.Details().GetString(key), `"future":1`))
++	})
++	t.Run("an empty new line gets nothing", func(t *testing.T) {
++		s, created := split(t, 10)
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, "a"))
++		assert.Empty(t, links(t, s, created.Model().Id))
++	})
++	t.Run("everything moves when all the text moved", func(t *testing.T) {
++		s, created := split(t, 0)
++		assert.Empty(t, links(t, s, "a"))
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, created.Model().Id))
++		assert.Contains(t, field(created.Model(), questionsField), created.Model().Id)
++		assert.Empty(t, field(s.Pick("a").Model(), questionsField))
++	})
++	t.Run("merging the parts returns what there was", func(t *testing.T) {
++		s, created := split(t, 6)
++		require.NoError(t, Merge(s, s.Get("a"), created))
++		assert.Equal(t, detail(record("a", "1", "Genesis 1:1"), record("b", "2", "Exodus 1:1")), s.Details().GetString(key))
++	})
++}
++
++func TestMerge(t *testing.T) {
++	s := newState(detail(record("a", "1", "Genesis 1:1"), record("b", "2", "Exodus 1:1")), newBlock("a", "א"), newBlock("b", "ב"))
++	setField(s.Get("a").Model(), questionsField, question("q1", "doc", "a"))
++	setField(s.Get("b").Model(), questionsField, question("q2", "doc", "b"))
++	require.NoError(t, Merge(s, s.Get("a"), s.Get("b")))
++	assert.Equal(t, []string{"Genesis 1:1", "Exodus 1:1"}, links(t, s, "a"))
++	assert.Empty(t, links(t, s, "b"))
++	merged := field(s.Pick("a").Model(), questionsField)
++	assert.Contains(t, merged, `"q1"`)
++	assert.Contains(t, merged, `"q2"`)
++	assert.NotContains(t, merged, `"blockID":"b"`)
++}
++
++func TestDataThatIsNotOurs(t *testing.T) {
++	for name, raw := range map[string]string{
++		"newer version": strings.Replace(detail(record("a", "1", "x")), `"version":2`, `"version":3`, 1),
++		"broken":        `{"records":[{]}`,
++		"no item id":    strings.Replace(detail(record("a", "1", "x")), `"id":"1"`, `"id":""`, 1),
++	} {
++		t.Run(name, func(t *testing.T) {
++			s := newState(raw, newBlock("a", "א"), newBlock("b", "ב"))
++			require.NoError(t, Merge(s, s.Get("a"), s.Get("b")))
++			require.NoError(t, Split(s, s.Get("a"), s.Get("b")))
++			setField(s.Get("b").Model(), clipboardField, `{"items":[{"id":"9","kind":"source"}]}`)
++			require.NoError(t, Finish(s, property))
++			assert.Equal(t, raw, s.Details().GetString(key))
++			assert.NotEmpty(t, field(s.Pick("b").Model(), clipboardField), "the link waits on its block")
++		})
++	}
++	t.Run("questions of a newer version", func(t *testing.T) {
++		s := newState("", newBlock("a", "א"), newBlock("b", "ב"))
++		setField(s.Get("a").Model(), questionsField, `{"version":2,"value":[]}`)
++		setField(s.Get("b").Model(), questionsField, question("q", "doc", "b"))
++		require.NoError(t, Merge(s, s.Get("a"), s.Get("b")))
++		assert.Equal(t, `{"version":2,"value":[]}`, field(s.Pick("a").Model(), questionsField))
++
++		newer := strings.Replace(question("q", "doc", "gone"), `"version":1`, `"version":2`, 1)
++		setField(s.Get("b").Model(), questionsField, newer)
++		require.NoError(t, Finish(s, property))
++		assert.Equal(t, newer, field(s.Pick("b").Model(), questionsField))
++	})
++}
++
++func TestCopyAndFinish(t *testing.T) {
++	copied := func() *model.Block {
++		m := newBlock("a", "בראשית").Model()
++		Copy(newState(detail(record("a", "1", "Genesis 1:1"))).Details(), []*model.Block{m})
++		m.Id = "new"
++		return m
++	}
++	t.Run("to a block of the same document", func(t *testing.T) {
++		s := newState(detail(record("a", "1", "Genesis 1:1")), newBlock("a", "בראשית"), simple.New(copied()))
++		require.NoError(t, Finish(s, property))
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, "a"))
++		assert.Equal(t, []string{"Genesis 1:1"}, links(t, s, "new"))
++		assert.Empty(t, field(s.Pick("new").Model(), clipboardField))
++	})
++	t.Run("the link of a cut text moves", func(t *testing.T) {
++		s := newState(detail(record("a", "1", "Genesis 1:1")), simple.New(copied()))
++		require.NoError(t, Finish(s, property))
++		assert.Equal(t, detail(record("new", "1", "Genesis 1:1")), s.Details().GetString(key))
++	})
++	t.Run("to a space without the property the link stays on the block", func(t *testing.T) {
++		s := newState("", simple.New(copied()))
++		s.SetRootId("doc")
++		require.NoError(t, Finish(s, func(string) (domain.RelationKey, error) { return "", nil }))
++		assert.Contains(t, field(s.Pick("new").Model(), clipboardField), "Genesis 1:1")
++	})
++	t.Run("to a document without sources, in the property of its space", func(t *testing.T) {
++		store := spaceindex.NewStoreFixture(t)
++		manifest := func(id, spaceId, key string) spaceindex.TestObject {
++			return spaceindex.TestObject{
++				bundle.RelationKeyId: domain.String(id), bundle.RelationKeyName: domain.String(manifestName),
++				bundle.RelationKeyDescription: domain.String(fmt.Sprintf(`{"schemaVersion":1,"spaceId":%q,"documentAssociationsPropertyKey":%q}`, spaceId, key)),
++			}
++		}
++		relation := func(key string) spaceindex.TestObject {
++			return spaceindex.TestObject{
++				bundle.RelationKeyId: domain.String("rel-" + key), bundle.RelationKeyRelationKey: domain.String(key),
++				bundle.RelationKeyUniqueKey:      domain.String("rel-" + key),
++				bundle.RelationKeyRelationFormat: domain.Int64(model.RelationFormat_longtext),
++				bundle.RelationKeyResolvedLayout: domain.Int64(model.ObjectType_relation),
++			}
++		}
++		store.AddObjects(t, []spaceindex.TestObject{manifest("m", "space2", "other"), manifest("copy", "space1", "sources"), relation("other"), relation("sources")})
++		found, err := PropertyOf(store)("space2")
++		require.NoError(t, err)
++		require.Equal(t, domain.RelationKey("other"), found)
++
++		s := newState("", simple.New(copied()))
++		require.NoError(t, Finish(s, func(string) (domain.RelationKey, error) { return found, nil }))
++		assert.Contains(t, s.Details().GetString("other"), "Genesis 1:1")
++		assert.Empty(t, field(s.Pick("new").Model(), clipboardField))
++
++		store.AddObjects(t, []spaceindex.TestObject{manifest("m2", "space2", "sources")})
++		found, err = PropertyOf(store)("space2")
++		require.NoError(t, err)
++		assert.Empty(t, found, "two manifests, and the apps read neither")
++	})
++	t.Run("broken data from the clipboard is dropped", func(t *testing.T) {
++		m := copied()
++		setField(m, clipboardField, `{"items":[{}]}`)
++		s := newState("", simple.New(m))
++		require.NoError(t, Finish(s, property))
++		assert.Empty(t, field(s.Pick("new").Model(), clipboardField))
++	})
++}
++
++func TestQuestionsOfPastedBlocks(t *testing.T) {
++	pasted := newBlock("new", "ב")
++	setField(pasted.Model(), questionsField, question("q", "doc", "a"))
++	t.Run("copied", func(t *testing.T) {
++		original := newBlock("a", "ב")
++		setField(original.Model(), questionsField, question("q", "doc", "a"))
++		s := newState("", pasted.Copy(), original)
++		require.NoError(t, Finish(s, property))
++		assert.Empty(t, field(s.Pick("new").Model(), questionsField))
++		assert.Equal(t, question("q", "doc", "a"), field(s.Pick("a").Model(), questionsField))
++	})
++	t.Run("cut", func(t *testing.T) {
++		s := newState("", pasted.Copy())
++		require.NoError(t, Finish(s, property))
++		assert.JSONEq(t, question("q", "doc", "new"), field(s.Pick("new").Model(), questionsField))
++	})
++}
+diff --git a/heart/core/block/editor/stext/sources_test.go b/heart/core/block/editor/stext/sources_test.go
+new file mode 100644
+index 0000000..3c3adf6
+--- /dev/null
++++ b/heart/core/block/editor/stext/sources_test.go
+@@ -0,0 +1,46 @@
++package stext
++
++import (
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/anyproto/anytype-heart/core/block/editor/smartblock/smarttest"
++	"github.com/anyproto/anytype-heart/core/block/editor/state"
++	"github.com/anyproto/anytype-heart/core/block/simple"
++	"github.com/anyproto/anytype-heart/core/domain"
++	"github.com/anyproto/anytype-heart/core/event/mock_event"
++	"github.com/anyproto/anytype-heart/pb"
++	"github.com/anyproto/anytype-heart/pkg/lib/pb/model"
++)
++
++// The sources of a paragraph are kept in a detail of the document, by the id of the block
++func TestTextImpl_SourcesFollowTheText(t *testing.T) {
++	const sources = `{"records":[{"blockId":"1","item":{"canonicalKey":"Genesis 1:1","id":"A","kind":"source","role":"sourceQuote"},"objectId":"test","spaceId":"space"}],"version":2}`
++
++	sb := smarttest.New("test")
++	sb.AddBlock(simple.New(&model.Block{Id: "test", ChildrenIds: []string{"1"}})).
++		AddBlock(newTextBlock("1", "onetwo"))
++	sb.Doc.(*state.State).SetDetail("sources", domain.String(sources))
++	tb := NewText(sb, nil, mock_event.NewMockSender(t))
++	current := func() string { return sb.Details().GetString("sources") }
++
++	newId, err := tb.Split(nil, pb.RpcBlockSplitRequest{BlockId: "1", Range: &model.Range{From: 3, To: 3}})
++	require.NoError(t, err)
++	assert.Contains(t, current(), `"blockId":"1"`)
++	assert.Contains(t, current(), `"blockId":"`+newId+`"`)
++	assert.Equal(t, 2, strings.Count(current(), "Genesis 1:1"))
++
++	require.NoError(t, tb.Merge(nil, "1", newId))
++	assert.Equal(t, "onetwo", sb.Pick("1").Model().GetText().Text)
++	assert.Equal(t, sources, current())
++
++	// One undo returns the text and its sources together
++	require.Equal(t, 2, sb.History().Len())
++	action, err := sb.History().Previous()
++	require.NoError(t, err)
++	require.NotNil(t, action.Details)
++	assert.Contains(t, action.Details.Before.GetString("sources"), newId)
++}
+diff --git a/heart/core/block/editor/stext/text.go b/heart/core/block/editor/stext/text.go
+index 4d21515..6151eaa 100644
+--- a/heart/core/block/editor/stext/text.go
++++ b/heart/core/block/editor/stext/text.go
+@@ -7,6 +7,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/anyproto/anytype-heart/core/block/editor/smartblock"
++	"github.com/anyproto/anytype-heart/core/block/editor/sourcelink"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/state"
+ 	"github.com/anyproto/anytype-heart/core/block/editor/template"
+ 	"github.com/anyproto/anytype-heart/core/block/simple"
+@@ -140,6 +141,11 @@ func (t *textImpl) Split(ctx session.Context, req pb.RpcBlockSplitRequest) (newI
+ 					exText = new.(text.Block).GetText() + "\n" + exText
+ 				}
+ 				nextBlock.SetText(exText, &model.BlockContentTextMarks{})
++				if strings.TrimSpace(new.(text.Block).GetText()) != "" {
++					if err = sourcelink.Split(s, tb, nextBlock); err != nil {
++						return
++					}
++				}
+ 				targetPos = model.Block_None
+ 				newId = nextBlock.Model().Id
+ 				break
+@@ -153,6 +159,9 @@ func (t *textImpl) Split(ctx session.Context, req pb.RpcBlockSplitRequest) (newI
+ 		if err = s.InsertTo(targetId, targetPos, newId); err != nil {
+ 			return
+ 		}
++		if err = sourcelink.Split(s, tb, new); err != nil {
++			return
++		}
+ 	}
+ 	if err = t.Apply(s); err != nil {
+ 		return
+@@ -182,6 +191,9 @@ func (t *textImpl) Merge(ctx session.Context, firstId, secondId string) (err err
+ 	if s.IsParentOf(template.HeaderLayoutId, firstId) {
+ 		mergeOpts = append(mergeOpts, text.DontSetStyle())
+ 	}
++	if err = sourcelink.Merge(s, first, second); err != nil {
++		return
++	}
+ 	if err = first.Merge(second, mergeOpts...); err != nil {
+ 		return
+ 	}

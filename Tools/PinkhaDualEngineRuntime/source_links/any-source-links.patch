@@ -1,0 +1,1157 @@
+diff --git a/any/.runtime-artifacts/sdk-source/handler/localguard.go b/any/.runtime-artifacts/sdk-source/handler/localguard.go
+index 092eb9e..1a25f02 100644
+--- a/any/.runtime-artifacts/sdk-source/handler/localguard.go
++++ b/any/.runtime-artifacts/sdk-source/handler/localguard.go
+@@ -15,3 +15,4 @@ type RecordGetter = crdt.RecordGetter
+ type LocalPreValidatorMulti = crdt.LocalPreValidatorMulti
+ 
+ type NativeTypeDefinitionView = crdt.NativeTypeDefinitionView
++type NativeStructuralBlockView = crdt.NativeStructuralBlockView
+diff --git a/any/.runtime-artifacts/sdk-source/internal/crdt/localguard.go b/any/.runtime-artifacts/sdk-source/internal/crdt/localguard.go
+index 17e5f72..8746ae2 100644
+--- a/any/.runtime-artifacts/sdk-source/internal/crdt/localguard.go
++++ b/any/.runtime-artifacts/sdk-source/internal/crdt/localguard.go
+@@ -158,6 +158,15 @@ type NativeTypeDefinitionView interface {
+ 	TypeDeclaresDataset(typeID, module, dataset string, canonicalOnly bool) (bool, error)
+ }
+ 
++// NativeStructuralBlockView is an optional read facet of the same locked view.
++// A document with a structural editor epoch keeps its current blocks in the
++// verified lifecycle projection, and its ordinary editor_blocks rows stay as
++// they were at activation. projected=false means the ordinary rows are current.
++// Otherwise blocks maps every active block to its active parent, "" at the root.
++type NativeStructuralBlockView interface {
++	StructuralBlocks(objectID string) (blocks map[string]string, projected bool, err error)
++}
++
+ // NativeObjectPolicyView validates an SDK-created write against current
+ // destination membership and definitions. It is never a replicated contract.
+ type NativeObjectPolicyView interface {
+diff --git a/any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_guard.go b/any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_guard.go
+new file mode 100644
+index 0000000..d6ae5ff
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_guard.go
+@@ -0,0 +1,32 @@
++package crdt
++
++import (
++	"context"
++	"errors"
++
++	anystore "github.com/anyproto/any-store/v2"
++)
++
++// GuardEditorLifecycleProjection reads the stored projection inside the
++// caller's transaction, like GuardLookup. The caller holds this object's native
++// tree lock. It never creates a collection, refreshes a projection or qualifies
++// one. A nil snapshot means that this object has no structural editor epoch.
++func (c *Controller) GuardEditorLifecycleProjection(ctx context.Context) (*StructuralProjectionSnapshot, error) {
++	if ctx == nil || c == nil || c.db == nil || c.collsReleased.Load() ||
++		!c.HasDataset(structuralProjectionDataset) || c.IsShared(structuralProjectionDataset) {
++		return nil, nil
++	}
++	collection, err := c.db.OpenCollection(ctx, editorLifecycleProjectionCollection(c.spaceId, c.objectId))
++	if errors.Is(err, anystore.ErrCollectionNotFound) {
++		return nil, nil
++	}
++	if err != nil {
++		return nil, err
++	}
++	c.rememberEditorLifecycleProjection(collection)
++	snapshot, err := readStructuralProjection(ctx, collection)
++	if err != nil || snapshot == nil {
++		return nil, err
++	}
++	return snapshot, c.structuralProjectionScope(snapshot.Batch)
++}
+diff --git a/any/.runtime-artifacts/sdk-source/internal/object/structural_editor_guard.go b/any/.runtime-artifacts/sdk-source/internal/object/structural_editor_guard.go
+new file mode 100644
+index 0000000..d04e5b3
+--- /dev/null
++++ b/any/.runtime-artifacts/sdk-source/internal/object/structural_editor_guard.go
+@@ -0,0 +1,60 @@
++package object
++
++import (
++	"context"
++	"encoding/json"
++
++	"github.com/anyproto/any-store/v2/anyenc"
++	"github.com/anyproto/any-sync-sdk/internal/structural"
++)
++
++// StructuralGuardBlocksLocked lists the active blocks of the stored structural
++// projection, each with its current parent. The parent is resolved through the
++// exact lineage, as structuralEditorRowContent does: an undone removal gives a
++// block a new physical ID, and its children still name the captured one.
++// Call only while holding this Object's native tree lock.
++func (o *Object) StructuralGuardBlocksLocked(ctx context.Context) (map[string]string, bool, error) {
++	snapshot, err := o.ctrl.GuardEditorLifecycleProjection(ctx)
++	if err != nil || snapshot == nil {
++		return nil, false, err
++	}
++	parentCell, err := structuralSeedCellName("value", []string{"nav", "parentId"})
++	if err != nil {
++		return nil, false, err
++	}
++	rows := map[string]structural.Row{}
++	active := map[string]string{}
++	for _, document := range snapshot.Batch.Documents {
++		if document.Kind != "row" {
++			continue
++		}
++		var row structural.Row
++		if json.Unmarshal(document.Body, &row) != nil || row.ID != document.ID {
++			return nil, false, ErrStructuralEditorCells
++		}
++		rows[row.ID] = row
++		if row.Active && !row.PermanentlyDeleted {
++			active[row.OriginID] = row.ID
++		}
++	}
++	blocks := make(map[string]string, len(active))
++	for _, id := range active {
++		parent := ""
++		if field := rows[id].Fields[parentCell]; field.Present {
++			value, err := (&anyenc.Parser{}).Parse(field.Value)
++			if err != nil || value.Type() != anyenc.TypeString {
++				return nil, false, ErrStructuralEditorCells
++			}
++			parent = value.GetString()
++		}
++		if parent != "" {
++			current, ok := active[rows[parent].OriginID]
++			if !ok {
++				continue // its parent is gone, so the block is not reachable
++			}
++			parent = current
++		}
++		blocks[id] = parent
++	}
++	return blocks, true, nil
++}
+diff --git a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go
+index 11e17d6..30ed85e 100644
+--- a/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go
++++ b/any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go
+@@ -22,6 +22,29 @@ type lockedReadView struct {
+ 	objects map[string]*object.Object
+ 	store   *Store
+ 	carrier *object.Object
++	// The locks held by this view keep every parsed projection current.
++	structural map[string]structuralGuardBlocks
++}
++
++type structuralGuardBlocks struct {
++	blocks    map[string]string
++	projected bool
++}
++
++func (v lockedReadView) StructuralBlocks(objectID string) (map[string]string, bool, error) {
++	o := v.objects[objectID]
++	if o == nil {
++		return nil, false, errors.New("native guard: undeclared object dependency")
++	}
++	if cached, ok := v.structural[objectID]; ok {
++		return cached.blocks, cached.projected, nil
++	}
++	blocks, projected, err := o.StructuralGuardBlocksLocked(v.ctx)
++	if err != nil {
++		return nil, false, err
++	}
++	v.structural[objectID] = structuralGuardBlocks{blocks: blocks, projected: projected}
++	return blocks, projected, nil
+ }
+ 
+ func (v lockedReadView) Lookup(objectId, dataset, id string) (*anyenc.Value, error) {
+@@ -119,7 +142,7 @@ func (s *Store) lockPreparedNativeObjects(ctx context.Context, objects map[strin
+ 			return nil, nil, err
+ 		}
+ 	}
+-	return lockedReadView{ctx: ctx, objects: objects, store: s, carrier: carrier}, unlock, nil
++	return lockedReadView{ctx: ctx, objects: objects, store: s, carrier: carrier, structural: map[string]structuralGuardBlocks{}}, unlock, nil
+ }
+ 
+ // guardedTreeBuilder keeps AnySync's cryptographic/historical ACL verifier and
+@@ -296,7 +319,7 @@ func (s *Store) nativeReadSnapshot(ctx context.Context, ids []string, read func(
+ 	if len(order) > 0 {
+ 		controller = objects[order[0]].Controller()
+ 	}
+-	return read(snapshotReadView{lockedReadView: lockedReadView{ctx: tx.Context(), objects: objects, store: s}, controller: controller, canWrite: permission.CanWrite() && s.CheckWrite() == nil, stamp: stamp})
++	return read(snapshotReadView{lockedReadView: lockedReadView{ctx: tx.Context(), objects: objects, store: s, structural: map[string]structuralGuardBlocks{}}, controller: controller, canWrite: permission.CanWrite() && s.CheckWrite() == nil, stamp: stamp})
+ }
+ 
+ // Only the native read scope can see arbitrary object rows, all from the same
+diff --git a/any/internal/pinkha/claims/module.go b/any/internal/pinkha/claims/module.go
+index 83694f9..26cc69f 100644
+--- a/any/internal/pinkha/claims/module.go
++++ b/any/internal/pinkha/claims/module.go
+@@ -341,6 +341,20 @@ func validateTargetRow(spaceID string, target Target, row *anyenc.Value) error {
+ }
+ 
+ func validateBlockPath(target Target, view handler.LocalReadView) error {
++	if target.BlockID == "" {
++		return nil
++	}
++	if structural, ok := view.(handler.NativeStructuralBlockView); ok {
++		// Return and Backspace never rewrite the ordinary rows. There a new
++		// block would look missing and a merged one would look present.
++		blocks, projected, err := structural.StructuralBlocks(target.ObjectID)
++		if err != nil {
++			return err
++		}
++		if projected {
++			return validateStructuralBlockPath(target.BlockID, blocks)
++		}
++	}
+ 	seen := map[string]bool{}
+ 	for id := target.BlockID; id != ""; {
+ 		if seen[id] || len(seen) >= 256 {
+@@ -363,6 +377,20 @@ func validateBlockPath(target Target, view handler.LocalReadView) error {
+ 	return nil
+ }
+ 
++func validateStructuralBlockPath(id string, blocks map[string]string) error {
++	for depth := 0; id != ""; depth++ {
++		parent, ok := blocks[id]
++		if !ok {
++			return reject("orphaned block")
++		}
++		if depth >= 256 {
++			return reject("cyclic or unbounded block path")
++		}
++		id = parent
++	}
++	return nil
++}
++
+ func validateDocumentType(view handler.LocalReadView, typeID string) error {
+ 	// Built-in Page is a compiled immutable descriptor. Custom types must be
+ 	// checked against their current locked native definition, never names.
+diff --git a/any/internal/pinkha/claims/structural_carry.go b/any/internal/pinkha/claims/structural_carry.go
+new file mode 100644
+index 0000000..a686c7c
+--- /dev/null
++++ b/any/internal/pinkha/claims/structural_carry.go
+@@ -0,0 +1,448 @@
++package claims
++
++import (
++	"bytes"
++	"context"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++
++	"github.com/anyproto/any-store/v2/anyenc"
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/pinkha/derived"
++)
++
++// A claim names its paragraph by block ID, and is stored apart from the text.
++// Return, Backspace, Undo and Redo give the text another block ID, so its
++// sources have to follow it:
++//
++//   - Return copies them to the new paragraph when it has words, and moves them
++//     when the first part was left without words.
++//   - Backspace gives the joined paragraph the sources of both, equal ones once.
++//   - Undo and Redo do the same for the blocks they join and restore, and take
++//     back what the undone change had added.
++//
++// The claims of a block that is gone are never removed. They are out of reach
++// while it is gone, and they are the origin of the sources when it is restored.
++//
++// Every operation ID is derived from the signed change, so a repeated call
++// writes nothing twice and finishes a write that was interrupted.
++
++var (
++	// ErrStructuralCarryPending: the text changed and its sources did not follow
++	// yet. The same group commit finishes the work.
++	ErrStructuralCarryPending = errors.New("pinkha: sources have not followed the text yet")
++	// ErrStructuralCarryUnreadable: this version cannot rewrite one of the
++	// sources, so the edit is refused before anything is signed.
++	ErrStructuralCarryUnreadable = errors.New("pinkha: a source of this paragraph cannot follow the text")
++)
++
++const (
++	structuralTextCell = "native-seed-v1/value/WyJkR1Y0ZEEiXQ" // the path ["text"]
++	structuralApplied  = "applied-provisionally"
++)
++
++type structuralCarrier struct {
++	claims []Claim
++	keys   map[string]bool
++	live   map[string][]Claim
++	input  space.StructuralEditorGroupInput
++	change string
++	out    []Claim
++}
++
++// StructuralCarryReady is asked before a group is prepared.
++func StructuralCarryReady(ctx context.Context, sp space.Space, group space.StructuralEditorGroup, objectID string) error {
++	if len(group.Births) == 0 && len(group.Consumes) == 0 {
++		return nil
++	}
++	_, all, err := structuralClaims(ctx, sp, objectID)
++	if err != nil {
++		return err
++	}
++	c := newStructuralCarrier(all, space.StructuralEditorGroupInput{Group: group,
++		Binding: space.StructuralEditorBinding{ObjectID: objectID}}, "")
++	blocks := append(c.written(), group.Consumes...)
++	for _, birth := range group.Births {
++		if birth.RestoreOf != "" {
++			blocks = append(blocks, birth.RestoreOf)
++		}
++	}
++	for _, id := range blocks {
++		target := Target{ObjectID: objectID, BlockID: id}
++		for _, conflict := range Fold(target, all).Conflicts {
++			for _, variant := range conflict.Variants {
++				if variant.Operation.Target == target {
++					return ErrStructuralCarryUnreadable
++				}
++			}
++		}
++		for _, claim := range c.at(id) {
++			if _, _, err := relocate(claim, id, ""); err != nil {
++				return errors.Join(ErrStructuralCarryUnreadable, err)
++			}
++		}
++	}
++	return nil
++}
++
++// CarryStructuralSources follows one observed group commit. With write=false it
++// only reports whether something is still missing.
++func CarryStructuralSources(ctx context.Context, sp space.Space, service space.StructuralEditorService,
++	input space.StructuralEditorGroupInput, receipt *space.StructuralEditorGroupReceipt, write bool) error {
++	if receipt == nil || !receipt.NativeRecordObserved ||
++		(len(input.Group.Births) == 0 && len(input.Group.Consumes) == 0) {
++		return nil
++	}
++	read, err := service.ReadStructuralEditor(ctx, space.StructuralEditorReadRequest{
++		Contract: space.StructuralEditorServiceContract, ObjectID: input.Binding.ObjectID, EpochCID: input.EpochCID})
++	if err != nil {
++		return errors.Join(ErrStructuralCarryPending, err)
++	}
++	index := slices.IndexFunc(read.Outcomes, func(o space.StructuralEditorOutcome) bool { return o.ChangeID == receipt.ChangeID })
++	if index < 0 || read.Outcomes[index].Status == "pending" {
++		return ErrStructuralCarryPending
++	}
++	if read.Outcomes[index].Status != structuralApplied {
++		return nil // a conflicted group moved no text
++	}
++	root, all, err := structuralClaims(ctx, sp, input.Binding.ObjectID)
++	if err != nil {
++		return errors.Join(ErrStructuralCarryPending, err)
++	}
++	if len(all) == 0 {
++		return nil
++	}
++	planned, err := planStructuralCarry(all, input, receipt.ChangeID, receipt.NativeRecordIDs, func(id string) bool {
++		return slices.ContainsFunc(read.Blocks, func(b space.StructuralEditorBlock) bool { return b.ID == id })
++	})
++	if err != nil {
++		return errors.Join(ErrStructuralCarryPending, err)
++	}
++	if len(planned) == 0 {
++		return nil
++	}
++	if !write {
++		return ErrStructuralCarryPending
++	}
++	for part := range slices.Chunk(planned, 128) {
++		batch := space.ModifyBatch{ObjectId: root, Dataset: Dataset}
++		for _, claim := range part {
++			raw, err := json.Marshal(EncodeRecord(claim))
++			if err != nil {
++				return errors.Join(ErrStructuralCarryPending, err)
++			}
++			var fields map[string]any
++			if err := json.Unmarshal(raw, &fields); err != nil {
++				return errors.Join(ErrStructuralCarryPending, err)
++			}
++			batch.Records = append(batch.Records, space.RecordModify{Id: claim.RecordID(), Upsert: true,
++				Ops: []space.Op{{Type: space.OpSet, Value: fields}}})
++		}
++		result, err := sp.Modify(ctx, batch)
++		if err != nil {
++			return errors.Join(ErrStructuralCarryPending, err)
++		}
++		if len(result.Rejections) > 0 {
++			return fmt.Errorf("%w: %s", ErrStructuralCarryPending, result.Rejections[0].Reason)
++		}
++	}
++	return nil
++}
++
++func structuralClaims(ctx context.Context, sp space.Space, objectID string) (string, []Claim, error) {
++	bundle, err := sp.Bundles().Get(ctx, BundleID)
++	if errors.Is(err, space.ErrBundleUnknown) {
++		return "", nil, nil // no source was ever saved in this space
++	}
++	if err != nil {
++		return "", nil, err
++	}
++	expected, err := sp.Bundles().DerivedRootId(ctx, BundleID)
++	if err != nil {
++		return "", nil, err
++	}
++	if !bundle.Derived || bundle.RootId != expected {
++		return "", nil, ErrInvalid
++	}
++	snapshot, err := ReadObjectSnapshot(ctx, sp, bundle.RootId, objectID, MaxSnapshotRecords, "")
++	if err != nil {
++		return "", nil, err
++	}
++	all := make([]Claim, 0, len(snapshot.Records))
++	for _, raw := range snapshot.Records {
++		value, err := anyenc.ParseJson(string(raw))
++		if err != nil {
++			return "", nil, err
++		}
++		claim, err := ClaimFromStored(value)
++		if err != nil {
++			return "", nil, err
++		}
++		all = append(all, claim)
++	}
++	return bundle.RootId, all, nil
++}
++
++func newStructuralCarrier(all []Claim, input space.StructuralEditorGroupInput, change string) *structuralCarrier {
++	c := &structuralCarrier{claims: all, keys: map[string]bool{}, live: map[string][]Claim{}, input: input, change: change}
++	for _, claim := range all {
++		c.keys[claim.Operation.OperationID] = true
++	}
++	return c
++}
++
++func planStructuralCarry(all []Claim, input space.StructuralEditorGroupInput, change string, recordIDs []string,
++	exists func(string) bool) ([]Claim, error) {
++	c := newStructuralCarrier(all, input, change)
++	group := input.Group
++	written := c.written()
++	if len(recordIDs) != len(group.Births)+1 {
++		return nil, ErrInvalid
++	}
++	if group.InverseOf != "" {
++		for _, id := range written {
++			if err := c.takeBack(id); err != nil {
++				return nil, err
++			}
++		}
++	}
++	for i, birth := range group.Births {
++		to := recordIDs[i+1]
++		if !exists(to) {
++			continue
++		}
++		if birth.RestoreOf != "" {
++			if err := c.give(birth.RestoreOf, to, false); err != nil {
++				return nil, err
++			}
++			continue
++		}
++		// The shape of Return: one paragraph is cut, and one is born.
++		if len(group.Births) != 1 || len(group.Consumes) != 0 || len(written) != 1 || !exists(written[0]) {
++			continue
++		}
++		if structuralBlank(birth.Fields) {
++			continue // the empty line that Return opens
++		}
++		first := []space.StructuralEditorValue{}
++		for _, write := range group.Writes {
++			first = append(first, space.StructuralEditorValue{Name: write.Field, Present: write.Present, Bytes: write.Value})
++		}
++		isMove := structuralBlank(first)
++		if err := c.give(written[0], to, !isMove); err != nil {
++			return nil, err
++		}
++		if isMove {
++			for _, claim := range c.at(written[0]) {
++				if err := c.remove(claim, "move"); err != nil {
++					return nil, err
++				}
++			}
++		}
++	}
++	// Without one paragraph that received the text, the block was just deleted.
++	if len(written) == 1 && exists(written[0]) {
++		for _, id := range group.Consumes {
++			if err := c.give(id, written[0], false); err != nil {
++				return nil, err
++			}
++		}
++	}
++	return c.out, nil
++}
++
++// written lists the blocks whose text this group replaces.
++func (c *structuralCarrier) written() (ids []string) {
++	for _, write := range c.input.Group.Writes {
++		if write.Field == structuralTextCell && !slices.Contains(ids, write.ID) {
++			ids = append(ids, write.ID)
++		}
++	}
++	return
++}
++
++func (c *structuralCarrier) at(block string) []Claim {
++	if _, ok := c.live[block]; !ok {
++		c.live[block] = Fold(Target{ObjectID: c.input.Binding.ObjectID, BlockID: block}, c.claims).Live
++	}
++	return c.live[block]
++}
++
++func (c *structuralCarrier) give(from, to string, isCopy bool) error {
++	for _, claim := range c.at(from) {
++		id := structuralOperationID(c.change, "add", claim.ID, to)
++		if c.keys[id] {
++			continue // written before, and possibly removed by the user since then
++		}
++		moved, bound, err := relocate(claim, to, "")
++		if err != nil {
++			return err
++		}
++		known, taken := false, false
++		for _, there := range c.at(to) {
++			other, err := bind(there)
++			if err != nil {
++				continue // it stays as it is, next to the new one
++			}
++			known = known || sameSource(bound, other)
++			taken = taken || other.StableID == bound.StableID
++		}
++		if known {
++			continue
++		}
++		// A copy gets an ID of its own, so that editing one leaves the other.
++		if isCopy || taken {
++			if moved, _, err = relocate(claim, to, structuralItemID(id)); err != nil {
++				return err
++			}
++		}
++		op := claim.Operation
++		op.OperationID, op.AuthorID, op.Kind = id, c.input.Binding.AccountID, Add
++		op.Target.BlockID, op.Payload, op.Observed = to, moved, nil
++		if err := c.append(op); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func (c *structuralCarrier) remove(claim Claim, reason string) error {
++	id := structuralOperationID(c.change, reason, claim.ID, claim.Operation.Target.BlockID)
++	if c.keys[id] {
++		return nil
++	}
++	return c.append(Operation{Version: Version, SpaceID: claim.Operation.SpaceID, OperationID: id,
++		AuthorID: c.input.Binding.AccountID, Kind: Remove, Target: claim.Operation.Target, Observed: []string{claim.ID}})
++}
++
++// takeBack removes from a block what the undone change had added to it.
++func (c *structuralCarrier) takeBack(block string) error {
++	added := map[string]bool{}
++	for _, claim := range c.claims {
++		added[structuralOperationID(c.input.Group.InverseOf, "add", claim.ID, block)] = true
++	}
++	for _, claim := range c.at(block) {
++		if added[claim.Operation.OperationID] {
++			if err := c.remove(claim, "undo"); err != nil {
++				return err
++			}
++		}
++	}
++	return nil
++}
++
++func (c *structuralCarrier) append(op Operation) error {
++	claim, err := Make(op)
++	if err != nil {
++		return err
++	}
++	c.keys[op.OperationID] = true
++	c.claims = append(slices.Clone(c.claims), claim)
++	delete(c.live, op.Target.BlockID)
++	c.out = append(c.out, claim)
++	return nil
++}
++
++func structuralDigest(parts ...string) []byte {
++	buf := bytes.NewBufferString("pinkha-structural-carry-v1\x00")
++	for _, part := range parts {
++		putBytes(buf, []byte(part))
++	}
++	sum := sha256.Sum256(buf.Bytes())
++	return sum[:16]
++}
++
++func structuralOperationID(change, kind, claimID, block string) string {
++	return hex.EncodeToString(structuralDigest(change, kind, claimID, block))
++}
++
++func structuralItemID(operationID string) string {
++	b := structuralDigest("item", operationID)
++	b[6], b[8] = b[6]&0x0f|0x80, b[8]&0x3f|0x80 // UUID version 8, a custom digest
++	return strings.ToUpper(fmt.Sprintf("%x-%x-%x-%x-%x", b[:4], b[4:6], b[6:8], b[8:10], b[10:]))
++}
++
++func structuralBlank(fields []space.StructuralEditorValue) bool {
++	for _, field := range fields {
++		if field.Name != structuralTextCell || !field.Present {
++			continue
++		}
++		value, err := (&anyenc.Parser{}).Parse(field.Bytes)
++		return err == nil && value.Type() == anyenc.TypeString && strings.TrimSpace(value.GetString()) == ""
++	}
++	return false
++}
++
++func encodeRaw(value any) (json.RawMessage, error) {
++	buf := &bytes.Buffer{}
++	enc := json.NewEncoder(buf)
++	enc.SetEscapeHTML(false)
++	err := enc.Encode(value)
++	return bytes.TrimSpace(buf.Bytes()), err
++}
++
++// relocate rewrites only the block and, when asked, the item ID. Every other
++// key keeps its bytes. A payload that this version cannot read is an error.
++func relocate(claim Claim, block, itemID string) ([]byte, derived.BoundClaim, error) {
++	if _, err := bind(claim); err != nil {
++		return nil, derived.BoundClaim{}, err
++	}
++	var envelope, record, item map[string]json.RawMessage
++	var records []json.RawMessage
++	if err := errors.Join(json.Unmarshal(claim.Operation.Payload, &envelope), json.Unmarshal(envelope["records"], &records)); err != nil {
++		return nil, derived.BoundClaim{}, err
++	}
++	if err := errors.Join(json.Unmarshal(records[0], &record), json.Unmarshal(record["item"], &item)); err != nil {
++		return nil, derived.BoundClaim{}, err
++	}
++	var err, failure error
++	set := func(fields map[string]json.RawMessage, key string, value any) {
++		fields[key], err = encodeRaw(value)
++		failure = errors.Join(failure, err)
++	}
++	if itemID != "" {
++		set(item, "id", itemID)
++		set(record, "item", item)
++	}
++	set(record, "blockId", block)
++	set(envelope, "records", []any{record})
++	payload, err := encodeRaw(envelope)
++	if err = errors.Join(failure, err); err != nil {
++		return nil, derived.BoundClaim{}, err
++	}
++	moved := claim
++	moved.Operation.Target.BlockID, moved.Operation.Payload = block, payload
++	bound, err := bind(moved)
++	return payload, bound, err
++}
++
++// sameSource ignores the ID and the times: they tell two copies apart, not two
++// sources. Context links to one source are one link, also with other labels.
++func sameSource(a, b derived.BoundClaim) bool {
++	if a.SemanticIdentity == b.SemanticIdentity {
++		return true
++	}
++	return a.Role != "context" && b.Role != "context" && plainItem(a.Record) == plainItem(b.Record)
++}
++
++func plainItem(record json.RawMessage) string {
++	var fields struct{ Item map[string]any }
++	decoder := json.NewDecoder(bytes.NewReader(record))
++	decoder.UseNumber()
++	if decoder.Decode(&fields) != nil {
++		return string(record)
++	}
++	for _, key := range []string{"id", "createdAt", "updatedAt"} {
++		delete(fields.Item, key)
++	}
++	raw, err := encodeRaw(fields.Item)
++	if err != nil {
++		return string(record)
++	}
++	return string(raw)
++}
+diff --git a/any/internal/pinkha/migrationnative/structural_carry_store_test.go b/any/internal/pinkha/migrationnative/structural_carry_store_test.go
+new file mode 100644
+index 0000000..d705806
+--- /dev/null
++++ b/any/internal/pinkha/migrationnative/structural_carry_store_test.go
+@@ -0,0 +1,274 @@
++package migrationnative
++
++import (
++	"cmp"
++	"encoding/json"
++	"fmt"
++	"slices"
++	"testing"
++	"unicode/utf16"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/editor"
++	"github.com/anyproto/any/internal/pinkha/claims"
++	"github.com/stretchr/testify/require"
++)
++
++// The sources of a paragraph follow its text on the actual Store: the ordinary
++// editor_blocks rows are never rewritten here, so these tests fail when claims
++// are checked against those rows or when a carry step is dropped.
++type carryFixture struct {
++	*structuralEditorStoreFixture
++	root string
++	n    int
++}
++
++func newCarryFixture(t *testing.T, label string) *carryFixture {
++	f := &carryFixture{structuralEditorStoreFixture: newStructuralEditorStoreFixture(t, label)}
++	bundle, _, err := f.sp.Bundles().Ensure(f.ctx, space.EnsureBundleRequest{
++		Id: claims.BundleID, Name: "Pinkha native Torah operations", DerivedRoot: true, Hidden: true, XKey: claims.ContractID,
++		Parts: []space.PartDraft{{Key: "claims", Name: "Torah operations", Hidden: true,
++			Datasets: []space.DatasetDraft{{Key: claims.Dataset, Module: claims.ModuleName}}}},
++	}, space.SystemInstall())
++	require.NoError(t, err)
++	f.root = bundle.RootId
++	return f
++}
++
++func (f *carryFixture) write(op claims.Operation) (claims.Claim, error) {
++	f.n++
++	op.Version, op.SpaceID, op.AuthorID = claims.Version, f.spaceID, f.epochInput.Binding.AccountID
++	op.OperationID = fmt.Sprintf("%032x", f.n)
++	claim, err := claims.Make(op)
++	require.NoError(f.t, err)
++	raw, err := json.Marshal(claims.EncodeRecord(claim))
++	require.NoError(f.t, err)
++	var fields map[string]any
++	require.NoError(f.t, json.Unmarshal(raw, &fields))
++	result, err := f.sp.Modify(f.ctx, space.ModifyBatch{ObjectId: f.root, Dataset: claims.Dataset,
++		Records: []space.RecordModify{{Id: claim.RecordID(), Upsert: true, Ops: []space.Op{{Type: space.OpSet, Value: fields}}}}})
++	if err == nil && len(result.Rejections) > 0 {
++		err = fmt.Errorf("rejected: %s", result.Rejections[0].Reason)
++	}
++	return claim, err
++}
++
++func (f *carryFixture) add(block, role, id, ref string) (claims.Claim, error) {
++	payload, err := json.Marshal(map[string]any{"version": 2, "futureEnvelope": "<kept>", "records": []any{map[string]any{
++		"spaceId": f.spaceID, "objectId": f.objectID, "blockId": block, "futureRecord": json.Number("9007199254740993"),
++		"item": map[string]any{"id": id, "kind": "ref", "role": role, "providerID": "sefaria", "canonicalKey": ref,
++			"externalID": ref, "labelHe": "בראשית א׳", "futureItem": map[string]any{"kept": true}},
++	}}})
++	require.NoError(f.t, err)
++	return f.write(claims.Operation{Kind: claims.Add, Target: claims.Target{ObjectID: f.objectID, BlockID: block},
++		Source: claims.Source{ProviderID: "sefaria", CanonicalRef: ref}, Payload: payload})
++}
++
++type carriedSource struct{ ID, Ref string }
++
++func (f *carryFixture) records() int {
++	snapshot, err := claims.ReadObjectSnapshot(f.ctx, f.sp, f.root, f.objectID, claims.MaxSnapshotRecords, "")
++	require.NoError(f.t, err)
++	return len(snapshot.Records)
++}
++
++func (f *carryFixture) live(block string) []claims.Claim {
++	f.t.Helper()
++	read, err := claims.ReadTarget(f.ctx, f.sp, f.root, claims.Target{ObjectID: f.objectID, BlockID: block}, 1000)
++	require.NoError(f.t, err)
++	require.Empty(f.t, read.Operation.Conflicts)
++	require.Empty(f.t, read.Operation.PendingObserved)
++	return read.Operation.Live
++}
++
++func (f *carryFixture) sources(block string) (out []carriedSource) {
++	f.t.Helper()
++	for _, claim := range f.live(block) {
++		var payload struct {
++			FutureEnvelope string
++			Records        []struct {
++				BlockID      string `json:"blockId"`
++				FutureRecord json.Number
++				Item         struct {
++					ID, CanonicalKey string
++					FutureItem       struct{ Kept bool }
++				}
++			}
++		}
++		require.NoError(f.t, json.Unmarshal(claim.Operation.Payload, &payload))
++		require.Equal(f.t, "<kept>", payload.FutureEnvelope)
++		require.Equal(f.t, block, payload.Records[0].BlockID)
++		require.Equal(f.t, "9007199254740993", payload.Records[0].FutureRecord.String())
++		require.True(f.t, payload.Records[0].Item.FutureItem.Kept)
++		out = append(out, carriedSource{payload.Records[0].Item.ID, payload.Records[0].Item.CanonicalKey})
++	}
++	slices.SortFunc(out, func(a, b carriedSource) int { return cmp.Compare(a.Ref+a.ID, b.Ref+b.ID) })
++	return
++}
++
++func (f *carryFixture) refs(block string) (out []string) {
++	f.t.Helper()
++	for _, source := range f.sources(block) {
++		out = append(out, source.Ref)
++	}
++	return
++}
++
++func (f *carryFixture) carry(input space.StructuralEditorGroupInput, receipt *space.StructuralEditorGroupReceipt, write bool) error {
++	return claims.CarryStructuralSources(f.ctx, f.sp, f.api, input, receipt, write)
++}
++
++// apply commits a group, finishes its sources, and proves a repeat adds nothing.
++func (f *carryFixture) apply(input space.StructuralEditorGroupInput) *space.StructuralEditorGroupReceipt {
++	f.t.Helper()
++	require.NoError(f.t, claims.StructuralCarryReady(f.ctx, f.sp, input.Group, f.objectID))
++	receipt := f.commit(input)
++	require.NoError(f.t, f.carry(input, receipt, true))
++	count := f.records()
++	require.NoError(f.t, f.carry(input, receipt, true))
++	require.NoError(f.t, f.carry(input, receipt, false))
++	require.Equal(f.t, count, f.records())
++	return receipt
++}
++
++func (f *carryFixture) returnInput(block, draft, first, label string) space.StructuralEditorGroupInput {
++	f.t.Helper()
++	proposal, err := editor.CaptureStructuralKeyboard(f.ctx, f.api, structuralKeyboardRequestFor(f.t, f.structuralEditorStoreFixture,
++		f.read(), block, "return", draft, len(utf16.Encode([]rune(first))), 0, label))
++	require.NoError(f.t, err)
++	return proposal.Input
++}
++
++func (f *carryFixture) backspaceInput(label string) space.StructuralEditorGroupInput {
++	f.t.Helper()
++	view := f.read()
++	require.Len(f.t, view.Blocks, 2)
++	upper, lower := view.Blocks[0], view.Blocks[1]
++	request := structuralKeyboardRequestFor(f.t, f.structuralEditorStoreFixture, view, lower.ID, "backspace", lower.RawText, 0, 0, label)
++	request.PreviousID, request.PreviousStateWriter, request.PreviousContentSHA256 = upper.ID, upper.StateWriter, upper.ContentSHA256
++	request.PreviousRawText, request.PreviousDraftText = upper.RawText, upper.RawText
++	proposal, err := editor.CaptureStructuralKeyboard(f.ctx, f.api, request)
++	require.NoError(f.t, err)
++	return proposal.Input
++}
++
++func (f *carryFixture) inverse(target, label string, kind space.StructuralEditorInverseKind) *space.StructuralEditorGroupReceipt {
++	f.t.Helper()
++	return f.apply(structuralStoreCaptureInverse(f.t, f.structuralEditorStoreFixture, target, label, kind).Input)
++}
++
++func TestStructuralCarryNewBlockAcceptsAClaimAndMergedBlockDoesNot(t *testing.T) {
++	f := newCarryFixture(t, "carry-reach")
++	split := f.apply(f.returnInput(f.blockID, "one two", "one", "carry-reach-return"))
++	lower := split.NativeRecordIDs[1]
++	_, err := f.add(lower, "context", "a", "Genesis 1:1")
++	require.NoError(t, err)
++	f.apply(f.backspaceInput("carry-reach-join"))
++	require.Equal(t, []string{"Genesis 1:1"}, f.refs(f.blockID))
++	_, err = f.add(lower, "context", "b", "Genesis 1:2")
++	require.Error(t, err, "a merged paragraph takes no new source")
++}
++
++func TestStructuralCarryReturnUndoRedo(t *testing.T) {
++	f := newCarryFixture(t, "carry-return")
++	_, err := f.add(f.blockID, "sourceQuote", "quote", "Genesis 1:1")
++	require.NoError(t, err)
++	_, err = f.add(f.blockID, "context", "link", "Exodus 2:2")
++	require.NoError(t, err)
++	split := f.apply(f.returnInput(f.blockID, "one two", "one", "carry-return-split"))
++	lower := split.NativeRecordIDs[1]
++	upperSources, lowerSources := f.sources(f.blockID), f.sources(lower)
++	require.Equal(t, []string{"Exodus 2:2", "Genesis 1:1"}, f.refs(f.blockID))
++	require.Equal(t, f.refs(f.blockID), f.refs(lower))
++	for i := range upperSources {
++		require.NotEqual(t, upperSources[i].ID, lowerSources[i].ID, "a copy has an ID of its own")
++	}
++
++	undo := f.inverse(split.ChangeID, "carry-return-undo", space.StructuralEditorUndo)
++	require.Len(t, f.read().Blocks, 1)
++	require.Equal(t, upperSources, f.sources(f.blockID), "undo neither loses nor doubles a source")
++
++	f.inverse(undo.ChangeID, "carry-return-redo", space.StructuralEditorRedo)
++	view := f.read()
++	require.Len(t, view.Blocks, 2)
++	require.NotEqual(t, lower, view.Blocks[1].ID, "redo gives the paragraph another physical ID")
++	require.Equal(t, upperSources, f.sources(f.blockID))
++	require.Equal(t, lowerSources, f.sources(view.Blocks[1].ID))
++}
++
++func TestStructuralCarryBlankParts(t *testing.T) {
++	t.Run("a new empty line has no source", func(t *testing.T) {
++		f := newCarryFixture(t, "carry-blank-lower")
++		_, err := f.add(f.blockID, "sourceQuote", "quote", "Genesis 1:1")
++		require.NoError(t, err)
++		split := f.apply(f.returnInput(f.blockID, "one", "one", "carry-blank-lower-split"))
++		require.Equal(t, []string{"Genesis 1:1"}, f.refs(f.blockID))
++		require.Empty(t, f.sources(split.NativeRecordIDs[1]))
++	})
++	t.Run("sources move down with the text", func(t *testing.T) {
++		f := newCarryFixture(t, "carry-blank-upper")
++		_, err := f.add(f.blockID, "sourceQuote", "quote", "Genesis 1:1")
++		require.NoError(t, err)
++		split := f.apply(f.returnInput(f.blockID, "one", "", "carry-blank-upper-split"))
++		require.Empty(t, f.sources(f.blockID))
++		require.Equal(t, []carriedSource{{"quote", "Genesis 1:1"}}, f.sources(split.NativeRecordIDs[1]))
++		f.inverse(split.ChangeID, "carry-blank-upper-undo", space.StructuralEditorUndo)
++		require.Equal(t, []string{"Genesis 1:1"}, f.refs(f.blockID), "undo brings the source back up")
++	})
++}
++
++func TestStructuralCarryBackspaceUndoRedo(t *testing.T) {
++	f := newCarryFixture(t, "carry-join")
++	split := f.apply(f.returnInput(f.blockID, "one two", "one", "carry-join-split"))
++	lower := split.NativeRecordIDs[1]
++	for _, source := range []struct{ block, id, ref string }{
++		{f.blockID, "a", "Genesis 1:1"}, {lower, "b", "Genesis 1:1"}, {lower, "c", "Exodus 2:2"},
++	} {
++		_, err := f.add(source.block, "context", source.id, source.ref)
++		require.NoError(t, err)
++	}
++	join := f.apply(f.backspaceInput("carry-join-backspace"))
++	require.Len(t, f.read().Blocks, 1)
++	joined := f.sources(f.blockID)
++	require.Equal(t, []carriedSource{{"c", "Exodus 2:2"}, {"a", "Genesis 1:1"}}, joined, "equal sources stay once")
++
++	undo := f.inverse(join.ChangeID, "carry-join-undo", space.StructuralEditorUndo)
++	view := f.read()
++	require.Len(t, view.Blocks, 2)
++	require.Equal(t, []carriedSource{{"a", "Genesis 1:1"}}, f.sources(view.Blocks[0].ID), "undo takes back what the merge added")
++	require.Equal(t, []carriedSource{{"c", "Exodus 2:2"}, {"b", "Genesis 1:1"}}, f.sources(view.Blocks[1].ID))
++
++	f.inverse(undo.ChangeID, "carry-join-redo", space.StructuralEditorRedo)
++	require.Len(t, f.read().Blocks, 1)
++	require.Equal(t, joined, f.sources(f.blockID))
++}
++
++func TestStructuralCarryFinishesAfterReopenAndKeepsLaterRemoval(t *testing.T) {
++	f := newCarryFixture(t, "carry-reopen")
++	_, err := f.add(f.blockID, "sourceQuote", "quote", "Genesis 1:1")
++	require.NoError(t, err)
++	input := f.returnInput(f.blockID, "one two", "one", "carry-reopen-split")
++	receipt := f.commit(input)
++	f.close()
++	f.open()
++	require.ErrorIs(t, f.carry(input, receipt, false), claims.ErrStructuralCarryPending, "status reports the missing source")
++	lower := receipt.NativeRecordIDs[1]
++	require.Empty(t, f.sources(lower), "status writes nothing")
++	require.NoError(t, f.carry(input, receipt, true))
++	require.Equal(t, []string{"Genesis 1:1"}, f.refs(lower))
++
++	live := f.live(lower)[0]
++	_, err = f.write(claims.Operation{Kind: claims.Remove, Target: live.Operation.Target, Observed: []string{live.ID}})
++	require.NoError(t, err)
++	require.NoError(t, f.carry(input, receipt, true))
++	require.Empty(t, f.sources(lower), "a repeated commit never brings back a removed source")
++}
++
++func TestStructuralCarryRefusesUnreadableSourceBeforeTheEdit(t *testing.T) {
++	f := newCarryFixture(t, "carry-unreadable")
++	_, err := f.write(claims.Operation{Kind: claims.Add, Target: claims.Target{ObjectID: f.objectID, BlockID: f.blockID},
++		Source: claims.Source{ProviderID: "sefaria", CanonicalRef: "Genesis 1:1"}, Payload: []byte(`{"version":3}`)})
++	require.NoError(t, err)
++	input := f.returnInput(f.blockID, "one two", "one", "carry-unreadable-split")
++	require.ErrorIs(t, claims.StructuralCarryReady(f.ctx, f.sp, input.Group, f.objectID), claims.ErrStructuralCarryUnreadable)
++}
+diff --git a/any/internal/server/handlers_pinkha_structural.go b/any/internal/server/handlers_pinkha_structural.go
+index aa063d3..f5660b0 100644
+--- a/any/internal/server/handlers_pinkha_structural.go
++++ b/any/internal/server/handlers_pinkha_structural.go
+@@ -12,6 +12,7 @@ import (
+ 
+ 	"github.com/anyproto/any-sync-sdk/space"
+ 	"github.com/anyproto/any/internal/editor"
++	"github.com/anyproto/any/internal/pinkha/claims"
+ 	"github.com/labstack/echo/v4"
+ )
+ 
+@@ -76,6 +77,7 @@ type structuralHTTPServiceSet struct {
+ 	activation space.StructuralActivationRecordService
+ 	discovery space.StructuralEditorDiscoveryService
+ 	inverse space.StructuralEditorInverseService
++	space space.Space
+ }
+ 
+ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet,error,bool) {
+@@ -89,7 +91,7 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
+ 			"the current object service lacks the complete explicit structural contracts",nil),true
+ 	}
+ 	inverse,_:=sp.Objects().(space.StructuralEditorInverseService)
+-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse},nil,false
++	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,space:sp},nil,false
+ }
+ 
+ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
+@@ -250,6 +252,11 @@ func (d *deps) structuralHTTPCall(c echo.Context) error {
+ 		if structuralDecode(raw,&in)!=nil || in.Contract!=editor.StructuralKeyboardContract ||
+ 			in.ObjectID=="" || in.ObjectID!=c.Param("objectId") { return refuse() }
+ 		value,err:=editor.CaptureStructuralKeyboard(ctx,service,in)
++		if err==nil {
++			// A source that cannot follow the text refuses the edit here,
++			// before anything is reserved, signed or appended.
++			if err=claims.StructuralCarryReady(ctx,services.space,value.Input.Group,in.ObjectID);err!=nil { value=nil }
++		}
+ 		return structuralHTTPResult(c,value,err)
+ 	case "/v1"+structuralHTTPPrefix+"/read":
+ 		var in space.StructuralEditorReadRequest
+@@ -290,6 +297,12 @@ func (d *deps) structuralHTTPCall(c echo.Context) error {
+ 		case "/v1"+structuralHTTPPrefix+"/group/commit": value,err=service.CommitStructuralEditorGroup(ctx,in)
+ 		default: value,err=service.StructuralEditorGroupStatus(ctx,in)
+ 		}
++		// The text is stored and its sources are a separate write. An error next
++		// to the receipt keeps the caller's intent open, and the same commit
++		// finishes it. Status only reports: it never writes.
++		if err==nil && c.Path()!="/v1"+structuralHTTPPrefix+"/group/prepare" {
++			err=claims.CarryStructuralSources(ctx,services.space,service,in,value,c.Path()=="/v1"+structuralHTTPPrefix+"/group/commit")
++		}
+ 		return structuralHTTPResult(c,value,err)
+ 	case "/v1"+structuralHTTPPrefix+"/inverse/read":
+ 		if inverse==nil { return structuralHTTPResult(c,nil,space.ErrStructuralEditorInverseUnavailable) }
+@@ -302,6 +315,9 @@ func (d *deps) structuralHTTPCall(c echo.Context) error {
+ 		var in space.StructuralEditorInversePreparationCapture
+ 		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+ 		value,err := inverse.CaptureStructuralEditorInversePreparation(ctx,in)
++		if err==nil {
++			if err=claims.StructuralCarryReady(ctx,services.space,value.Input.Group,in.ObjectID);err!=nil { value=nil }
++		}
+ 		return structuralHTTPResult(c,value,err)
+ 	}
+ 	return refuse()
+diff --git a/any/internal/server/handlers_pinkha_structural_carry_test.go b/any/internal/server/handlers_pinkha_structural_carry_test.go
+new file mode 100644
+index 0000000..cbc0f7f
+--- /dev/null
++++ b/any/internal/server/handlers_pinkha_structural_carry_test.go
+@@ -0,0 +1,122 @@
++package server
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"testing"
++	"time"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/api"
++	"github.com/anyproto/any/internal/editor"
++	"github.com/anyproto/any/internal/pinkha/claims"
++	"github.com/stretchr/testify/require"
++)
++
++// The host keeps its intent open while an error stands next to the receipt, and
++// sends the same commit again. A source that is not written yet uses that path.
++func TestStructuralHTTPSourcesFollowTheTextOrKeepTheIntentOpen(t *testing.T) {
++	d, router, sp, spaceID, objectID, blockID := structuralHTTPNativeFixture(t)
++	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++	defer cancel()
++	headers := map[string]string{api.ExpectedAccountHeader: d.eng.account, api.ExpectedRunHeader: d.eng.runID}
++	post := func(role string, input, target any) *structuralHTTPError {
++		t.Helper()
++		body, err := json.Marshal(input)
++		require.NoError(t, err)
++		response := doJSONH(t, router, http.MethodPost, "/v1/pinkha/bound/spaces/"+spaceID+"/objects/"+objectID+"/structural/"+role, string(body), headers)
++		require.Equal(t, http.StatusOK, response.Code, response.Body.String())
++		var envelope struct {
++			Result json.RawMessage
++			Error  *structuralHTTPError
++		}
++		require.NoError(t, json.Unmarshal(response.Body.Bytes(), &envelope))
++		require.NoError(t, json.Unmarshal(envelope.Result, target))
++		return envelope.Error
++	}
++
++	installed := doJSON(t, router, http.MethodPost, "/v1/spaces/"+spaceID+"/pinkha/install", "")
++	require.Equal(t, http.StatusOK, installed.Code, installed.Body.String())
++	var bundle struct{ RootObjectID string }
++	require.NoError(t, json.Unmarshal(installed.Body.Bytes(), &bundle))
++	addClaim := func(operationID, blockID, payload string) {
++		t.Helper()
++		claim, err := claims.Make(claims.Operation{Version: claims.Version, SpaceID: spaceID, OperationID: operationID,
++			AuthorID: d.account, Kind: claims.Add, Target: claims.Target{ObjectID: objectID, BlockID: blockID},
++			Source: claims.Source{ProviderID: "sefaria", CanonicalRef: "Genesis 1:1"}, Payload: []byte(payload)})
++		require.NoError(t, err)
++		body, err := json.Marshal(map[string]any{"objectId": bundle.RootObjectID, "dataset": claims.Dataset, "records": []any{
++			map[string]any{"id": claim.RecordID(), "upsert": true, "ops": []any{map[string]any{"type": "$set", "value": claims.EncodeRecord(claim)}}}}})
++		require.NoError(t, err)
++		written := doJSON(t, router, http.MethodPost, "/v1/spaces/"+spaceID+"/modify", string(body))
++		require.Equal(t, http.StatusOK, written.Code, written.Body.String())
++		require.Empty(t, decodeModifyResult(t, written.Body.Bytes()).Rejections)
++	}
++	live := func(block string) int {
++		t.Helper()
++		read, err := claims.ReadTarget(ctx, sp, bundle.RootObjectID, claims.Target{ObjectID: objectID, BlockID: block}, 100)
++		require.NoError(t, err)
++		return len(read.Operation.Live)
++	}
++	addClaim("00000000000000000000000000000001", blockID, `{"version":2,"records":[{"spaceId":"`+spaceID+`","objectId":"`+objectID+`","blockId":"`+blockID+
++		`","item":{"id":"quote","kind":"ref","role":"sourceQuote","providerID":"sefaria","canonicalKey":"Genesis 1:1","externalID":"Genesis 1:1","labelHe":"בראשית"}}]}`)
++
++	var source space.StructuralActivationSource
++	require.Nil(t, post("activation/capture", space.StructuralActivationCapture{Contract: space.StructuralActivationRecordServiceContract,
++		ObjectID: objectID, OperationID: inlineHTTPHash([]byte("carry-http-seed"))}, &source))
++	seedInput := space.StructuralActivationInput{Contract: space.StructuralActivationRecordServiceContract, Binding: source.Binding, ExpectedSeedSHA256: source.SeedSHA256}
++	var seed space.StructuralActivationReceipt
++	require.Nil(t, post("activation/prepare", seedInput, &seed))
++	require.Nil(t, post("activation/commit", seedInput, &seed))
++	binding := source.Binding
++	binding.OperationID = inlineHTTPHash([]byte("carry-http-epoch"))
++	epochInput := space.StructuralEditorEpochInput{Contract: space.StructuralEditorServiceContract, Binding: binding,
++		SeedActivationCID: seed.ChangeID, ExpectedSeedSHA256: seed.SeedSHA256}
++	var epoch space.StructuralEditorEpochReceipt
++	require.Nil(t, post("epoch/prepare", epochInput, &epoch))
++	require.Nil(t, post("epoch/commit", epochInput, &epoch))
++
++	capture := func(label string, proposal any) *structuralHTTPError {
++		t.Helper()
++		var read space.StructuralEditorRead
++		require.Nil(t, post("read", space.StructuralEditorReadRequest{Contract: space.StructuralEditorServiceContract, ObjectID: objectID, EpochCID: epoch.ChangeID}, &read))
++		block := read.Blocks[len(read.Blocks)-1]
++		return post("keyboard/capture", editor.StructuralKeyboardRequest{Contract: editor.StructuralKeyboardContract, ObjectID: objectID,
++			EpochCID: read.EpochCID, OperationID: inlineHTTPHash([]byte(label)), Action: "return",
++			ExpectedProjectionSHA256: read.ProjectionSHA256, ExpectedNativeParents: read.NativeFrontier,
++			BlockID: block.ID, StateWriter: block.StateWriter, ContentSHA256: block.ContentSHA256,
++			RawText: block.RawText, DraftText: block.RawText, SelectionUTF16: 1}, proposal)
++	}
++
++	// The ordinary path: one commit moves the text and its source.
++	var first editor.StructuralKeyboardProposal
++	require.Nil(t, capture("carry-http-first", &first))
++	var receipt space.StructuralEditorGroupReceipt
++	require.Nil(t, post("group/prepare", first.Input, &receipt))
++	require.Nil(t, post("group/commit", first.Input, &receipt))
++	require.Equal(t, 1, live(blockID))
++	require.Equal(t, 1, live(receipt.NativeRecordIDs[1]))
++
++	// The app stopped after the text was stored and before its source was.
++	var second editor.StructuralKeyboardProposal
++	service := sp.Objects().(space.StructuralEditorService)
++	require.Nil(t, capture("carry-http-second", &second))
++	_, err := service.PrepareStructuralEditorGroup(ctx, second.Input)
++	require.NoError(t, err)
++	stored, err := service.CommitStructuralEditorGroup(ctx, second.Input)
++	require.NoError(t, err)
++	failure := post("group/status", second.Input, &receipt)
++	require.NotNil(t, failure, "a missing source is never reported as done")
++	require.Equal(t, stored.ChangeID, receipt.ChangeID, "the receipt stays next to the error")
++	require.Zero(t, live(stored.NativeRecordIDs[1]))
++	require.Nil(t, post("group/commit", second.Input, &receipt))
++	require.Nil(t, post("group/status", second.Input, &receipt))
++	require.Equal(t, 1, live(stored.NativeRecordIDs[1]))
++
++	// A source that this version cannot rewrite refuses the edit up front.
++	addClaim("00000000000000000000000000000002", stored.NativeRecordIDs[1], `{"version":3}`)
++	var refused *editor.StructuralKeyboardProposal
++	require.NotNil(t, capture("carry-http-third", &refused))
++	require.Nil(t, refused)
++}

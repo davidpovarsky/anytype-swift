@@ -187,3 +187,14 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.
 - **How:** the launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
 - **Limit:** both follow the system appearance, not a theme chosen in the app, because iOS draws the launch screen before the app runs.
+
+## 2026-12-27 — A quote keeps its Torah source when paragraphs are split, merged or pasted
+
+- **Was:** a source is saved by paragraph ID, beside the text. Splitting, merging and pasting give the text another ID, so the quote lost its source.
+- **Heart (in use):** the fix of the Linux app is ported to the exact Heart source of this app. Both parts of a split keep the sources; a new empty line gets none; a merge joins them and keeps equal ones once; a copy gets sources of its own; cut and paste moves them. Study questions stay with the original.
+- **New engine (split and merge are still switched off):** the same rules for Return, Backspace, Undo and Redo. The text and its sources are two writes, so `group/commit` returns an error beside the receipt until both are stored, and the same commit finishes the work. The Swift store already keeps such an entry pending.
+- **Why in the engine:** after Return the new paragraph exists only in the structural projection, never in `editor_blocks`. The check on sources read only `editor_blocks`, so it refused a source on a new paragraph and accepted one on a merged paragraph.
+- **Do not break:** operation IDs come from the signed change, so a repeated commit adds nothing and does not bring back a source that was removed since. Sources of a merged paragraph are not deleted, because Undo restores from them. `runtimeQualified` and `keyboardActivated` stay false.
+- **Limits:** pasting into a code block carries no sources. A source this version cannot read stops Return and Backspace on its paragraph in the new engine, before anything is saved. If another device's edit later cancels a merge, the upper paragraph may keep an extra source. `AnyHTTPTorahTargetAccess.requireReachableBlock` still reads `editor_blocks` and has to change before split and merge are switched on.
+- **Where:** `Tools/PinkhaDualEngineRuntime/source_links`. The app gets the fix only with a framework built from it, and the pinned runtime identity must change in the same commit.
+- **Guard:** the Go tests named in that folder's README. They fail without the fix.
