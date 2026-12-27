@@ -13,6 +13,18 @@ struct SyncStatusData: Equatable {
     
     var isLocalOnly: Bool { networkId.isEmpty }
     var isNotLocalOnly: Bool { !isLocalOnly }
+
+    var accessibilityTitle: String {
+        guard isNotLocalOnly else { return Loc.localOnly }
+        switch status {
+        case .synced: return Loc.synced
+        case .syncing: return Loc.syncing
+        case .error: return Loc.error
+        case .offline: return Loc.noConnection
+        case .networkNeedsUpdate: return Loc.SyncStatus.Info.networkNeedsUpdate
+        case .UNRECOGNIZED: return Loc.connecting
+        }
+    }
     
     @MainActor
     var icon: SyncStatusIconType {

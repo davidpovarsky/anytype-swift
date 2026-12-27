@@ -164,3 +164,9 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
 - **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
 - **Guard:** `AnyNativeDisplayNameTests`.
+
+## 2026-12-27 — VoiceOver names for the search, create and sync buttons
+
+- **Was:** these buttons show only an icon, so VoiceOver read the icon file name, or a random identifier for the sync dot.
+- **Now:** they use the existing texts for search, create object and the current sync state. Nothing visible changed.
+- **Guard:** `SyncStatusAccessibilityTests` for the sync button.
