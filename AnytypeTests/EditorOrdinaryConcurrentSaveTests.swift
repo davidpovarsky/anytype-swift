@@ -357,6 +357,70 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
         try await check(joined: true)
     }
 
+    /// The engine moves the sources of a quote with its text: split, undo, merge, cut and paste, copy.
+    func testSourceFollowsItsQuoteThroughSplitMergeAndPaste() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["PINKHA_DISPOSABLE_HEART"] == "1",
+                          "Needs a disposable simulator")
+        try XCTSkipUnless(Container.shared.accountManager().account.id.isEmpty, "This simulator already has an account")
+        let page = try await makeDisposablePage(registerCleanup: true)
+        _ = try await Container.shared.pinkhaBootstrapService().bootstrapSpace(spaceId: page.spaceId)
+        let state = EditorPageModuleAssembly().buildStateModel(
+            data: page, output: nil, showHeader: false, torahSession: nil)
+        let document = state.model.document
+        addTeardownBlock { try await document.close() }
+        state.model.viewDidLoad()
+        try await wait("open") { document.isOpened && document.permissions.canEditBlocks }
+        let container = document.infoContainer
+        let quote = try await addBlock("בראשית ברא", to: page)
+        let plain = try await addBlock("plain", to: page, after: quote)
+        let repository = AnytypeTorahAssociationRepository()
+        for (id, block, reference) in [("first", quote, "Genesis 1:1"), ("second", plain, "Exodus 3:2")] {
+            _ = try await repository.addAssociation(
+                TorahAssociationItem(id: id, kind: .ref, role: .sourceQuote, providerID: "sefaria",
+                                     externalID: reference, canonicalKey: reference, labelHe: "מקור", labelEn: reference,
+                                     rawInput: reference, providerPayload: nil, customMetadata: nil),
+                target: .block(objectId: page.objectId, blockId: block), spaceId: page.spaceId)
+        }
+        func check(_ block: String, _ expected: [String], line: UInt = #line) async throws {
+            let items = try await repository.listBlockAssociations(
+                objectId: page.objectId, blockId: block, spaceId: page.spaceId)
+            XCTAssertEqual(items.map(\.canonicalKey).sorted(), expected, line: line)
+        }
+        let text = Container.shared.textService(), pasteboard = Container.shared.pasteboardMiddleService()
+
+        let tail = try await text.split(contextId: page.objectId, blockId: quote,
+                                        range: NSRange(location: 6, length: 0), style: .text, mode: .bottom)
+        XCTAssertNotEqual(tail, quote)
+        try await check(quote, ["Genesis 1:1"])
+        try await check(tail, ["Genesis 1:1"])
+        _ = try await ClientCommands.objectUndo(.with { $0.contextID = page.objectId }).invoke()
+        try await check(quote, ["Genesis 1:1"])
+        _ = try await ClientCommands.objectRedo(.with { $0.contextID = page.objectId }).invoke()
+        try await check(tail, ["Genesis 1:1"])
+
+        try await text.merge(contextId: page.objectId, firstBlockId: quote, secondBlockId: tail)
+        try await check(quote, ["Genesis 1:1"])
+        try await text.merge(contextId: page.objectId, firstBlockId: quote, secondBlockId: plain)
+        try await check(quote, ["Exodus 3:2", "Genesis 1:1"])
+
+        for cut in [false, true] {
+            // Pasting over a selected paragraph replaces it.
+            let target = try await addBlock("target", to: page, after: quote)
+            try await wait("merged") { container.get(id: plain) == nil && container.get(id: target) != nil }
+            let info = try XCTUnwrap(container.get(id: quote))
+            let whole = NSRange(location: 0, length: 0)
+            let copied = cut
+                ? try await pasteboard.cut(blockInformations: [info], objectId: page.objectId, selectedTextRange: whole)
+                : try await pasteboard.copy(blockInformations: [info], objectId: page.objectId, selectedTextRange: whole)
+            let slot = try XCTUnwrap(copied?.blockSlot)
+            let pasted = try await pasteboard.pasteBlock(slot, objectId: page.objectId, context: .selected(blockIds: [target]))
+            let copy = try XCTUnwrap(pasted.blockIds.first)
+            XCTAssertNotEqual(copy, quote)
+            try await check(copy, ["Exodus 3:2", "Genesis 1:1"])
+            if !cut { try await check(quote, ["Exodus 3:2", "Genesis 1:1"]) }
+        }
+    }
+
     // MARK: - Steps
 
     /// An export started right after typing, or during it, holds a whole saved text or is refused.

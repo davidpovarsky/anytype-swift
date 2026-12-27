@@ -28,7 +28,7 @@ public enum T5NativeRelatedLookupCapability {
 
     /// Reviewed shipping source closure; execution is still gated by the host build.
     public static let unifiedRuntimeVersion =
-        "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+        "pinkha-dual-runtime-v1-68fbdfc0204dc867c7c641c56919be3469b30ab6111f4187e59ff437207928f9"
 
     public static func resolve(
         enabledByBuild: Bool, runtimeVersion: String
