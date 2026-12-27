@@ -59,7 +59,11 @@ struct PrimaryAuthView: View {
                     .anytypeFontStyle(.riccioneTitle)
              )
             .multilineTextAlignment(.center)
+            // At the largest text sizes the headline takes the room it needs before the spacers, and shrinks only when
+            // the screen is too short. An equal share of the height left one line of it: "Encrypted…".
+            .minimumScaleFactor(0.35)
         }
+        .layoutPriority(1)
         .onTapGesture(count: 10) {
             AudioServicesPlaySystemSound(1109)
             model.onDebugMenuTap()
@@ -116,6 +120,8 @@ struct PrimaryAuthView: View {
         )
         .foregroundStyle(Color.Text.secondary)
         .multilineTextAlignment(.center)
+        // The headline above has priority; the terms still show in full.
+        .fixedSize(horizontal: false, vertical: true)
         .accentColor(.Text.secondary)
         .disabled(model.inProgress)
     }

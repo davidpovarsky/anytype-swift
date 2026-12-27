@@ -236,3 +236,11 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Must not change:** bundle ids, signing, the App Group, and every stored or shared name that contains "pinkha": block and property keys, `pinkha-anchor:` links, UserDefaults and Keychain keys, the `Pinkha` folder in Application Support, `X-Pinkha-*` headers, protobuf names and contract strings. Renaming them would cut existing documents off.
 - **Next:** module, file and type names are renamed separately, after the open branches are merged.
 - **Guard:** `PinkhaNamingTests`.
+
+## 2026-12-27 — The welcome headline at the largest text sizes
+
+- **Was:** in Hebrew at the largest accessibility text size the headline was cut to one word, "מוצפן…", and the pulsing circle lay over its letters.
+- **Now:** in `PrimaryAuthView` the headline takes its height before the spacers and wraps. It shrinks only when the screen is too short for it, and the terms below keep all their lines. `AuthOverlayCircle` hides the circle at the accessibility text sizes.
+- **Unchanged:** the original components, and everything at the ordinary text sizes, the circle included.
+- **Rejected:** scrolling the whole screen, which pushed the two buttons out of sight. Also drawing the circle behind the text: the navigation stack's background would cover it.
+- **Guard:** `PrimaryAuthLargeTextTests`.
