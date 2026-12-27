@@ -69,3 +69,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Icon:** `PinkhaMiniAppsHostStrings.symbol`. Anytype's own `extension-puzzle` was compared and ruled out for now: it is a filled glyph and looks heavy beside the bar's thin outlines. The grid was replaced because Anytype uses it for the gallery view.
 - **Rejected:** `String.LocalizationValue` for these texts, because it groups digits by locale and would have changed existing numbers.
 - **Left in code on purpose:** names saved inside a user's Space (types and properties such as חידוש, מאמר), because changing them does not rename what was already saved.
+
+## 2026-12-27 — Fast typing during slow text saves
+
+- **Before** `EditorOrdinaryConcurrentSaveTests` awaited each text write while study board and footnote operations ran. Separate tests covered the queue and row rendering. They did not follow a burst of pointed Hebrew through a focused row across delayed text responses.
+- **Added** `PinkhaSerialTextEditQueueTests.mixedTypingDuringSlowWrites` checks the production queue and render policy together. `EditorFastTypingTests.pointedHebrewDuringSlowSaves` shares the existing test window and drives the original rows, handlers and event converters with a paused mock save service, both in one row and across a focus change.
+- **Why** A save can finish after more input. Comparing Unicode scalars catches missing, repeated or reordered letters and vowel points that normal string equality can hide. No product change was justified by the available evidence.
+- **Preserve** The newest accepted text, the active caret and independent block writes must survive older responses. Keep legitimate undo and remote replacements after acknowledgement, marked input protection, and the existing Enter and Backspace behavior.

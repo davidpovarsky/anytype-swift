@@ -916,7 +916,7 @@ private final class TextBlockFocusCellCollection {
 }
 
 @MainActor
-private final class TextBlockFocusWindow {
+final class TextBlockFocusWindow {
     let window: UIWindow
     let controller = UIViewController()
 
