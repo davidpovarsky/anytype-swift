@@ -89,3 +89,19 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Status (2026-12-27):** built from 54175ce6 and run on an iPad simulator with iOS 27.2. All 10 `PinkhaKeyboardCloserTests` passed. The 50-save test passed twice, 100 saves with no freeze, and all 100 questions were there after a cold start. Before the change the app froze after 19 saves. Moving on to the next question took 9 to 20 seconds in many rounds, always after the board had answered, on a very busy Mac. This is a strong sign and not proof: the freeze is rare, and these runs were on a different Mac than the one that reproduced it. Not tried on a real iPad.
 - **Not covered:** the group editor has the same older order and was left alone.
 - **Tests:** `PinkhaKeyboardCloserTests` guards the wait and its ways out, not the editor's call to it. The freeze is rare, so only repeated runs of the 50-save test say anything about it.
+
+## 2026-12-27 — A Hebrew first letter decides the direction of a text
+
+- **Was:** the direction followed the detected language of the whole text. Detection guesses on short mixed text: "בדיקת RTL Stage 1" is reported as Danish with a confidence of 0.19, so that title sat on the left.
+- **Now:** if the first letter is Hebrew, the text is right to left. Digits, punctuation, points and emoji before it are skipped. Everything else keeps language detection, so "iPad בדיקה" is still right to left. An alignment chosen by hand always wins, and nothing is written to the document.
+- **Where:** `PinkhaWritingDirectionPolicy.beginsWithHebrewLetter`, used by `detectedDirection` (titles, paragraphs, list markers, export) and by the native editor's own copy of the detection. Keep them on the same rule.
+- **Price:** an English paragraph that opens with a Hebrew word is right to left.
+- **Rejected:** the first letter alone for every text, because Hebrew that opens with an English word would move to the left.
+- **Guard:** `PinkhaWritingDirectionPolicyTests`, `PinkhaTextDirectionUIKitAdapterTests`.
+
+## 2026-12-27 — The empty Tag property is shown in the app's language
+
+- **Was:** under the title, an empty built-in property shows its name, and Heart names it "Tag" in English.
+- **Now:** `PropertyItemModel.featuredPlaceholderName` shows the existing translation (`Loc.tag(1)`) for the built-in key while the name is still "Tag". A renamed property keeps its name; stored data is unchanged. Languages that have only a counted form keep "Tag".
+- **Not covered:** other built-in properties, and the name in the property list, still come from Heart in English.
+- **Guard:** `PropertyFeaturedPlaceholderNameTests`.

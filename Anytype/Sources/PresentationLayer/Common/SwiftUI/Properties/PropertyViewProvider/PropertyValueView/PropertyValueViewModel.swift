@@ -24,7 +24,8 @@ struct PropertyValueViewModel {
             return property.hint
         case .featuredBlock:
             let maxLenght = TextPropertyFactory.maxLength(style: style)
-            return TextPropertyFactory.text(value: property.name, maxLength: maxLenght) ?? property.name
+            let name = property.featuredPlaceholderName
+            return TextPropertyFactory.text(value: name, maxLength: maxLenght) ?? name
         }
     }
 }

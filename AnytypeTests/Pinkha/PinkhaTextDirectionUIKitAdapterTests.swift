@@ -442,6 +442,36 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         ) == .rightToLeft)
     }
 
+    @Test("A Hebrew first letter decides over a wrong language guess", arguments: [
+        ("בדיקת RTL Stage 1", NSTextAlignment.right),
+        ("רש\"י on Bava Metzia 2a", .right),
+        ("שלום means peace and is used as a greeting", .right),
+        ("12 בדיקת RTL Stage 1", .right),
+        ("סוגיית מיגו", .right),
+        ("This is an ordinary English title", .left)
+    ])
+    func hebrewFirstLetterDecides(text: String, expected: NSTextAlignment) {
+        for interface in [UISemanticContentAttribute.forceLeftToRight, .forceRightToLeft] {
+            let textView = UITextView()
+            textView.semanticContentAttribute = interface
+            textView.attributedText = NSAttributedString(string: text)
+            PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: textView)
+            #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == expected)
+        }
+        #expect(PinkhaTextDirectionUIKitAdapter.detectedDirection(for: "", fallback: .rightToLeft) == nil)
+    }
+
+    @Test("Explicit left alignment wins over a Hebrew first letter")
+    func explicitAlignmentWinsOverHebrewFirstLetter() {
+        let textView = UITextView()
+        textView.attributedText = NSAttributedString(string: "בדיקת RTL Stage 1")
+        textView.textAlignment = .left
+        PinkhaTextDirectionUIKitAdapter.apply(context: PinkhaTextBlockWritingContext(
+            origin: .existingParagraph, persistedAlignment: .left, alignmentWasExplicit: true
+        ), to: textView)
+        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
+    }
+
     @Test("Explicit alignment remains unchanged when application direction changes")
     func explicitAlignmentWins() {
         let textView = UITextView()

@@ -62,6 +62,20 @@ public struct PinkhaWritingDirectionDecision: Sendable, Equatable {
 /// old defaults and adapted for display only; center and justified values are unambiguous
 /// formatting choices and remain unchanged. This policy never requests persistence.
 public enum PinkhaWritingDirectionPolicy {
+    /// Whether the first letter is Hebrew; digits, punctuation, points and emoji are skipped.
+    /// Language detection guesses on short mixed text ("בדיקת RTL Stage 1" is reported as
+    /// Danish), so callers ask this first and use detection only when it returns false.
+    public static func beginsWithHebrewLetter(_ text: String) -> Bool {
+        let firstLetter = text.unicodeScalars.first { scalar in
+            switch scalar.properties.generalCategory {
+            case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter: true
+            default: false
+            }
+        }
+        guard let value = firstLetter?.value else { return false }
+        return (0x05D0...0x05F2).contains(value) || (0xFB1D...0xFB4F).contains(value)
+    }
+
     public static func resolve(
         _ input: PinkhaWritingDirectionInput
     ) -> PinkhaWritingDirectionDecision {

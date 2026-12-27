@@ -1303,7 +1303,11 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         let alignment: String
         // Derive the expectation from the original fixture text, never from the
         // App's reported alignment. Mixed-language fixtures keep their exact bytes.
-        if let content, !content.isEmpty,
+        if let content, let first = content.unicodeScalars.first(where: { CharacterSet.letters.contains($0) && !CharacterSet.nonBaseCharacters.contains($0) }),
+           (0x05D0...0x05F2).contains(first.value) {
+            // A Hebrew first letter decides, before language detection.
+            alignment = "right"
+        } else if let content, !content.isEmpty,
            let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {
             switch NSLocale.characterDirection(forLanguage: language) {
             case .rightToLeft: alignment = "right"
