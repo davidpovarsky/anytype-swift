@@ -681,7 +681,7 @@ struct PinkhaResearchWorkspaceView: View {
             model.openCollectedSource(source)
         } label: {
             HStack(spacing: 12) {
-                PinkhaStudyRowText(choice.referenceTitle, details: [
+                PinkhaStudyRowText(choice.screenTitle(locale: locale), details: [
                     choice.versionTitle,
                     source.group
                 ], snippet: source.excerpt?.text)
@@ -873,7 +873,7 @@ struct PinkhaResearchWorkspaceView: View {
 
     private func quotePlanSourceLabel(_ source: PinkhaCollectedSource) -> some View {
         let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
-        return PinkhaStudyRowText(choice.referenceTitle, details: [choice.providerID, choice.versionTitle, choice.license])
+        return PinkhaStudyRowText(choice.screenTitle(locale: locale), details: [choice.providerID, choice.versionTitle, choice.license])
     }
 
     private func quotePlanOutcome(_ outcome: PinkhaResearchQuotePlan.Outcome) -> String {
@@ -982,17 +982,15 @@ struct PinkhaResearchWorkspaceView: View {
         if !model.questions.isEmpty || model.questionTopicFilter != nil {
             let projection = model.activeQuestionTopics
             let choices = projection?.choices ?? []
-            let labels = choices.map { $0.label(locale: locale) }
+            let labels = PinkhaResearchQuestionTopics.Choice.menuLabels(for: choices, locale: locale)
             if !choices.isEmpty || model.questionTopicFilter != nil {
             PinkhaStudyPicker(tr("Linked topic"), value: model.questionTopicFilter.map { selected in
-                choices.first { $0.id == selected }?.label(locale: locale) ?? tr("Selected topic")
+                choices.firstIndex { $0.id == selected }.map { labels[$0] } ?? tr("Selected topic")
             } ?? tr("All topics"), selection: Binding(
                 get: { model.questionTopicFilter }, set: { model.questionTopicFilter = $0 })) {
                 Text(tr("All topics")).tag(PinkhaResearchQuestionTopics.TopicID?.none)
-                ForEach(choices) { choice in
-                    Text(choice.label(locale: locale) + (labels.filter { $0 == choice.label(locale: locale) }.count > 1
-                        ? " · " + choice.id.providerID : ""))
-                        .tag(Optional(choice.id))
+                ForEach(Array(zip(choices, labels)), id: \.0.id) { choice, label in
+                    Text(label).tag(Optional(choice.id))
                 }
                 if let selected = model.questionTopicFilter, !choices.contains(where: { $0.id == selected }) {
                     Text(tr("Selected topic"))
@@ -1039,10 +1037,10 @@ struct PinkhaResearchWorkspaceView: View {
                 .disabled(model.sources.count < 2 || model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-study-shared-documents")
             if let source = model.activeSource {
-                PinkhaStudyPicker(tr("Source"), value: source.title(prefersHebrew: he), selection: Binding(
+                PinkhaStudyPicker(tr("Source"), value: source.screenTitle(prefersHebrew: he), selection: Binding(
                     get: { model.activeSource?.id ?? source.id },
                     set: { model.selectedSourceID = $0 })) {
-                    ForEach(model.topicSources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
+                    ForEach(model.topicSources) { Text($0.screenTitle(prefersHebrew: he)).tag($0.id) }
                 }
                 if model.relatedIsLoading {
                     PinkhaStudyLoading()

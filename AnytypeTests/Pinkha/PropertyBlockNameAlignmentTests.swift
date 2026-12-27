@@ -9,7 +9,9 @@ struct PropertyBlockNameAlignmentTests {
     @Test("Original columns and rendered name follow the interface direction", arguments: [false, true])
     func originalColumnsAndNameLeading(isRTL: Bool) throws {
         let view = PropertyBlockView(frame: CGRect(x: 0, y: 0, width: 400, height: 120))
-        view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
+        let unmount = try mount(view)
+        defer { unmount() }
+        setDirection(isRTL, on: view)
 
         for width in [CGFloat(320), 400, 640] {
             view.frame.size.width = width
@@ -28,6 +30,8 @@ struct PropertyBlockNameAlignmentTests {
     @Test("Reuse, deleted names and live direction changes retain name alignment")
     func reuseAndDirectionChangesKeepNameAligned() throws {
         let view = PropertyBlockView(frame: CGRect(x: 0, y: 0, width: 640, height: 120))
+        let unmount = try mount(view)
+        defer { unmount() }
         let states: [(Bool, PropertyItemModel)] = [
             (true, .text(text(name: "Source", value: "English"))),
             (true, .text(text(name: "מָקוֹר", value: "עברית 👩🏽‍💻"))),
@@ -37,7 +41,7 @@ struct PropertyBlockNameAlignmentTests {
         ]
 
         for (isRTL, property) in states {
-            view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
+            setDirection(isRTL, on: view)
             view.update(with: .init(actionOnValue: nil, property: property))
             // Updating attributed text must not leave a wrong-direction frame until a later layout.
             let label = try nameLabel(in: view)
@@ -53,11 +57,34 @@ struct PropertyBlockNameAlignmentTests {
         }
 
         // Change only the containing interface direction: no new configuration is delivered.
-        view.semanticContentAttribute = .forceRightToLeft
+        setDirection(true, on: view)
         view.setNeedsLayout()
         view.layoutIfNeeded()
         try expectNameLeading(try nameLabel(in: view), isRTL: true)
         try expectOriginalColumns(in: view, isRTL: true)
+    }
+
+    private func mount(_ view: PropertyBlockView) throws -> @MainActor () -> Void {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previousKey = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
+        let controller = UIViewController()
+        window.rootViewController = controller
+        controller.view.addSubview(view)
+        window.makeKeyAndVisible()
+        return {
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKey?.makeKey()
+        }
+    }
+
+    private func setDirection(_ isRTL: Bool, on view: PropertyBlockView) {
+        view.traitOverrides.layoutDirection = isRTL ? .rightToLeft : .leftToRight
+        view.semanticContentAttribute = isRTL ? .forceRightToLeft : .forceLeftToRight
+        // The stack inherits its trait separately from the row's semantic attribute.
+        view.updateTraitsIfNeeded()
+        #expect(view.traitCollection.layoutDirection == (isRTL ? .rightToLeft : .leftToRight))
     }
 
     private var fixtures: [PropertyItemModel] {
@@ -103,6 +130,7 @@ struct PropertyBlockNameAlignmentTests {
         })
         let nameColumn = row.arrangedSubviews[0].frame
         let valueColumn = row.arrangedSubviews[1].frame
+        #expect(row.effectiveUserInterfaceLayoutDirection == (isRTL ? .rightToLeft : .leftToRight))
         #expect(row.axis == .horizontal)
         #expect(nameColumn.width == view.bounds.width * 0.4)
         #expect(row.spacing == 12)

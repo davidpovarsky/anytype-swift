@@ -96,7 +96,7 @@ struct PinkhaCollectedSourceReviewView: View {
     private func captureDetails(_ review: PinkhaCollectedSourceReview) -> some View {
         if let excerpt = review.source.excerpt {
             PinkhaStudySection(tr("Saved source details")) {
-                AnytypeText(review.source.title(prefersHebrew: he), style: .uxTitle2Medium)
+                AnytypeText(review.source.screenTitle(prefersHebrew: he), style: .uxTitle2Medium)
                     .foregroundStyle(Color.Text.primary)
                     .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)

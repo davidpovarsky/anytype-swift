@@ -331,7 +331,7 @@ struct PinkhaResearchTopicQuestionsView: View {
 
     private func sourceLabel(_ source: PinkhaCollectedSource, ordinal: Int) -> String {
         let edition = source.sourceContext?.editionID ?? source.excerpt?.versionTitle
-        return "\(ordinal + 1). " + source.title(prefersHebrew: he)
+        return "\(ordinal + 1). " + source.screenTitle(prefersHebrew: he)
             + " · " + source.association.providerID
             + (edition.map { " · " + $0 } ?? "")
     }

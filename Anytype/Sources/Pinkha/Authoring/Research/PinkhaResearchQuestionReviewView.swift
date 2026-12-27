@@ -299,14 +299,14 @@ struct PinkhaResearchQuestionReviewView: View {
                                 },
                                 set: { setSourceSelected($0, row: row, reviewID: review.id) }))
                                 .disabled(sourceCopyControlsBlocked)
-                                .accessibilityLabel(Text(tr("Select source: ") + row.label(locale: locale)))
+                                .accessibilityLabel(Text(tr("Select source: ") + row.screenLabel(locale: locale)))
                                 .accessibilityAddTraits(sourceSelectionReviewID == review.id
                                                         && selectedSourceIDs.contains(row.id) ? .isSelected : [])
                                 .accessibilityIdentifier("pinkha-question-source-select")
                         }
                         Button { navigate(to: row, related: false) } label: {
-                            PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item,
-                                locale: locale, style: sourceCitationStyle), details: [
+                            PinkhaStudyRowText(TorahReadableIdentity.shown(TorahAssociationDisplayFormatter.label(
+                                for: row.record.item, locale: locale, style: sourceCitationStyle), locale: locale), details: [
                                     scopeLabel(row.scope), row.record.item.providerID,
                                     (try? TorahAssociationInspectorSelection.resolve(row.record.item))?.expectedSource
                                         .map { tr("Edition: ") + $0.editionID },

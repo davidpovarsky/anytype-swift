@@ -149,7 +149,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** after a note opens, the editor remembers the row it was opened from, and a new question goes there when nothing is focused or selected. Editing or selecting anything, or leaving the page, forgets it.
 - **Limits:** the question is attached to the row, not to the note's text and not to the marked word. Inserting a source, quoting and searching never use the remembered row.
 - **Going back:** opening a question from the board now returns to its row. Only the closing board owned the object that performs the jump, so the jump could be dropped without a message; the jump now keeps that object until it ends.
-- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it.
+- **Not under the title bar:** `revealBlock` counts the title bar as covered, so a jump up the page stops with the row below the bar. Before, the row stopped behind it. A row taller than the free space is not moved once a line of it shows, and otherwise starts at the top; aligning its bottom hid its first line and made two calls undo each other (`EditorRevealOffsetTests`).
 - **Rejected:** focusing the row on the tap, because the keyboard would open every time a note is read.
 - **Guard:** `testQuestionAfterFootnoteTapKeepsItsRow` in `PinkhaAuthoringAcceptanceUITests`. It passed on an iPad simulator (iOS 27.2); it failed there without the jump fix and again without the title bar fix.
 
@@ -168,7 +168,7 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Was:** the engine stores names such as "Page" and "Creation date" in English inside every space, and the screens showed them as stored. Only an empty Tag was translated (entry above).
 - **Now:** `PinkhaBuiltInName` translates them when shown, by their stable key, and only while the stored name is still the engine's own. `PinkhaBuiltInNames.xcstrings` holds the engine's name and the Hebrew one. Screens use `displayName` or `displayTitle`; Tag goes through the same function and keeps Anytype's translations in other languages.
 - **Do not break:** `name`, `title` and `pluralName` stay as stored. Search, sorting, saving, sync, comparison, import and export use them.
-- **Searching:** short lists that are filtered on the screen find both the shown name and the stored one. The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
+- **Searching:** lists that are filtered on the screen, including the types in search, a type's channels, Set sorting and widget lists, find both the shown name and the stored one (`matchesSearch`). The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
 - **Limits:** a found built-in name is shown without the search highlight, which marks the stored text. A user who renames something back to exactly the engine's name sees the translation. If the engine changes a name, it is shown in English until the catalog is updated.
 - **Rejected:** writing Hebrew names into the space, because they would sync to other devices and languages.
 - **Guard:** `BuiltInDisplayNameTests`.
@@ -179,8 +179,48 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Choice:** the change is only in what is drawn. `AnyNativeDisplayName` takes the option's name from the property's own definition, and otherwise shows a plain text such as "Property without a name". Imported documents are numbered, because the import record holds only ids.
 - **Sources:** `TorahReadableIdentity` keeps a reference that can be read ("Genesis 1:1") and hides only a machine id. Rows on the screen use `screenLabel`; exports, search and comparison keep `label`, where sources without a name must stay different from each other.
 - **Must not change:** the stored name still falls back to the id, because saving and comparing use it. The value editor still shows the exact text, or saving would replace ids with names.
-- **Limits:** the study board's own lists of sources and topics also feed its search, so they still use `label`. Linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
-- **Guard:** `AnyNativeDisplayNameTests`.
+- **Study board:** its lists draw `screenTitle` and `screenLabel`, while its search, sorting, copying and export keep the stored names, so searching by an id still works. Topics that look the same get their provider and then a number.
+- **Limits:** linked documents show a count, not titles; other members of a space show as "Space member", because the engine gives only their account.
+- **Guard:** `AnyNativeDisplayNameTests`, `PinkhaBoardScreenNameTests`.
+
+## 2026-12-27 — VoiceOver names for the search, create and sync buttons
+
+- **Was:** these buttons show only an icon, so VoiceOver read the icon file name, or a random identifier for the sync dot.
+- **Now:** they use the existing texts for search, create object and the current sync state. Nothing visible changed.
+- **Guard:** `SyncStatusAccessibilityTests` for the sync button.
+
+## 2026-12-27 — Object property tests retain the first selection until requested
+
+- **Was:** the search and review tests sent the selection as soon as the reader subscribed. A `PassthroughSubject` could drop it before the reader asked for a value.
+- **Now:** the test publisher keeps the latest selection like the app’s `@Published`. Only `nil` means the snapshot is pending. An empty list counts.
+- **Rejected:** waiting longer cannot recover a dropped value.
+- **Guard:** `testDeferredSelectionReplaysLatestSnapshotOnFirstDemand` withholds demand. Search and review must still wait for the first snapshot.
+
+## 2026-12-27 — Keep older unit tests aligned with the app
+
+- **Was:** English literals, incomplete document and provider fixtures, and updates sent before demand obscured real failures.
+- **Now:** Check localized output and inherited layout direction, supply the original inputs and observe the actual operation boundaries.
+- **Rejected:** longer waits, skipped checks and changing the app to match a stand-in.
+- **Guard:** Keep exact titles, identities, cancellation, ordering and recovery checks. A repeated MiniApps journal open must still succeed.
+
+## 2026-12-27 — Check inherited direction and completed document opens
+
+- **Was:** Tests read direction before UIKit propagated the change and could cancel a successful open while its readback was in flight.
+- **Now:** Mount the rows, update traits synchronously and track the open task through its final session checks.
+- **Rejected:** Forcing descendant views or extending the deadline would hide regressions.
+- **Guard:** Check mirrored columns, marker reuse, zero writes after cancellation and exactly one verified write on remount.
+
+## 2026-12-27 — More than one add-on result per document
+
+- **Was:** an existing receipt folder blocked later requests. Two identical results at one caret could also be acknowledged after a single insertion.
+- **Now:** reuse the document’s folder. The check rejects a link or file at that folder itself. It does not cover parent paths or the receipt file.
+- **Replay:** matching text and marks count only after this request recorded dispatch. Otherwise, if the original changed, keep it and insert the result separately. Previously accepted blocks stay accepted.
+- **Rejected:** using the folder as a lock. The coordinator serializes edits and retries waiting windows when the document is free.
+- **Text saves:** Heart buffers ordinary text for three seconds and sends the text event only to other sessions (`core/block/editor/stext/text.go:27,264–321`). `ObjectShow` reads without flushing (`core/block/service.go:374–386`). Before a fresh write, wait for the open and native text and marks to agree. After dispatch, recheck only while the exact old row remains. Each wait backs off for up to ten seconds. The document listener applies the confirmed text and reloads the row only if its text and marks still match the original at delivery.
+- **Rejected:** forcing a flush by opening the object again or issuing an empty field edit. Opening can change layout and session state. A field edit runs mutation hooks.
+- **Recovery:** an uncertain write is reread once per page opening or scene activation; a failure before any write is retried by the next sync. Rereading works without ending editing, asking for confirmation or showing an alert. Exact readback can settle the request. An uncertain write stays pending. An interactive failure can show an existing message without a file path if the editor is still current. A first alert is not guaranteed.
+- **Guard:** `PinkhaMiniAppsHeartDispatchTests` covers buffered drafts, delayed and conflicting reads, local event delivery, replay and the coordinator’s recovery decision. The waiting-window test checks the set of editor identifiers returned on completion. It does not mount windows. `PinkhaMiniAppsNativePreparationTests` exercises the open document and native writes.
+- **Limits:** the final read and Heart write are separate. The delivery check only sees drafts already in the document. If the app dies after recording dispatch but before writing, a second request with identical text at the same caret can look like proof of the first write. Inserting inside a footnote link can split its mark.
 
 ## 2026-12-27 — A darker purple for the opening in dark mode
 

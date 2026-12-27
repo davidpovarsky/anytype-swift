@@ -1025,7 +1025,7 @@ final class UnifiedSearchViewModel {
         let limit = query.count >= Constants.personRowsFullQueryLength ? Constants.personRowsLimitFull : Constants.personRowsLimitShort
 
         typeRows = typesBrowseList(scopeSpaceId: nil)
-            .filter { $0.title.localizedStandardContains(query) }
+            .filter { $0.matchesSearch(query) }
             .prefix(limit)
             .map { type in
                 UnifiedSearchPickerRow(
@@ -1109,7 +1109,7 @@ final class UnifiedSearchViewModel {
         let instances = orderedSpaceViews.compactMap { spaceView -> UnifiedSearchFocusRow? in
             guard let type = instancesBySpace[spaceView.targetSpaceId] else { return nil }
             let spaceName = spaceView.title
-            if query.isNotEmpty, !type.title.localizedStandardContains(query), !spaceName.localizedStandardContains(query) {
+            if query.isNotEmpty, !type.matchesSearch(query), !spaceName.localizedStandardContains(query) {
                 return nil
             }
             return UnifiedSearchFocusRow(

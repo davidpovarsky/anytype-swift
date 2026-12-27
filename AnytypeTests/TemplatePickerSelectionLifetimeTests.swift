@@ -452,8 +452,8 @@ final class TemplateFixtureActions: ObjectActionsServiceProtocol {
     func applyTemplate(objectId: String, templateId: String) async throws {
         calls.append((objectId, templateId))
         cancellation.append(Task.isCancelled)
+        defer { cancellation.append(Task.isCancelled) }
         try await gate.wait()
-        cancellation.append(Task.isCancelled)
     }
     private func unexpected() throws -> Never {
         XCTFail("Template consumer invoked an unrelated original service operation")

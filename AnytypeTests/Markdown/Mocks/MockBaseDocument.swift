@@ -72,6 +72,14 @@ class MockBaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         try await closeHandler?()
     }
     
+    // Quick Capture inspects the block tree when draft metadata alone has no content.
+    func stubEmptyCaptureBody() {
+        let container = InfoContainerMock()
+        container.getReturnInfo[objectId] = .empty(id: objectId, content: .smartblock(BlockSmartblock()))
+        container.stubChildForParent(parentId: objectId, child: nil)
+        mockInfoContainer = container
+    }
+
     // Helper method to simulate updates
     func simulateUpdate(_ updates: [BaseDocumentUpdate]) {
         updateSubject.send(updates)
@@ -94,5 +102,21 @@ extension MockBaseDocument {
         )
         
         self.init(objectId: objectId, details: mockDetails)
+    }
+}
+
+/// Send the widget change only once the async consumer has requested its first value.
+final class WidgetSubscriptionDocument: MockBaseDocument, @unchecked Sendable {
+    @MainActor var onFirstDemand: (@MainActor (WidgetSubscriptionDocument) -> Void)?
+
+    override var syncPublisher: AnyPublisher<[BaseDocumentUpdate], Never> {
+        super.syncPublisher.handleEvents(receiveRequest: { [weak self] demand in
+            guard demand > .none else { return }
+            Task { @MainActor in
+                guard let self, let update = self.onFirstDemand else { return }
+                self.onFirstDemand = nil
+                update(self)
+            }
+        }).eraseToAnyPublisher()
     }
 }

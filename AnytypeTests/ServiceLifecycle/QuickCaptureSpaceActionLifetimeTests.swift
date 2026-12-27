@@ -1555,6 +1555,7 @@ private final class CaptureSpaceActionDocuments: OpenedDocumentsProviderProtocol
             details: CaptureSpaceActionService.details(spaceId: spaceId, objectId: objectId, name: name)
         )
         document.mockSpaceId = spaceId
+        document.stubEmptyCaptureBody()
         documents.append(document)
         return document
     }

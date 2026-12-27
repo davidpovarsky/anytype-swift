@@ -126,11 +126,20 @@ struct ChatInputLinkParserTests {
             ]
         ),
         (
+            "AAA http://site.com",
+            [
+                ChatInputLinkParserChange.addLinkStyle(
+                    range: NSRange(location: 4, length: 15),
+                    link: URL(string: "http://site.com")!
+                )
+            ]
+        ),
+        (
             "AAA site.com",
             [
                 ChatInputLinkParserChange.addLinkStyle(
                     range: NSRange(location: 4, length: 8),
-                    link: URL(string: "http://site.com")!
+                    link: URL(string: "https://site.com")!
                 )
             ]
         ),

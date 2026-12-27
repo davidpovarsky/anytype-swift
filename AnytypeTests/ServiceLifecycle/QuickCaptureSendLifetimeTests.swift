@@ -1147,6 +1147,7 @@ private final class CaptureSendDocuments: OpenedDocumentsProviderProtocol, @unch
             details: CaptureSendService.details(spaceId: spaceId, objectId: objectId)
         )
         document.mockSpaceId = spaceId
+        document.stubEmptyCaptureBody()
         documents.append(document)
         return document
     }
