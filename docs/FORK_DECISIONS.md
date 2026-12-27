@@ -227,3 +227,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Choice:** the owner asked for the same opening on a darker purple in dark mode. Light mode is unchanged.
 - **How:** the launch screen and the opening read one colour, `LaunchColors/opening`, so they cannot drift apart and flash.
 - **Limit:** both follow the system appearance, not a theme chosen in the app, because iOS draws the launch screen before the app runs.
+
+## 2026-12-27 — Home screen starts from the study
+
+- **Was:** the home screen of a space showed pinned objects, recent edits, all object types and the bin.
+- **Now (owner approved):** four sections were added: "Continue from here" (my last edited document, with its open questions and sources), "New writing" (chiddush, article, research, page), "Needs study" (open questions of all documents) and "All writings" (last edited first, with a type filter). They replace recent edits and object types in the default order. Both old sections can be turned on again in "Manage sections".
+- **Look (owner decision):** only Anytype's own components, colours and typography: `HomeWidgetsGroupView`, `ListWidgetRow`, `GalleryWidgetView`, `ViewWidgetTabsView`, `ListWidgetContentView`. The header, wallpaper, bottom bar, bin and iPad column are unchanged. Rejected: a purple tint, a folded-page card and two iPad columns.
+- **Saved choices:** a saved order now carries a `revision`. A record without it is older than these sections: an untouched old default becomes the new default, and any other choice keeps its order and hidden sections and gains the new ones after the pinned and unread sections.
+- **Must not break:** the raw values and `expandedStorageId` of `HomeSection`. An unknown section is skipped, so it cannot erase the rest of the choice.
+- **Questions:** they stay on the blocks of their documents. The home screen only reads them, and only while a section that shows them is visible.
+- **Guard:** `HomeSectionsStorageTests`, `WritingTypesProviderTests`.

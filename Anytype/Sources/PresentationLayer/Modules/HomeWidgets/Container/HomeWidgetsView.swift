@@ -56,6 +56,9 @@ private struct HomeWidgetsInternalView: View {
         .task {
             await model.startSubscriptions()
         }
+        .task(id: model.needsStudySnapshot) {
+            await model.startStudySnapshotTask()
+        }
         .onAppear {
             model.onAppear()
         }
@@ -150,6 +153,21 @@ private struct HomeWidgetsInternalView: View {
         case .bin:
             BinLinkWidgetView(spaceId: model.spaceId, output: model.output)
                 .padding(.top, 24)
+        case .continueWriting:
+            ContinueWritingSectionView(
+                spaceId: model.spaceId,
+                snapshot: model.studySnapshot,
+                output: model.output
+            )
+        case .newWriting:
+            NewWritingSectionView(spaceId: model.spaceId, output: model.output)
+        case .openQuestions:
+            OpenQuestionsSectionView(
+                snapshot: model.studySnapshot,
+                output: model.output
+            )
+        case .allWritings:
+            AllWritingsSectionView(spaceId: model.spaceId, output: model.output)
         }
     }
 

@@ -15,6 +15,10 @@ extension HomeSection {
         case .recentlyEdited: return Loc.recentlyEdited
         case .objects:        return Loc.objects
         case .bin:            return Loc.bin
+        case .continueWriting: return HomeStudyText.continueWriting
+        case .newWriting:      return HomeStudyText.newWriting
+        case .openQuestions:   return HomeStudyText.openQuestions
+        case .allWritings:     return HomeStudyText.allWritings
         }
     }
 }

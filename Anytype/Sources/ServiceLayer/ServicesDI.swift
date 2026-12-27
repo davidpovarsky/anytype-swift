@@ -132,6 +132,10 @@ extension Container {
         self { RecentSubscriptionService() }
     }
 
+    var writingsSubscriptionService: Factory<any WritingsSubscriptionServiceProtocol> {
+        self { WritingsSubscriptionService() }
+    }
+
     var objectTypesWithObjectsCreatedService: Factory<any ObjectTypesWithObjectsCreatedServiceProtocol> {
         self { ObjectTypesWithObjectsCreatedService() }
     }

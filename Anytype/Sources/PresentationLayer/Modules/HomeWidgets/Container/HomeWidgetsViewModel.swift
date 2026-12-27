@@ -3,6 +3,7 @@ import AnytypeCore
 import Services
 import Combine
 import SwiftUI
+import PinkhaKit
 
 @MainActor
 @Observable
@@ -29,6 +30,9 @@ final class HomeWidgetsViewModel {
     @Injected(\.unreadSectionPrewarmer) @ObservationIgnored
     private var unreadSectionPrewarmer: any UnreadSectionPrewarmerProtocol
 
+    @Injected(\.spaceStudyIndexService) @ObservationIgnored
+    private var spaceStudyIndexService: any SpaceStudyIndexServiceProtocol
+
     @ObservationIgnored
     weak var output: (any HomeWidgetsModuleOutput)?
 
@@ -41,6 +45,7 @@ final class HomeWidgetsViewModel {
     private(set) var prefetchedSetSubscriptions: [String: PrefetchedSetSubscription] = [:]
     private(set) var prefetchedTreeChildren: [String: PrefetchedTreeChildren] = [:]
     private(set) var prefetchedUnreadSection: PrefetchedUnreadSection?
+    private(set) var studySnapshot: PinkhaSpaceStudySnapshot?
 
     // Default false so readonly users never see (and can never tap) the Bin's empty-bin
     // action before `canEdit` resolves. Editors briefly see no Bin section until then —
@@ -55,7 +60,12 @@ final class HomeWidgetsViewModel {
     var visibleSections: [HomeSection] {
         canEdit
             ? sectionsConfiguration.visibleSections
-            : sectionsConfiguration.visibleSections.filter { $0 != .bin }
+            : sectionsConfiguration.visibleSections.filter { $0 != .bin && $0 != .newWriting }
+    }
+
+    /// Reading every document for its questions is skipped when no visible section shows them.
+    var needsStudySnapshot: Bool {
+        sectionsConfiguration.visibleSections.contains { $0 == .continueWriting || $0 == .openQuestions }
     }
 
     var hasUnreadSection: Bool {
@@ -90,6 +100,17 @@ final class HomeWidgetsViewModel {
         async let canEditTask: () = startCanEditSubscription()
 
         _ = await (spaceViewTask, sectionsConfigurationTask, canEditTask)
+    }
+
+    func startStudySnapshotTask() async {
+        guard needsStudySnapshot else {
+            studySnapshot = nil
+            return
+        }
+        for await snapshot in spaceStudyIndexService.snapshots(spaceId: spaceId) {
+            guard !Task.isCancelled else { return }
+            studySnapshot = snapshot
+        }
     }
 
     func onAppear() {

@@ -68,4 +68,45 @@ final class HomeSectionsStorageTests {
 
         #expect(received == [.default])
     }
+
+    // MARK: - Choices saved before the study sections existed
+
+    @Test func untouchedOldDefaultBecomesTheNewDefault() throws {
+        let decoded = try decode("""
+        {"visibleSections":["pinned","unread","myFavorites","recentlyEdited","objects","bin"]}
+        """)
+
+        #expect(decoded == .default)
+    }
+
+    @Test func oldChoiceKeepsItsOrderAndHiddenSections() throws {
+        let decoded = try decode("""
+        {"visibleSections":["pinned","unread","objects","recentlyEdited"]}
+        """)
+
+        #expect(decoded.visibleSections == [
+            .pinned, .unread, .continueWriting, .newWriting, .openQuestions, .allWritings, .objects, .recentlyEdited
+        ])
+    }
+
+    @Test func studySectionHiddenByTheUserStaysHidden() throws {
+        let chosen = HomeSectionsConfiguration(visibleSections: [.pinned, .unread, .allWritings])
+        let decoded = try JSONDecoder().decode(
+            HomeSectionsConfiguration.self, from: JSONEncoder().encode(chosen)
+        )
+
+        #expect(decoded == chosen)
+    }
+
+    @Test func unknownSectionDoesNotDropTheOthers() throws {
+        let decoded = try decode("""
+        {"visibleSections":["pinned","fromNewerVersion","bin"],"revision":7}
+        """)
+
+        #expect(decoded.visibleSections == [.pinned, .bin])
+    }
+
+    private func decode(_ json: String) throws -> HomeSectionsConfiguration {
+        try JSONDecoder().decode(HomeSectionsConfiguration.self, from: Data(json.utf8))
+    }
 }
