@@ -444,6 +444,21 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(questions.first?.resolution, "יישוב ראשון")
     }
 
+    func testFiftyQuestionSavesPreserveEveryPreviousQuestion() async throws {
+        let (store, _, repository) = try environment()
+        var expected: [PinkhaOpenQuestion] = []
+        for index in 1...50 {
+            let question = try PinkhaOpenQuestion(
+                spaceID: "space", objectID: "doc", blockID: "p1", text: "קושיה \(index)",
+                kind: .question, createdAt: Date(timeIntervalSince1970: TimeInterval(index)))
+            try await repository.addQuestion(question)
+            expected.insert(question, at: 0)
+            let saved = try await repository.questions()
+            XCTAssertEqual(saved, expected, "After save \(index)")
+        }
+        XCTAssertEqual(store.writeAttempts, 50)
+    }
+
     func testQuestionRetryAcknowledgesExactCommittedDraftWithoutDuplicateOrOverwrite() async throws {
         let (store, _, repository) = try environment()
         let draft = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",

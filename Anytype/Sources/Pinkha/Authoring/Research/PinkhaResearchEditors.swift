@@ -13,6 +13,8 @@ struct PinkhaResearchQuestionEditor: View {
     @State private var error: Error?
     @State private var submitted: PinkhaOpenQuestion?
     @State private var isSubmitting = false
+    @State private var keyboard = PinkhaKeyboardCloser()
+    @State private var closingKeyboard: Task<Void, Never>?
 
     init(model: PinkhaResearchWorkspaceModel, expected: PinkhaOpenQuestion?) {
         self.model = model
@@ -49,35 +51,49 @@ struct PinkhaResearchQuestionEditor: View {
             }
             .disabled(isSubmitting)
             .pinkhaStudyHeader(expected == nil ? tr("New question") : tr("Edit question")) {
-                PinkhaStudyHeaderButton(tr("Cancel")) { dismiss() }.disabled(isSubmitting)
+                PinkhaStudyHeaderButton(tr("Cancel")) {
+                    closingKeyboard?.cancel()
+                    dismiss()
+                }.disabled(isSubmitting)
             } trailing: {
-                PinkhaStudyHeaderTextButton(tr("Save")) {
-                    guard !isSubmitting else { return }
-                    do {
-                        let draft = try submission()
-                        submitted = draft
-                        isSubmitting = true
-                        error = nil
-                        Task {
-                            defer { isSubmitting = false }
-                            do {
-                                try await model.saveQuestion(draft, expected: expected)
-                                dismiss()
-                            } catch {
-                                self.error = error
-                            }
-                        }
-                    } catch {
-                        self.error = error
-                    }
-                }
-                .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                          || isSubmitting || model.isSaving || !model.canEdit())
+                PinkhaStudyHeaderTextButton(tr("Save")) { save() }
+                .disabled(isTextBlank || isSubmitting || model.isSaving || !model.canEdit())
                 .accessibilityIdentifier("pinkha-question-save")
             }
         }
-        .interactiveDismissDisabled(isSubmitting)
+        // From the tap on, so a swipe cannot hide the result of a save.
+        .interactiveDismissDisabled(isSubmitting || closingKeyboard != nil)
         .presentationDetents([.medium, .large])
+        .onDisappear { closingKeyboard?.cancel() }
+    }
+
+    private var isTextBlank: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// The keyboard must be fully closed before the form locks and the sheet
+    /// closes. Doing both at once froze the app (docs/FORK_DECISIONS.md).
+    private func save() {
+        guard !isSubmitting, closingKeyboard == nil else { return }
+        closingKeyboard = Task {
+            let closed = await keyboard.close()
+            closingKeyboard = nil
+            guard closed, !isTextBlank else { return }
+            await submit()
+        }
+    }
+
+    private func submit() async {
+        do {
+            // Read only now: closing the keyboard can still commit typed text.
+            let draft = try submission()
+            submitted = draft
+            isSubmitting = true
+            error = nil
+            defer { isSubmitting = false }
+            try await model.saveQuestion(draft, expected: expected)
+            dismiss()
+        } catch {
+            self.error = error
+        }
     }
 
     private func submission() throws -> PinkhaOpenQuestion {

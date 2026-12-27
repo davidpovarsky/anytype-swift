@@ -1653,6 +1653,139 @@ enum PinkhaDisposableStartupWarning {
 // Additive real-input coverage. The four original editor methods, native
 // preparation, fixture binding and startup warning implementation remain intact.
 extension PinkhaStage1AcceptanceUITests {
+    #if PINKHA_QUESTION_SAVE_STRESS
+    /// Build separately and select this method alone on a freshly prepared Heart Page.
+    func testFiftyHebrewQuestionSavesWithKeyboard() throws {
+        let process = ProcessInfo.processInfo
+        let env = process.environment
+        let os = process.operatingSystemVersion
+        let page = try XCTUnwrap(fixtureObjectIDs[.page])
+        try mutationRequire(!page.isEmpty && env["PINKHA_QUESTION_SAVE_STRESS_PAGE"] == page
+                            && env["PINKHA_NATIVE_UI_DISPOSABLE"] == "1", "Missing dedicated disposable Page")
+        try mutationRequire(env["SIMULATOR_MODEL_IDENTIFIER"]?.hasPrefix("iPad") == true
+                            && os.majorVersion == 27 && os.minorVersion == 2 && expectsRTL
+                            && env["PINKHA_UI27_APP_LANGUAGE"] == "he", "Requires Hebrew on an iOS 27.2 iPad simulator")
+        executionTimeAllowance = 3_600
+        launch(document: .page)
+        // The normal already-open shortcut checks the title and IDs but skips the startup binding.
+        try PinkhaDisposableStartupWarning.waitForNavigation(
+            app, testCase: self, spaceID: fixtureSpaceID, allowedLanes: ["editor"])
+        openDocumentIfNeeded(.page)
+
+        func mark(_ index: Int, _ stage: String) {
+            let line = "QUESTION_SAVE \(index) \(stage) unix=\(Date().timeIntervalSince1970)\n"
+            FileHandle.standardOutput.write(Data(line.utf8))
+        }
+        func ready(_ element: XCUIElement) -> Bool {
+            element.exists && element.isEnabled && element.isHittable
+        }
+        func wait(until deadline: TimeInterval, _ failure: @autoclosure () -> String,
+                  for condition: @escaping () -> Bool) throws {
+            let check = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition() }, object: nil)
+            let remaining = deadline - process.systemUptime
+            guard remaining > 0, XCTWaiter.wait(for: [check], timeout: remaining) == .completed else {
+                let tree = XCTAttachment(string: self.app.debugDescription)
+                tree.name = "Question save controls at timeout"
+                self.add(tree)
+                throw NSError(domain: "QuestionSaveStress", code: 1, userInfo: [NSLocalizedDescriptionKey: failure()])
+            }
+        }
+        func deadline() -> TimeInterval { process.systemUptime + 45 }
+        let token = String(UUID().uuidString.prefix(8))
+        let paragraph = "בראשית ברא אלקים את השמים ואת הארץ " + token
+        let body = editableBody(startNewTrailingBlock: true)
+        try wait(until: deadline(), "Page paragraph unavailable") { ready(body) }
+        body.tap()
+        body.typeText(paragraph)
+        let anchor = try mutationBody(text: paragraph)
+        try requireMutationFocus(anchor, tap: false)
+        assertRuntimeDirection(on: anchor, document: .page, content: paragraph)
+
+        let app = self.app
+        func uniqueMore(_ labels: [String]) -> XCUIElement? {
+            let matches = app.buttons.matching(NSPredicate(format: "label IN %@", labels))
+                .allElementsBoundByIndex.filter(ready)
+            return matches.count == 1 ? matches.first : nil
+        }
+        let moreLabels = ["More", "x24/More", "עוד"]
+        try wait(until: deadline(), "No unique document menu") { uniqueMore(moreLabels) != nil }
+        try XCTUnwrap(uniqueMore(moreLabels)).tap()
+        let research = app.buttons["pinkha.authoring.open.research"]
+        let menuDeadline = deadline()
+        let nested = app.menuItems.matching(NSPredicate(format: "label IN %@", ["More", "עוד"]))
+        try wait(until: menuDeadline, "Study board action unavailable") {
+            ready(research) || nested.allElementsBoundByIndex.filter(ready).count == 1
+        }
+        if !ready(research) {
+            let buttons = nested.allElementsBoundByIndex.filter(ready)
+            try mutationRequire(buttons.count == 1, "Ambiguous submenu")
+            buttons[0].tap()
+            try wait(until: menuDeadline, "Missing study board in submenu") { ready(research) }
+        }
+        research.tap()
+
+        // SwiftUI menus may be exposed as menu items instead of buttons on iPad.
+        func menuControl(_ id: String, label: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(
+                format: "identifier == %@ OR (label == %@ AND elementType IN %@)",
+                id, label, [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue,
+                            XCUIElement.ElementType.menuButton.rawValue]
+            )).firstMatch
+        }
+        let add = menuControl("pinkha-research-add", label: "הוספה ללוח")
+        let newQuestion = menuControl("pinkha-research-new-question", label: "קושיה חדשה")
+        let editor = app.textViews["pinkha-question-text"]
+        let keyboard = app.keyboards.firstMatch
+        let save = app.buttons["pinkha-question-save"]
+        var savedIDs = Set<String>()
+        try wait(until: deadline(), "Add unavailable") { ready(add) }
+        add.tap()
+        for index in 1...50 {
+            let entryDeadline = deadline()
+            try wait(until: entryDeadline, "New question unavailable at \(index)") { ready(newQuestion) }
+            newQuestion.tap()
+            try wait(until: entryDeadline, "Missing editor \(index)") { ready(editor) }
+            editor.tap()
+            let text = "קושיה \(index) — \(token)"
+            editor.typeText(text)
+            let before = Set(app.staticTexts.allElementsBoundByIndex.map(\.label))
+            try wait(until: entryDeadline, "Draft, Save and keyboard not ready together at \(index)") {
+                ready(editor) && editor.value as? String == text && ready(save) && ready(keyboard)
+            }
+            mark(index, "before-tap")
+            save.tap()
+            mark(index, "after-tap")
+
+            let returnDeadline = deadline()
+            do {
+                try wait(until: returnDeadline, "Question editor still visible after save \(index)") {
+                    !editor.exists && !save.exists
+                }
+            } catch {
+                let added = Set(app.staticTexts.allElementsBoundByIndex.map(\.label)).subtracting(before)
+                print("QUESTION_SAVE retained editor \(index), new messages: \(added.sorted())")
+                throw error
+            }
+            mark(index, "sheet-gone")
+            let rows = app.buttons.matching(NSPredicate(
+                format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "pinkha-open-question-", text))
+            try wait(until: returnDeadline, "Save \(index): matching rows=\(rows.count), Add ready=\(ready(add))") {
+                rows.count == 1 && rows.firstMatch.exists && ready(add)
+            }
+            let id = rows.firstMatch.identifier
+            try mutationRequire(savedIDs.insert(id).inserted, "Reused question ID at \(index)")
+            add.tap()
+            // XCTest can block inside tap() waiting for animation notifications even with the menu open.
+            try wait(until: deadline(), "Add did not expose New question after save \(index)") { ready(newQuestion) }
+            mark(index, "board-interactive")
+        }
+        XCTAssertEqual(savedIDs.count, 50)
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.08)).tap()
+        try wait(until: deadline(), "Final menu did not close") { !newQuestion.exists && ready(add) }
+        mark(50, "complete")
+    }
+    #endif
+
     func testMiddleSplitMergeUndoRedoAndColdReopen() throws {
         executionTimeAllowance = 1_200
         defer { attachMutationState("middle-split-merge-final") }
