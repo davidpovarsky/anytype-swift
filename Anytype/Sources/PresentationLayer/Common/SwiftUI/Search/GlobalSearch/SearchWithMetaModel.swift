@@ -5,6 +5,8 @@ struct SearchWithMetaModel: Identifiable, Hashable {
     let id: String
     let iconImage: Icon
     let title: AttributedString
+    // The name the results are sorted by; `title` can be its translation
+    let storedTitle: String
     let highlights: [HighlightsData]
     let objectTypeName: String
     let editorScreenData: ScreenData

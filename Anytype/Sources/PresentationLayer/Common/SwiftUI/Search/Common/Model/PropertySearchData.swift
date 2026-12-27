@@ -26,7 +26,7 @@ enum PropertySearchData: SearchDataProtocol {
     var title: String {
         switch self {
         case .existing(let details):
-            details.title
+            details.displayName
         case .new(let format):
             format.title
         }

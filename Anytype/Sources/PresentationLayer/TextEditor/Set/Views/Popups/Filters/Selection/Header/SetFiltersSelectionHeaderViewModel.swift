@@ -32,7 +32,7 @@ final class SetFiltersSelectionHeaderViewModel {
     private static func headerConfiguration(with filter: SetFilter) -> SetFiltersSelectionHeaderConfiguration {
         SetFiltersSelectionHeaderConfiguration(
             id: filter.id,
-            title: filter.relationDetails.name,
+            title: filter.relationDetails.displayName,
             condition: filter.conditionString ?? "",
             iconAsset: filter.relationDetails.format.iconAsset
         )

@@ -192,7 +192,7 @@ final class TreeWidgetViewModel: ObservableObject {
             let row = TreeWidgetRowViewModel(
                 rowId: rowId,
                 objectId: details.id,
-                title: details.pluralTitle,
+                title: details.pluralDisplayTitle,
                 icon: details.objectIconImage,
                 expandedType: details.expandedType(
                     isExpanded: isExpanded,

@@ -22,6 +22,7 @@ final class SimpleSearchListViewModel {
         if searchText.isNotEmpty {
             searchedItems = items.filter {
                 $0.title.localizedStandardContains(searchText)
+                    || $0.storedTitle?.localizedStandardContains(searchText) == true
             }
         } else {
             searchedItems = items

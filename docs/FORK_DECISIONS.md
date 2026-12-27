@@ -141,3 +141,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Do not break:** ordinary typing never decides again, a chosen alignment wins, and text that the keyboard is still composing is left alone.
 - **Rejected:** deciding on every key (the title jumps while typing); deciding from one Latin letter (detection only guesses).
 - **Guard:** the four title replacement tests in `PinkhaTextDirectionUIKitAdapterTests`.
+
+## 2026-12-27 — Built-in types and properties are shown in Hebrew
+
+- **Was:** the engine stores names such as "Page" and "Creation date" in English inside every space, and the screens showed them as stored. Only an empty Tag was translated (entry above).
+- **Now:** `PinkhaBuiltInName` translates them when shown, by their stable key, and only while the stored name is still the engine's own. `PinkhaBuiltInNames.xcstrings` holds the engine's name and the Hebrew one. Screens use `displayName` or `displayTitle`; Tag goes through the same function and keeps Anytype's translations in other languages.
+- **Do not break:** `name`, `title` and `pluralName` stay as stored. Search, sorting, saving, sync, comparison, import and export use them.
+- **Searching:** short lists that are filtered on the screen find both the shown name and the stored one. The engine's own search knows only the stored English name, so the Hebrew name of a type does not find it there.
+- **Limits:** a found built-in name is shown without the search highlight, which marks the stored text. A user who renames something back to exactly the engine's name sees the translation. If the engine changes a name, it is shown in English until the catalog is updated.
+- **Rejected:** writing Hebrew names into the space, because they would sync to other devices and languages.
+- **Guard:** `BuiltInDisplayNameTests`.

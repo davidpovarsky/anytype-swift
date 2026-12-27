@@ -156,7 +156,7 @@ final class WidgetObjectListViewModel: ObservableObject, OptionsItemProvider, Wi
                     WidgetObjectListRowModel(
                         objectId: details.id,
                         icon: details.objectIconImage,
-                        title: details.title,
+                        title: details.displayTitle,
                         description: details.subtitle,
                         subtitle: internalModel.subtitle(for: details),
                         isChecked: selectedRowIds.contains(details.id),

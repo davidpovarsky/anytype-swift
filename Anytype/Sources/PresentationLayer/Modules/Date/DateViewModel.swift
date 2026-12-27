@@ -120,7 +120,7 @@ final class DateViewModel {
     func onRelationsListTap() {
         guard relationItems.isNotEmpty else { return }
         let items = relationItems.map { item in
-            SimpleSearchListItem(icon: item.icon, title: item.title) { [weak self] in
+            SimpleSearchListItem(icon: item.icon, title: item.title, storedTitle: item.details.name) { [weak self] in
                 self?.state.selectedRelation = item.details
                 self?.scrollToRelationId = item.id
             }
@@ -349,7 +349,7 @@ final class DateViewModel {
         return PropertyItemData(
             id: details.id,
             icon: icon,
-            title: details.name,
+            title: details.displayName,
             details: details
         )
     }

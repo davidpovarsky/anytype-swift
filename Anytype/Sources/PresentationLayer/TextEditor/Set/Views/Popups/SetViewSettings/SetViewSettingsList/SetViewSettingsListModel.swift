@@ -131,17 +131,17 @@ final class SetViewSettingsListModel: ObservableObject {
     
     private func updateRelationsValue() {
         let visibleRelations = setDocument.sortedRelations(for: viewId).filter { $0.option.isVisible }
-        let value = updatedValue(count: visibleRelations.count, firstName: visibleRelations.first?.relationDetails.name)
+        let value = updatedValue(count: visibleRelations.count, firstName: visibleRelations.first?.relationDetails.displayName)
         relationsValue = value ?? SetViewSettings.relations.placeholder
     }
     
     private func updateFiltersValue(_ filters: [SetFilter]) {
-        let value = updatedValue(count: filters.count, firstName: filters.first?.relationDetails.name)
+        let value = updatedValue(count: filters.count, firstName: filters.first?.relationDetails.displayName)
         filtersValue = value ?? SetViewSettings.filters.placeholder
     }
     
     private func updateSortsValue(_ sorts: [SetSort]) {
-        let value = updatedValue(count: sorts.count, firstName: sorts.first?.relationDetails.name)
+        let value = updatedValue(count: sorts.count, firstName: sorts.first?.relationDetails.displayName)
         sortsValue = value ?? SetViewSettings.sorts.placeholder
     }
     

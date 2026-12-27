@@ -125,7 +125,7 @@ private extension LegacySearchViewModel.SelectionMode {
 private extension SearchObjectRowView.Model {
     
     init(details: ObjectDetails) {
-        let title = details.pluralTitle
+        let title = details.pluralDisplayTitle
         self.id = details.id
         self.icon = details.objectIconImage
         self.title = title

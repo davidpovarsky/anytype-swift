@@ -61,7 +61,7 @@ final class PropertyBlockView: UIView, BlockContentView {
         property: PropertyItemModel,
         action: (() -> Void)?
     ) {
-        relationNameView.setText(property.name)
+        relationNameView.setText(property.displayName)
         relationIcon.image = UIImage(asset: .relationLocked)
         relationIcon.tintColor = .Control.secondary
         relationIcon.isHidden = property.isEditable

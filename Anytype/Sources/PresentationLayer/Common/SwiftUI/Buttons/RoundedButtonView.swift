@@ -74,7 +74,7 @@ struct RoundedButtonView: View {
         case let .objectType(objectType):
             HStack(spacing: 8) {
                 IconView(object: objectType.icon).frame(width: 20, height: 20)
-                AnytypeText(objectType.name, style: .bodyRegular)
+                AnytypeText(objectType.displayName, style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .lineLimit(1)
             }

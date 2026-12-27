@@ -76,7 +76,7 @@ final class HomeWidgetViewModel {
 
     private func apply(details: ObjectDetails) {
         self.details = details
-        self.title = details.pluralTitle
+        self.title = details.pluralDisplayTitle
         self.icon = details.objectIconImage
     }
 
