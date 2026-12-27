@@ -252,6 +252,8 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
 
         controller.traitOverrides.layoutDirection = .rightToLeft
         controller.view.semanticContentAttribute = .forceRightToLeft
+        controller.updateTraitsIfNeeded()
+        #expect(nestedContainer.effectiveUserInterfaceLayoutDirection == .rightToLeft)
         view.update(with: configuration)
         view.layoutIfNeeded()
 
@@ -269,6 +271,8 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
         // Reuse the same host row while the effective app language changes at runtime.
         controller.traitOverrides.layoutDirection = .leftToRight
         controller.view.semanticContentAttribute = .forceLeftToRight
+        controller.updateTraitsIfNeeded()
+        #expect(nestedContainer.effectiveUserInterfaceLayoutDirection == .leftToRight)
         view.update(with: configuration)
         view.layoutIfNeeded()
 
@@ -281,8 +285,13 @@ struct PinkhaTextBlockLeadingMarkerAdapterTests {
         configuration.blockId = "ordinary-reused-number-row"
         configuration.pinkhaWritingContext = nil
         view.update(with: configuration)
+        controller.updateTraitsIfNeeded()
         view.layoutIfNeeded()
         let reusedLeadingView = try #require(firstDescendant(of: TextBlockLeadingView.self, in: view))
+        #expect(reusedLeadingView === leadingView)
+        let group = try #require(reusedLeadingView.superview as? PinkhaTextBlockContentContainer)
+        #expect(group.resolvedContentDirection == nil)
+        #expect(group.semanticContentAttribute == .unspecified)
         markerFrame = reusedLeadingView.convert(reusedLeadingView.bounds, to: nestedContainer)
         textFrame = view.textView.convert(view.textView.bounds, to: nestedContainer)
         #expect(reusedLeadingView.effectiveUserInterfaceLayoutDirection == .leftToRight)

@@ -178,3 +178,10 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Now:** Check localized output and inherited layout direction, supply the original inputs and observe the actual operation boundaries.
 - **Rejected:** longer waits, skipped checks and changing the app to match a stand-in.
 - **Guard:** Keep exact titles, identities, cancellation, ordering and recovery checks. A repeated MiniApps journal open must still succeed.
+
+## 2026-12-27 — Check inherited direction and completed document opens
+
+- **Was:** Tests read direction before UIKit propagated the change and could cancel a successful open while its readback was in flight.
+- **Now:** Mount the rows, update traits synchronously and track the open task through its final session checks.
+- **Rejected:** Forcing descendant views or extending the deadline would hide regressions.
+- **Guard:** Check mirrored columns, marker reuse, zero writes after cancellation and exactly one verified write on remount.

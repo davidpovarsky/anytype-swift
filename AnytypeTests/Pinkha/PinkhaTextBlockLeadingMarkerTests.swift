@@ -40,6 +40,8 @@ struct PinkhaTextBlockLeadingMarkerTests {
         try withWindow(isRTL: false) { controller in
             let marker = TextBlockLeadingView(frame: CGRect(x: 20, y: 80, width: 48, height: 40))
             controller.view.addSubview(marker)
+            controller.updateTraitsIfNeeded()
+            #expect(marker.effectiveUserInterfaceLayoutDirection == .leftToRight)
             configure(marker, number: number, followsAppDirection: true)
             let numberedView = try #require(marker.numberedView)
             let label = try #require(firstLabel(in: numberedView))
@@ -47,6 +49,8 @@ struct PinkhaTextBlockLeadingMarkerTests {
 
             controller.traitOverrides.layoutDirection = .rightToLeft
             controller.view.semanticContentAttribute = .forceRightToLeft
+            controller.updateTraitsIfNeeded()
+            #expect(controller.view.traitCollection.layoutDirection == .rightToLeft)
             marker.setNeedsLayout()
             marker.layoutIfNeeded()
             #expect(marker.effectiveUserInterfaceLayoutDirection == .rightToLeft)
