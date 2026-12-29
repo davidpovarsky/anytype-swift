@@ -240,6 +240,13 @@ accepts only v0.51.7-nightly.20261014.1 and refuses. Either port the Heart patch
 - **Where:** `Tools/PinkhaDualEngineRuntime/source_links`. The app gets the fix only with a framework built from it, and the pinned runtime identity must change in the same commit.
 - **Guard:** the Go tests named in that folder's README, which fail without the fix, and `testSourceFollowsItsQuoteThroughSplitMergeAndPaste` in the app.
 
+## 2026-12-29 — A refresh during a save no longer reports the source as cancelled
+
+- **Was:** after linking or removing a source, `TorahEditorSession` reads the list again. The live query refreshes the same list at that moment. The newer read made the older one throw `CancellationError`, so a source that was saved came back as cancelled and its status stayed "saving". Both engines use this class.
+- **Choice:** a list older than the one already shown is still dropped, but the call returns the shown list instead of failing. The newer read began after the save, so it includes it.
+- **Do not break:** a read that started before the document was closed still throws, even if the document was opened again.
+- **Guard:** `liveRefreshDoesNotCancelSavedSource`, and `testSemanticSourceLinksPersistCanonicalIdentityAndRejectMissingOrForeignTargets` against the real new engine.
+
 ## 2026-12-27 — The app is called Ktavim (כתבים)
 
 - **Was:** the name Pinkha stood under the icon, in the opening, in exported files without a title, in the PDF details and in the name given to add-ons and paired devices. Two Hebrew texts said פנחס.

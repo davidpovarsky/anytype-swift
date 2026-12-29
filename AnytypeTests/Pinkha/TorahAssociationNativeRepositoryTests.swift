@@ -284,6 +284,49 @@ struct TorahAssociationNativeRepositoryTests {
     }
 
     @MainActor
+    @Test("A live refresh that overtakes the read after a save does not cancel the save")
+    func liveRefreshDoesNotCancelSavedSource() async throws {
+        let provider = SessionSearchProvider()
+        let registry = try TorahProviderRegistry(
+            referenceProviders: [provider], topicProviders: [provider], lexicalProviders: [provider],
+            defaultProviderID: provider.providerID
+        )
+        let store = NativeStoreProbe(spaceId: spaceId, objectId: objectId, blockIds: [])
+        let probe = OvertakenReadProbe(base: makeRepository(store: store))
+        let session = TorahEditorSession(
+            spaceId: spaceId, objectId: objectId,
+            workspace: AnytypeTorahWorkspace(registry: registry), associations: probe
+        )
+        let context = session.documentAssociationContext
+        let result = TorahEditorSession.SearchResult(
+            id: "source", scope: .references, providerValue: "source", labelHe: nil, labelEn: nil,
+            fallbackTitle: "source", fallbackSubtitle: nil, providerID: provider.providerID
+        )
+
+        await probe.overtakeNextRead { await session.refreshAssociationSnapshot() }
+        let linked = try await session.link(result, to: context, rawQuery: "source")
+        #expect(linked.map(\.canonicalKey) == ["source"])
+        #expect(session.persistenceState == .saved)
+        #expect(session.documentPropertyProjection.sources == linked)
+
+        let item = try #require(linked.first)
+        await probe.overtakeNextRead { await session.refreshAssociationSnapshot() }
+        #expect(try await session.unlinkAssociation(item, from: context).isEmpty)
+        #expect(session.persistenceState == .saved)
+        #expect(session.documentPropertyProjection.sources.isEmpty)
+        #expect(await probe.overtakenReads == 2)
+
+        // A document that was closed and opened again still rejects its old read.
+        await probe.overtakeNextRead {
+            session.deactivateDocument()
+            session.activateDocument()
+        }
+        await #expect(throws: CancellationError.self) {
+            _ = try await session.associationSnapshot(for: context)
+        }
+    }
+
+    @MainActor
     @Test("Search state rejects stale query and scope responses and clears cancellation")
     func searchStateRejectsStaleResponses() async throws {
         let provider = SessionSearchProvider()
@@ -1132,6 +1175,65 @@ private actor DelayedSessionAssociationProbe: AnytypeTorahAssociationSnapshotRep
         spaceId: String
     ) async throws {
         throw TorahAssociationRepositoryError.backendFailure("Unexpected mutation")
+    }
+}
+
+/// Real storage whose next list is read, and then waits for a newer action to finish.
+private actor OvertakenReadProbe: AnytypeTorahAssociationSnapshotRepository {
+    private let base: AnytypeTorahAssociationRepository
+    private var overtake: (@MainActor @Sendable () async -> Void)?
+    private(set) var overtakenReads = 0
+
+    init(base: AnytypeTorahAssociationRepository) { self.base = base }
+
+    func overtakeNextRead(_ action: @escaping @MainActor @Sendable () async -> Void) { overtake = action }
+
+    func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] {
+        let action = overtake
+        overtake = nil
+        let records = try await base.listAssociationRecords(objectId: objectId, spaceId: spaceId)
+        if let action {
+            overtakenReads += 1
+            await action()
+        }
+        return records
+    }
+
+    func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] {
+        try await base.listDocumentAssociations(objectId: objectId, spaceId: spaceId)
+    }
+
+    func listBlockAssociations(objectId: String, blockId: String, spaceId: String) async throws -> [TorahAssociationItem] {
+        try await base.listBlockAssociations(objectId: objectId, blockId: blockId, spaceId: spaceId)
+    }
+
+    func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget,
+                        spaceId: String) async throws -> TorahAssociationItem {
+        try await base.addAssociation(item, target: target, spaceId: spaceId)
+    }
+
+    func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String,
+                        authorize: @escaping TorahAssociationWriteAuthorization) async throws -> TorahAssociationItem {
+        try await base.addAssociation(item, target: target, spaceId: spaceId, authorize: authorize)
+    }
+
+    func upsertAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget,
+                           spaceId: String) async throws -> TorahAssociationItem {
+        try await base.upsertAssociation(item, target: target, spaceId: spaceId)
+    }
+
+    func updateAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget,
+                           spaceId: String) async throws -> TorahAssociationItem {
+        try await base.updateAssociation(item, target: target, spaceId: spaceId)
+    }
+
+    func removeAssociation(associationId: String, target: TorahAssociationTarget, spaceId: String,
+                           authorize: @escaping TorahAssociationWriteAuthorization) async throws {
+        try await base.removeAssociation(associationId: associationId, target: target, spaceId: spaceId, authorize: authorize)
+    }
+
+    func removeAssociation(associationId: String, target: TorahAssociationTarget, spaceId: String) async throws {
+        try await base.removeAssociation(associationId: associationId, target: target, spaceId: spaceId)
     }
 }
 

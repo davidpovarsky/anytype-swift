@@ -205,6 +205,7 @@ public final class TorahEditorSession {
     private var openObjectHandler: ((String, String?) -> Void)?
     private var associationSnapshotHandler: ((Set<String>) -> Void)?
     private var associationSnapshotEpoch: UInt = 0
+    private var appliedAssociationSnapshotEpoch: UInt = 0
     private var searchRequestEpoch: UInt = 0
     private var noteActionEpoch: UInt = 0
     private var isCreatingNote = false
@@ -486,7 +487,6 @@ public final class TorahEditorSession {
         noteActionEpoch &+= 1
         repository.retireRelatedDocuments()
         searchRequestEpoch &+= 1
-        associationSnapshotEpoch &+= 1
         isSearchPresented = false
         selection = nil
         pendingSearchContext = nil
@@ -663,16 +663,21 @@ public final class TorahEditorSession {
         try validate(context: context)
         associationSnapshotEpoch &+= 1
         let requestEpoch = associationSnapshotEpoch
+        let documentEpoch = documentActionEpoch
         let records = try await associations.listAssociationRecords(
             objectId: context.objectId,
             spaceId: context.spaceId
         )
         try Task.checkCancellation()
         try validate(context: context)
-        guard associationSnapshotEpoch == requestEpoch else {
-            throw CancellationError()
+        guard documentActionEpoch == documentEpoch else { throw CancellationError() }
+        // The live query refreshes this list right after a save, beside the
+        // save's own read. Only an older list is dropped; being overtaken by a
+        // newer one, which already holds the same save, is not a failure.
+        if requestEpoch > appliedAssociationSnapshotEpoch {
+            appliedAssociationSnapshotEpoch = requestEpoch
+            apply(records: records)
         }
-        apply(records: records)
         let values = visibleAssociations(for: context)
         if associationContext == context {
             currentAssociations = values
